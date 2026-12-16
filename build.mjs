@@ -21,7 +21,6 @@
  *        {{articles}}          文章列表（src/data/pages.json）
  *        {{related:<id>}}      相关推荐 3 张卡（自动排除当前页，修掉 v7 的自链接）
  *        {{faq:<id>}}          可见 FAQ（原生 <details>），与 JSON-LD 的 FAQPage 同源
- *        {{ad}}                广告位，统一预留高度 + 官方 push 调用
  *        {{breadcrumb}}        面包屑，与 JSON-LD 的 BreadcrumbList 对应
  *   6. 由 src/data/{pages,plants,faq}.json 生成 js/search-index.json —— 单一数据源，
  *      避免 v7 中「搜索索引」与「百科页面」两份手写清单不同步
@@ -38,7 +37,7 @@ const SRC = join(ROOT, 'src');
 
 /* ----------------------------------------------------------------- 工具函数 */
 
-const read = (path) => readFile(path, 'utf8');
+const read = async (path) => (await readFile(path, 'utf8')).replace(/\r\n/g, '\n');
 
 /** 从 JSON 字符串中剥离行注释和块注释（尊重字符串边界）。 */
 function stripJsonComments(str) {
@@ -219,20 +218,6 @@ function renderPicture(argument, manifest, position = 0) {
 }
 
 /* ------------------------------------------------------------- 区块生成器 */
-
-/** 广告位：统一预留高度（.ad 的 min-height）+ AdSense 官方 push 调用。
- *  v7 每个广告位后面都跟着一句 push；写成简码后不会漏。 */
-function renderAd(site) {
-  return `<div class="container">
-  <aside class="ad" aria-label="广告">
-    <p class="ad__label">广告</p>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="${escapeAttr(
-      site.adsense
-    )}" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </aside>
-</div>`;
-}
 
 /** 面包屑（与 JSON-LD 的 BreadcrumbList 对应，同时给用户一个返回入口）。 */
 function renderBreadcrumb(page, site) {
@@ -574,7 +559,7 @@ function renderCategoryCards(categories, plants, manifest) {
 }
 
 /** 文章卡片列表（仅卡片元素，用于分类页等自定义容器） */
-function renderArticleCardList(articles, manifest) {
+function renderArticleCardList(articles, manifest, featured = false) {
   if (articles.length === 0) return '<p class="empty-hint">暂无相关文章</p>';
 
   return articles
@@ -592,7 +577,8 @@ function renderArticleCardList(articles, manifest) {
           <div class="card__body">
             <span class="card__tag">${page.crumb || page.title}</span>
             <h3 class="card__title"><a href="${page.file}">${page.title}</a></h3>
-            <p class="card__text">${page.description}</p>
+            <p class="card__text">${page.description}</p>${featured ? `
+            <div class="card__meta"><span>更新于 ${dateZh(page.updated || page.date)}</span><span>阅读 ${page.read} 分钟</span></div>` : ''}
           </div>
         </article>`;
     })
@@ -790,8 +776,8 @@ function renderShortcodes(html, ctx) {
         PAGE_TAG: page.crumb || '',
         PAGE_TITLE: page.title,
         PAGE_AUTHOR: page.author || site.author,
-        PAGE_DATE: page.date || '',
-        PAGE_DATE_ZH: dateZh(page.date),
+        PAGE_DATE: page.updated || page.date || '',
+        PAGE_DATE_ZH: dateZh(page.updated || page.date),
         PAGE_READ: String(page.read || 5),
       })
     )
@@ -800,11 +786,17 @@ function renderShortcodes(html, ctx) {
     .replace(/\{\{CATEGORY_CARDS\}\}/g, () =>
       categories ? renderCategoryCards(categories, plants, manifest) : ''
     )
+    .replace(/\{\{featured:([a-z0-9,-]+)\}\}/g, (_, ids) =>
+      renderArticleCardList(ids.split(',').map(id => {
+        const article = pages.find(p => p.kind === 'article' && p.id === id);
+        if (!article) throw new Error('精选文章不存在 ' + id);
+        return article;
+      }), manifest, true)
+    )
     .replace(/\{\{articles\}\}/g, () => renderArticleList(pages, manifest))
     .replace(/\{\{related:([a-z0-9-]+)\}\}/g, (_, id) => renderRelated(id, pages, manifest))
     .replace(/\{\{relatedPlants:([^}]+)\}\}/g, (_, ids) => renderRelatedPlants(ids, plants, manifest))
     .replace(/\{\{faq:([a-z0-9-]+)\}\}/g, (_, id) => renderFaq(faq[id]))
-    .replace(/\{\{ad\}\}/g, () => renderAd(site))
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
 
   out = fill(out, {
@@ -1016,9 +1008,12 @@ async function main() {
     const levelCats = categories.filter((c) => c.level === 1 || c.level === 2);
     console.log(`\n生成 ${levelCats.length} 个分类页面（${categories.filter((c) => c.level === 1).length} 个一级 + ${categories.filter((c) => c.level === 2).length} 个二级）\n`);
 
+    const fieldNotes = await readJSON(join(SRC, 'data', 'field-notes.json'));
     for (const cat of levelCats) {
       const catPlants = getPlantsInCategory(plants, cat.id);
-      const catArticles = getArticlesInCategory(pages, cat.id);
+      const catArticles = getArticlesInCategory(pages, cat.id).slice(0, 6);
+      const note = fieldNotes[cat.slug];
+      if (!note) throw new Error('缺少选养说明 ' + cat.slug);
       const parentCat = cat.parent ? findCategory(categories, cat.parent) : null;
 
       const catPage = {
@@ -1095,8 +1090,13 @@ async function main() {
         .replace(/\{\{CATEGORY_PLANTS\}\}/g, renderPlantCards(catPlants, manifest))
         .replace(
           /\{\{CATEGORY_ARTICLES\}\}/g,
-          renderArticleCardList(catArticles.slice(0, 6), manifest)
+          renderArticleCardList(catArticles, manifest)
         );
+
+      catContent = catContent
+        .replace('{{FIELD_QUESTION}}', escapeAttr(note[0]))
+        .replace('{{FIELD_NOTE}}', escapeAttr(note[1]))
+        .replace(/<!-- guides -->([\s\S]*?)<!-- end guides -->/g, catArticles.length ? '$1' : '');
 
       // 再展开通用短代码
       catContent = renderShortcodes(catContent, {

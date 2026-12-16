@@ -3546,3 +3546,43 @@ details.plant-card__more[open] > .plant-card__toggle::before {
     padding: 16px;
   }
 }
+
+/* 浇水记录本 */
+#journal { scroll-margin-top: 6rem; }
+#waterLog:not([hidden]) {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  gap:1rem;
+  padding:1.2rem;
+  border:1px solid currentColor;
+  border-radius:1rem;
+  align-items:end;
+}
+#waterLog label { display:grid; gap:.3rem; min-width:0; }
+#waterLog :is(input,select) {
+  font:inherit; width:100%; min-width:0; padding:.55rem; border-radius:.5rem;
+  border:1px solid #81988a; color:inherit; background:transparent;
+}
+#waterLog option { color:CanvasText; background:Canvas; }
+#waterEntries li { overflow-wrap:anywhere; }
+#waterEntries button { margin-inline-start:.6rem; text-decoration:underline; color:inherit; cursor:pointer; padding:.5rem; }
+.prose-intro a { text-decoration:underline; text-underline-offset:.2em; }
+
+#dose:not([hidden]) { display:grid; gap:1rem; }
+#dose label { display:grid; gap:.3rem; min-width:0; }
+#dose input {
+  font:inherit; width:100%; min-width:0; padding:.55rem; border-radius:.5rem;
+  border:1px solid #81988a; color:inherit; background:var(--surface);
+}
+#dose output { font-weight:600; overflow-wrap:anywhere; }
+#dose output:empty { display:none; }
+.table-scroll[role="region"] { max-width:100%; }
+@media (max-width: 700px) {
+  .table-scroll[role="region"]::before {
+    content:"左右滑动查看完整对照表"; display:block; position:sticky; left:0;
+    padding:.6rem 1rem; font-size:.85rem;
+  }
+  .table-scroll[role="region"] tbody th {
+    position:sticky; left:0; background:var(--surface); min-width:6rem; max-width:9rem;
+  }
+}

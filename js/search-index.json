@@ -294,25 +294,25 @@
     "keywords": "文章 文章列表 养护文章 教程"
   },
   {
-    "title": "90%的花都是浇死的：新手浇水完全指南",
+    "title": "今天要浇水吗？从盆重和土壤判断",
     "sub": "文章 · 浇水技巧",
     "url": "watering-guide.html",
     "icon": "water",
     "keywords": "浇水 见干见湿 烂根 浇水频率 浸盆法 浇水方法 浇透"
   },
   {
-    "title": "2026年最适合新手的10种室内绿植推荐",
+    "title": "十种室内绿植怎么选？从家里最难改变的条件开始",
     "sub": "文章 · 植物推荐",
     "url": "top10-plants.html",
     "icon": "trophy",
-    "keywords": "推荐 排名 榜单 好养植物 新手植物 室内绿植推荐"
+    "keywords": "推荐 摆放空间 维护对照 好养植物 新手植物 室内绿植推荐"
   },
   {
-    "title": "植物繁殖入门指南：扦插与分株，一盆变十盆",
+    "title": "扦插还是分株？先找到能长新芽的部位",
     "sub": "文章 · 繁殖技巧",
     "url": "propagation-guide.html",
     "icon": "seedling",
-    "keywords": "繁殖 扦插 分株 水插 叶插 一盆变十盆"
+    "keywords": "繁殖 扦插 分株 水插 叶插 茎节"
   },
   {
     "title": "植物百科",
@@ -329,28 +329,28 @@
     "keywords": "新手入门 第一盆植物 选植物 入门 怎么选"
   },
   {
-    "title": "室内光照完全指南：不同光照适合养什么植物",
+    "title": "一扇窗能养什么？用一天画出室内光照地图",
     "sub": "文章 · 光照环境",
     "url": "lighting-guide.html",
     "icon": "sun",
     "keywords": "光照 散射光 直射光 耐阴 窗户朝向 手影法 摆放位置"
   },
   {
-    "title": "换盆与土壤选择全攻略：手把手教你正确换盆",
+    "title": "根钻出盆底就要换盆吗？从脱盆检查到恢复生长",
     "sub": "文章 · 换盆技巧",
     "url": "repotting-guide.html",
     "icon": "pot",
     "keywords": "换盆 土壤 配土 选盆 缓苗 根系 何时换盆"
   },
   {
-    "title": "植物施肥入门指南：薄肥勤施，越长越好",
+    "title": "黄叶一定缺肥吗？从排查原因到看懂液肥标签",
     "sub": "文章 · 施肥指南",
     "url": "fertilizer-guide.html",
     "icon": "flask",
-    "keywords": "施肥 肥料 薄肥勤施 缺肥 氮磷钾 缓释肥 施肥频率"
+    "keywords": "施肥 肥料 液肥用量换算 缺肥 氮磷钾 缓释肥 施肥频率"
   },
   {
-    "title": "家庭养花常见病虫害识别与防治大全",
+    "title": "叶背有细网、盆边有飞虫？六类室内植物问题排查",
     "sub": "文章 · 病虫害",
     "url": "pest-article.html",
     "icon": "bug",
@@ -371,84 +371,84 @@
     "keywords": "联系 联系表单 反馈 提问 合作"
   },
   {
-    "title": "天南星科植物养护全攻略：龟背竹绿萝蔓绿绒怎么养",
+    "title": "绿萝、龟背竹与蔓绿绒，怎样牵引才不伤新叶？",
     "sub": "文章 · 观叶植物",
     "url": "araceae-guide.html",
     "icon": "herb",
     "keywords": "天南星科 龟背竹 绿萝 蔓绿绒 万年青 红掌 观叶植物养护"
   },
   {
-    "title": "竹芋类植物养护秘籍：叶片精美但娇气，怎么养才不焦边",
+    "title": "孔雀竹芋焦边怎么办？沿着叶尖、叶缘和叶背排查",
     "sub": "文章 · 观叶植物",
     "url": "calathea-care.html",
     "icon": "leaf",
     "keywords": "竹芋 孔雀竹芋 青苹果竹芋 焦边 湿度 水质 观叶植物"
   },
   {
-    "title": "多肉植物度夏指南：如何让你的多肉安全度过夏天",
+    "title": "多肉度夏：连续阴雨后，第一天放晴怎么处理？",
     "sub": "文章 · 多肉仙人掌",
     "url": "succulent-summer.html",
     "icon": "sun",
     "keywords": "多肉度夏 黑腐 化水 遮阴 控水 多肉养护 夏季养护"
   },
   {
-    "title": "仙人掌养护完全指南：耐旱不等于放养，新手常见误区盘点",
+    "title": "金琥、量天尺和蟹爪兰，能用同一套养法吗？",
     "sub": "文章 · 多肉仙人掌",
     "url": "cactus-guide.html",
     "icon": "cactus",
     "keywords": "仙人掌 仙人球 金琥 量天尺 仙人掌养护 多肉植物"
   },
   {
-    "title": "蝴蝶兰花后养护与复花技巧：开一次花就扔？太浪费了",
+    "title": "蝴蝶兰花谢后，留花梗还是先养根？",
     "sub": "文章 · 开花植物",
     "url": "phalaenopsis-care.html",
     "icon": "butterfly",
     "keywords": "蝴蝶兰 兰花养护 复花 花后修剪 换盆 兰花施肥"
   },
   {
-    "title": "球根花卉种植全攻略：风信子郁金香水仙怎么种才开花",
+    "title": "风信子、郁金香和水仙，怎样倒排室内花期？",
     "sub": "文章 · 开花植物",
     "url": "bulb-flower-guide.html",
     "icon": "flower",
     "keywords": "球根花卉 风信子 郁金香 水仙 种球 春化 水培花卉"
   },
   {
-    "title": "大型绿植选购与摆放指南：客厅放什么植物又好养又好看",
+    "title": "客厅放大盆绿植，先试摆再选品种",
     "sub": "文章 · 大型绿植",
     "url": "large-plant-guide.html",
     "icon": "tree",
     "keywords": "大型绿植 客厅植物 琴叶榕 散尾葵 天堂鸟 室内大型植物 家居装饰"
   },
   {
-    "title": "琴叶榕养护全解析：网红植物为什么总是掉叶子",
+    "title": "琴叶榕掉叶，先看哪一层、哪一面、哪一天",
     "sub": "文章 · 大型绿植",
     "url": "fiddle-leaf-fig-care.html",
     "icon": "tree",
     "keywords": "琴叶榕 琴叶榕养护 掉叶子 大型观叶植物 网红植物 榕属植物"
   },
   {
-    "title": "水培植物养护完全指南：干净又好养，新手也能轻松上手",
+    "title": "水插绿萝和长期水培有什么区别？从第一瓶水开始",
     "sub": "文章 · 水培水生",
     "url": "hydroponic-guide.html",
     "icon": "water",
     "keywords": "水培植物 水培方法 营养液 换水 水培绿萝 富贵竹 办公室植物"
   },
   {
-    "title": "水生植物造景入门：水缸和小池塘种什么花好看",
+    "title": "小水缸种睡莲，水深究竟从哪里量？",
     "sub": "文章 · 水培水生",
     "url": "aquatic-plant-guide.html",
     "icon": "water",
     "keywords": "水生植物 睡莲 碗莲 铜钱草 水缸造景 池塘植物 水培花卉"
   },
   {
-    "title": "蕨类植物养护入门：喜欢阴凉潮湿的植物家族",
+    "title": "室内养蕨：从焦边位置排查养护问题",
     "sub": "文章 · 蕨类与另类",
     "url": "fern-care-guide.html",
     "icon": "feather",
     "keywords": "蕨类植物 波士顿蕨 鸟巢蕨 铁线蕨 耐阴植物 湿度 蕨类养护"
   },
   {
-    "title": "空气凤梨养护完全指南：不用土的神奇植物怎么养",
+    "title": "空气凤梨怎么浇水？从叶片沾湿到放回支架",
     "sub": "文章 · 蕨类与另类",
     "url": "air-plant-guide.html",
     "icon": "wind",
