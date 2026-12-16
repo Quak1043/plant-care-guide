@@ -1218,7 +1218,9 @@ async function main() {
     })
     .join('\n');
 
-  const urls = pageUrls + (catUrls ? '\n' + catUrls : '');
+  const { editions } = await import('./src/editions.mjs');
+  const moreUrls = await editions(ROOT,site,plants,pages,categories,built);
+  const urls = pageUrls + (catUrls ? '\n' + catUrls : '') + '\n' + moreUrls;
 
   await writeFile(
     join(ROOT, 'sitemap.xml'),
@@ -1241,9 +1243,7 @@ async function main() {
   );
 
   if (existsSync(join(ROOT, 'CNAME'))) console.log('  ✓ CNAME / ads.txt 保持不变');
-  const totalSitemap =
-    pages.filter((p) => p.priority).length +
-    categories.filter((c) => c.level === 1 || c.level === 2).length;
+  const totalSitemap = locations.length;
   console.log(`  ✓ sitemap.xml                  ${totalSitemap} 条`);
   console.log('  ✓ robots.txt                   已移除对 /css/ 与 /js/ 的屏蔽');
 

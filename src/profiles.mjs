@@ -44,19 +44,5 @@ export function profiles(plants, pages, notes, site, practice) {
 <p><a href="garden.html?plant=${p.id}#plan">加入养护日历</a> · <a href="garden.html?plant=${p.id}&amp;other=${other.id}#compare">与${other.nameZh}对比</a> · <a href="index.html#checker">症状自查</a></p>
 </div></section>`,{image,crumb:p.nameZh,updated:'2026-12-16'});
   }
-  const translations=['en','it'];
-  const headExtra=translations.map(lang=>`<link rel="alternate" hreflang="${lang}" href="${site.url}/care-${lang}.html">`).join('\n');
-  for(const lang of translations) {
-    const it=lang==='it';
-    const title=it?'40 piante da appartamento e da balcone':'40 houseplants and balcony plants';
-    const intro=it?'Cerca il nome botanico e confronta luce e segnali da osservare. I profili completi sono in cinese.':'Look up the botanical name and compare light needs and signs to watch. Full profiles are in Chinese.';
-    const lights=it?['Tollera poca luce','Luce indiretta','Luce intensa']:['Tolerates lower light','Indirect light','Bright light'];
-    register('care-'+lang,title,intro,`<section class="section"><div class="container container--prose prose" lang="${lang}">
-    <a href="encyclopedia.html">中文</a> · <a href="care-${it?'en':'it'}.html">${it?'English':'Italiano'}</a>
-    <h1>${title}</h1><p>${intro}</p>
-    <label class="garden">${it?'Cerca':'Search'}<input type="search" id="lookup"></label>
-    <div id="entries">${plants.map(p=>`<article><h2>${p.nameLa}</h2><a href="${p.id}.html" lang="zh">${p.nameZh} ↗</a> · ${lights[['耐阴','散射光','强光'].indexOf(p.light)]}<p>${bySlug.get(p.slug)[lang]}</p></article>`).join('')}</div>
-    <script defer src="js/lookup.js"></script></div></section>`,{lang,fullTitle:true,headExtra});
-  }
   return sources;
 }

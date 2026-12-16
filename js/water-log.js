@@ -1,4 +1,5 @@
 (() => {
+  const tr=(zh,en,it)=>({it,en}[document.documentElement.lang]||zh);
   const form = document.querySelector('#waterLog');
   const list = document.querySelector('#waterEntries');
   const status = document.querySelector('#logStatus');
@@ -19,20 +20,20 @@
       const rows = read();
       list.replaceChildren();
       pots.replaceChildren(...Array.from(new Set(rows.map(r => r.pot)), name => new Option(name, name)));
-      status.textContent = message || (rows.length ? '最近的检查排在前面' : '还没有记录');
+      status.textContent = message || (rows.length ? tr('最近的检查排在前面','Newest first','Più recenti prima') : tr('还没有记录','No entries yet','Nessun controllo'));
       for (const row of rows) {
         const item = document.createElement('li');
         item.textContent = [row.day,row.pot,row.soil,row.action,row.memo].filter(Boolean).join(' · ');
         const remove = document.createElement('button');
         remove.type = 'button';
-        remove.textContent = '删除';
-        remove.setAttribute('aria-label', '删除 ' + row.day + ' ' + row.pot + ' 的记录');
-        remove.onclick = () => update(data => data.filter(r => r.id !== row.id), '已删除');
+        remove.textContent = tr('删除','Remove','Rimuovi');
+        remove.setAttribute('aria-label', remove.textContent + ' ' + row.day + ' ' + row.pot);
+        remove.onclick = () => update(data => data.filter(r => r.id !== row.id), tr('已删除','Removed','Eliminato'));
         item.append(remove);
         list.append(item);
       }
     } catch {
-      status.textContent = '无法读取本地记录，请检查浏览器的网站存储权限。';
+      status.textContent = tr('无法读取本地记录，请检查浏览器的网站存储权限。','Cannot read browser storage','Impossibile leggere i dati locali');
     }
   }
 
@@ -42,7 +43,7 @@
       display(message);
       return true;
     } catch {
-      status.textContent = '未能保存更改，请检查浏览器存储权限与剩余空间。';
+      status.textContent = tr('未能保存更改，请检查浏览器存储权限与剩余空间。','Cannot save in this browser','Salvataggio non disponibile');
       return false;
     }
   }
@@ -52,12 +53,12 @@
     const row = Object.fromEntries(new FormData(form));
     row.pot = row.pot.trim();
     if (!row.pot) {
-      status.textContent = '请填写盆名';
+      status.textContent = tr('请填写盆名','Enter a pot name','Inserisci il nome del vaso');
       form.elements.pot.focus();
       return;
     }
     row.id = Date.now() + '-' + Math.random();
-    if (update(rows => [row,...rows].sort((a,b) => b.day.localeCompare(a.day)), '已保存到本机')) {
+    if (update(rows => [row,...rows].sort((a,b) => b.day.localeCompare(a.day)), tr('已保存到本机','Saved locally','Salvato sul dispositivo'))) {
       form.elements.memo.value = '';
     }
   };

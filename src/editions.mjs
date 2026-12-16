@@ -1,0 +1,146 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+
+const categoriesText = `Foliage plants|Piante da foglia
+Succulents|Piante grasse
+Flowering plants|Piante da fiore
+Large plants|Grandi piante
+Growing in water|Coltivazione in acqua
+Ferns and specialist plants|Felci e piante particolari
+Aroids|Aracee
+Calatheas|Calatee
+Dracaena foliage|Dracene da foglia
+Climbers and trailers|Rampicanti e ricadenti
+Ficus and palms|Ficus e palme
+Rosettes|Rosette
+Cacti|Cactus
+Caudex plants|Piante con caudice
+Other succulents|Altre succulente
+Orchids|Orchidee
+Bulbs|Bulbi
+Flowering shrubs|Arbusti da fiore
+Tree-form ficus|Ficus ad albero
+Palms|Palme
+Tree-form dracaenas|Dracene arboree
+Foliage in water|Piante da foglia in acqua
+Aquatic plants|Piante acquatiche
+Marginal plants|Piante palustri
+Ornamental ferns|Felci ornamentali
+Air plants|Piante aeree
+Moss and miniature plants|Muschi e miniature`.split('\n');
+
+export async function editions(root,site,plants,pages,categories,built){
+ const rows=async file=>(await readFile(join(root,'src/data',file+'.txt'),'utf8')).trim().split(/\r?\n/).map(x=>x.split('|'));
+ const trans=new Map();
+ for(const file of ['plants','articles']){
+  for(const [id,...fields] of await rows('locales/'+file)){
+   if(fields.length!==4 || fields.some(v=>!v)) throw Error(id);
+   trans.set(file==='plants'?'plant-'+id:id,fields);
+  }
+ }
+ const notes=new Map((await rows('plant-notes')).map(([id,...r])=>[id,r]));
+ const practice=new Map((await rows('plant-practice')).map(([id,...r])=>[id,r.at(-1)]));
+ const cats=categories.filter(c=>[1,2].includes(c.level));
+ const catNames=Object.fromEntries(cats.map((c,i)=>['category-'+c.slug,categoriesText[i].split('|')]));
+ const articles=pages.filter(x=>x.kind==='article');
+ const langs=['en','it'];
+ const file=(id,l)=>!l?id+'.html':id==='encyclopedia'?'care-'+l+'.html':l+'-'+id+'.html';
+ const absolute=(id,l)=>site.url+'/'+(!l&&id==='index'?'':file(id,l));
+ const alts=id=>[['zh-CN',''],['en','en'],['it','it'],['x-default','']].map(([tag,l])=>`<link rel="alternate" hreflang="${tag}" href="${absolute(id,l)}">`).join('\n');
+ const switcher=id=>`<nav class="editions" aria-label="Language"><a lang="zh-CN" href="${file(id,'')}">中文</a> · <a lang="en" href="${file(id,'en')}">English</a> · <a lang="it" href="${file(id,'it')}">Italiano</a></nav>`;
+ const ids=built.map(x=>x.file.slice(0,-5));
+ for(const id of ids){
+  const path=join(root,file(id,''));
+  const zh=(await readFile(path,'utf8')).replace('</head>',alts(id)+'\n</head>').replace('<main id="main">','<main id="main">\n<div style="padding:.6rem 5%;text-align:right;font-size:.95rem">'+switcher(id)+'</div>');
+  if(!zh.includes('class="editions"')) throw Error(id);
+  await writeFile(path,zh);
+ }
+ const urls=[];
+ for(const [i,l] of langs.entries()){
+  const t=(a,b)=>i?b:a;
+  const brand=t('Plant Care Guide','Guida alle piante');
+  const labels={index:brand,articles:t('Guides','Guide'),encyclopedia:t('Plants','Piante'),garden:t('My garden','Il mio giardino'),about:t('About','Chi siamo'),privacy:t('Privacy','Privacy'),credits:t('Credits','Crediti'),contact:t('Contact','Contatti')};
+  const name=id=>labels[id]||catNames[id]?.[i]||trans.get(id)[i];
+  const a=(id,txt=name(id),query='')=>`<a href="${file(id,l)}${query}">${txt}</a>`;
+  const light=p=>[t('Tolerates lower light','Tollera poca luce'),t('Indirect light','Luce diffusa'),t('Bright light','Luce intensa')][['耐阴','散射光','强光'].indexOf(p.light)];
+  const photo=(p,hero=false)=>`<img ${hero?'':'loading="lazy"'} src="${p.image}-640.jpg" alt="${name(p.id)}">`;
+  const grid=list=>'<div class="grid">'+list.map(p=>`<a class="tile" href="${file(p.id,l)}">${photo(p)}<strong>${name(p.id)}</strong><small>${p.nameLa}</small></a>`).join('')+'</div>';
+  const links=list=>'<ul>'+list.map(x=>'<li>'+a(x.id)+'</li>').join('')+'</ul>';
+  const fields=p=>`<p><i>${p.nameLa}</i> · ${light(p)}</p><p>${trans.get(p.id)[i+2]}</p><aside>${notes.get(p.slug)[3+i]}</aside>`;
+  const filter=`<label>${t('Search this list','Cerca in questo elenco')} <input type="search" id="filter"></label><output id="count" aria-live="polite"></output>`;
+  const options=plants.map(p=>`<option value="${p.id}">${name(p.id)}</option>`).join('');
+  const journal=`<form id="waterLog"><label>${t('Pot name','Nome del vaso')}<input name="pot" list="pots" required maxlength="60"></label><datalist id="pots"></datalist>
+  <label>${t('Date','Data')}<input name="day" type="date" required></label>
+  <label>${t('Soil moisture and pot weight','Umidità e peso del vaso')}<input name="soil" required></label>
+  <label>${t('Action','Intervento')}<input name="action"></label><label>Note<input name="memo"></label>
+  <button>${t('Save check','Salva controllo')}</button></form><p id="logStatus" role="status"></p><ul id="waterEntries"></ul><script defer src="js/water-log.js"></script>`;
+  const dose=`<form id="dose"><label>${t('Label dose in ml per litre','Dose da etichetta in ml per litro')}<input type="number" step="any" min="0" required></label>
+  <label>${t('Water in litres','Acqua in litri')}<input type="number" step="any" min="0" required></label><button>${t('Calculate','Calcola')}</button><output></output></form>`;
+  const garden=`<p>${t('Compare needs and schedule a check. Always inspect the plant before watering.','Confronta le esigenze e programma un controllo. Verifica sempre le condizioni prima di bagnare.')}</p>
+  <details><summary>${t('Choose by light and experience','Scegli per luce ed esperienza')}</summary>
+  <select id="exposure" aria-label="${t('Light','Luce')}">${['耐阴','散射光','强光'].map(v=>'<option>'+light({light:v})+'</option>').join('')}</select>
+  <label><input id="simple" type="checkbox" style="display:inline;width:auto"> ${t('Easy care only','Solo piante facili')}</label><ul id="matches"></ul></details>
+  <div class="pair">${['first','second'].map((id,n)=>`<div><label>${n?t('Compare with','Confronta con'):labels.encyclopedia}<select id="${id}">${options}</select></label><div id="${id}Info"></div></div>`).join('')}</div>
+  <form id="plan"><label>${t('Next check','Prossimo controllo')} <input type="date" id="day"></label>
+  <button>${t('Save plant','Salva pianta')}</button><button type="button" id="calendar">${t('Download calendar event','Scarica evento')}</button></form>
+  <p id="status" role="status"></p><ul id="saved"></ul>
+  <h2>${t('Potting mix by volume','Substrato in volume')}</h2><form id="mix"><label>${t('Total litres','Litri totali')}<input type="number" min=".01" step="any" value="5" required></label>
+  ${['A','B','C'].map((x,n)=>`<label>${t('Parts','Parti')} ${x}<input type="number" min="0" step="any" required value="${n?1:2}"></label>`).join('')}
+  <button>${t('Calculate','Calcola')}</button><output></output></form>
+  <script type="application/json" id="data">${JSON.stringify(Object.fromEntries(plants.map(p=>[p.id,{light:light(p),easy:p.difficulty==='新手',name:name(p.id),html:fields(p)+a(p.id),url:file(p.id,l)}])))}</script>`;
+  const info={
+   about:t('Plant Care Guide helps home growers make decisions from light, soil moisture and new growth. These concise English editions link to the full Chinese articles. Use the contact page to suggest a correction.','La guida aiuta chi coltiva in casa a valutare luce, umidità della terra e nuovi germogli. Queste edizioni italiane sintetiche rimandano agli articoli integrali in cinese. Per correzioni usa la pagina dei contatti.'),
+   contact:t('For corrections or image enquiries, include the page address and the plant name.','Per correzioni o domande sulle immagini indica la pagina e il nome della pianta.')+` <a href="mailto:${site.email}">${site.email}</a>`,
+   credits:t('Text and illustrations are credited to the site operator. Contact us about reuse or to report a rights issue. The full inventory is available in Chinese.','Testi e illustrazioni sono attribuiti al gestore del sito. Contattaci per il riutilizzo o per segnalare problemi di diritti. Inventario completo in cinese.'),
+   privacy:t('These localised pages use no advertising or analytics scripts. Saved plants and dates are stored in this browser and shared with the Chinese garden. Remove entries in My garden or clear site data. Email opens your mail application. Chinese pages have separate analytics and advertising controls.','Queste pagine localizzate non caricano script pubblicitari o di analisi. Piante e date sono salvate nel browser e condivise con il giardino cinese. Rimuovi le voci dal giardino o cancella i dati del sito. L’email apre il programma di posta. Le pagine cinesi hanno controlli separati per analisi e pubblicità.')
+  };
+  for(const id of ids){
+   const p=plants.find(x=>x.id===id),cat=cats.find(x=>'category-'+x.slug===id),article=articles.find(x=>x.id===id);
+   let body,desc;
+   if(p){
+    desc=trans.get(id)[i+2];
+    const guides=[...new Set([notes.get(p.slug).at(-1),practice.get(p.slug)])];
+    body=photo(p,true)+fields(p)+a('garden',labels.garden+' →','?plant='+id)+'<h2>'+labels.articles+'</h2>'+links(guides.map(id=>({id})))+cats.filter(c=>p.categories.includes(c.id)).map(c=>a('category-'+c.slug)).join(' · ');
+   }else if(article){
+    desc=trans.get(id)[i+2];
+    let examples=plants.filter(q=>practice.get(q.slug)===id||notes.get(q.slug).at(-1)===id);
+    if(!examples.length) examples=plants.filter(q=>q.categories.some(c=>article.categories?.includes(c)));
+    if(!examples.length) examples=plants;
+    const focus={'travel-water':'zz','bathroom-light':'fern','phalaenopsis-care':'phalaenopsis','orchid-buds':'phalaenopsis','hydroponic-guide':'pothos','leaf-specks':'english-ivy'}[id];
+    if(focus) examples=[plants.find(q=>q.slug===focus),...examples.filter(q=>q.slug!==focus)];
+    const sample=examples[0];
+    const refs=[...new Set([...((await readFile(join(root,'src/pages',article.file),'utf8')).matchAll(/href="(https:\/\/[^"]+)"/g))].map(m=>m[1]))];
+    body='<p>'+desc.replace(/([.!?]) (?=[A-ZÀ-Ü])/,'$1</p><p>')+'</p>'+photo(sample,true)+'<h2>'+a(sample.id)+'</h2>'+fields(sample)+grid(examples.slice(1,4))+(refs.length?'<h2>'+t('References','Riferimenti')+'</h2>'+refs.map(u=>`<a href="${u}">${new URL(u).hostname}</a>`).join(' · '):'');
+    if(id==='watering-guide') body+=journal;
+    if(id==='fertilizer-guide') body+=dose;
+   }else if(cat){
+    const members=plants.filter(q=>q.categories.includes(cat.id));
+    desc=members.map(q=>name(q.id)).join(', ');
+    body=grid(members)+members.map(q=>'<h2>'+a(q.id)+'</h2>'+fields(q)).join('')+links(articles.filter(x=>x.categories?.includes(cat.id)));
+   }else if(id==='index'){
+    desc=t('Choose a plant, check the growing conditions and plan its next care visit.','Scegli una pianta, verifica le condizioni e programma il prossimo controllo.');
+    body='<p>'+desc+'</p>'+grid(plants.slice(0,3))+'<h2>'+labels.articles+'</h2>'+links(articles.slice(-10))+a('articles',labels.articles+' →');
+   }else if(id==='encyclopedia'){
+    body='<details><summary>'+t('Browse by group','Esplora per gruppo')+'</summary>'+links(cats.map(c=>({id:'category-'+c.slug})))+'</details>'+filter+grid(plants);
+   }else if(id==='articles') body=filter+links(articles);
+   else if(id==='garden') body=garden;
+   else if(info[id]) body='<p>'+info[id]+'</p>'+a('contact');
+   else throw Error(id);
+   const title=(cat?t('Collection · ','Raccolta · '):'')+name(id)+(id==='index'?'':' · '+brand);
+   const html=`<!doctype html>
+<html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title><meta name="description" content="${(desc||info[id]?.split('<')[0]||title).slice(0,190)}">
+<link rel="canonical" href="${absolute(id,l)}">
+${alts(id)}
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/editions.css"><script defer src="js/editions.js"></script></head>
+<body><header>${switcher(id)}<nav>${['index','encyclopedia','articles','garden'].map(x=>a(x)).join(' ')}</nav></header>
+<main><h1>${name(id)}</h1>${body}</main>
+<footer>${['about','privacy','credits','contact'].map(x=>a(x)).join(' · ')}</footer></body></html>\n`;
+   if(/undefined|[一-鿿]/.test(html.replace('中文','')))throw Error(id+' '+html.replace('中文','').match(/.{0,30}(?:undefined|[一-鿿]).{0,30}/));
+   await writeFile(join(root,file(id,l)),html);
+   built.push({file:file(id,l),size:Buffer.byteLength(html)});
+   urls.push('  <url><loc>'+absolute(id,l)+'</loc></url>');
+  }
+ }
+ return urls.join('\n');
+}
