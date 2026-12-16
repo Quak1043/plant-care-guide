@@ -1226,6 +1226,11 @@ async function main() {
     'utf8'
   );
 
+  // 和 XML 共用同一批规范网址，供纯文本地图读取。
+  const locations = Array.from(urls.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+  if (new Set(locations).size !== built.length) throw Error('站点地图与页面数量不符');
+  await writeFile(join(ROOT, 'sitemap.txt'), locations.join('\n') + '\n', 'utf8');
+
   // v7 的 robots.txt 屏蔽了 /css/ 与 /js/，会让 Google 无法抓取渲染所需的样式与脚本。
   // 仓库里的 src/ 是构建输入（片段与模板），不是可访问的页面，单独屏蔽掉，
   // 避免它们被当成「内容稀薄的页面」收录。
