@@ -1,3 +1,7 @@
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -13,6 +17,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

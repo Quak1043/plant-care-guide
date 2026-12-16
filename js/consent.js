@@ -18,6 +18,24 @@ const POLL_INTERVAL = 250;
 const POLL_LIMIT = 20; // 250ms × 20 = 5s
 
 export function initConsentControls() {
+  const panel = document.querySelector('#statsChoice');
+  const settings = document.querySelector('#statsSettings');
+  if (panel && settings) {
+    try { panel.hidden = ['yes','no'].includes(localStorage.getItem('statsChoice')); }
+    catch { panel.hidden = false; }
+    settings.onclick = () => {
+      panel.hidden = false;
+      panel.querySelector('button').focus();
+    };
+    panel.onclick = e => {
+      const choice = e.target.value;
+      if (!['yes','no'].includes(choice)) return;
+      window.gtag?.('consent','update',{analytics_storage:choice==='yes'?'granted':'denied'});
+      try { localStorage.setItem('statsChoice',choice); } catch {}
+      panel.hidden = true;
+      settings.focus({preventScroll:true});
+    };
+  }
   const button = document.getElementById('privacySettings');
   if (!button) return;
 

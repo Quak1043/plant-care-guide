@@ -30,7 +30,7 @@
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
      v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
-<link rel="preload" href="fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -43,15 +43,7 @@
       "url": "https://plant-care-guide.xyz",
       "name": "绿植养护指南",
       "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
-      "inLanguage": "zh-CN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://plant-care-guide.xyz/articles.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "zh-CN"
     },
     {
       "@type": "Organization",
@@ -91,13 +83,19 @@
 }
 </script>
 
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
 <!-- Google CMP (Funding Choices) -->
 <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
 
 </head>
 <body data-page-kind="category" data-page="cat-foliage">
@@ -190,6 +188,7 @@
           </div>
         </div>
       </li>
+      <li><a href="garden.html">我的花园</a></li>
       <li><a href="pest-article.html">病虫害</a></li>
       <li><a href="about.html">关于</a></li>
     </nav>
@@ -266,7 +265,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">绿萝</h3>
+                  <h3 class="plant-card__name"><a href="plant-pothos.html">绿萝 ↗</a></h3>
                   <p class="plant-card__latin">Epipremnum aureum</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -280,13 +279,13 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>耐阴，散射光最佳</div>
                         <div><strong>温度：</strong>15-28°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干2cm再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>浅层变干后再查盆重</div>
                         <div><strong>土壤：</strong>通用营养土，排水良好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片发黄通常是浇水过多，需停止浇水并检查根部。叶尖发黑是空气太干，可向叶片喷水增加湿度。绿萝汁液微毒，需放在宠物和儿童接触不到的地方。</p>
+                      <p>留一片有代表性的黄叶拍照。若只有藤根附近一片变黄，顶芽还长，可观察；若几条藤同时黄，提起内盆检查套盆存水。</p>
                       <h4>养护小贴士</h4>
-                      <p>水培绿萝每周换水一次，加入几滴营养液叶片会更油亮。定期修剪过长的藤蔓可以促进分枝，剪下的枝条插入水中即可生根繁殖。</p>
+                      <p>浅层变干后再查盆重</p>
                     </div>
                   </details>
                 </div>
@@ -301,7 +300,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">虎皮兰</h3>
+                  <h3 class="plant-card__name"><a href="plant-snake.html">虎皮兰 ↗</a></h3>
                   <p class="plant-card__latin">Sansevieria trifasciata</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -315,11 +314,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>耐阴到强光均可</div>
                         <div><strong>温度：</strong>15-30°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>干透再浇，约2-4周1次</div>
+                        <div><strong>浇水：</strong>深层也干后再浇</div>
                         <div><strong>土壤：</strong>沙质土，排水好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>浇水过多导致根腐是虎皮兰最常见的死亡原因，冬季需严格控水。叶片发软倒伏是水多或光照不足的征兆。虎皮兰极少有病虫害，但盆土长期潮湿会招致根粉蚧。</p>
+                      <p>捏近土面处检查硬度。叶片坚实却向窗倾斜，先改善光照。基部湿软则先取下套盆，检查排水和地下茎。</p>
                       <h4>养护小贴士</h4>
                       <p>虎皮兰采用景天酸代谢，夜间也释放氧气，但量很小，放在卧室主要是因为它实在好养、又几乎不用打理。宜用浅盆栽种，其根系分布较浅。春秋季可施少量仙人掌专用肥。</p>
                     </div>
@@ -336,7 +335,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">龟背竹</h3>
+                  <h3 class="plant-card__name"><a href="plant-monstera.html">龟背竹 ↗</a></h3>
                   <p class="plant-card__latin">Monstera deliciosa</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -350,11 +349,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>散射光，忌暴晒</div>
                         <div><strong>温度：</strong>18-30°C，不低于12°C</div>
-                        <div><strong>浇水：</strong>土干3cm再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>上层渐干后检查根团</div>
                         <div><strong>土壤：</strong>疏松肥沃腐殖土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片不开裂是光照不足或植株太幼小的表现，增加散射光照射可促进裂叶。叶缘发黑通常是浇水过多或温度过低。龟背竹会长出气生根，这是正常现象，可以引导气生根扎入土中吸收养分。</p>
+                      <p>把最近三片成熟叶按次序拍下来。若叶片越来越小且节间变长，先逐步靠近亮窗；幼株叶片仍在增大时，不必用浓肥催开孔。</p>
                       <h4>养护小贴士</h4>
                       <p>定期用湿布擦拭叶片保持光泽，擦拭时可加入少量啤酒稀释液。龟背竹生长较快，建议每年春季换一次盆，换盆时可在土中埋入少量缓释肥。</p>
                     </div>
@@ -371,7 +370,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">吊兰</h3>
+                  <h3 class="plant-card__name"><a href="plant-spider.html">吊兰 ↗</a></h3>
                   <p class="plant-card__latin">Chlorophytum comosum</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -385,11 +384,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>散射光，避免暴晒</div>
                         <div><strong>温度：</strong>15-25°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>土干再浇，约每周1-2次</div>
+                        <div><strong>浇水：</strong>摸叶丛下的土，稍干再浇</div>
                         <div><strong>土壤：</strong>通用营养土，排水良好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶尖发黑干枯通常是空气干燥或水中含氯，建议用晾晒过的自来水浇灌。叶片发黄是浇水过多或光照不足，应调整到散射光充足的位置并控制浇水频率。</p>
+                      <p>把小盆垫到匍匐茎末端，让小苗基部贴着微润土面。等根抓住基质、新叶开始长，再剪开与母株的连接。</p>
                       <h4>养护小贴士</h4>
                       <p>走茎上长出的小吊兰剪下即可水培或土培繁殖，成活率极高。每月施一次稀释液肥，叶片会更加翠绿有光泽。</p>
                     </div>
@@ -406,7 +405,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">常春藤</h3>
+                  <h3 class="plant-card__name"><a href="plant-english-ivy.html">常春藤 ↗</a></h3>
                   <p class="plant-card__latin">Hedera helix</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -420,11 +419,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>散射光，耐半阴</div>
                         <div><strong>温度：</strong>15-25°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>保持湿润但不积水，约2-3天1次</div>
+                        <div><strong>浇水：</strong>表层稍干再补水，忌积水</div>
                         <div><strong>土壤：</strong>疏松肥沃腐殖土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片干枯卷曲通常是空气湿度过低，需经常向叶片喷水增加湿度。红蜘蛛是常春藤最常见的虫害，叶片出现黄白斑点时需及时用肥皂水喷洒叶片正反面。</p>
+                      <p>在垂藤下面放白纸，轻拍叶片，用放大镜看落下的小点是否移动。若有细网和连续失绿，先隔离并检查邻盆。</p>
                       <h4>养护小贴士</h4>
                       <p>常春藤生长迅速，可随时修剪过长的枝条保持株型，剪下的枝条插入水中即可生根。悬挂种植最有利于通风，能有效减少病虫害。</p>
                     </div>
@@ -441,7 +440,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">金钱树</h3>
+                  <h3 class="plant-card__name"><a href="plant-zz.html">金钱树 ↗</a></h3>
                   <p class="plant-card__latin">Zamioculcas zamiifolia</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -455,11 +454,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>耐阴，避免直射光</div>
                         <div><strong>温度：</strong>18-28°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>干透再浇，约2-3周1次</div>
+                        <div><strong>浇水：</strong>根团干下来再浇</div>
                         <div><strong>土壤：</strong>排水良好的沙质土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片变黄是浇水过多的典型表现，金钱树地下块茎储水能力强，一定要干透再浇。茎干发软倒伏是烂根的前兆，需立即停止浇水并检查根部，剪除腐烂部分。</p>
+                      <p>粗壮地下茎能储水。看到浅色笋芽时先对比盆重，若深层仍潮，继续等。别往新芽形成的缝隙里反复灌水。</p>
                       <h4>养护小贴士</h4>
                       <p>金钱树非常耐旱，忘记浇水比浇水过多更安全，是出差族的理想选择。叶片油亮是健康的表现，可偶尔用稀释的啤酒擦拭叶片增加光泽。</p>
                     </div>
@@ -476,7 +475,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">万年青</h3>
+                  <h3 class="plant-card__name"><a href="plant-evergreen.html">万年青 ↗</a></h3>
                   <p class="plant-card__latin">Dieffenbachia</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -490,11 +489,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>散射光，耐半阴</div>
                         <div><strong>温度：</strong>18-28°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干2cm再浇，约每周1-2次</div>
+                        <div><strong>浇水：</strong>浅层土稍干再浇</div>
                         <div><strong>土壤：</strong>疏松肥沃营养土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>下部叶片发黄脱落是正常老化现象，但若大量叶片同时发黄则可能是浇水过多。万年青汁液有毒，修剪或换盆时建议戴手套，并放置在儿童和宠物接触不到的地方。</p>
+                      <p>核对标签是否为 Dieffenbachia。把新叶和上一片完全展开的叶片并排看。若新叶又小又淡、茎节拉长，逐渐增加散射光。</p>
                       <h4>养护小贴士</h4>
                       <p>春季换盆时可在底部加入少量有机肥作为底肥，促进新叶生长。万年青喜欢温暖湿润环境，可经常向叶面喷水增加湿度，保持叶片鲜亮。</p>
                     </div>
@@ -511,7 +510,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">孔雀竹芋</h3>
+                  <h3 class="plant-card__name"><a href="plant-peacock-calathea.html">孔雀竹芋 ↗</a></h3>
                   <p class="plant-card__latin">Calathea makoyana</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -525,11 +524,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>散射光，忌强光直射</div>
                         <div><strong>温度：</strong>18-28°C，不低于15°C</div>
-                        <div><strong>浇水：</strong>保持土壤微湿，约3-4天1次</div>
+                        <div><strong>浇水：</strong>保持均匀微润，不留积水</div>
                         <div><strong>土壤：</strong>疏松透气腐殖土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片边缘焦枯是空气湿度过低或水质问题，建议使用纯净水或雨水浇灌，并经常向叶面喷水。夜间叶片会竖立合拢，这是竹芋的正常睡眠运动，不是缺水。</p>
+                      <p>固定同一角度拍早晚照片。叶片整体抬起又放下、叶面舒展时可以观察；白天持续向内卷，再查根团和风口。</p>
                       <h4>养护小贴士</h4>
                       <p>竹芋对水质敏感，自来水中的氟和氯会导致叶尖干枯，建议使用晾晒24小时以上的自来水或纯净水。放置在加湿器附近或托盘水培法增加湿度效果最佳。</p>
                     </div>
@@ -546,7 +545,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">西瓜皮椒草</h3>
+                  <h3 class="plant-card__name"><a href="plant-watermelon-peperomia.html">西瓜皮椒草 ↗</a></h3>
                   <p class="plant-card__latin">Peperomia argyreia</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -560,11 +559,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光</div>
                         <div><strong>温度：</strong>18-28°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>让表层干下去再掂盆</div>
                         <div><strong>土壤：</strong>疏松透气排水好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片发软下垂是浇水过多导致烂根的信号，需立即减少浇水频率并检查根部。叶片褪色失去纹路是光照不足，移至明亮散射光处可恢复。</p>
+                      <p>托住叶柄看基部是否透明发软。盆重且基部软，先取出内盆检查。叶面灰绿条纹属正常花纹，不必靠肥料把叶片变成纯绿。</p>
                       <h4>养护小贴士</h4>
                       <p>椒草叶片肥厚储水能力强，宁干勿湿，浇水过多是新手最常见的错误。用透气的小花盆栽种更有利于根系呼吸，也更容易控制浇水量。</p>
                     </div>
@@ -581,7 +580,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">橡皮树</h3>
+                  <h3 class="plant-card__name"><a href="plant-rubber-plant.html">橡皮树 ↗</a></h3>
                   <p class="plant-card__latin">Ficus elastica</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -595,11 +594,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足明亮光照，耐半阴</div>
                         <div><strong>温度：</strong>15-30°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干2-3cm再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>表层变干后浇匀</div>
                         <div><strong>土壤：</strong>疏松肥沃排水好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>落叶是环境变化或浇水过多引起的应激反应，橡皮树不喜欢频繁移动位置。汁液有轻微毒性，修剪时建议戴手套，避免接触皮肤和眼睛。</p>
+                      <p>新叶常包在红色托叶里。只要尖端继续伸长、没有软烂，就让它自然脱落。强行拉开容易划伤尚未展开的叶面。</p>
                       <h4>养护小贴士</h4>
                       <p>定期用湿布擦拭叶片既能保持光泽又能预防介壳虫。生长季节每月施一次液肥，叶色会更加油亮。可以通过打顶控制高度，促进侧枝生长。</p>
                     </div>
@@ -616,7 +615,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">袖珍椰子</h3>
+                  <h3 class="plant-card__name"><a href="plant-parlor-palm.html">袖珍椰子 ↗</a></h3>
                   <p class="plant-card__latin">Chamaedorea elegans</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -630,11 +629,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>耐阴，散射光更佳</div>
                         <div><strong>温度：</strong>16-28°C，不低于8°C</div>
-                        <div><strong>浇水：</strong>土干再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>上层微干，别久旱</div>
                         <div><strong>土壤：</strong>疏松肥沃排水好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶尖干枯是空气干燥或浇水不足，袖珍椰子喜欢较高的空气湿度。叶尖发黄可能是水质问题，建议用晾晒过的水浇灌。</p>
+                      <p>先查出风口、盐渍和叶背。只修去已经干枯的部分，保留中央未展开的枪形新叶，避免剪伤茎顶生长点。</p>
                       <h4>养护小贴士</h4>
                       <p>袖珍椰子生长缓慢，不需要频繁换盆，2-3年换一次即可。对宠物无毒，是养猫狗家庭的理想选择。定期喷水可保持叶片翠绿。</p>
                     </div>
@@ -651,7 +650,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">球兰</h3>
+                  <h3 class="plant-card__name"><a href="plant-hoya.html">球兰 ↗</a></h3>
                   <p class="plant-card__latin">Hoya carnosa</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -665,11 +664,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光，耐半阴</div>
                         <div><strong>温度：</strong>15-28°C，不低于8°C</div>
-                        <div><strong>浇水：</strong>土干透再浇，约1-2周1次</div>
+                        <div><strong>浇水：</strong>盆土大半干再检查</div>
                         <div><strong>土壤：</strong>疏松透气排水好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>不开花通常是光照不足或植株太小，球兰需要充足的散射光才能孕育花苞。花谢后不要剪掉花茎，来年还会在同一位置开花。</p>
+                      <p>找到花伞下方那段短而突出的花梗，清掉残花后保留它。下次花序可能从原处长出，牵引时给这里留出空间。</p>
                       <h4>养护小贴士</h4>
                       <p>球兰是多肉植物，储水能力强，浇水过多容易烂根，一定要等土干透再浇。用小盆栽种更容易开花，因为球兰喜欢根系稍微拥挤的感觉。</p>
                     </div>
@@ -686,7 +685,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">散尾葵</h3>
+                  <h3 class="plant-card__name"><a href="plant-areca-palm.html">散尾葵 ↗</a></h3>
                   <p class="plant-card__latin">Dypsis lutescens</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -700,11 +699,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光，耐半阴</div>
                         <div><strong>温度：</strong>18-28°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干2cm再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>上层干后检查盆底</div>
                         <div><strong>土壤：</strong>疏松肥沃排水好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶尖干枯是空气湿度过低，散尾葵需要较高的空气湿度，建议经常喷水或使用加湿器。叶片发黄是浇水过多或光照不足。</p>
+                      <p>把靠近空调的叶梢和内侧叶梢对照。受风一侧特别明显就先换位置；两边都有细点时用白纸检查叶背。</p>
                       <h4>养护小贴士</h4>
                       <p>散尾葵喜欢温暖湿润的环境，冬季注意保暖，远离空调出风口。对宠物无毒，是养宠家庭的理想大型绿植选择。定期擦拭叶片保持光泽。</p>
                     </div>
@@ -725,6 +724,21 @@
     </div>
     <div class="card-grid">
             <article class="card">
+                <a class="card__media" href="pothos-yellow.html" tabindex="-1" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="assets/encyclopedia/plant-pothos-320.avif 320w, assets/encyclopedia/plant-pothos-640.avif 640w" sizes="(max-width:560px) 92vw, (max-width:900px) 45vw, 300px">
+                    <source type="image/webp" srcset="assets/encyclopedia/plant-pothos-320.webp 320w, assets/encyclopedia/plant-pothos-640.webp 640w" sizes="(max-width:560px) 92vw, (max-width:900px) 45vw, 300px">
+                    <img src="assets/encyclopedia/plant-pothos-640.jpg" srcset="assets/encyclopedia/plant-pothos-320.jpg 320w, assets/encyclopedia/plant-pothos-640.jpg 640w" sizes="(max-width:560px) 92vw, (max-width:900px) 45vw, 300px" width="640" height="457" alt="绿萝叶片与藤蔓" loading="lazy" decoding="async">
+                  </picture>
+                </a>
+                <div class="card__body">
+                  <span class="card__tag">绿萝黄叶排查</span>
+                  <h3 class="card__title"><a href="pothos-yellow.html">绿萝叶子发黄怎么办？土培和水培分开查</a></h3>
+                  <p class="card__text">从黄叶所在的藤、套盆积水和水培根系开始，区分自然斑纹、失水与叶螨，并记录新的变化。</p>
+                </div>
+              </article>
+
+      <article class="card">
                 <a class="card__media" href="calathea-care.html" tabindex="-1" aria-hidden="true">
                   <picture>
                     <source type="image/avif" srcset="assets/card-calathea-400.avif 400w, assets/card-calathea-800.avif 800w, assets/card-calathea-1216.avif 1216w" sizes="(max-width:560px) 92vw, (max-width:900px) 45vw, 300px">
@@ -798,26 +812,15 @@
                   <p class="card__text">对照十种绿植的摆放空间、补水信号和日常维护，选出适合窗台、书架或客厅的植物。</p>
                 </div>
               </article>
-
-      <article class="card">
-                <a class="card__media" href="article-detail.html" tabindex="-1" aria-hidden="true">
-                  <picture>
-                    <source type="image/avif" srcset="assets/card-beginner-400.avif 400w, assets/card-beginner-800.avif 800w, assets/card-beginner-1216.avif 1216w" sizes="(max-width:560px) 92vw, (max-width:900px) 45vw, 300px">
-                    <source type="image/webp" srcset="assets/card-beginner-400.webp 400w, assets/card-beginner-800.webp 800w, assets/card-beginner-1216.webp 1216w" sizes="(max-width:560px) 92vw, (max-width:900px) 45vw, 300px">
-                    <img src="assets/card-beginner-1216.jpg" srcset="assets/card-beginner-400.jpg 400w, assets/card-beginner-800.jpg 800w, assets/card-beginner-1216.jpg 1216w" sizes="(max-width:560px) 92vw, (max-width:900px) 45vw, 300px" width="1216" height="868" alt="新手入门选对第一盆植物" loading="lazy" decoding="async">
-                  </picture>
-                </a>
-                <div class="card__body">
-                  <span class="card__tag">新手入门</span>
-                  <h3 class="card__title"><a href="article-detail.html">新手入门：选对第一盆植物</a></h3>
-                  <p class="card__text">第一次养植物不知道选什么？比较五种选择，按窗边光线、可用空间和照料习惯筛选。</p>
-                </div>
-              </article>
     </div>
   </div>
 </section>
 
 </main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -829,6 +832,7 @@
         <p class="footer__title">快速链接</p>
         <ul class="footer__links">
           <li><a href="index.html">首页</a></li>
+          <li><a href="garden.html">我的花园</a></li>
           <li><a href="articles.html">文章列表</a></li>
           <li><a href="encyclopedia.html">植物百科</a></li>
           <li><a href="pest-article.html">病虫害</a></li>
@@ -860,6 +864,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

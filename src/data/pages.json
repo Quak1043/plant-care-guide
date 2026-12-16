@@ -808,5 +808,7 @@
       "desktop-small",
       "internet-famous"
     ]
-  }
+  },
+  {"id": "garden", "file": "garden.html", "title": "我的花园 · 选植物、养护日历与配土计算", "kind": "tools", "sub": "工具 · 养护日历", "crumb": "我的花园", "description": "按房间光照和照料习惯选植物，对照两种植物的养护差异，收藏常养植物、安排浇水检查并计算配土用量。", "priority": 0.9, "keywords": ["浇水提醒", "配土", "日历", "收藏", "对比", "推荐"]},
+  {"id": "pothos-yellow", "file": "pothos-yellow.html", "title": "绿萝叶子发黄怎么办？土培和水培分开查", "kind": "article", "active": "articles", "sub": "文章 · 黄叶排查", "crumb": "绿萝黄叶排查", "description": "从黄叶所在的藤、套盆积水和水培根系开始，区分自然斑纹、失水与叶螨，并记录新的变化。", "priority": 0.8, "keywords": ["绿萝", "黄叶", "黄金葛", "积水", "叶螨"], "date": "2026-12-16", "updated": "2026-12-16", "read": "4", "image": "encyclopedia/plant-pothos", "imageAlt": "绿萝叶片与藤蔓", "categories": ["foliage", "araceae", "vining-foliage"]}
 ]

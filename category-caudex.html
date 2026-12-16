@@ -30,7 +30,7 @@
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
      v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
-<link rel="preload" href="fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -43,15 +43,7 @@
       "url": "https://plant-care-guide.xyz",
       "name": "绿植养护指南",
       "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
-      "inLanguage": "zh-CN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://plant-care-guide.xyz/articles.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "zh-CN"
     },
     {
       "@type": "Organization",
@@ -97,13 +89,19 @@
 }
 </script>
 
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
 <!-- Google CMP (Funding Choices) -->
 <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
 
 </head>
 <body data-page-kind="category" data-page="cat-caudex">
@@ -196,6 +194,7 @@
           </div>
         </div>
       </li>
+      <li><a href="garden.html">我的花园</a></li>
       <li><a href="pest-article.html">病虫害</a></li>
       <li><a href="about.html">关于</a></li>
     </nav>
@@ -262,7 +261,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">龟甲龙</h3>
+                  <h3 class="plant-card__name"><a href="plant-turtle-back.html">龟甲龙 ↗</a></h3>
                   <p class="plant-card__latin">Dioscorea elephantipes</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -276,11 +275,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光</div>
                         <div><strong>温度：</strong>10-25°C，夏季休眠</div>
-                        <div><strong>浇水：</strong>生长期干透浇透，休眠期断水</div>
+                        <div><strong>浇水：</strong>按萌芽与退叶调整供水</div>
                         <div><strong>土壤：</strong>颗粒土为主，排水极好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>夏季叶片枯黄是正常休眠现象，需断水移至阴凉通风处。块根发软是浇水过多烂根，需立即脱盆处理。</p>
+                      <p>先看藤叶是否逐渐由绿转黄、块茎是否坚实。自然退叶时逐步减少水量，留意下一轮萌芽。局部软陷有异味要单独排查。</p>
                       <h4>养护小贴士</h4>
                       <p>龟甲龙是冬型种，秋冬春生长，夏季休眠。休眠期完全断水，放在阴凉通风处即可。生长期需要充足但不强烈的光照，避免暴晒。</p>
                     </div>
@@ -293,6 +292,10 @@
 
 
 </main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -304,6 +307,7 @@
         <p class="footer__title">快速链接</p>
         <ul class="footer__links">
           <li><a href="index.html">首页</a></li>
+          <li><a href="garden.html">我的花园</a></li>
           <li><a href="articles.html">文章列表</a></li>
           <li><a href="encyclopedia.html">植物百科</a></li>
           <li><a href="pest-article.html">病虫害</a></li>
@@ -335,6 +339,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

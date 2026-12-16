@@ -30,7 +30,7 @@
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
      v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
-<link rel="preload" href="fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -43,15 +43,7 @@
       "url": "https://plant-care-guide.xyz",
       "name": "绿植养护指南",
       "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
-      "inLanguage": "zh-CN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://plant-care-guide.xyz/articles.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "zh-CN"
     },
     {
       "@type": "Organization",
@@ -85,13 +77,19 @@
 }
 </script>
 
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
 <!-- Google CMP (Funding Choices) -->
 <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
 
 </head>
 <body data-page-kind="page" data-page="privacy">
@@ -184,6 +182,7 @@
           </div>
         </div>
       </li>
+      <li><a href="garden.html">我的花园</a></li>
       <li><a href="pest-article.html">病虫害</a></li>
       <li><a href="about.html">关于</a></li>
     </nav>
@@ -215,7 +214,7 @@
 
       <p>欢迎使用绿植养护指南（以下简称"本网站"）。本隐私政策旨在向您说明本网站会收集哪些信息、如何使用这些信息、与谁共享，以及您对自己的信息享有哪些权利。请您在使用本网站之前仔细阅读本政策。</p>
 
-      <p>浇水记录本使用浏览器本地存储保存您填写的盆名、日期、盆土状态、处理和备注。记录本不向服务器提交这些内容，您可以逐条删除或清除本站数据。</p>
+      <p>我的花园在当前浏览器保存收藏和检查日期，导出的日历由您自行导入和管理。浇水记录本使用浏览器本地存储保存您填写的盆名、日期、盆土状态、处理和备注。记录本不向服务器提交这些内容，您可以逐条删除或清除本站数据。</p>
       <h2>一、运营者与适用范围</h2>
       <p>本站是一个由运营者独立维护的植物养护知识站点。您可以通过本政策第十四节的渠道与运营者取得联系。</p>
       <p>本政策适用于本网站的所有页面。本网站<b>不提供账号注册功能</b>，因此不会收集您的用户名、密码或任何账户凭据。</p>
@@ -233,7 +232,7 @@
       <p>Cookie 是网站存放在您浏览器中的小型文本文件。本网站自身不设置用于追踪您的 Cookie；您在页面上遇到的 Cookie 主要来自以下第三方：</p>
       <ul>
         <li><b>广告类 Cookie：</b>由 Google AdSense 及其广告技术合作伙伴设置，用于展示广告、控制同一广告的展示频次、衡量广告效果，以及在获得您同意的前提下投放个性化广告。</li>
-        <li><b>分析类 Cookie：</b>由 Google Analytics 设置，用于区分不同访客、统计会话与访问路径。</li>
+        <li><b>分析类 Cookie：</b>默认拒绝统计 Cookie，允许后可用于区分访客与会话。拒绝时 Google 标签仍可能发送不使用统计 Cookie 的测量信号。可在页脚「统计设置」更改，本地保存选择。</li>
       </ul>
       <p>您可以通过浏览器设置查看、删除或阻止 Cookie。多数浏览器的"设置 → 隐私与安全"中都有 Cookie 管理入口。请注意，全面拒绝 Cookie 可能影响部分页面的正常功能与显示效果。</p>
 
@@ -320,6 +319,10 @@
   </div>
 </section>
 </main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -331,6 +334,7 @@
         <p class="footer__title">快速链接</p>
         <ul class="footer__links">
           <li><a href="index.html">首页</a></li>
+          <li><a href="garden.html">我的花园</a></li>
           <li><a href="articles.html">文章列表</a></li>
           <li><a href="encyclopedia.html">植物百科</a></li>
           <li><a href="pest-article.html">病虫害</a></li>
@@ -362,6 +366,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

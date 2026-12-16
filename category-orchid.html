@@ -30,7 +30,7 @@
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
      v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
-<link rel="preload" href="fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -43,15 +43,7 @@
       "url": "https://plant-care-guide.xyz",
       "name": "绿植养护指南",
       "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
-      "inLanguage": "zh-CN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://plant-care-guide.xyz/articles.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "zh-CN"
     },
     {
       "@type": "Organization",
@@ -97,13 +89,19 @@
 }
 </script>
 
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
 <!-- Google CMP (Funding Choices) -->
 <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
 
 </head>
 <body data-page-kind="category" data-page="cat-orchid">
@@ -196,6 +194,7 @@
           </div>
         </div>
       </li>
+      <li><a href="garden.html">我的花园</a></li>
       <li><a href="pest-article.html">病虫害</a></li>
       <li><a href="about.html">关于</a></li>
     </nav>
@@ -262,7 +261,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">兰花</h3>
+                  <h3 class="plant-card__name"><a href="plant-orchid.html">兰花 ↗</a></h3>
                   <p class="plant-card__latin">Orchidaceae</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -276,13 +275,13 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>散射光，忌暴晒</div>
                         <div><strong>温度：</strong>15-28°C，昼夜温差8-10°C</div>
-                        <div><strong>浇水：</strong>基质干透再浇，约5-7天1次</div>
+                        <div><strong>浇水：</strong>按兰属和植料判断</div>
                         <div><strong>土壤：</strong>兰花专用水苔或树皮</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>花苞掉落是环境变化过大或浇水过多，兰花在花苞期间需保持环境稳定，避免移动花盆。叶片发黑腐烂是软腐病，需立即剪除病叶并喷洒杀菌剂，同时加强通风。</p>
+                      <p>先看标签和原植料。附生兰的粗根需要空气，细密水苔中心常比表面湿。地生兰与附生兰要求有别，先确定属名再换土。</p>
                       <h4>养护小贴士</h4>
-                      <p>兰花需要通风良好的环境，但忌强风直吹，保持空气流通即可。花谢后及时剪掉花茎，能节省养分促进来年复花，修剪时刀具需消毒。</p>
+                      <p>按兰属和植料判断</p>
                     </div>
                   </details>
                 </div>
@@ -297,7 +296,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">蝴蝶兰</h3>
+                  <h3 class="plant-card__name"><a href="plant-phalaenopsis.html">蝴蝶兰 ↗</a></h3>
                   <p class="plant-card__latin">Phalaenopsis</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -311,13 +310,13 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光，忌暴晒</div>
                         <div><strong>温度：</strong>18-28°C，昼夜温差5-8°C</div>
-                        <div><strong>浇水：</strong>水苔干透再浇，约5-7天1次</div>
+                        <div><strong>浇水：</strong>植料接近干时浇后沥尽</div>
                         <div><strong>土壤：</strong>水苔或树皮基质</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>花苞掉落是环境变化过大或浇水不当，花期应保持环境稳定。叶片发软起皱是缺水或烂根，需检查根系状态。</p>
+                      <p>贴盆壁的根先干。提起内盆并检查中心水苔，仍凉湿时继续等。叶片软但盆重时，检查有无空瘪滑脱的根。</p>
                       <h4>养护小贴士</h4>
-                      <p>蝴蝶兰花谢后，从花茎基部第2-3节处剪断，有机会再次抽花茎开花。用透明塑料盆种植便于观察根系状态，绿色根系表示健康，褐色或干瘪表示缺水或烂根。</p>
+                      <p>植料接近干时浇后沥尽</p>
                     </div>
                   </details>
                 </div>
@@ -332,7 +331,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">石斛兰</h3>
+                  <h3 class="plant-card__name"><a href="plant-dendrobium.html">石斛兰 ↗</a></h3>
                   <p class="plant-card__latin">Dendrobium</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -346,11 +345,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光</div>
                         <div><strong>温度：</strong>15-28°C，冬季需低温春化</div>
-                        <div><strong>浇水：</strong>生长期见干见湿，冬季减少</div>
+                        <div><strong>浇水：</strong>按品种和生长期调节</div>
                         <div><strong>土壤：</strong>树皮、水苔等兰花基质</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>不开花可能是冬季没有经历低温春化，石斛需要10-15°C的低温刺激1-2个月才能孕育花苞。假鳞茎干瘪是缺水，浇水后会恢复饱满。</p>
+                      <p>先核对种名。部分品种落叶后老茎仍能储存养分或开花。茎坚实就先保留，别把所有石斛都按同一种冬季休眠方式处理。</p>
                       <h4>养护小贴士</h4>
                       <p>石斛兰分春石斛和秋石斛，开花习性不同。春石斛需要冬季低温春化，秋石斛则在短日照下开花。生长期多施磷钾肥可促进开花。</p>
                     </div>
@@ -389,6 +388,10 @@
 </section>
 
 </main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -400,6 +403,7 @@
         <p class="footer__title">快速链接</p>
         <ul class="footer__links">
           <li><a href="index.html">首页</a></li>
+          <li><a href="garden.html">我的花园</a></li>
           <li><a href="articles.html">文章列表</a></li>
           <li><a href="encyclopedia.html">植物百科</a></li>
           <li><a href="pest-article.html">病虫害</a></li>
@@ -431,6 +435,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

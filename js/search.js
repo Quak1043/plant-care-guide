@@ -7,7 +7,7 @@
  *     「搜得到但页面里没有」或「页面里有但搜不到」的不同步问题；
  *   · 首次聚焦才加载索引，不占用首屏；
  *   · 结果用 createElement + textContent 构建，不再拼 innerHTML；
- *   · 植物结果带 #plant-xxx 锚点，点击后直接定位到那一株（v7 里 13 种植物
+ *   · 植物结果直接进入单株养护详情（v7 里 13 种植物
  *     全部指向 encyclopedia.html 顶部，用户还要自己滚）；
  *   · 补了 listbox/option 语义与 aria-activedescendant。
  */

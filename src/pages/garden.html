@@ -1,0 +1,35 @@
+<!-- @meta
+kind: tools
+active: garden
+-->
+<header class="page-header"><div class="container">
+<h1>我的花园</h1><p>先看窗边有多少光，再为喜欢的植物安排一次检查。</p>
+<p><a href="#choose">选植物</a> · <a href="#compare">养护对比</a> · <a href="#plan">养护日历</a> · <a href="#mix">配土计算</a> · <a href="index.html#checker">症状自查</a></p>
+</div></header>
+<div class="container container--prose garden">
+<p id="loading" role="status">正在加载植物资料…</p>
+<noscript>互动工具需要 JavaScript。可直接查阅<a href="encyclopedia.html">植物百科</a>和<a href="repotting-guide.html">选土指南</a>。</noscript>
+<section id="choose"><h2>哪种植物适合这里？</h2>
+<p>在叶片高度看窗外，别只看房间朝向。耐阴植物仍需自然光或合适的补光。</p>
+<div class="pair">
+<label>白天的光线<select id="light"><option>散射光</option><option value="耐阴">偏暗但有窗</option><option>强光</option><option>无窗无补光</option></select></label>
+<label>养护经验<select id="level"><option>新手</option><option>不限</option></select></label>
+<label>照料方式<select id="habit"><option>不限</option><option>常出差，偏好耐旱</option><option>想养水生植物</option></select></label>
+</div><p id="matches" role="status"></p><div id="options" class="pair"></div></section>
+<section id="compare"><h2>两盆植物怎么养？</h2>
+<div class="pair"><label>第一盆<select id="left"></select></label><label>第二盆<select id="right"></select></label></div>
+<div id="differences" aria-live="polite"></div></section>
+<section id="plan"><h2>收藏与养护日历</h2>
+<p>选一盆植物，安排一次检查。到时摸土、看根或观察水位，再决定是否浇水。需要通知时，把日历文件导入手机或电脑日历并允许提醒。</p>
+<form id="schedule"><div class="pair"><label>植物<select id="target"></select></label><label>检查日期<input type="date" id="when" required></label></div>
+<button class="btn btn-primary">保存检查日期</button></form>
+<p id="saved" role="status"></p><ul id="tasks"></ul>
+<p>每种植物保留一个下次检查日期，保存在此浏览器。修改后请同步更新已导入的日历。<a href="watering-guide.html#journal">记下今天的盆土状态 →</a></p></section>
+<section id="mix"><h2>配土比例计算器</h2>
+<p>按体积份数换算。比如需要 6 升混合土，比例 3∶2∶1，就分别量取 3、2、1 升。默认数值仅演示换算，具体材料要结合<a href="repotting-guide.html">植物与盆器</a>调整。</p>
+<form id="recipe"><div class="pair"><label>总量（升）<input type="number" step="any" min="0.01" max="10000" value="6" required></label>
+<label>基础土（份）<input type="number" min="0" max="10000" step="any" value="3" required></label>
+<label>透气颗粒（份）<input type="number" min="0" max="10000" step="any" value="2" required></label>
+<label>树皮（份）<input type="number" min="0" max="10000" step="any" value="1" required></label></div>
+<button class="btn btn-primary">换算体积</button><output aria-live="polite"></output></form></section>
+</div><script type="module" src="js/garden.js"></script>

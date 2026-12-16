@@ -30,7 +30,7 @@
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
      v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
-<link rel="preload" href="fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -43,15 +43,7 @@
       "url": "https://plant-care-guide.xyz",
       "name": "绿植养护指南",
       "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
-      "inLanguage": "zh-CN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://plant-care-guide.xyz/articles.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "zh-CN"
     },
     {
       "@type": "Organization",
@@ -91,13 +83,19 @@
 }
 </script>
 
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
 <!-- Google CMP (Funding Choices) -->
 <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
 
 </head>
 <body data-page-kind="category" data-page="cat-fern-special">
@@ -190,6 +188,7 @@
           </div>
         </div>
       </li>
+      <li><a href="garden.html">我的花园</a></li>
       <li><a href="pest-article.html">病虫害</a></li>
       <li><a href="about.html">关于</a></li>
     </nav>
@@ -264,7 +263,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">蕨类</h3>
+                  <h3 class="plant-card__name"><a href="plant-fern.html">蕨类 ↗</a></h3>
                   <p class="plant-card__latin">Fern</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -278,11 +277,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>耐阴，散射光即可</div>
                         <div><strong>温度：</strong>15-25°C，不低于8°C</div>
-                        <div><strong>浇水：</strong>保持土壤湿润，约2-3天1次</div>
+                        <div><strong>浇水：</strong>常见室内观赏蕨保持微润</div>
                         <div><strong>土壤：</strong>疏松保水腐殖土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片干枯卷曲是空气湿度过低，蕨类需要较高的空气湿度，可经常喷水或使用加湿器。叶片发黄脱落是浇水过多导致根部缺氧，需减少浇水频率并检查排水。</p>
+                      <p>取下吊篮，摸靠暖风的一圈和中心。只在外侧干时，先移开风口，再分次润湿外缘，避免中心长期泡水。</p>
                       <h4>养护小贴士</h4>
                       <p>蕨类最适合放在浴室，利用洗澡时的蒸汽自然增加湿度，养护轻松又省心。每年春季换盆时修剪过密的根系，可促进新叶萌发，保持植株活力。</p>
                     </div>
@@ -299,7 +298,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">空气凤梨</h3>
+                  <h3 class="plant-card__name"><a href="plant-tillandsia.html">空气凤梨 ↗</a></h3>
                   <p class="plant-card__latin">Tillandsia</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -313,13 +312,13 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光</div>
                         <div><strong>温度：</strong>15-28°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>每周喷水2-3次</div>
+                        <div><strong>浇水：</strong>补水后通风晾干</div>
                         <div><strong>土壤：</strong>无需土壤</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片发灰卷曲是缺水，喷水后几小时内会恢复饱满。叶片发软发黑是浇水过多或通风不良导致腐烂，需减少浇水并加强通风。</p>
+                      <p>先把植株取下，在容器外补水。轻轻沥掉叶腋里的余水，复查贴着玻璃的基部，等整株和容器都干爽再放回。</p>
                       <h4>养护小贴士</h4>
-                      <p>空气凤梨浇水的正确方式是每周浸泡10-15分钟，比单纯喷水效果更好。浇水后要确保叶心没有积水，倒挂沥干可有效防止烂心。空气流通很重要，闷养容易腐烂。</p>
+                      <p>补水后通风晾干</p>
                     </div>
                   </details>
                 </div>
@@ -334,7 +333,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">捕蝇草</h3>
+                  <h3 class="plant-card__name"><a href="plant-sundew.html">捕蝇草 ↗</a></h3>
                   <p class="plant-card__latin">Dionaea muscipula</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -348,13 +347,13 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足直射光</div>
                         <div><strong>温度：</strong>15-28°C，冬季休眠</div>
-                        <div><strong>浇水：</strong>保持湿润，用纯净水</div>
+                        <div><strong>浇水：</strong>使用低矿物质水，生长期保持湿润</div>
                         <div><strong>土壤：</strong>水苔或泥炭+珍珠岩</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>夹子变黑是触碰过多或消化失败，不要经常玩弄捕虫夹，会消耗植株能量。叶片发黄是水质问题或光照不足，必须用纯净水或雨水浇灌。</p>
+                      <p>看中心能否继续长新夹。单个老夹变黑可能是正常更新，避免反复触碰。整株衰弱时先核对光照、季节和水中矿物质。</p>
                       <h4>养护小贴士</h4>
-                      <p>捕蝇草必须用矿物质含量低的水（纯净水、雨水、蒸馏水），自来水会导致死亡。需要充足的光照才能健康生长和捕虫。冬季低温休眠是正常现象，春季会重新萌发。</p>
+                      <p>使用低矿物质水，生长期保持湿润</p>
                     </div>
                   </details>
                 </div>
@@ -369,7 +368,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">白发藓</h3>
+                  <h3 class="plant-card__name"><a href="plant-moss.html">白发藓 ↗</a></h3>
                   <p class="plant-card__latin">Leucobryum glaucum</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -383,13 +382,13 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>散射光到耐阴</div>
                         <div><strong>温度：</strong>10-25°C，喜凉爽</div>
-                        <div><strong>浇水：</strong>保持高湿度，每天喷水</div>
+                        <div><strong>浇水：</strong>按湿度补水，避免积水</div>
                         <div><strong>土壤：</strong>腐殖土或直接附生</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>苔藓变黄变干是湿度过低或光照过强，需增加喷水频率并移至阴凉处。苔藓发黑是浇水过多或通风不良导致发霉，需减少浇水并加强通风。</p>
+                      <p>观察白天瓶壁能否变清。长时间挂水且底部积水时，先短时通风并暂停喷水。避免密闭瓶被午后直射光加热。</p>
                       <h4>养护小贴士</h4>
-                      <p>苔藓靠叶片吸收水分和养分，不需要根部浇水，保持高空气湿度更重要。适合放在封闭的生态瓶中，能形成自循环的小生态系统。用纯净水或雨水浇灌最佳。</p>
+                      <p>按湿度补水，避免积水</p>
                     </div>
                   </details>
                 </div>
@@ -501,6 +500,10 @@
 </section>
 
 </main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -512,6 +515,7 @@
         <p class="footer__title">快速链接</p>
         <ul class="footer__links">
           <li><a href="index.html">首页</a></li>
+          <li><a href="garden.html">我的花园</a></li>
           <li><a href="articles.html">文章列表</a></li>
           <li><a href="encyclopedia.html">植物百科</a></li>
           <li><a href="pest-article.html">病虫害</a></li>
@@ -543,6 +547,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

@@ -1,0 +1,126 @@
+const $ = id => document.getElementById(id);
+function el(tag, text, props = {}) {
+  return Object.assign(document.createElement(tag), {textContent:text}, props);
+}
+const button = (text, onclick) => el('button', text, {type:'button', onclick});
+const link = p => el('a', p.nameZh, {href:p.id+'.html'});
+const localDate = () => {
+  const d = new Date();
+  return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+
+$('recipe').oninput = () => $('recipe').querySelector('output').value = '';
+$('recipe').onsubmit = e => {
+  e.preventDefault();
+  const [total,...parts] = [...e.target.querySelectorAll('input')].map(x=>x.valueAsNumber);
+  const sum = parts.reduce((a,b)=>a+b);
+  e.target.querySelector('output').value = sum ? parts.map((n,i)=>
+    ['基础土','透气颗粒','树皮'][i]+' '+Number((total*n/sum).toFixed(3))+' 升'
+  ).join(' · ') : '至少一项份数应大于 0。';
+};
+
+function calendar(p, date) {
+  const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plant Care Guide//Garden//ZH',
+    'BEGIN:VEVENT','UID:'+p.id+'-'+date+'@plant-care-guide.xyz','DTSTAMP:'+stamp,
+    'DTSTART:'+date.replaceAll('-','')+'T090000','DURATION:PT15M',
+    'SUMMARY:检查'+p.nameZh+'是否需要补水','URL:https://plant-care-guide.xyz/'+p.id+'.html',
+    'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:检查'+p.nameZh,
+    'END:VALARM','END:VEVENT','END:VCALENDAR',''];
+  const href = URL.createObjectURL(new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'}));
+  el('a','',{href,download:p.id+'-'+date+'.ics'}).click();
+  setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+
+function start(plants) {
+  const key='garden:v1';
+  const byId = new Map(plants.map(p=>[p.id,p]));
+  const params=new URLSearchParams(location.search);
+  let entries={}, writable=true;
+  try {
+    const data=JSON.parse(localStorage.getItem(key)||'{}');
+    entries=Object.fromEntries(Object.entries(data).filter(([id,date])=>byId.has(id)&&
+      typeof date==='string' && (!date||/^\d{4}-\d{2}-\d{2}$/.test(date))));
+  } catch {writable=false;}
+  function save() {
+    try { if(writable) localStorage.setItem(key,JSON.stringify(entries)); }
+    catch {writable=false;}
+    render(); recommend();
+  }
+  function focusPlant(p) {
+    $('target').value=p.id;
+    dateForTarget();
+    location.hash='plan';
+    $('when').focus();
+  }
+  function dateForTarget() {
+    const existing=entries[$('target').value];
+    $('when').min=localDate();
+    $('when').value=existing>=localDate()?existing:'';
+  }
+  function render() {
+    $('tasks').replaceChildren();
+    const sorted=Object.entries(entries).sort((a,b)=>(a[1]||'z').localeCompare(b[1]||'z'));
+    $('saved').textContent=(writable?'':'存储不可用，修改仅在本页有效。')+'已收藏 '+sorted.length+' 种植物';
+    for (const [id,date] of sorted) {
+      const p=byId.get(id);
+      const li=el('li','');
+      li.append(link(p),' · '+(date?(date<localDate()?'已过期 ':date===localDate()?'今天 ':'')+date:'未安排日期'),
+        button('改期',()=>focusPlant(p)));
+      if(date) li.append(button('导出日历',()=>calendar(p,date)),button('完成检查',()=>{entries[id]='';save();}));
+      li.append(button('移除',()=>{delete entries[id];save();dateForTarget();}));
+      $('tasks').append(li);
+    }
+  }
+  function recommend() {
+    const habit=$('habit').selectedIndex;
+    const matches=plants.filter(p=>p.light===$('light').value &&
+      ($('level').value==='不限'||p.difficulty==='新手') &&
+      (!habit || (habit===1?['plant-zz','plant-snake','plant-aloe','plant-golden-barrel','plant-haworthia'].includes(p.id):p.categories.includes('hydroponic'))));
+    $('matches').textContent=$('light').selectedIndex===3?'先增加补光，或换一个有自然光的位置。':
+      matches.length?'符合条件的植物有 '+matches.length+' 种。点击名称看详细养护。':'没有完全匹配的植物，可放宽经验或照料条件。';
+    $('options').replaceChildren(...matches.map(p=>{
+      const card=el('div','');
+      card.append(link(p),el('p',p.care.浇水),button(p.id in entries?'已收藏 · 安排检查':'收藏',()=>{
+        if(p.id in entries) focusPlant(p);
+        else {entries[p.id]='';save();}
+      }),button('加入对比',()=>{$('left').value=p.id;compare();location.hash='compare';}));
+      return card;
+    }));
+  }
+  function compare() {
+    const a=byId.get($('left').value), b=byId.get($('right').value);
+    const out=$('differences');
+    out.replaceChildren();
+    if(a===b){out.textContent='请选两种不同的植物。';return;}
+    const table=el('table','');
+    for(const k of ['植物','难度',...new Set([...Object.keys(a.care),...Object.keys(b.care)])]){
+      const row=table.insertRow();
+      row.append(el('th',k,{scope:'row'}));
+      for(const p of [a,b]) row.insertCell().append(k==='植物'?link(p):k==='难度'?p.difficulty:p.care[k]||'—');
+    }
+    out.append(table);
+  }
+  for(const id of ['left','right','target']) {
+    const selector=$(id);
+    for(const p of plants) selector.add(new Option(p.nameZh,p.id));
+    const selected=params.get(id==='right'?'other':'plant');
+    selector.value=byId.has(selected)?selected:plants[id==='right' && $('left').value===plants[0].id?1:0].id;
+  }
+  for(const id of ['light','level','habit']) $(id).onchange=recommend;
+  $('left').onchange=$('right').onchange=compare;
+  $('target').onchange=dateForTarget;
+  $('schedule').onsubmit=e=>{
+    e.preventDefault();
+    entries[$('target').value]=$('when').value;
+    save();
+  };
+  $('loading').hidden=true;
+  dateForTarget(); render(); recommend(); compare();
+  const section=location.hash.slice(1);
+  if(['plan','compare','mix','choose'].includes(section)) $(section).scrollIntoView();
+}
+fetch('js/garden.json').then(r=>r.json()).then(start).catch(()=>{
+  $('loading').textContent='植物资料未能加载，请刷新页面。配土计算仍可使用。';
+  $('schedule').hidden=true;
+});

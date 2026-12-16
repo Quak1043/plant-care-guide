@@ -30,7 +30,7 @@
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
      v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
-<link rel="preload" href="fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -43,15 +43,7 @@
       "url": "https://plant-care-guide.xyz",
       "name": "绿植养护指南",
       "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
-      "inLanguage": "zh-CN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://plant-care-guide.xyz/articles.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "zh-CN"
     },
     {
       "@type": "Organization",
@@ -91,13 +83,19 @@
 }
 </script>
 
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
 <!-- Google CMP (Funding Choices) -->
 <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
 
 </head>
 <body data-page-kind="category" data-page="cat-hydroponic">
@@ -190,6 +188,7 @@
           </div>
         </div>
       </li>
+      <li><a href="garden.html">我的花园</a></li>
       <li><a href="pest-article.html">病虫害</a></li>
       <li><a href="about.html">关于</a></li>
     </nav>
@@ -264,7 +263,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">富贵竹</h3>
+                  <h3 class="plant-card__name"><a href="plant-lucky-bamboo.html">富贵竹 ↗</a></h3>
                   <p class="plant-card__latin">Dracaena sanderiana</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -278,11 +277,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>散射光，忌暴晒</div>
                         <div><strong>温度：</strong>18-28°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>水位保持3-5cm，每周换水</div>
+                        <div><strong>浇水：</strong>让根接触清水，叶片离水</div>
                         <div><strong>土壤：</strong>水培为主，也可土培</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片发黄是水质问题，用纯净水或晾晒过的自来水养护可有效避免。茎干发软腐烂是细菌感染，需立即剪掉腐烂部分并换水，容器需彻底消毒。</p>
+                      <p>把枝条固定后，沿根系上缘在瓶外画线。补回蒸发的水即可，不让下部叶片长时间泡水。水浑时洗瓶再查茎基。</p>
                       <h4>养护小贴士</h4>
                       <p>水中放一颗铁钉可补充铁元素，有效防止黄叶。富贵竹怕风吹，应远离空调出风口和门窗，保持环境稳定。</p>
                     </div>
@@ -299,7 +298,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">睡莲</h3>
+                  <h3 class="plant-card__name"><a href="plant-water-lily.html">睡莲 ↗</a></h3>
                   <p class="plant-card__latin">Nymphaea</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -313,11 +312,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>全日照，至少6小时直射光</div>
                         <div><strong>温度：</strong>15-30°C，冬季休眠</div>
-                        <div><strong>浇水：</strong>水养，保持水位稳定</div>
+                        <div><strong>浇水：</strong>保持品种适合的水深</div>
                         <div><strong>土壤：</strong>塘泥土种植于水中</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>不开花是光照不足，睡莲需要充足的阳光才能开花。叶片腐烂是水质问题或施肥过多，需换水并清理腐烂叶片。</p>
+                      <p>从生长点量到水面，再对照品种标签。幼株入深缸时用稳定垫台抬高种植篮，浮叶展开后逐步降低。</p>
                       <h4>养护小贴士</h4>
                       <p>睡莲需要大容器和充足阳光才能开花良好，建议盆径30cm以上。冬季温带品种可在水中越冬，热带品种需移至室内保暖。生长期可在泥中施缓释肥促进开花。</p>
                     </div>
@@ -334,7 +333,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">铜钱草</h3>
+                  <h3 class="plant-card__name"><a href="plant-pennywort.html">铜钱草 ↗</a></h3>
                   <p class="plant-card__latin">Hydrocotyle vulgaris</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -348,11 +347,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足阳光</div>
                         <div><strong>温度：</strong>15-28°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>水培或保持湿润</div>
+                        <div><strong>浇水：</strong>浅盘避免干底</div>
                         <div><strong>土壤：</strong>半水半土最佳</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片发黄徒长是光照不足，铜钱草需要充足的阳光才能长得矮壮油绿。冬季地上部分枯萎是正常现象，春季会重新萌发。</p>
+                      <p>早上在盘边画水位线，午后看向阳侧是否已干。如果仍有水，先观察傍晚能否恢复，再决定是否调整午后遮阴。</p>
                       <h4>养护小贴士</h4>
                       <p>铜钱草最好养的方式是半水半土，下面一层土上面一层水，生长最快。生长迅速，需要定期分株避免过于拥挤。寓意招财，是开业送礼的热门选择。</p>
                     </div>
@@ -466,6 +465,10 @@
 </section>
 
 </main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -477,6 +480,7 @@
         <p class="footer__title">快速链接</p>
         <ul class="footer__links">
           <li><a href="index.html">首页</a></li>
+          <li><a href="garden.html">我的花园</a></li>
           <li><a href="articles.html">文章列表</a></li>
           <li><a href="encyclopedia.html">植物百科</a></li>
           <li><a href="pest-article.html">病虫害</a></li>
@@ -508,6 +512,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

@@ -30,7 +30,7 @@
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
      v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
-<link rel="preload" href="fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -43,15 +43,7 @@
       "url": "https://plant-care-guide.xyz",
       "name": "绿植养护指南",
       "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
-      "inLanguage": "zh-CN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://plant-care-guide.xyz/articles.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "zh-CN"
     },
     {
       "@type": "Organization",
@@ -91,13 +83,19 @@
 }
 </script>
 
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
 <!-- Google CMP (Funding Choices) -->
 <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
 
 </head>
 <body data-page-kind="category" data-page="cat-succulent">
@@ -190,6 +188,7 @@
           </div>
         </div>
       </li>
+      <li><a href="garden.html">我的花园</a></li>
       <li><a href="pest-article.html">病虫害</a></li>
       <li><a href="about.html">关于</a></li>
     </nav>
@@ -265,7 +264,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">多肉</h3>
+                  <h3 class="plant-card__name"><a href="plant-succulent.html">多肉 ↗</a></h3>
                   <p class="plant-card__latin">Succulent</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -279,11 +278,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足阳光，至少4小时直射</div>
                         <div><strong>温度：</strong>10-30°C，部分品种耐-5°C</div>
-                        <div><strong>浇水：</strong>干透浇透，约2-4周1次</div>
+                        <div><strong>浇水：</strong>先辨认品种和休眠期</div>
                         <div><strong>土壤：</strong>多肉专用颗粒土，排水快</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>徒长（茎节拉长、叶片稀疏）是光照不足的典型表现，需立即移至阳光充足处。化水（叶片透明软烂）是浇水过多或闷热不通风所致，需立即停止浇水并脱土晾根。</p>
+                      <p>莲座型多肉仅外圈老叶缓慢变薄，可先看中心长势。若多片叶从基部开始透明、松脱，单独放置并检查茎基。</p>
                       <h4>养护小贴士</h4>
                       <p>夏季高温时严格控水遮阴，冬季低温时断水休眠。用麦饭石或赤玉土铺面既美观又能防止底部叶片接触湿土腐烂。</p>
                     </div>
@@ -300,7 +299,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">桃蛋</h3>
+                  <h3 class="plant-card__name"><a href="plant-pachyphytum.html">桃蛋 ↗</a></h3>
                   <p class="plant-card__latin">Graptopetalum amethystinum</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -314,11 +313,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>全日照，至少4小时直射光</div>
                         <div><strong>温度：</strong>10-28°C，可耐0°C低温</div>
-                        <div><strong>浇水：</strong>干透浇透，约2-3周1次</div>
+                        <div><strong>浇水：</strong>土干后结合生长状态判断</div>
                         <div><strong>土壤：</strong>多肉颗粒土，排水快</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>徒长变绿是光照不足，需移至阳光充足处。叶片化水是浇水过多或高温闷热，需立即断水并加强通风。</p>
+                      <p>均匀覆盖的粉层容易留下手印。捏盆搬动，浇水沿盆边。若白色成团、藏在叶腋且逐渐扩散，另查虫害。</p>
                       <h4>养护小贴士</h4>
                       <p>桃蛋上色需要充足光照和较大的昼夜温差，春秋季露养最容易出状态。夏季高温时需遮阴控水，避免暴晒和淋雨。</p>
                     </div>
@@ -335,7 +334,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">熊童子</h3>
+                  <h3 class="plant-card__name"><a href="plant-bear-paw.html">熊童子 ↗</a></h3>
                   <p class="plant-card__latin">Cotyledon tomentosa</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -349,11 +348,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足阳光，避免夏季暴晒</div>
                         <div><strong>温度：</strong>10-28°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>干透浇透，约2-3周1次</div>
+                        <div><strong>浇水：</strong>基质干透再检查</div>
                         <div><strong>土壤：</strong>多肉颗粒土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>掉叶子是浇水过多或通风不良，熊童子夏季容易掉叶，需严格控水并加强通风。叶片变软发皱是缺水，浇水后会很快恢复饱满。</p>
+                      <p>先看枝条分叉和低处的叶片。倒掉托盘水，拉开盆距，让夹缝自然干透。雨后刚放晴时别立刻放到最晒的位置。</p>
                       <h4>养护小贴士</h4>
                       <p>熊童子夏季休眠，需遮阴断水，秋天凉爽后再恢复浇水。叶片容易掉，搬动时要小心，掉下来的健康叶片可以叶插繁殖。</p>
                     </div>
@@ -370,7 +369,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">玉露</h3>
+                  <h3 class="plant-card__name"><a href="plant-haworthia.html">玉露 ↗</a></h3>
                   <p class="plant-card__latin">Haworthia cooperi</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -384,11 +383,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光，忌暴晒</div>
                         <div><strong>温度：</strong>10-28°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>干透浇透，约2周1次</div>
+                        <div><strong>浇水：</strong>干透后再看新根活性</div>
                         <div><strong>土壤：</strong>多肉颗粒土，透气好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片发灰不透明是光照过强晒伤，需移至散射光处。叶片徒长拉长是光照不足，需增加光照。</p>
+                      <p>先比较朝窗和背窗两侧。只有向阳面发褐时，移到薄帘后观察新叶。整株收缩再结合盆重检查吸水情况。</p>
                       <h4>养护小贴士</h4>
                       <p>玉露不需要太强的阳光，放在东向或北向窗台最合适。夏季高温时休眠需控水，春秋生长季可适当增加浇水频率，叶片会更加饱满透亮。</p>
                     </div>
@@ -405,7 +404,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">金琥</h3>
+                  <h3 class="plant-card__name"><a href="plant-golden-barrel.html">金琥 ↗</a></h3>
                   <p class="plant-card__latin">Echinocactus grusonii</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -419,11 +418,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>全日照，越晒越金黄</div>
                         <div><strong>温度：</strong>10-35°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>干透浇透，约3-4周1次</div>
+                        <div><strong>浇水：</strong>生长期根团干透后再浇</div>
                         <div><strong>土壤：</strong>仙人掌专用沙质土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>球体发软是浇水过多烂根，需立即脱盆检查根部，切除腐烂部分晾干后重新栽种。刺色变淡变绿是光照不足，需增加光照。</p>
+                      <p>从侧面看新增部分宽度和刺座间距。新生段变窄且间距增大，先逐步增光。转到室外从温和晨光开始。</p>
                       <h4>养护小贴士</h4>
                       <p>金琥生长缓慢，不需要频繁换盆，5-10年换一次即可。喜充足阳光，越晒球体越圆、刺越金黄。冬季低温断水可耐0°C左右低温。</p>
                     </div>
@@ -440,7 +439,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">量天尺</h3>
+                  <h3 class="plant-card__name"><a href="plant-dragon-bone.html">量天尺 ↗</a></h3>
                   <p class="plant-card__latin">Hylocereus undatus</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -454,11 +453,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足阳光，耐半阴</div>
                         <div><strong>温度：</strong>15-35°C，不低于8°C</div>
-                        <div><strong>浇水：</strong>干透浇透，约2周1次</div>
+                        <div><strong>浇水：</strong>生长期间上层干后检查</div>
                         <div><strong>土壤：</strong>疏松排水沙质土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>茎干发软腐烂是浇水过多或低温冻伤，需剪除腐烂部分晾干后重新扦插。生长缓慢是光照不足，需移至阳光充足处。</p>
+                      <p>检查三棱枝基部是否坚实。健康重枝可分段托在稳固支架上，避免把绑带勒在嫩梢。基部软陷时优先查根。</p>
                       <h4>养护小贴士</h4>
                       <p>量天尺生长速度快，每年可长30-50厘米，需要定期修剪控制高度。扦插繁殖非常容易，剪下一段晾干伤口插入土中即可生根。</p>
                     </div>
@@ -475,7 +474,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">龟甲龙</h3>
+                  <h3 class="plant-card__name"><a href="plant-turtle-back.html">龟甲龙 ↗</a></h3>
                   <p class="plant-card__latin">Dioscorea elephantipes</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -489,11 +488,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光</div>
                         <div><strong>温度：</strong>10-25°C，夏季休眠</div>
-                        <div><strong>浇水：</strong>生长期干透浇透，休眠期断水</div>
+                        <div><strong>浇水：</strong>按萌芽与退叶调整供水</div>
                         <div><strong>土壤：</strong>颗粒土为主，排水极好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>夏季叶片枯黄是正常休眠现象，需断水移至阴凉通风处。块根发软是浇水过多烂根，需立即脱盆处理。</p>
+                      <p>先看藤叶是否逐渐由绿转黄、块茎是否坚实。自然退叶时逐步减少水量，留意下一轮萌芽。局部软陷有异味要单独排查。</p>
                       <h4>养护小贴士</h4>
                       <p>龟甲龙是冬型种，秋冬春生长，夏季休眠。休眠期完全断水，放在阴凉通风处即可。生长期需要充足但不强烈的光照，避免暴晒。</p>
                     </div>
@@ -510,7 +509,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">芦荟</h3>
+                  <h3 class="plant-card__name"><a href="plant-aloe.html">芦荟 ↗</a></h3>
                   <p class="plant-card__latin">Aloe vera</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -524,11 +523,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足阳光，耐半阴</div>
                         <div><strong>温度：</strong>10-35°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>干透浇透，约2-3周1次</div>
+                        <div><strong>浇水：</strong>基质干透后再浇</div>
                         <div><strong>土壤：</strong>排水良好的沙质土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片发黄发软是浇水过多烂根，需减少浇水并检查根部。叶片变薄变瘦是光照不足，需移至阳光充足处。</p>
+                      <p>换盆时先看小苗是否有自己的根。没有独立根系就暂留母株旁。分出后用贴合根量的小盆，避免用大盆堆湿土。</p>
                       <h4>养护小贴士</h4>
                       <p>芦荟非常耐旱，忘记浇水比浇水过多更安全。侧芽繁殖能力强，母株周围会不断长出小芦荟，分株即可繁殖。冬季低温需控水，避免冻伤。</p>
                     </div>
@@ -545,7 +544,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">生石花</h3>
+                  <h3 class="plant-card__name"><a href="plant-lithops.html">生石花 ↗</a></h3>
                   <p class="plant-card__latin">Lithops</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -559,11 +558,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足直射光</div>
                         <div><strong>温度：</strong>10-28°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>极少，蜕皮期断水</div>
+                        <div><strong>浇水：</strong>换叶期观察老叶吸收进度</div>
                         <div><strong>土壤：</strong>纯颗粒土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>化水是浇水过多或高温闷热，生石花需严格控水。蜕皮期间绝对不能浇水，否则新叶会徒长变形。</p>
+                      <p>从顶部观察裂缝里是否有新叶撑出。旧叶正被新叶吸收时，暂缓补水。不同步换叶的植株分盆管理更方便。</p>
                       <h4>养护小贴士</h4>
                       <p>生石花养护的关键是控水和蜕皮管理。每年春季蜕皮，老叶逐渐干枯被新叶吸收，期间完全断水。夏季高温休眠也要断水，秋季凉爽后恢复浇水并可能开花。</p>
                     </div>
@@ -677,6 +676,10 @@
 </section>
 
 </main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -688,6 +691,7 @@
         <p class="footer__title">快速链接</p>
         <ul class="footer__links">
           <li><a href="index.html">首页</a></li>
+          <li><a href="garden.html">我的花园</a></li>
           <li><a href="articles.html">文章列表</a></li>
           <li><a href="encyclopedia.html">植物百科</a></li>
           <li><a href="pest-article.html">病虫害</a></li>
@@ -719,6 +723,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

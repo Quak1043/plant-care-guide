@@ -30,7 +30,7 @@
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
      v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
-<link rel="preload" href="fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -43,15 +43,7 @@
       "url": "https://plant-care-guide.xyz",
       "name": "绿植养护指南",
       "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
-      "inLanguage": "zh-CN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://plant-care-guide.xyz/articles.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "zh-CN"
     },
     {
       "@type": "Organization",
@@ -91,13 +83,19 @@
 }
 </script>
 
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
 <!-- Google CMP (Funding Choices) -->
 <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
 
 </head>
 <body data-page-kind="category" data-page="cat-large-plants">
@@ -190,6 +188,7 @@
           </div>
         </div>
       </li>
+      <li><a href="garden.html">我的花园</a></li>
       <li><a href="pest-article.html">病虫害</a></li>
       <li><a href="about.html">关于</a></li>
     </nav>
@@ -264,7 +263,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">琴叶榕</h3>
+                  <h3 class="plant-card__name"><a href="plant-fiddle.html">琴叶榕 ↗</a></h3>
                   <p class="plant-card__latin">Ficus lyrata</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -278,11 +277,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足明亮散射光，忌暴晒</div>
                         <div><strong>温度：</strong>18-30°C，不低于15°C</div>
-                        <div><strong>浇水：</strong>土干3-4cm再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>表层干后再称盆</div>
                         <div><strong>土壤：</strong>疏松肥沃，排水良好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片出现褐色斑点通常是浇水过多或通风不良，需减少浇水频率并加强通风。落叶是环境变化过大引起的应激反应，琴叶榕不喜欢频繁移动位置，选定位置后尽量固定。</p>
+                      <p>在盆沿贴纸标出朝窗方向。迎风侧突然落叶先查门缝冷风，多层同时萎垂则比较育苗土团和外圈新土的湿度。</p>
                       <h4>养护小贴士</h4>
                       <p>定期转动花盆让植株均匀受光，避免向一侧倾斜生长。叶片需经常用湿布擦拭保持清洁，有利于光合作用，也能及时发现病虫害。</p>
                     </div>
@@ -299,7 +298,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">巴西铁树</h3>
+                  <h3 class="plant-card__name"><a href="plant-dracaena.html">巴西铁树 ↗</a></h3>
                   <p class="plant-card__latin">Dracaena fragrans</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -313,11 +312,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>耐阴，散射光生长更好</div>
                         <div><strong>温度：</strong>16-28°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干2-3cm再浇，约1-2周1次</div>
+                        <div><strong>浇水：</strong>上层干后查深处</div>
                         <div><strong>土壤：</strong>疏松沙质土，排水好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶尖干枯是空气干燥或氟中毒的典型表现，建议用雨水或纯净水浇灌。叶片出现褐色斑块多为低温冻伤，冬季需远离窗户放置。</p>
+                      <p>分别摸每根木桩旁的土，别把水只倒在高株一侧。若仅一个头发软，先看该处是否被叶丛遮住，检查木桩基部。</p>
                       <h4>养护小贴士</h4>
                       <p>巴西铁树生长缓慢，无需频繁施肥，每年春季施一次缓释肥即可满足全年需求。偶尔用湿布擦叶可保持叶片光泽，提升观赏价值。</p>
                     </div>
@@ -334,7 +333,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">天堂鸟</h3>
+                  <h3 class="plant-card__name"><a href="plant-bird-of-paradise.html">天堂鸟 ↗</a></h3>
                   <p class="plant-card__latin">Strelitzia reginae</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -348,11 +347,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足阳光，至少4小时直射</div>
                         <div><strong>温度：</strong>18-30°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干3cm再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>生长期表土干后检查</div>
                         <div><strong>土壤：</strong>肥沃疏松，排水良好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片卷曲发黄是光照过强或缺水，需调整位置避免暴晒并增加浇水频率。不开花通常是光照不足或植株不够成熟，天堂鸟需要3-5年的生长期才能开花。</p>
+                      <p>查看开窗、拉帘时叶尖是否碰到硬物。整齐裂口且周围仍绿，可先调整通道；裂口旁有扩大褐斑再单独检查。</p>
                       <h4>养护小贴士</h4>
                       <p>生长季节每月施一次磷钾肥，可有效促进开花。叶片容易积灰，定期用湿布擦拭保持叶片呼吸顺畅，也能让植株更美观。</p>
                     </div>
@@ -369,7 +368,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">发财树</h3>
+                  <h3 class="plant-card__name"><a href="plant-fortune.html">发财树 ↗</a></h3>
                   <p class="plant-card__latin">Pachira aquatica</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -383,11 +382,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>散射光，耐半阴</div>
                         <div><strong>温度：</strong>18-30°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干透再浇，约1-2周1次</div>
+                        <div><strong>浇水：</strong>盆土明显变干再查底部</div>
                         <div><strong>土壤：</strong>疏松排水沙质土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片发黄脱落是浇水过多的典型表现，发财树怕涝，浇水遵循"宁干勿湿"原则。树干变软发空是烂根的严重信号，需立即脱盆修剪烂根，晾干后重新上盆。</p>
+                      <p>先观察各根树干土面附近是否同样坚实，检查装饰绑带有没有勒痕。局部异常时不要给整盆追肥，先查积水。</p>
                       <h4>养护小贴士</h4>
                       <p>发财树喜欢温暖环境，冬季需特别注意保暖，低于10°C容易落叶。春季可适当修剪过长枝条，促进侧枝萌发使株型更丰满圆润。</p>
                     </div>
@@ -404,7 +403,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">橡皮树</h3>
+                  <h3 class="plant-card__name"><a href="plant-rubber-plant.html">橡皮树 ↗</a></h3>
                   <p class="plant-card__latin">Ficus elastica</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -418,11 +417,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足明亮光照，耐半阴</div>
                         <div><strong>温度：</strong>15-30°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干2-3cm再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>表层变干后浇匀</div>
                         <div><strong>土壤：</strong>疏松肥沃排水好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>落叶是环境变化或浇水过多引起的应激反应，橡皮树不喜欢频繁移动位置。汁液有轻微毒性，修剪时建议戴手套，避免接触皮肤和眼睛。</p>
+                      <p>新叶常包在红色托叶里。只要尖端继续伸长、没有软烂，就让它自然脱落。强行拉开容易划伤尚未展开的叶面。</p>
                       <h4>养护小贴士</h4>
                       <p>定期用湿布擦拭叶片既能保持光泽又能预防介壳虫。生长季节每月施一次液肥，叶色会更加油亮。可以通过打顶控制高度，促进侧枝生长。</p>
                     </div>
@@ -439,7 +438,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">散尾葵</h3>
+                  <h3 class="plant-card__name"><a href="plant-areca-palm.html">散尾葵 ↗</a></h3>
                   <p class="plant-card__latin">Dypsis lutescens</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -453,11 +452,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光，耐半阴</div>
                         <div><strong>温度：</strong>18-28°C，不低于10°C</div>
-                        <div><strong>浇水：</strong>土干2cm再浇，约每周1次</div>
+                        <div><strong>浇水：</strong>上层干后检查盆底</div>
                         <div><strong>土壤：</strong>疏松肥沃排水好</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶尖干枯是空气湿度过低，散尾葵需要较高的空气湿度，建议经常喷水或使用加湿器。叶片发黄是浇水过多或光照不足。</p>
+                      <p>把靠近空调的叶梢和内侧叶梢对照。受风一侧特别明显就先换位置；两边都有细点时用白纸检查叶背。</p>
                       <h4>养护小贴士</h4>
                       <p>散尾葵喜欢温暖湿润的环境，冬季注意保暖，远离空调出风口。对宠物无毒，是养宠家庭的理想大型绿植选择。定期擦拭叶片保持光泽。</p>
                     </div>
@@ -474,7 +473,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">荷兰铁</h3>
+                  <h3 class="plant-card__name"><a href="plant-yucca.html">荷兰铁 ↗</a></h3>
                   <p class="plant-card__latin">Yucca elephantipes</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -488,11 +487,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足阳光，耐半阴</div>
                         <div><strong>温度：</strong>15-30°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>干透再浇，约2-3周1次</div>
+                        <div><strong>浇水：</strong>让根团充分干燥再浇</div>
                         <div><strong>土壤：</strong>疏松排水沙质土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶尖干枯是空气干燥或缺水，荷兰铁耐旱但空气太干叶尖也会焦枯。叶片发黄是浇水过多，需减少浇水频率。</p>
+                      <p>回忆是否刚从遮阴处移到烈日下。给朝阳面适当遮挡，比较新叶。若叶基松软且盆重，另查套盆是否藏水。</p>
                       <h4>养护小贴士</h4>
                       <p>荷兰铁非常耐旱，是出差族的理想选择。生长缓慢，不需要频繁施肥，每年春季施一次缓释肥即可。可以通过砍头来促进侧枝生长，使株型更丰满。</p>
                     </div>
@@ -606,6 +605,10 @@
 </section>
 
 </main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -617,6 +620,7 @@
         <p class="footer__title">快速链接</p>
         <ul class="footer__links">
           <li><a href="index.html">首页</a></li>
+          <li><a href="garden.html">我的花园</a></li>
           <li><a href="articles.html">文章列表</a></li>
           <li><a href="encyclopedia.html">植物百科</a></li>
           <li><a href="pest-article.html">病虫害</a></li>
@@ -648,6 +652,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

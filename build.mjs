@@ -332,7 +332,7 @@ function renderPlantCards(plants, manifest) {
           ${indent(picture, 10).trimStart()}
         </div>
         <div class="plant-card__body">
-          <h3 class="plant-card__name">${plant.nameZh}</h3>
+          <h3 class="plant-card__name"><a href="${plant.id}.html">${plant.nameZh} ↗</a></h3>
           <p class="plant-card__latin">${plant.nameLa}</p>
           <div class="plant-tags">
             <span class="tag-light">${plant.light}</span>
@@ -650,11 +650,6 @@ function buildJsonLd({ meta, page, site, canonical, manifest }) {
       name: site.name,
       description: site.description,
       inLanguage: site.lang,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/articles.html?q={search_term_string}` },
-        'query-input': 'required name=search_term_string',
-      },
     },
     {
       '@type': 'Organization',
@@ -682,6 +677,10 @@ function buildJsonLd({ meta, page, site, canonical, manifest }) {
     });
   }
 
+  if (page.id.startsWith('plant-')) {
+    graph.push({'@type':'WebPage',url:canonical,name:page.title,description:page.description,
+      inLanguage:'zh-CN',isPartOf:{'@id':site.url+'/#website'},about:{'@type':'Thing',name:page.crumb}});
+  }
   if (meta.faq) {
     graph.push({
       '@type': 'FAQPage',
@@ -863,6 +862,7 @@ function renderFooterColumns(site) {
 
 /* ---------------------------------------------------------------------- 主流程 */
 
+import { profiles } from './src/profiles.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
   const pages = await readJSON(join(SRC, 'data', 'pages.json'));
@@ -883,8 +883,10 @@ async function main() {
     articleHeader: await read(join(SRC, 'partials', 'article-header.html')),
   };
 
+  const generated = profiles(plants, pages, await read(join(SRC,'data','plant-notes.txt')), site);
+  await writeFile(join(ROOT,'js','garden.json'), JSON.stringify(plants.map(({id,nameZh,light,difficulty,care,categories})=>({id,nameZh,light,difficulty,care,categories}))));
   const pageFiles = existsSync(join(SRC, 'pages')) ? await readdir(join(SRC, 'pages')) : [];
-  const sources = pageFiles
+  const sources = [...pageFiles, ...generated.keys()]
     .filter((name) => name.endsWith('.html') && name !== 'category.html')
     .sort();
 
@@ -894,7 +896,7 @@ async function main() {
   const missing = pages.filter((page) => !sources.includes(page.file));
 
   for (const filename of sources) {
-    const raw = await read(join(SRC, 'pages', filename));
+    const raw = generated.get(filename) ?? await read(join(SRC, 'pages', filename));
     const { meta, body } = parseMeta(raw);
 
     const page = pages.find((item) => item.file === filename);
@@ -914,17 +916,17 @@ async function main() {
     // 首屏 LCP 图：预加载并抬高优先级
     const preload =
       merged.image && merged.lazy === '0' && ogEntry
-        ? `<link rel="preload" as="image" imagesrcset="${Object.keys(ogEntry.webp)
+        ? `<link rel="preload" as="image" imagesrcset="${Object.keys(ogEntry.avif)
             .map(Number)
             .sort((a, b) => a - b)
-            .map((width) => `${ogEntry.webp[String(width)]} ${width}w`)
-            .join(', ')}" imagesizes="100vw" type="image/webp">`
+            .map((width) => `${ogEntry.avif[String(width)]} ${width}w`)
+            .join(', ')}" imagesizes="100vw" type="image/avif">`
         : '';
 
     const skipLink = '<a class="skip-link" href="#main">跳到主要内容</a>';
 
-    const head = fill(partials.head, {
-      LANG: site.lang,
+    const head = fill(partials.head.replace('content="zh_CN"','content="'+({en:"en_US",it:"it_IT"}[merged.lang]||"zh_CN")+'"'), {
+      LANG: merged.lang || site.lang,
       TITLE: merged.fullTitle ? merged.title : `${merged.title} - ${site.name}`,
       DESCRIPTION: merged.description,
       THEME_COLOR: site.themeColor,
@@ -1145,7 +1147,7 @@ async function main() {
     index.push({
       title: plant.nameZh,
       sub: `植物 · ${plant.light} · ${plant.difficulty} · ${plant.function}`,
-      url: `encyclopedia.html#${plant.id}`,
+      url: `${plant.id}.html`,
       icon: plant.icon || 'leaf',
       keywords: [plant.nameZh, plant.nameLa, ...(plant.aliases || [])].join(' '),
     });
@@ -1181,17 +1183,16 @@ async function main() {
     'utf8'
   );
   console.log(
-    `\n  ✓ js/search-index.json          ${index.length} 条（含 ${plants.length} 种植物，全部带锚点）`
+    `\n  ✓ js/search-index.json          ${index.length} 条（含 ${plants.length} 种植物，独立详情页）`
   );
 
   /* -------------------------------------------------------- sitemap / robots */
 
-  const today = new Date().toISOString().slice(0, 10);
   const pageUrls = pages
     .filter((page) => page.priority)
     .map((page) => {
       const loc = page.id === 'home' ? `${site.url}/` : `${site.url}/${page.file}`;
-      const lastmod = existsSync(join(SRC, 'pages', page.file)) ? today : '';
+      const lastmod = page.updated || page.date;
       return [
         '  <url>',
         `    <loc>${loc}</loc>`,
@@ -1211,7 +1212,6 @@ async function main() {
       return [
         '  <url>',
         `    <loc>${site.url}/category-${cat.slug}.html</loc>`,
-        `    <lastmod>${today}</lastmod>`,
         `    <priority>${priority}</priority>`,
         '  </url>',
       ].join('\n');

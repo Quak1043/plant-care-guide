@@ -30,7 +30,7 @@
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
      v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
-<link rel="preload" href="fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -43,15 +43,7 @@
       "url": "https://plant-care-guide.xyz",
       "name": "绿植养护指南",
       "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
-      "inLanguage": "zh-CN",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://plant-care-guide.xyz/articles.html?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
+      "inLanguage": "zh-CN"
     },
     {
       "@type": "Organization",
@@ -97,13 +89,19 @@
 }
 </script>
 
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
 <!-- Google CMP (Funding Choices) -->
 <script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
 
 </head>
 <body data-page-kind="category" data-page="cat-woody-flower">
@@ -196,6 +194,7 @@
           </div>
         </div>
       </li>
+      <li><a href="garden.html">我的花园</a></li>
       <li><a href="pest-article.html">病虫害</a></li>
       <li><a href="about.html">关于</a></li>
     </nav>
@@ -262,7 +261,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">茉莉</h3>
+                  <h3 class="plant-card__name"><a href="plant-jasmine.html">茉莉 ↗</a></h3>
                   <p class="plant-card__latin">Jasminum sambac</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -276,11 +275,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>充足阳光，越晒花越多</div>
                         <div><strong>温度：</strong>18-32°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>见干见湿，约2-3天1次</div>
+                        <div><strong>浇水：</strong>生长期表土干后浇足</div>
                         <div><strong>土壤：</strong>疏松肥沃微酸性土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>不开花是光照不足或氮肥过多，茉莉需要充足的阳光和磷钾肥才能开花。叶片发黄是土壤偏碱或缺铁，可浇施硫酸亚铁溶液。</p>
+                      <p>记录枝梢实际见到直射光的时间。若长枝穿出遮挡处才出现花苞，先改善摆位，同时回查是否一直使用偏氮肥料。</p>
                       <h4>养护小贴士</h4>
                       <p>茉莉喜阳，每天至少4-6小时直射光才能开花旺盛。花后及时修剪可促进新枝萌发，新枝开花更多。生长期每周施一次磷钾肥，花量更大。</p>
                     </div>
@@ -297,7 +296,7 @@
                   </picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name">栀子花</h3>
+                  <h3 class="plant-card__name"><a href="plant-gardenia.html">栀子花 ↗</a></h3>
                   <p class="plant-card__latin">Gardenia jasminoides</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -311,11 +310,11 @@
                       <div class="detail-grid">
                         <div><strong>光照：</strong>明亮散射光，忌暴晒</div>
                         <div><strong>温度：</strong>18-25°C，不低于5°C</div>
-                        <div><strong>浇水：</strong>保持土壤湿润，约2-3天1次</div>
+                        <div><strong>浇水：</strong>均匀湿润并及时排水</div>
                         <div><strong>土壤：</strong>酸性腐殖土</div>
                       </div>
                       <h4>常见问题</h4>
-                      <p>叶片发黄是土壤偏碱或缺铁，栀子花必须用酸性土壤养护，定期浇施矾肥水。掉花苞是环境变化或浇水不当，花苞期需保持环境稳定。</p>
+                      <p>找最新展开的叶片确认是否脉间变黄。先查根团是否久湿、用水和基质酸碱度。根受损时盲目加肥可能加重负担。</p>
                       <h4>养护小贴士</h4>
                       <p>栀子花喜酸，北方养护需要特别注意水质，可用雨水或加了醋的水浇灌。喜欢高湿度环境，可经常向叶面喷水或放置在加湿器旁。</p>
                     </div>
@@ -328,6 +327,10 @@
 
 
 </main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -339,6 +342,7 @@
         <p class="footer__title">快速链接</p>
         <ul class="footer__links">
           <li><a href="index.html">首页</a></li>
+          <li><a href="garden.html">我的花园</a></li>
           <li><a href="articles.html">文章列表</a></li>
           <li><a href="encyclopedia.html">植物百科</a></li>
           <li><a href="pest-article.html">病虫害</a></li>
@@ -370,6 +374,7 @@
       <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
            按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
            避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
       <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
     </div>
   </div>

@@ -131,7 +131,7 @@ export async function initChecker() {
     clear(widget).append(
       el('div', { class: 'checker__result' }, [
         el('div', { class: 'checker__result-icon' }, [icon(item.i)]),
-        el('h3', { text: item.title }),
+        el('h3', { text: '优先排查 · ' + item.title }),
         el('p', { text: item.text }),
         el('div', { class: 'checker__actions' }, [
           el('a', { class: 'btn btn-primary', href: item.href }, [
