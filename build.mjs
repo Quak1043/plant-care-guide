@@ -883,7 +883,7 @@ async function main() {
     articleHeader: await read(join(SRC, 'partials', 'article-header.html')),
   };
 
-  const generated = profiles(plants, pages, await read(join(SRC,'data','plant-notes.txt')), site);
+  const generated = profiles(plants, pages, await read(join(SRC,'data','plant-notes.txt')), site, await read(join(SRC,'data','plant-practice.txt')));
   await writeFile(join(ROOT,'js','garden.json'), JSON.stringify(plants.map(({id,nameZh,light,difficulty,care,categories})=>({id,nameZh,light,difficulty,care,categories}))));
   const pageFiles = existsSync(join(SRC, 'pages')) ? await readdir(join(SRC, 'pages')) : [];
   const sources = [...pageFiles, ...generated.keys()]
@@ -1149,7 +1149,7 @@ async function main() {
       sub: `植物 · ${plant.light} · ${plant.difficulty} · ${plant.function}`,
       url: `${plant.id}.html`,
       icon: plant.icon || 'leaf',
-      keywords: [plant.nameZh, plant.nameLa, ...(plant.aliases || [])].join(' '),
+      keywords: [plant.nameZh, plant.nameLa, plant.topic, ...(plant.aliases || [])].join(' '),
     });
   }
 
@@ -1228,7 +1228,7 @@ async function main() {
 
   // 和 XML 共用同一批规范网址，供纯文本地图读取。
   const locations = Array.from(urls.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  if (new Set(locations).size !== built.length) throw Error('站点地图与页面数量不符');
+  if (locations.length !== built.length || new Set(locations).size !== built.length) throw Error('站点地图与页面数量不符');
   await writeFile(join(ROOT, 'sitemap.txt'), locations.join('\n') + '\n', 'utf8');
 
   // v7 的 robots.txt 屏蔽了 /css/ 与 /js/，会让 Google 无法抓取渲染所需的样式与脚本。
@@ -1236,7 +1236,7 @@ async function main() {
   // 避免它们被当成「内容稀薄的页面」收录。
   await writeFile(
     join(ROOT, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/sitemap.xml\nSitemap: ${site.url}/sitemap.txt\n`,
     'utf8'
   );
 

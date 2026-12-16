@@ -1,4 +1,9 @@
-export function profiles(plants, pages, notes, site) {
+export function profiles(plants, pages, notes, site, practice) {
+  const cases = new Map(practice.trim().split(/\r?\n/).map(line => {
+    const [slug, ...fields] = line.split('|');
+    return [slug, fields];
+  }));
+  if (cases.size !== plants.length) throw Error('植物案例数量不符');
   const sources = new Map();
   const bySlug = new Map(notes.trim().split(/\r?\n/).map(line => {
     const [slug, question, answer, water, en, it, guide] = line.split('|');
@@ -11,6 +16,10 @@ export function profiles(plants, pages, notes, site) {
     sources.set(file,html);
   }
   for(const p of plants) {
+    const [topic, action, review, link] = cases.get(p.slug);
+    const detail = pages.find(x => x.id === link && x.kind === 'article');
+    if (!topic || !action || !review || !detail) throw Error(p.slug);
+    p.topic = topic;
     const note = bySlug.get(p.slug);
     const guide = pages.find(x=>x.id===note.guide);
     p.care.浇水 = note.water;
@@ -27,11 +36,13 @@ export function profiles(plants, pages, notes, site) {
 <h2>${note.question}？</h2><p>${note.answer}</p>
 <h2>在家怎么照料</h2>
 <dl class="facts">${Object.entries(p.care).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-${p.tips!==note.water?'<p>'+p.tips+'</p>':''}
+<h2>${topic}</h2>
+<p>${action}</p><p><strong>复查时</strong>　${review}</p>
+<p><a href="${detail.file}">${detail.title} →</a></p>
 <p><a href="${guide.file}">${guide.title} →</a></p>
 <h2>安排下一次检查</h2>
 <p><a href="garden.html?plant=${p.id}#plan">加入养护日历</a> · <a href="garden.html?plant=${p.id}&amp;other=${other.id}#compare">与${other.nameZh}对比</a> · <a href="index.html#checker">症状自查</a></p>
-</div></section>`,{image,crumb:p.nameZh});
+</div></section>`,{image,crumb:p.nameZh,updated:'2026-12-16'});
   }
   const translations=['en','it'];
   const headExtra=translations.map(lang=>`<link rel="alternate" hreflang="${lang}" href="${site.url}/care-${lang}.html">`).join('\n');
