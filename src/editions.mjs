@@ -1,3 +1,4 @@
+import {visual} from './visual.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
@@ -35,7 +36,9 @@ export async function editions(root,site,plants,pages,categories,built){
  const ids=built.map(x=>x.file.slice(0,-5));
  for(const id of ids){
   const path=join(root,file(id,''));
-  const zh=(await readFile(path,'utf8')).replace('</head>',alts(id)+'\n</head>').replace('<main id="main">','<main id="main">\n<div style="padding:.6rem 5%;text-align:right;font-size:.95rem">'+switcher(id)+'</div>');
+  const zh=(await readFile(path,'utf8'))
+    .replace('<section class="checker" id="checker">',()=>'<div class="container">'+(id==='index'?visual('zh'):'')+'</div><section class="checker" id="checker">')
+    .replace('</head>',id==='index'?'<link rel="stylesheet" href="css/triage.css"></head>':'</head>').replace('</head>',alts(id)+'\n</head>').replace('<main id="main">','<main id="main">\n<div style="padding:.6rem 5%;text-align:right;font-size:.95rem">'+switcher(id)+'</div>');
   if(!zh.includes('class="editions"')) throw Error(id);
   await writeFile(path,zh);
  }
@@ -47,7 +50,7 @@ export async function editions(root,site,plants,pages,categories,built){
   const name=id=>labels[id]||catNames[id]?.[i]||trans.get(id)[i];
   const a=(id,txt=name(id),query='')=>`<a href="${file(id,l)}${query}">${txt}</a>`;
   const light=p=>[t('Tolerates lower light','Tollera poca luce'),t('Indirect light','Luce diffusa'),t('Bright light','Luce intensa')][['耐阴','散射光','强光'].indexOf(p.light)];
-  const photo=(p,hero=false)=>`<img ${hero?'':'loading="lazy"'} src="${p.image}-640.jpg" alt="${name(p.id)}">`;
+  const photo=(p,hero=false)=>`<picture><source type="image/avif" srcset="${p.image}-320.avif 320w, ${p.image}-640.avif 640w" sizes="${hero?'(max-width:720px) 90vw, 640px':'(max-width:520px) 90vw, 320px'}"><img ${hero?'':'loading="lazy"'} src="${p.image}-640.jpg" alt="${name(p.id)}"></picture>`;
   const grid=list=>'<div class="grid">'+list.map(p=>`<a class="tile" href="${file(p.id,l)}">${photo(p)}<strong>${name(p.id)}</strong><small>${p.nameLa}</small></a>`).join('')+'</div>';
   const links=list=>'<ul>'+list.map(x=>'<li>'+a(x.id)+'</li>').join('')+'</ul>';
   const fields=p=>`<p><i>${p.nameLa}</i> · ${light(p)}</p><p>${trans.get(p.id)[i+2]}</p><aside>${notes.get(p.slug)[3+i]}</aside>`;
@@ -84,7 +87,7 @@ export async function editions(root,site,plants,pages,categories,built){
    if(p){
     desc=trans.get(id)[i+2];
     const guides=[...new Set([notes.get(p.slug).at(-1),practice.get(p.slug)])];
-    body=photo(p,true)+fields(p)+a('garden',labels.garden+' →','?plant='+id)+'<h2>'+labels.articles+'</h2>'+links(guides.map(id=>({id})))+cats.filter(c=>p.categories.includes(c.id)).map(c=>a('category-'+c.slug)).join(' · ');
+    body=photo(p,true)+fields(p)+a('garden',labels.garden+' →','?plant='+id)+' · '+a('index',t('Check symptoms','Controlla i sintomi'),'#visual-check')+'<h2>'+labels.articles+'</h2>'+links(guides.map(id=>({id})))+cats.filter(c=>p.categories.includes(c.id)).map(c=>a('category-'+c.slug)).join(' · ');
    }else if(article){
     desc=trans.get(id)[i+2];
     let examples=plants.filter(q=>practice.get(q.slug)===id||notes.get(q.slug).at(-1)===id);
@@ -114,7 +117,7 @@ export async function editions(root,site,plants,pages,categories,built){
      '<h2>'+labels.articles+'</h2>'+links([...guides].map(id=>({id})));
    }else if(id==='index'){
     desc=t('Choose a plant, check the growing conditions and plan its next care visit.','Scegli una pianta, verifica le condizioni e programma il prossimo controllo.');
-    body='<p>'+desc+'</p>'+grid(plants.slice(0,3))+'<h2>'+labels.articles+'</h2>'+links(articles.slice(-10))+a('articles',labels.articles+' →');
+    body='<p>'+desc+'</p>'+visual(l)+grid(plants.slice(0,3))+'<h2>'+labels.articles+'</h2>'+links(articles.slice(-10))+a('articles',labels.articles+' →');
    }else if(id==='encyclopedia'){
     body='<details><summary>'+t('Browse by group','Esplora per gruppo')+'</summary>'+links(cats.map(c=>({id:'category-'+c.slug})))+'</details>'+filter+grid(plants);
    }else if(id==='articles') body=filter+links(articles);
@@ -127,7 +130,7 @@ export async function editions(root,site,plants,pages,categories,built){
 <title>${title}</title><meta name="description" content="${(desc||info[id]?.split('<')[0]||title).split(/(?<=[.!?]) /).reduce((a,b)=>a.length>=100?a:(a+' '+b).trim(),'')}">
 <link rel="canonical" href="${absolute(id,l)}">
 ${alts(id)}
-<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/editions.css"><script defer src="js/editions.js"></script></head>
+${id==='index'?'<link rel="stylesheet" href="css/triage.css">':''}<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/editions.css"><script defer src="js/editions.js"></script></head>
 <body><header>${switcher(id)}<nav>${['index','encyclopedia','articles','garden'].map(x=>a(x)).join(' ')}</nav></header>
 <main><h1>${name(id)}</h1>${body}</main>
 <footer>${['about','privacy','credits','contact'].map(x=>a(x)).join(' · ')}</footer></body></html>\n`;

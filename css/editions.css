@@ -17,7 +17,7 @@ aside,details,form{padding:1.1rem;background:#e8f1e7;border-radius:1rem;margin:1
 summary,button{cursor:pointer}
 li{margin:.5rem 0}
 img{display:block;width:100%;object-fit:cover;border-radius:1rem}
-main>img,.guide>img{max-width:640px;max-height:420px;object-fit:contain;background:#eef2e7}
+main>picture img,.guide>picture img{max-width:640px;max-height:420px;object-fit:contain;background:#eef2e7}
 .grid,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:1.25rem;margin:1.5rem 0}
 .tile img{aspect-ratio:4/3;margin-bottom:.5rem}
 small{display:block;color:#54685e;font-style:italic}
@@ -31,4 +31,7 @@ button{color:white;background:#235c43;margin:.3rem}
 .guide{max-width:67ch}
 .guide h2{line-height:1.25;margin:1.6em 0 .45em}
 .guide p{margin:0 0 1.3em}
-.guide>img{aspect-ratio:16/9}
+.guide>picture img{aspect-ratio:16/9}
+
+picture{display:block}
+header nav:not(.editions) a:first-child{background:url(../assets/favicon.svg) no-repeat left center;background-size:1.6rem;padding-left:2rem;color:#22593f}

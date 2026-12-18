@@ -1,0 +1,21 @@
+.triage{box-sizing:border-box;max-width:900px;margin:2.5rem auto;padding:clamp(16px,3vw,34px);color:#183d32;background:#f2f6ec;border:1px solid #d5e2cd;border-radius:22px;text-align:left;scroll-margin-top:96px;font:1rem/1.65 system-ui,sans-serif}
+.triage h2{color:#193d32;font:600 clamp(1.55rem,4vw,2.1rem)/1.2 Georgia,serif;margin:0}
+.triage p{color:#395449;margin:.7em 0;max-width:65ch}
+.triage a{color:#195b40;text-decoration:underline;text-underline-offset:3px}
+.triage details{margin:0;padding:0;background:none;color:inherit}
+.triage summary{cursor:pointer;font-weight:600;line-height:1.4;padding:.8rem 0}
+.triage summary:focus-visible{outline:3px solid #966018;outline-offset:2px}
+.signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1.3rem 0}
+.triage .symptom{display:contents}
+.symptom>summary{display:flex;flex-direction:column;align-items:center;text-align:center;background:white;border-radius:14px;border:2px solid transparent;gap:.45rem;padding:.7rem .25rem;overflow-wrap:anywhere}
+.symptom>summary::-webkit-details-marker{display:none}
+.symptom[open]>summary,.symptom>summary:hover{border-color:#347051;background:#fcfff7}
+.symptom>summary svg{width:min(86px,90%);height:auto}
+.triage .answers{order:5;grid-column:1/-1;background:white;padding:1rem;border-radius:14px}
+.answers details,.triage .seasons{border-top:1px solid #c9dbc6;border-radius:0}
+.answers details[open]{padding-bottom:.8rem}
+.answers summary{color:#225b42}
+.triage h3{margin:1rem 0 0;font-size:1.05rem}
+@media(max-width:680px){.signs{grid-template-columns:repeat(2,minmax(0,1fr))}.triage{margin:1rem auto}.symptom>summary{font-size:.92rem}}
+.symptom::details-content{grid-column:1/-1;order:5}
+.symptom:not([open])::details-content{display:none}
