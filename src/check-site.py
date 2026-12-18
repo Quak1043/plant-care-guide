@@ -27,3 +27,45 @@ for u in urls:
             bad.add(href)
 print(len(pages), 'pages',len(bad),'unresolved',sorted(bad)[:15])
 assert not bad
+
+# Each language must link to the same set of canonical translations.
+def alternates(source):
+    return dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"',source))
+descriptions=set()
+for url in urls:
+    path=urlsplit(url).path
+    source=pages[path]
+    group=alternates(source)
+    assert set(group)=={'zh-CN','en','it','x-default'},url
+    assert group['x-default']==group['zh-CN'] and url in group.values(),url
+    for target in group.values():
+        assert target in urls and alternates(pages[urlsplit(target).path])==group,url
+    if path.startswith(('/en-category-','/it-category-')):
+        desc=re.search('<meta name="description" content="([^"]+)"',source).group(1)
+        assert len(desc)>55 and desc not in descriptions,url
+        descriptions.add(desc)
+        body=source.split('<main>')[1].split('</main>')[0]
+        assert desc in body and '<li><a ' in body,url
+        for plant in set(re.findall(r'href="((?:en|it)-plant-[^"]+\.html)"',body)):
+            paragraphs=re.findall('<p>(.*?)</p>',pages['/'+plant])
+            assert all(p not in body for p in paragraphs if len(p)>90),url
+print(len(descriptions),'distinct localised category introductions checked')
+
+# Inspect the rendered article text separately from navigation and profile links.
+guides=json.loads((root/'src/data/locales/guide-sections.json').read_text('utf8'))
+seen=set()
+lengths=[]
+for slug,blocks in guides.items():
+    for i,lang in enumerate(('en','it')):
+        page=pages[f'/{lang}-{slug}.html']
+        article=page.split('<article class="guide">')[1].split('</article>')[0]
+        assert article.count('<section>')==len(blocks)==2,slug
+        for row in blocks:
+            heading,body=row[i],row[i+2]
+            assert f'<h2>{heading}</h2><p>{body}</p>' in article,slug
+            assert body not in seen and len(body.split())>=30,slug
+            seen.add(body)
+        lengths.append(sum(len(x.split()) for x in re.findall('<p>([^<]+)</p>',article)))
+        if slug=='watering-guide': assert 'id="waterLog"' in article
+        if slug=='fertilizer-guide': assert 'id="dose"' in article
+print(len(lengths),'guides',len(seen),'unique sections',min(lengths),max(lengths),'words')

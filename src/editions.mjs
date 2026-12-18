@@ -1,34 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
-const categoriesText = `Foliage plants|Piante da foglia
-Succulents|Piante grasse
-Flowering plants|Piante da fiore
-Large plants|Grandi piante
-Growing in water|Coltivazione in acqua
-Ferns and specialist plants|Felci e piante particolari
-Aroids|Aracee
-Calatheas|Calatee
-Dracaena foliage|Dracene da foglia
-Climbers and trailers|Rampicanti e ricadenti
-Ficus and palms|Ficus e palme
-Rosettes|Rosette
-Cacti|Cactus
-Caudex plants|Piante con caudice
-Other succulents|Altre succulente
-Orchids|Orchidee
-Bulbs|Bulbi
-Flowering shrubs|Arbusti da fiore
-Tree-form ficus|Ficus ad albero
-Palms|Palme
-Tree-form dracaenas|Dracene arboree
-Foliage in water|Piante da foglia in acqua
-Aquatic plants|Piante acquatiche
-Marginal plants|Piante palustri
-Ornamental ferns|Felci ornamentali
-Air plants|Piante aeree
-Moss and miniature plants|Muschi e miniature`.split('\n');
-
 export async function editions(root,site,plants,pages,categories,built){
  const rows=async file=>(await readFile(join(root,'src/data',file+'.txt'),'utf8')).trim().split(/\r?\n/).map(x=>x.split('|'));
  const trans=new Map();
@@ -41,8 +13,20 @@ export async function editions(root,site,plants,pages,categories,built){
  const notes=new Map((await rows('plant-notes')).map(([id,...r])=>[id,r]));
  const practice=new Map((await rows('plant-practice')).map(([id,...r])=>[id,r.at(-1)]));
  const cats=categories.filter(c=>[1,2].includes(c.level));
- const catNames=Object.fromEntries(cats.map((c,i)=>['category-'+c.slug,categoriesText[i].split('|')]));
+ const catNames={};
+ for(const [slug,...values] of await rows('locales/categories')){
+  const key='category-'+slug;
+  if(catNames[key] || values.length!==4 || values.some(x=>!x.trim())) throw Error(key);
+  catNames[key]=values;
+ }
+ if(cats.length!==Object.keys(catNames).length || cats.some(c=>!catNames['category-'+c.slug])) throw Error('Category translations mismatch');
  const articles=pages.filter(x=>x.kind==='article');
+ const sections=JSON.parse(await readFile(join(root,'src/data/locales/guide-sections.json'),'utf8'));
+ if(Object.keys(sections).length!==articles.length) throw Error('Guide count mismatch');
+ for(const {id} of articles){
+  const blocks=sections[id];
+  if(blocks?.length!==2 || blocks.some(row=>row.length!==4 || row.some(x=>!x.trim()))) throw Error(id);
+ }
  const langs=['en','it'];
  const file=(id,l)=>!l?id+'.html':id==='encyclopedia'?'care-'+l+'.html':l+'-'+id+'.html';
  const absolute=(id,l)=>site.url+'/'+(!l&&id==='index'?'':file(id,l));
@@ -110,13 +94,24 @@ export async function editions(root,site,plants,pages,categories,built){
     if(focus) examples=[plants.find(q=>q.slug===focus),...examples.filter(q=>q.slug!==focus)];
     const sample=examples[0];
     const refs=[...new Set([...((await readFile(join(root,'src/pages',article.file),'utf8')).matchAll(/href="(https:\/\/[^"]+)"/g))].map(m=>m[1]))];
-    body='<p>'+desc.replace(/([.!?]) (?=[A-ZÀ-Ü])/,'$1</p><p>')+'</p>'+photo(sample,true)+'<h2>'+a(sample.id)+'</h2>'+fields(sample)+grid(examples.slice(1,4))+(refs.length?'<h2>'+t('References','Riferimenti')+'</h2>'+refs.map(u=>`<a href="${u}">${new URL(u).hostname}</a>`).join(' · '):'');
-    if(id==='watering-guide') body+=journal;
-    if(id==='fertilizer-guide') body+=dose;
+    const steps=sections[id].map(row=>`<section><h2>${row[i]}</h2><p>${row[i+2]}</p></section>`).join('\n');
+    const tool=id==='watering-guide'?journal:id==='fertilizer-guide'?dose:'';
+    const sources=refs.map(u=>`<a href="${u}">${new URL(u).hostname}</a>`).join(' · ');
+    body=`<article class="guide"><p>${desc}</p>${photo(sample,true)}
+    ${steps}${tool}</article>
+    <h2>${t('Plant profiles','Schede delle piante')}</h2>${links(examples.slice(0,4))}
+    ${refs.length?'<h2>'+t('References','Riferimenti')+'</h2>'+sources:''}`;
    }else if(cat){
     const members=plants.filter(q=>q.categories.includes(cat.id));
-    desc=members.map(q=>name(q.id)).join(', ');
-    body=grid(members)+members.map(q=>'<h2>'+a(q.id)+'</h2>'+fields(q)).join('')+links(articles.filter(x=>x.categories?.includes(cat.id)));
+    desc=catNames[id][i+2];
+    const guides=new Set(articles.filter(x=>x.categories?.includes(cat.id)).map(x=>x.id));
+    for(const q of members){
+     guides.add(notes.get(q.slug).at(-1));
+     guides.add(practice.get(q.slug));
+    }
+    body='<p>'+desc+'</p>'+grid(members)+
+     members.map(q=>'<p>'+a(q.id)+' · '+light(q)+'<br>'+notes.get(q.slug)[3+i]+'</p>').join('')+
+     '<h2>'+labels.articles+'</h2>'+links([...guides].map(id=>({id})));
    }else if(id==='index'){
     desc=t('Choose a plant, check the growing conditions and plan its next care visit.','Scegli una pianta, verifica le condizioni e programma il prossimo controllo.');
     body='<p>'+desc+'</p>'+grid(plants.slice(0,3))+'<h2>'+labels.articles+'</h2>'+links(articles.slice(-10))+a('articles',labels.articles+' →');
@@ -129,7 +124,7 @@ export async function editions(root,site,plants,pages,categories,built){
    const title=(cat?t('Collection · ','Raccolta · '):'')+name(id)+(id==='index'?'':' · '+brand);
    const html=`<!doctype html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><meta name="description" content="${(desc||info[id]?.split('<')[0]||title).slice(0,190)}">
+<title>${title}</title><meta name="description" content="${(desc||info[id]?.split('<')[0]||title).split(/(?<=[.!?]) /).reduce((a,b)=>a.length>=100?a:(a+' '+b).trim(),'')}">
 <link rel="canonical" href="${absolute(id,l)}">
 ${alts(id)}
 <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/editions.css"><script defer src="js/editions.js"></script></head>
