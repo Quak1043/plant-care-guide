@@ -33,10 +33,36 @@ export async function editions(root,site,plants,pages,categories,built){
  const absolute=(id,l)=>site.url+'/'+(!l&&id==='index'?'':file(id,l));
  const alts=id=>[['zh-CN',''],['en','en'],['it','it'],['x-default','']].map(([tag,l])=>`<link rel="alternate" hreflang="${tag}" href="${absolute(id,l)}">`).join('\n');
  const switcher=id=>`<nav class="editions" aria-label="Language"><a lang="zh-CN" href="${file(id,'')}">中文</a> · <a lang="en" href="${file(id,'en')}">English</a> · <a lang="it" href="${file(id,'it')}">Italiano</a></nav>`;
+ const questions = new Map();
+ const lines = await rows('root-questions');
+ for(let n=0;n<lines.length;n+=2){
+  const [id,anchor,...titles]=lines[n];
+  const answers=lines[n+1];
+  if(titles.length!==3 || answers?.length!==3 || !articles.some(p=>p.id===id)) throw Error(id);
+  if(!questions.has(id)) questions.set(id,[]);
+  questions.get(id).push({anchor,titles,answers});
+ }
+ function questionLinks(id,lang){
+  const k=['zh','en','it'].indexOf(lang);
+  const own=questions.get(id);
+  const directory=id==='articles';
+  if(!own && !directory)return '';
+  const related=[...questions].filter(([key])=>key!==id).map(([key,[q]])=>
+    `<li><a href="${file(key,k?lang:'')}#${q.anchor}">${q.titles[k]}</a></li>`).join('');
+  const heading=['换盆、烂根与黄叶排查','Repotting, root rot and yellow leaves','Rinvaso, marciume radicale e foglie gialle'][k];
+  if(directory)return `<section><h2>${heading}</h2><ul>${related}</ul></section>`;
+  const nav=own.map(q=>`<li><a href="#${q.anchor}">${q.titles[k]}</a></li>`).join('');
+  const body=own.map(q=>`<h2 style="scroll-margin-top:6rem" id="${q.anchor}">${q.titles[k]}</h2><p>${q.answers[k]}</p>`).join('\n');
+  return {nav:`<div><ul>${nav}</ul></div>`,body:body+`<h3>${['继续排查','Related questions','Domande correlate'][k]}</h3><ul>${related}</ul>`};
+ }
  const ids=built.map(x=>x.file.slice(0,-5));
  for(const id of ids){
   const path=join(root,file(id,''));
+  const extra=questionLinks(id,'zh');
   const zh=(await readFile(path,'utf8'))
+    .replace('<!-- root-nav -->',extra.nav||'')
+    .replace('<!-- root-answers -->',extra.body||'')
+    .replace('<!-- root-directory -->',id==='articles'?extra:'')
     .replace('<section class="checker" id="checker">',()=>'<div class="container">'+(id==='index'?visual('zh'):'')+'</div><section class="checker" id="checker">')
     .replace('</head>',id==='index'?'<link rel="stylesheet" href="css/triage.css"></head>':'</head>').replace('</head>',alts(id)+'\n</head>').replace('<main id="main">','<main id="main">\n<div style="padding:.6rem 5%;text-align:right;font-size:.95rem">'+switcher(id)+'</div>');
   if(!zh.includes('class="editions"')) throw Error(id);
@@ -97,11 +123,12 @@ export async function editions(root,site,plants,pages,categories,built){
     if(focus) examples=[plants.find(q=>q.slug===focus),...examples.filter(q=>q.slug!==focus)];
     const sample=examples[0];
     const refs=[...new Set([...((await readFile(join(root,'src/pages',article.file),'utf8')).matchAll(/href="(https:\/\/[^"]+)"/g))].map(m=>m[1]))];
+    const extra=questionLinks(id,l);
     const steps=sections[id].map(row=>`<section><h2>${row[i]}</h2><p>${row[i+2]}</p></section>`).join('\n');
     const tool=id==='watering-guide'?journal:id==='fertilizer-guide'?dose:'';
     const sources=refs.map(u=>`<a href="${u}">${new URL(u).hostname}</a>`).join(' · ');
-    body=`<article class="guide"><p>${desc}</p>${photo(sample,true)}
-    ${steps}${tool}</article>
+    body=`<article class="guide"><p>${desc}</p>${extra.nav||''}${photo(sample,true)}
+    ${steps}${extra.body||''}${tool}</article>
     <h2>${t('Plant profiles','Schede delle piante')}</h2>${links(examples.slice(0,4))}
     ${refs.length?'<h2>'+t('References','Riferimenti')+'</h2>'+sources:''}`;
    }else if(cat){
@@ -120,7 +147,7 @@ export async function editions(root,site,plants,pages,categories,built){
     body='<p>'+desc+'</p>'+visual(l)+grid(plants.slice(0,3))+'<h2>'+labels.articles+'</h2>'+links(articles.slice(-10))+a('articles',labels.articles+' →');
    }else if(id==='encyclopedia'){
     body='<details><summary>'+t('Browse by group','Esplora per gruppo')+'</summary>'+links(cats.map(c=>({id:'category-'+c.slug})))+'</details>'+filter+grid(plants);
-   }else if(id==='articles') body=filter+links(articles);
+   }else if(id==='articles') body=questionLinks(id,l)+filter+links(articles);
    else if(id==='garden') body=garden;
    else if(info[id]) body='<p>'+info[id]+'</p>'+a('contact');
    else throw Error(id);
