@@ -5,6 +5,7 @@ import re,json,html
 root=Path(__file__).resolve().parents[1]
 urls=(root/'sitemap.txt').read_text('utf8').splitlines()
 assert urls==[x.text for x in ET.parse(root/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+assert urls == [x.text for x in ET.parse(root/'pages.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert len(set(urls))==len(urls)
 titles=set()
 bad=set()

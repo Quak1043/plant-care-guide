@@ -1231,6 +1231,13 @@ async function main() {
   // 和 XML 共用同一批规范网址，供纯文本地图读取。
   const locations = Array.from(urls.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
   if (locations.length !== built.length || new Set(locations).size !== built.length) throw Error('站点地图与页面数量不符');
+  // Minimal alternate XML feed, using the same canonical URLs as the text feed.
+  const entries = locations.map(url => '  <url><loc>' + url.replaceAll('&', '&amp;') + '</loc></url>');
+  await writeFile(join(ROOT, 'pages.xml'), [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries, '</urlset>', ''
+  ].join('\n'), 'utf8');
   await writeFile(join(ROOT, 'sitemap.txt'), locations.join('\n') + '\n', 'utf8');
 
   // v7 的 robots.txt 屏蔽了 /css/ 与 /js/，会让 Google 无法抓取渲染所需的样式与脚本。
@@ -1238,7 +1245,7 @@ async function main() {
   // 避免它们被当成「内容稀薄的页面」收录。
   await writeFile(
     join(ROOT, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/sitemap.xml\nSitemap: ${site.url}/sitemap.txt\n`,
+    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/pages.xml\nSitemap: ${site.url}/sitemap.txt\n`,
     'utf8'
   );
 
