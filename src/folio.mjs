@@ -1,0 +1,81 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {visual} from './visual.mjs';
+
+export async function publishLayout(root,built,plants,pages){
+ const read=async n=>(await readFile(join(root,'src/data/locales',n+'.txt'),'utf8')).trim().split(/\r?\n/).map(x=>x.split('|'));
+ const local=new Map([...(await read('plants')).map(([slug,...args])=>['plant-'+slug,args]),...(await read('articles')).map(([slug,...args])=>[slug,args])]);
+ const groups=(await read('categories')).slice(0,6);
+ const articles=pages.filter(x=>x.kind==='article');
+ for(const item of built){
+  const path=join(root,item.file);
+  let html=await readFile(path,'utf8');
+  const lang=html.match(/<html[^>]+lang="([^"]+)/)[1].slice(0,2);
+  const i=['zh','en','it'].indexOf(lang);
+  const t=(...x)=>x[i];
+  const id=item.file.replace(/^(en|it)-/,'').replace('.html','').replace(/^care-(en|it)$/,'encyclopedia');
+  const url=k=>!i?k+'.html':k==='encyclopedia'?'care-'+lang+'.html':lang+'-'+k+'.html';
+  const name=k=>i?local.get(k)[i-1]:plants.find(p=>p.id===k)?.nameZh||articles.find(p=>p.id===k).title;
+  const brand=t('绿植养护指南','Plant Care Guide','Guida alle piante');
+  const guide=t('养护指南','Guides','Guide'),library=t('植物百科','Plants','Piante'),garden=t('我的花园','My garden','Il mio giardino');
+  const language=html.match(/<nav class="editions".*?<\/nav>/)[0].replace('lang="'+(i?lang:'zh-CN')+'"','aria-current="page" lang="'+(i?lang:'zh-CN')+'"');
+  const logo=`<a class="wordmark" href="${url('index')}"><img src="assets/sprig.svg" width="38" height="42" alt="">${brand}</a>`;
+  const theme=i?'':html.match(/<button type="button" class="theme-toggle"[\s\S]*?<\/button>/)[0];
+  const header=`<header class="mast"><div>${logo}<nav class="routes">${[['encyclopedia',library],['articles',guide],['garden',garden]].map(([k,v])=>`<a href="${url(k)}"${id===k?' aria-current="page"':''}>${v}</a>`).join('')}<a href="${url('index')}#visual-check">${t('症状自查','Leaf check','Diagnosi')}</a></nav>${language}${theme}</div></header>`;
+  html=html.replace(/<div style="padding:\.6rem 5%;text-align:right;font-size:\.95rem">.*?<\/div>/,'')
+   .replace(i?/<header>.*?<\/header>/:/<header class="navbar">[\s\S]*?<\/header>/,header)
+   .replaceAll('assets/favicon.svg','assets/sprig.svg')
+   .replace('</head>','<link rel="stylesheet" href="css/folio.css"></head>');
+  const photo=(src,alt,hero=false)=>{
+   const widths=hero?[640,960,1368]:src.startsWith('card-')?[400,800]:[320,640];
+   const set=widths.map(w=>'assets/'+src+'-'+w+'.avif '+w+'w').join(', ');
+   return `<picture><source type="image/avif" srcset="${set}" sizes="${hero?'(min-width:900px) 52vw, 100vw':'(max-width:620px) 85vw, 380px'}"><img ${hero?'fetchpriority="high"':'loading="lazy"'} src="assets/${src}-${widths.at(-1)}.jpg" alt="${alt}"></picture>`;
+  };
+  if(id==='index'){
+   const hero=t('读懂叶片，<br>养好每一盆。','Get to know<br>your plants.','Conosci le<br>tue piante.');
+   const intro=t('从窗边的光线到盆里的水分，找到适合你家植物的照料方法。','From window light to soil moisture, find care advice for the plants you live with.','Dalla luce della finestra all’umidità del terreno, scopri come curare le piante di casa.');
+   const search=i?`<form class="findplant" action="${url('encyclopedia')}"><input name="q" type="search" aria-label="${library}" placeholder="${t('','Find a plant…','Cerca una pianta…')}"><button aria-label="${library}">→</button></form>`:html.match(/<div class="search">[\s\S]*?id="searchResults"><\/div>\s*<\/div>/)[0].replace(/placeholder="[^"]+"/,'placeholder="搜索植物或养护问题…"');
+   const heading=(label,k,all)=>`<div class="shelf"><h2>${label}</h2><a href="${url(k)}">${all} ↗</a></div>`;
+   const cards=(list,cls)=>`<div class="collection ${cls}">${list.map(([k,img,label])=>`<a href="${url(k)}">${photo(img,name(k))}<span>${label}</span><strong>${name(k)}</strong></a>`).join('')}</div>`;
+   const featured=[['repotting-guide','card-repot',t('换盆','Repotting','Rinvaso')],['watering-guide','card-watering',t('浇水','Watering','Acqua')],['lighting-guide','card-light',t('光照','Light','Luce')]];
+   const picks=['monstera','pothos','phalaenopsis','snake'].map(s=>['plant-'+s,'encyclopedia/plant-'+s,plants.find(p=>p.slug===s).nameLa]);
+   const extras=i?'':html.slice(html.indexOf('<section class="checker"'),html.indexOf('</main>'));
+   const daily=i?'':html.match(/<div class="daily-tip reveal">[\s\S]*?<\/section>/)?.[0];
+   const types=groups.map(([slug,en,it],j)=>`<a href="${url('category-'+slug)}">${t(['观叶植物','多肉植物','开花植物','大型绿植','水生植物','蕨类与特色植物'][j],en,it)}</a>`).join('');
+   const home=`<div class="front"><div class="cover"><div class="copy"><small>${t('室内植物手册','Houseplant handbook','Manuale da interno')}</small><h1>${hero}</h1><p>${intro}</p>${search}<a href="#visual-check">${t('叶子发黄或下垂？看图排查','Yellow or drooping leaves? Check symptoms','Foglie gialle o flosce? Controlla i sintomi')} →</a></div>${photo('hero',t('窗边的室内植物','Houseplants by a sunny window','Piante accanto alla finestra'),true)}</div>
+   ${heading(t('从这三件事开始','Three essentials','Tre gesti essenziali'),'articles',guide)}
+   ${cards(featured,'features')}${visual(lang)}
+   ${heading(t('认识你的植物','Meet the plants','Scopri le piante'),'encyclopedia',library)}
+   ${cards(picks,'species')}<div class="type-links" id="collections">${types}</div>
+   <a class="gardenband" href="${url('garden')}"><strong>${garden} ↗</strong><span>${t('收藏植物，安排下一次检查，计算配土用量。','Save plants, plan checks and calculate potting mix.','Salva le piante, pianifica i controlli e calcola il substrato.')}</span></a>
+   </div>${daily?'<section class="section"><div class="container">'+daily:''}${extras}`;
+   html=html.replace(/(<main[^>]*>)[\s\S]*?<\/main>/,(_,start)=>start+home+'</main>');
+  }
+  const current=articles.find(a=>a.id===id);
+  if(current){
+    if(i && current.image.startsWith('card-')){
+      html=html.replace(/(<article class="guide">[\s\S]*?)<picture>[\s\S]*?<\/picture>/,(_,intro)=>intro+photo(current.image,name(id)));
+    }
+    html=html.replace('<body','<body data-reading="true"')
+      .replace(/<span class="card__tag">[^<]*<\/span>\s*<h1>/,'<h1>')
+      .replace(/(<article class="prose">\s*<div[^>]*>\s*)(<picture>[\s\S]*?<\/picture>)\s*(<p>[\s\S]*?<\/p>)/,'$1$3$2');
+    let toc=[];
+    html=html.replace(/<article class="(?:guide|prose(?: quick)?)">[\s\S]*?<\/article>/,art=>{
+      const content=art.replace(/<h2([^>]*)>([^<]+)<\/h2>/g,(_,attrs,title)=>{
+       const key=attrs.match(/id="([^"]+)"/)?.[1]||'part-'+(toc.length+1);
+       toc.push(`<li><a href="#${key}">${title}</a></li>`);
+       return '<h2'+attrs+(attrs.includes('id="')?'':' id="'+key+'"')+'>'+title+'</h2>';
+      });
+      if(toc.length<2||content.includes('class="prose quick"'))return content;
+      return content.replace('</p>',`</p><details class="contents"><summary>${t('文章目录','In this guide','In questa guida')}</summary><ol>${toc.join('')}</ol></details>`);
+    });
+  }
+  if(i && id==='articles')html=html.replace(/<li><a href="([a-z]+-[^"#]+\.html)">([^<]+)<\/a><\/li>/g,(all,href,title)=>{
+   const p=articles.find(x=>url(x.id)===href);
+   return p?`<li><a class="story" href="${href}">${photo(p.image,title)}<strong>${title}</strong></a></li>`:all;
+  });
+  html=html.replace(/<footer( class="footer")?>/,'<footer$1><div class="endmark">'+logo+'</div>');
+  if(html.match(/<h1[ >]/g)?.length!==1)throw Error(item.file);
+  await writeFile(path,html);
+ }
+}

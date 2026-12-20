@@ -63,10 +63,29 @@ for slug,blocks in guides.items():
         assert article.count('<section>')==len(blocks)==2,slug
         for row in blocks:
             heading,body=row[i],row[i+2]
-            assert f'<h2>{heading}</h2><p>{body}</p>' in article,slug
+            match=re.search(r'<h2 id="([^"]+)">'+re.escape(heading+'</h2><p>'+body+'</p>'),article)
+            assert match and f'href="#{match[1]}"' in article,slug
             assert body not in seen and len(body.split())>=30,slug
             seen.add(body)
         lengths.append(sum(len(x.split()) for x in re.findall('<p>([^<]+)</p>',article)))
         if slug=='watering-guide': assert 'id="waterLog"' in article
         if slug=='fertilizer-guide': assert 'id="dose"' in article
 print(len(lengths),'guides',len(seen),'unique sections',min(lengths),max(lengths),'words')
+
+for path,source in pages.items():
+    assert source.count('class="mast"')==1 and source.count('class="endmark"')==1,path
+    assert len(re.findall(r'<h1(?: |>)',source))==1,path
+    for value in re.findall(r' srcset="([^"]+)"',source):
+        for candidate in value.split(','):
+            assert (root/candidate.strip().split()[0]).is_file(),(path,candidate)
+    if 'class="front"' in source:
+        assert 'id="visual-check"' in source and 'id="collections"' in source
+print('Shared headers, titles and responsive images verified')
+
+for lang in ('en','it'):
+    home=pages[f'/{lang}-index.html']
+    cards=re.findall(r'<a href="([^"]+)"><picture>.*?</picture><span>[^<]+</span><strong>([^<]+)</strong>',home)
+    assert len(cards)==7,(lang,cards)
+    for target,label in cards:
+        assert '<h1>'+label+'</h1>' in pages['/'+target],(target,label)
+print('All 14 translated home cards match their destinations')

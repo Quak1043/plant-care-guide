@@ -1220,6 +1220,8 @@ async function main() {
 
   const { editions } = await import('./src/editions.mjs');
   const moreUrls = await editions(ROOT,site,plants,pages,categories,built);
+  const {publishLayout}=await import('./src/folio.mjs');
+  await publishLayout(ROOT,built,plants,pages);
   const urls = pageUrls + (catUrls ? '\n' + catUrls : '') + '\n' + moreUrls;
 
   await writeFile(

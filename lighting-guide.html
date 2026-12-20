@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="从叶片高度记录直射光时段和遮挡，用两处对照、手影和新叶变化判断摆位，并了解补光灯参数。">
 <meta name="twitter:image" content="https://plant-care-guide.xyz/assets/card-light-1216.jpg">
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
@@ -52,7 +52,7 @@
       "url": "https://plant-care-guide.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://plant-care-guide.xyz/assets/favicon.svg"
+        "url": "https://plant-care-guide.xyz/assets/sprig.svg"
       }
     },
     {
@@ -122,8 +122,8 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-lighting-guide.html">
 <link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-lighting-guide.html">
 <link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/lighting-guide.html">
-</head>
-<body data-page-kind="article" data-page="lighting-guide">
+<link rel="stylesheet" href="css/folio.css"></head>
+<body data-reading="true" data-page-kind="article" data-page="lighting-guide">
 <a class="skip-link" href="#main">跳到主要内容</a>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
@@ -182,56 +182,13 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 </svg>
 
 
-<header class="navbar">
-  <div class="container navbar__inner">
-    <a class="logo" href="index.html">
-      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-logo"></use></svg>
-      <span>绿植养护指南</span>
-    </a>
-
-    <nav class="nav-links" id="navLinks" aria-label="主导航">
-      <li><a href="index.html">首页</a></li>
-      <li><a href="articles.html" aria-current="page">文章</a></li>
-      <li><a href="encyclopedia.html">植物百科</a></li>
-      <li class="nav-dropdown">
-        <button type="button" class="nav-dropdown__toggle" aria-expanded="false" aria-haspopup="true">
-          植物分类
-          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
-        </button>
-        <div class="nav-dropdown__menu" role="menu">
-          <div class="nav-dropdown__cols">
-            <ul>
-              <li><a href="category-foliage.html">观叶植物</a></li>
-              <li><a href="category-succulent.html">多肉仙人掌</a></li>
-              <li><a href="category-flowering.html">开花植物</a></li>
-            </ul>
-            <ul>
-              <li><a href="category-large-plants.html">大型绿植</a></li>
-              <li><a href="category-hydroponic.html">水培水生</a></li>
-              <li><a href="category-fern-special.html">蕨类与另类</a></li>
-            </ul>
-          </div>
-        </div>
-      </li>
-      <li><a href="garden.html">我的花园</a></li>
-      <li><a href="pest-article.html">病虫害</a></li>
-      <li><a href="about.html">关于</a></li>
-    </nav>
-
-    <div class="nav-actions">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
+<header class="mast"><div><a class="wordmark" href="index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><nav class="routes"><a href="encyclopedia.html">植物百科</a><a href="articles.html">养护指南</a><a href="garden.html">我的花园</a><a href="index.html#visual-check">症状自查</a></nav><nav class="editions" aria-label="Language"><a aria-current="page" lang="zh-CN" href="lighting-guide.html">中文</a> · <a lang="en" href="en-lighting-guide.html">English</a> · <a lang="it" href="it-lighting-guide.html">Italiano</a></nav><button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
         <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
         <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
-      </button>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
+      </button></div></header>
 
 <main id="main">
-<div style="padding:.6rem 5%;text-align:right;font-size:.95rem"><nav class="editions" aria-label="Language"><a lang="zh-CN" href="lighting-guide.html">中文</a> · <a lang="en" href="en-lighting-guide.html">English</a> · <a lang="it" href="it-lighting-guide.html">Italiano</a></nav></div>
+
 <nav class="breadcrumb" aria-label="面包屑">
       <div class="container container--prose">
         <ol>
@@ -244,7 +201,6 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 
 <header class="article-header">
   <div class="container container--prose">
-    <span class="card__tag">室内光照指南</span>
     <h1>一扇窗能养什么？用一天画出室内光照地图</h1>
     <div class="article-meta">
       <span>作者：本站运营者</span>
@@ -257,24 +213,22 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 
 <article class="prose">
   <div class="container container--prose">
-    <picture>
+    <p>同一扇南窗，窗台上的多肉能晒到太阳，旁边地板上的龟背竹却可能一整天都藏在窗下墙的阴影里。想知道哪处适合养什么，把视线降到叶子所在的高度。</p><details class="contents"><summary>文章目录</summary><ol><li><a href="#part-1">把窗边分成三个观察点</a></li><li><a href="#part-2">一份填写示例</a></li><li><a href="#part-3">朝向能告诉你什么</a></li><li><a href="#part-4">怎样判断搬动有效</a></li><li><a href="#part-5">无窗角落怎样选补光灯</a></li></ol></details><picture>
   <source type="image/avif" srcset="assets/card-light-400.avif 400w, assets/card-light-800.avif 800w, assets/card-light-1216.avif 1216w" sizes="(max-width:900px) 92vw, 720px">
   <source type="image/webp" srcset="assets/card-light-400.webp 400w, assets/card-light-800.webp 800w, assets/card-light-1216.webp 1216w" sizes="(max-width:900px) 92vw, 720px">
   <img src="assets/card-light-1216.jpg" srcset="assets/card-light-400.jpg 400w, assets/card-light-800.jpg 800w, assets/card-light-1216.jpg 1216w" sizes="(max-width:900px) 92vw, 720px" width="1216" height="868" alt="室内光照环境指南" loading="lazy" decoding="async">
 </picture>
-
-    <p>同一扇南窗，窗台上的多肉能晒到太阳，旁边地板上的龟背竹却可能一整天都藏在窗下墙的阴影里。想知道哪处适合养什么，把视线降到叶子所在的高度。</p>
-    <h2>把窗边分成三个观察点</h2>
+    <h2 id="part-1">把窗边分成三个观察点</h2>
     <p>选窗台、窗侧和房间里想放花的地方，分别标作甲、乙、丙。照平常的习惯开合窗帘，记录天气。早晨、中午、下午各看一次。发现直射光斑时，额外记下开始和离开的大致时间。三次抽查只能说明那几个时刻的光线，不能直接相加当日照时长。</p>
     <p>把手悬在白纸上方约一掌高，在三个位置保持距离一致。轮廓锐利通常说明有较强的定向光，边缘模糊则多为散射光。若很难分辨阴影，看看从叶片高度能看到多少天空。手影无法换算成准确照度。</p>
-    <h2>一份填写示例</h2>
+    <h2 id="part-2">一份填写示例</h2>
     <p>下面模拟一户有阳台挑檐的住宅。下午拉上纱帘是屋主的日常习惯，安排植物时也要算进去。</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="位置"><table><thead><tr><th scope="col">位置</th><th scope="col">上午</th><th scope="col">正午</th><th scope="col">下午</th><th scope="col">优先尝试</th></tr></thead><tbody><tr><th scope="row">甲·窗台</th><td>直射约两小时</td><td>亮，无光斑</td><td>纱帘后明亮</td><td>逐步适应晨光的观叶植物</td></tr><tr><th scope="row">乙·窗侧架</th><td>明亮散射光</td><td>明亮散射光</td><td>稍暗</td><td>绿萝、竹芋，观察新叶</td></tr><tr><th scope="row">丙·书柜下层</th><td>阴暗</td><td>阴暗</td><td>需要开灯</td><td>先挪到架外或考虑补光</td></tr></tbody></table></div>
-    <h2>朝向能告诉你什么</h2>
+    <h2 id="part-3">朝向能告诉你什么</h2>
     <p>在北半球中纬度地区，东窗常有晨光，西窗要特别留意下午的热量，南窗冬天的阳光可能比夏天伸得更远。北窗若正对开阔天空，也可能比对着楼墙的南窗亮。南半球要相应调整南北判断。树木落叶、换窗帘或季节改变后，重新做一次记录。</p>
-    <h2>怎样判断搬动有效</h2>
+    <h2 id="part-4">怎样判断搬动有效</h2>
     <p>找连续长出的两三片叶，比较叶片大小和两片叶之间的茎长。若绿萝越长越稀、总朝同一个方向伸，先逐步靠近亮处。若只有朝窗一面的叶片在搬动后出现漂白干斑，退回有薄帘的位置。已有的斑不会恢复，要观察有没有新增。</p>
-    <h2>无窗角落怎样选补光灯</h2>
+    <h2 id="part-5">无窗角落怎样选补光灯</h2>
     <p>看厂家在具体距离给出的覆盖范围和光合光子通量密度（PPFD），别只比较瓦数。先量叶冠宽度，再核对灯下中心和边缘的数值。把灯放高通常覆盖更宽，但叶面接到的光也会减少。用定时器保持规律的明暗周期，按品种需求和灯具说明调整，保留夜间黑暗。</p>
     <p>接着看 · <a href="large-plant-guide.html">大盆植物怎么试摆</a></p>
     <p>参考资料 · <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/lighting-for-indoor-plants">明尼苏达大学·室内光照</a></p>
@@ -337,7 +291,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
 <button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
 </section>
-<footer class="footer">
+<footer class="footer"><div class="endmark"><a class="wordmark" href="index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a></div>
   <div class="container">
     <div class="footer__grid">
       <div>

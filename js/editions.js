@@ -11,6 +11,7 @@ if(filter){
     }
     get('count').textContent=n+' / '+cards.length;
   };
+  filter.value=new URLSearchParams(location.search).get('q')||'';
   filter.oninput();
 }
 if(get('plan')){

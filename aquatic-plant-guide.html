@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="从种植篮高度和水面宽度计算睡莲实际水深，对比铜钱草浅盘，排查浮叶够不到水面和不开花。">
 <meta name="twitter:image" content="https://plant-care-guide.xyz/assets/card-aquatic-plants-1216.jpg">
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
@@ -52,7 +52,7 @@
       "url": "https://plant-care-guide.xyz",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://plant-care-guide.xyz/assets/favicon.svg"
+        "url": "https://plant-care-guide.xyz/assets/sprig.svg"
       }
     },
     {
@@ -122,8 +122,8 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-aquatic-plant-guide.html">
 <link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-aquatic-plant-guide.html">
 <link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/aquatic-plant-guide.html">
-</head>
-<body data-page-kind="article" data-page="aquatic-plant-guide">
+<link rel="stylesheet" href="css/folio.css"></head>
+<body data-reading="true" data-page-kind="article" data-page="aquatic-plant-guide">
 <a class="skip-link" href="#main">跳到主要内容</a>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
@@ -182,56 +182,13 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 </svg>
 
 
-<header class="navbar">
-  <div class="container navbar__inner">
-    <a class="logo" href="index.html">
-      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-logo"></use></svg>
-      <span>绿植养护指南</span>
-    </a>
-
-    <nav class="nav-links" id="navLinks" aria-label="主导航">
-      <li><a href="index.html">首页</a></li>
-      <li><a href="articles.html" aria-current="page">文章</a></li>
-      <li><a href="encyclopedia.html">植物百科</a></li>
-      <li class="nav-dropdown">
-        <button type="button" class="nav-dropdown__toggle" aria-expanded="false" aria-haspopup="true">
-          植物分类
-          <svg class="icon icon--chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
-        </button>
-        <div class="nav-dropdown__menu" role="menu">
-          <div class="nav-dropdown__cols">
-            <ul>
-              <li><a href="category-foliage.html">观叶植物</a></li>
-              <li><a href="category-succulent.html">多肉仙人掌</a></li>
-              <li><a href="category-flowering.html">开花植物</a></li>
-            </ul>
-            <ul>
-              <li><a href="category-large-plants.html">大型绿植</a></li>
-              <li><a href="category-hydroponic.html">水培水生</a></li>
-              <li><a href="category-fern-special.html">蕨类与另类</a></li>
-            </ul>
-          </div>
-        </div>
-      </li>
-      <li><a href="garden.html">我的花园</a></li>
-      <li><a href="pest-article.html">病虫害</a></li>
-      <li><a href="about.html">关于</a></li>
-    </nav>
-
-    <div class="nav-actions">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
+<header class="mast"><div><a class="wordmark" href="index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><nav class="routes"><a href="encyclopedia.html">植物百科</a><a href="articles.html">养护指南</a><a href="garden.html">我的花园</a><a href="index.html#visual-check">症状自查</a></nav><nav class="editions" aria-label="Language"><a aria-current="page" lang="zh-CN" href="aquatic-plant-guide.html">中文</a> · <a lang="en" href="en-aquatic-plant-guide.html">English</a> · <a lang="it" href="it-aquatic-plant-guide.html">Italiano</a></nav><button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
         <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
         <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
-      </button>
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
+      </button></div></header>
 
 <main id="main">
-<div style="padding:.6rem 5%;text-align:right;font-size:.95rem"><nav class="editions" aria-label="Language"><a lang="zh-CN" href="aquatic-plant-guide.html">中文</a> · <a lang="en" href="en-aquatic-plant-guide.html">English</a> · <a lang="it" href="it-aquatic-plant-guide.html">Italiano</a></nav></div>
+
 <nav class="breadcrumb" aria-label="面包屑">
       <div class="container container--prose">
         <ol>
@@ -244,7 +201,6 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 
 <header class="article-header">
   <div class="container container--prose">
-    <span class="card__tag">水生植物造景入门</span>
     <h1>小水缸种睡莲，水深究竟从哪里量？</h1>
     <div class="article-meta">
       <span>作者：本站运营者</span>
@@ -257,22 +213,20 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 
 <article class="prose">
   <div class="container container--prose">
-    <picture>
+    <p>缸高 40 厘米，睡莲标签写着适宜水深 20 厘米。需要把缸装到一半吗？先看看标签是从哪里量起。常见的睡莲栽培说明会以植株的生长点或种植篮内的土面为起点。放进篮子后，实际水深会和空缸里的读数相差很多。</p><details class="contents"><summary>文章目录</summary><ol><li><a href="#part-1">用一把尺算出要垫多高</a></li><li><a href="#part-2">两种植物用两种容器</a></li><li><a href="#part-3">睡莲上盆时怎样避免一缸浑水</a></li><li><a href="#part-4">浮叶不够长，还是光照不够？</a></li><li><a href="#part-5">补水前后留一个参照</a></li></ol></details><picture>
   <source type="image/avif" srcset="assets/card-aquatic-plants-400.avif 400w, assets/card-aquatic-plants-800.avif 800w, assets/card-aquatic-plants-1216.avif 1216w" sizes="(max-width:900px) 92vw, 720px">
   <source type="image/webp" srcset="assets/card-aquatic-plants-400.webp 400w, assets/card-aquatic-plants-800.webp 800w, assets/card-aquatic-plants-1216.webp 1216w" sizes="(max-width:900px) 92vw, 720px">
   <img src="assets/card-aquatic-plants-1216.jpg" srcset="assets/card-aquatic-plants-400.jpg 400w, assets/card-aquatic-plants-800.jpg 800w, assets/card-aquatic-plants-1216.jpg 1216w" sizes="(max-width:900px) 92vw, 720px" width="1216" height="912" alt="水生植物造景入门" loading="lazy" decoding="async">
 </picture>
-
-    <p>缸高 40 厘米，睡莲标签写着适宜水深 20 厘米。需要把缸装到一半吗？先看看标签是从哪里量起。常见的睡莲栽培说明会以植株的生长点或种植篮内的土面为起点。放进篮子后，实际水深会和空缸里的读数相差很多。</p>
-    <h2>用一把尺算出要垫多高</h2>
+    <h2 id="part-1">用一把尺算出要垫多高</h2>
     <p>把尺子竖在缸内，从同一个缸底量两次。假设水面在 34 厘米处，放好种植篮后，睡莲生长点在 11 厘米处。生长点上方有 34 − 11 ＝ 23 厘米水。如果该品种现阶段建议 15 厘米，可把篮子稳定垫高 8 厘米，再量一次。数字只用于演示，先看自己品种的标注。</p>
-    <h2>两种植物用两种容器</h2>
+    <h2 id="part-2">两种植物用两种容器</h2>
     <div class="table-scroll" tabindex="0" role="region" aria-label="条件"><table><thead><tr><th scope="col">条件</th><th scope="col">小型睡莲</th><th scope="col">铜钱草</th></tr></thead><tbody><tr><th scope="row">先量哪里</th><td>水面直径和生长点上方水深</td><td>盘沿到基质表面的余量</td></tr><tr><th scope="row">容器安排</th><td>选适合小水面的品种，使用种植篮</td><td>用独立浅盆限制匍匐茎扩展</td></tr><tr><th scope="row">日常检查</th><td>新浮叶能否抵达水面并摊开</td><td>午后盘边是否露出干泥</td></tr><tr><th scope="row">常见误区</th><td>只看缸深，没看成熟叶丛的展开宽度</td><td>把浅水植物连叶一同沉入深缸</td></tr></tbody></table></div>
-    <h2>睡莲上盆时怎样避免一缸浑水</h2>
+    <h2 id="part-3">睡莲上盆时怎样避免一缸浑水</h2>
     <p>先选适合水生植物的较重基质。普通轻质盆栽土中的漂浮材料会散到水面。网孔过大可先铺合适的水生种植篮衬布。按品种要求摆好根茎，保留生长点，表面薄铺洗净的小石子固定松土。先把篮内土润湿，再缓慢沉入水中。</p>
-    <h2>浮叶不够长，还是光照不够？</h2>
+    <h2 id="part-4">浮叶不够长，还是光照不够？</h2>
     <p>新叶始终在水下，先核对水深和叶柄是否被卡住。幼株可先把篮子放在合适的浅处，等新叶适应后再逐步降低。已有很多浮叶却少花，记录水面真正晒到太阳的时段，留意围栏和屋檐投下的阴影，再核对成熟株的空间需求。</p>
-    <h2>补水前后留一个参照</h2>
+    <h2 id="part-5">补水前后留一个参照</h2>
     <p>在缸内侧标出正常水位。下雨后若水位突然变高，重新量一次生长点到水面的距离。清掉腐叶，避免让铜钱草把睡莲上方完全盖住。换季前核对是耐寒型还是热带型，再按当地越冬条件安排，尤其注意小容器比地面池塘更容易整体受冷。</p>
     <p>接着看 · <a href="lighting-guide.html">记录水面真正晒到太阳的时段</a></p>
     <p>参考资料 · <a href="https://www.rhs.org.uk/plants/waterlilies/growing-guide">英国皇家园艺学会·睡莲</a></p>
@@ -320,7 +274,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
 <button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
 </section>
-<footer class="footer">
+<footer class="footer"><div class="endmark"><a class="wordmark" href="index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a></div>
   <div class="container">
     <div class="footer__grid">
       <div>
