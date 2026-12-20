@@ -1,5 +1,6 @@
-import {readdirSync} from 'node:fs';
+import {readdirSync,readFileSync} from 'node:fs';
 const assets=new Set(readdirSync(new URL('../assets/field/',import.meta.url)).map(f=>f.replace(/\.webp$/,'')));
+const steps=JSON.parse(readFileSync(new URL('./data/step-images.json',import.meta.url),'utf8'));
 const lessons={
  'pothos-rescue':[
  ['pothos-rescue','深色根与浅色根并排。轻捏检查硬度，别只凭颜色剪根。','Compare dark and pale roots. Check firmness before cutting.','Confronta radici scure e chiare. Verifica la consistenza prima di tagliare.'],
@@ -15,20 +16,27 @@ const lessons={
  ['soak','需要浇水时缓慢浇匀，再分别检查原土团和外围新土的湿度。','When water is needed, pour slowly and check both the old root ball and the fresh mix.','Quando serve acqua, versa lentamente e controlla sia la zolla sia il terriccio nuovo.']]
 };
 export function illustrate(html,id,i,articles,name,plants){
+ const plan=steps[id];
  const lesson=lessons[id],guide=articles.some(a=>a.id===id);
  const paths=Object.fromEntries([...articles,...plants].map(a=>[a.image.split("/").pop(),a.id]));
  const src=k=>'assets/field/'+k+'.webp';
  const key=k=>k==='card-monstera'?(id==='category-palm-tree'?'plant-areca-palm':'plant-monstera'):k==='cat-fern-special'?'plant-fern':assets.has(k)?k:paths[k];
  const label=['AI 示意图','AI illustration','Illustrazione IA'][i];
- function figure(row){
+ function step(n){
+  const key=n?id+'-step-'+n:id;
+  if(!assets.has(key)||!plan.captions[n][i])throw Error('Missing illustration '+key+' '+i);
+  return figure([key,...plan.captions[n]],n?'502 374':'374 246');
+ }
+ function figure(row,size='502 331'){
   const caption=row[i+1];
-  return '<figure class="field"><img src="'+src(row[0])+'" width="502" height="331" loading="lazy" alt="'+caption+'"><figcaption><small>'+label+'</small> '+caption+'</figcaption></figure>';
+  return '<figure class="field"><img src="'+src(row[0])+'" width="'+size.split(' ')[0]+'" height="'+size.split(' ')[1]+'" loading="lazy" alt="'+caption+'"><figcaption><small>'+label+'</small> '+caption+'</figcaption></figure>';
  }
  const start=html.search(/<article class="(?:guide|prose(?: quick)?)">/);
  const end=html.indexOf('</article>',start);
  html=html.replace(/<picture([^>]*)>[\s\S]*?<img ([^>]*?)src="assets\/(?:encyclopedia\/)?([\w-]+?)-\d+\.jpg"([^>]*)>[\s\S]*?<\/picture>/g,(all,attrs,before,old,after,pos)=>{
   const link=html.slice(Math.max(0,pos-350),pos).match(/<a [^>]*href="(?:(?:en|it)-)?([\w-]+)\.html"[^>]*>\s*$/)?.[1];
   const lead=guide&&start>=0&&pos>start&&pos<end&&old!=='propagation-methods';
+  if(lead&&plan)return step(0);
   if(lead&&lesson)return figure(lesson[0]);
   const k=lead?id:assets.has(link)?link:key(old);
   if(!assets.has(k))throw Error(id+' '+old);
@@ -36,6 +44,18 @@ export function illustrate(html,id,i,articles,name,plants){
   const size=k==='hero'?'1526 1014':k==='propagation-methods'?'1526 1014':lessons[k]||['cat-hydroponic','plant-gardenia','plant-areca-palm','plant-yucca','plant-water-lily','plant-pennywort','plant-tillandsia','plant-sundew','plant-moss'].includes(k)?'502 331':'374 246';
   return '<picture'+attrs+'><img '+before+'src="'+src(k)+'" width="'+size.replace(' ','" height="')+'" alt="'+alt+'"'+(after.includes('loading="lazy"')?' loading="lazy"':'')+'></picture>';
  });
+ if(plan){
+  const positions=i?['part-1','part-2']:plan.zh;
+  html=html.replace(/<h2[^>]*id="([^"]+)"[^>]*>[^<]*<\/h2>[\s\S]*?(?=<h2|<\/article>)/g,(section,anchor)=>{
+   let block=0;
+   return section.replace(/<(p|ol|ul)>([\s\S]*?)<\/\1>|<div class="table-scroll"[^>]*>[\s\S]*?<\/div>/g,body=>{
+    const location=++block===1?anchor:anchor+':'+block;
+    const index=positions.indexOf(location);
+    return index<0?body:body+step(index+1);
+   });
+  });
+  if(html.split('class="field"').length!==4)throw Error('Check step placement '+id+' '+i);
+ }
  if(lesson){
   if(!i)html=html.replace('</dl>','</dl>'+figure(lesson[0]));
   const anchors={'repotting-guide':['pot-size','aftercare'],'pothos-yellow':['part-1','water-glass'],'pothos-rescue':['brown-roots','no-roots']};

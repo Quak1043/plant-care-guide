@@ -1,0 +1,646 @@
+{
+  "watering-guide": {
+    "zh": [
+      "part-2",
+      "journal"
+    ],
+    "captions": [
+      [
+        "指尖先试表土，再查深处。",
+        "Feel the surface, then check deeper.",
+        "Tocca la superficie, poi controlla in profondità."
+      ],
+      [
+        "竹签下段粘着湿土，表面干也可以先等。",
+        "Damp crumbs low on the skewer? Wait even if the surface looks dry.",
+        "Se in basso sullo stecchino resta terra umida, aspetta anche se sopra è asciutto."
+      ],
+      [
+        "沥干后称一次，下一次用同一个盆复称。",
+        "Weigh after draining and use the same pot for the next reading.",
+        "Pesa il vaso dopo lo sgrondo e usa lo stesso vaso al controllo successivo."
+      ]
+    ]
+  },
+  "top10-plants": {
+    "zh": [
+      "part-1",
+      "part-2"
+    ],
+    "captions": [
+      [
+        "从能放下的株型开始挑。",
+        "Start with plants that fit your space.",
+        "Parti dalle piante adatte allo spazio disponibile."
+      ],
+      [
+        "用空盆试开窗，再为叶片留出余量。",
+        "Try opening the window with an empty pot in place. Allow extra room for leaves.",
+        "Prova ad aprire la finestra con il vaso vuoto. Lascia spazio per le foglie."
+      ],
+      [
+        "常出门时，比较金钱树和小盆吊兰能间隔多久再检查。",
+        "Often away? Compare how soon a ZZ plant and a small spider plant need checking.",
+        "Viaggi spesso? Confronta la frequenza dei controlli per zamioculcas e falangio in vaso piccolo."
+      ]
+    ]
+  },
+  "propagation-guide": {
+    "zh": [
+      "part-1",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "水插便于观察新根。",
+        "Water lets you see roots forming.",
+        "In acqua puoi osservare le nuove radici."
+      ],
+      [
+        "沿绿萝叶柄找到茎节，保留旁边的小突起。",
+        "Follow the leaf stalk to the node. Keep the small bump intact.",
+        "Segui il picciolo fino al nodo e conserva la piccola protuberanza."
+      ],
+      [
+        "先挖好穴，让根自然垂下再回填。",
+        "Make a hole and let the roots hang freely before filling in.",
+        "Prepara una buca e lascia scendere le radici prima di riempirla."
+      ]
+    ]
+  },
+  "article-detail": {
+    "zh": [
+      "part-3",
+      "part-3:2"
+    ],
+    "captions": [
+      [
+        "到店先看新叶和株心。",
+        "Inspect new leaves and the crown at the nursery.",
+        "In vivaio osserva le foglie nuove e il centro della pianta."
+      ],
+      [
+        "并排比较同种植株最新展开的叶片。",
+        "Compare the newest open leaves on two plants of the same kind.",
+        "Confronta le ultime foglie aperte di due esemplari della stessa specie."
+      ],
+      [
+        "新盆单独放在明亮处，留出翻看叶背的空间。",
+        "Keep the newcomer apart in a bright spot with room to inspect leaf undersides.",
+        "Tieni la nuova pianta separata in un punto luminoso dove puoi controllare il retro delle foglie."
+      ]
+    ]
+  },
+  "lighting-guide": {
+    "zh": [
+      "part-1",
+      "part-4"
+    ],
+    "captions": [
+      [
+        "沿窗观察光斑移动。",
+        "Follow the patches of sun by the window.",
+        "Segui le chiazze di sole vicino alla finestra."
+      ],
+      [
+        "在叶片高度放白纸，手影边缘清晰时有直射光。",
+        "Hold white paper at leaf height. A sharp hand shadow indicates direct sun.",
+        "Metti un foglio bianco all’altezza delle foglie. Un’ombra netta indica sole diretto."
+      ],
+      [
+        "先隔纱帘试放，观察朝窗的叶面。",
+        "Try filtered light behind a sheer curtain and watch the leaves facing the window.",
+        "Prova dietro una tenda leggera e osserva le foglie rivolte alla finestra."
+      ]
+    ]
+  },
+  "fertilizer-guide": {
+    "zh": [
+      "part-3",
+      "part-4"
+    ],
+    "captions": [
+      [
+        "核对量具和水壶的单位。",
+        "Check the units on both measures.",
+        "Controlla le unità su entrambi i misurini."
+      ],
+      [
+        "按实际水量换算后，用专用刻度筒量取肥液。",
+        "Calculate the dose for the water in your jug and use a dedicated graduated syringe.",
+        "Calcola la dose per l’acqua nella caraffa e usa una siringa graduata dedicata."
+      ],
+      [
+        "盆沿反复出现白圈，先暂停追肥，核查水源。",
+        "If a white ring keeps returning, pause feeding and check the water source.",
+        "Se l’alone bianco ricompare, sospendi il concime e controlla l’acqua."
+      ]
+    ]
+  },
+  "pest-article": {
+    "zh": [
+      "part-2",
+      "part-2:2"
+    ],
+    "captions": [
+      [
+        "检查叶腋里藏着的白色团块。",
+        "Check leaf joints for white tufts.",
+        "Cerca ciuffi bianchi all’ascella delle foglie."
+      ],
+      [
+        "在叶下垫白纸轻拍，观察落下的小点会不会动。",
+        "Tap over white paper and watch for moving specks.",
+        "Picchietta sopra un foglio bianco e osserva se i puntini si muovono."
+      ],
+      [
+        "对耐冲洗的叶片，用缓水冲叶背，单独沥干。",
+        "For sturdy leaves, rinse the undersides gently and drain separately.",
+        "Sulle foglie resistenti sciacqua delicatamente il lato inferiore e lascia sgocciolare a parte."
+      ]
+    ]
+  },
+  "araceae-guide": {
+    "zh": [
+      "part-1",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "绑带固定主茎，叶柄留活动空间。",
+        "Secure the stem and leave leaf stalks free.",
+        "Fissa il fusto e lascia liberi i piccioli."
+      ],
+      [
+        "沿气生根伸出的一侧安排支柱。",
+        "Place the pole on the side where aerial roots emerge.",
+        "Metti il tutore sul lato da cui spuntano le radici aeree."
+      ],
+      [
+        "把柔软藤梢弯成缓弧，松绑在支架上。",
+        "Guide a flexible vine upwards in a broad curve with a loose tie.",
+        "Guida il tralcio flessibile verso l’alto con una curva ampia e un legaccio lento."
+      ]
+    ]
+  },
+  "calathea-care": {
+    "zh": [
+      "part-1",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "先记下焦边出现的位置。",
+        "Record where the crisp edges appear.",
+        "Annota dove compaiono i margini secchi."
+      ],
+      [
+        "晚上叶片整体抬起，次日早晨再对照同一片叶。",
+        "Compare the raised evening leaf with the same leaf next morning.",
+        "Confronta la foglia sollevata di sera con la stessa foglia al mattino."
+      ],
+      [
+        "发现盆沿沉积物时，把水源和施肥日期一起记下。",
+        "If you see deposits, log the water source and feeding dates.",
+        "Se noti depositi, annota la fonte dell’acqua e le date delle concimazioni."
+      ]
+    ]
+  },
+  "succulent-summer": {
+    "zh": [
+      "part-1",
+      "part-2"
+    ],
+    "captions": [
+      [
+        "雨后先看叶心有没有积水。",
+        "Check the rosette for trapped rainwater.",
+        "Dopo la pioggia cerca ristagni nella rosetta."
+      ],
+      [
+        "提起内盆，检查排水孔和套盆底部。",
+        "Lift the inner pot and check the drainage holes and outer container.",
+        "Solleva il vaso interno e controlla i fori e il fondo del coprivaso."
+      ],
+      [
+        "拍下向阳面干斑的边界，次日对比有没有扩大。",
+        "Photograph the dry patch on the sunny side and compare its edges tomorrow.",
+        "Fotografa la macchia secca sul lato esposto e confronta i bordi domani."
+      ]
+    ]
+  },
+  "cactus-guide": {
+    "zh": [
+      "part-3",
+      "part-1"
+    ],
+    "captions": [
+      [
+        "先区分球形仙人掌和扁节类。",
+        "Distinguish barrel cacti from those with flat segments.",
+        "Distingui i cactus globosi da quelli con segmenti piatti."
+      ],
+      [
+        "从球顶往下看，比较新旧刺座间距。",
+        "Compare spacing between spine clusters at the crown and lower down.",
+        "Confronta la distanza tra le areole in cima e più in basso."
+      ],
+      [
+        "蟹爪兰茎节下垂，先看土团是否干缩离盆。",
+        "For a limp Christmas cactus, check whether the mix has shrunk from the pot wall.",
+        "Se il cactus di Natale è floscio, verifica se la zolla si è staccata dal bordo."
+      ]
+    ]
+  },
+  "phalaenopsis-care": {
+    "zh": [
+      "part-1",
+      "part-2"
+    ],
+    "captions": [
+      [
+        "花谢后先区分绿梗和干梗。",
+        "After flowering, distinguish green spikes from dry ones.",
+        "Dopo la fioritura distingui gli steli verdi da quelli secchi."
+      ],
+      [
+        "沿最后一朵花向下找，三角形鳞片下面是节。",
+        "Look below the last flower for a node under a triangular scale.",
+        "Sotto l’ultimo fiore cerca il nodo coperto da una squama triangolare."
+      ],
+      [
+        "隔盆看根和树皮，再核对盆心湿度。",
+        "Inspect roots and bark through the pot, then check moisture in the centre.",
+        "Osserva radici e corteccia attraverso il vaso e controlla l’umidità al centro."
+      ]
+    ]
+  },
+  "bulb-flower-guide": {
+    "zh": [
+      "part-2",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "分开记录生根和开花阶段。",
+        "Track rooting and flowering separately.",
+        "Registra separatamente radicazione e fioritura."
+      ],
+      [
+        "按包装注明的冷凉期和室内生长期倒推日期。",
+        "Count back the chilling and indoor growing periods on the packet.",
+        "Conta a ritroso i periodi di freddo e crescita in casa indicati sulla confezione."
+      ],
+      [
+        "瓶口托住球根，让根入水，球体保持在水面上方。",
+        "Support the bulb above the water with only the roots submerged.",
+        "Sostieni il bulbo sopra l’acqua immergendo solo le radici."
+      ]
+    ]
+  },
+  "large-plant-guide": {
+    "zh": [
+      "part-1",
+      "part-4"
+    ],
+    "captions": [
+      [
+        "同时预留叶冠和花盆的空间。",
+        "Allow space for both canopy and pot.",
+        "Prevedi spazio per chioma e vaso."
+      ],
+      [
+        "量盆宽时加上抽出内盆需要的距离。",
+        "Add clearance for removing the inner pot to the planter width.",
+        "Alla larghezza del vaso aggiungi lo spazio per estrarlo."
+      ],
+      [
+        "重盆不便搬动时，用吸水器抽走托盘积水。",
+        "For a heavy planter, suction excess water from the saucer.",
+        "Se il vaso è pesante, aspira l’acqua dal sottovaso."
+      ]
+    ]
+  },
+  "fiddle-leaf-fig-care": {
+    "zh": [
+      "part-1",
+      "part-4"
+    ],
+    "captions": [
+      [
+        "记录掉叶前它在树上的位置。",
+        "Record where each fallen leaf grew.",
+        "Segna dove cresceva ogni foglia caduta."
+      ],
+      [
+        "贴一小段胶带标记朝窗侧，每次从同一方向记录。",
+        "Mark the window side with tape for a consistent viewpoint.",
+        "Segna con nastro il lato verso la finestra per mantenere lo stesso punto di vista."
+      ],
+      [
+        "掉叶减缓后，观察顶端新叶能否正常展开。",
+        "As leaf drop slows, watch the newest leaf unfurl at the tip.",
+        "Quando la caduta rallenta, osserva come si apre la foglia in cima."
+      ]
+    ]
+  },
+  "hydroponic-guide": {
+    "zh": [
+      "part-2",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "用透明瓶观察根系。",
+        "Use a clear jar to monitor roots.",
+        "Usa un vaso trasparente per osservare le radici."
+      ],
+      [
+        "在宽口瓶外标出水位，给分枝根留出取放空间。",
+        "Mark the waterline on a wide jar that lets branched roots slide out.",
+        "Segna il livello su un vaso largo da cui puoi sfilare le radici ramificate."
+      ],
+      [
+        "清水仍透亮、根系结实时，补清水到原标线。",
+        "If the water is clear and roots are firm, top up to the mark with fresh water.",
+        "Se l’acqua è limpida e le radici sono sode, rabbocca fino al segno con acqua pulita."
+      ]
+    ]
+  },
+  "aquatic-plant-guide": {
+    "zh": [
+      "part-1",
+      "part-4"
+    ],
+    "captions": [
+      [
+        "从生长点往上量水深。",
+        "Measure water depth above the crown.",
+        "Misura la profondità sopra il punto di crescita."
+      ],
+      [
+        "用稳固垫块抬高种植篮，再量一次水深。",
+        "Raise the basket on a stable block and measure again.",
+        "Alza il cestello su una base stabile e misura di nuovo."
+      ],
+      [
+        "分时记录浮叶被高株遮住的范围。",
+        "Track shade cast by taller plants on the floating leaves through the day.",
+        "Segui durante il giorno l’ombra delle piante alte sulle foglie galleggianti."
+      ]
+    ]
+  },
+  "fern-care-guide": {
+    "zh": [
+      "part-2",
+      "part-2:2"
+    ],
+    "captions": [
+      [
+        "在吊盆实际高度检查环境。",
+        "Check conditions at basket height.",
+        "Controlla le condizioni all’altezza del vaso sospeso."
+      ],
+      [
+        "在外侧叶旁举起薄纸条，观察暖风吹向哪边。",
+        "Hold a tissue strip near the outer fronds to trace the draught.",
+        "Tieni una striscia di carta sottile accanto alle fronde per individuare le correnti."
+      ],
+      [
+        "水很快流走时，检查土团与盆壁之间的缝隙。",
+        "If water rushes through, look for a gap along the pot wall.",
+        "Se l’acqua scorre subito via, cerca uno spazio tra zolla e vaso."
+      ]
+    ]
+  },
+  "air-plant-guide": {
+    "zh": [
+      "part-2",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "先确定植株能否取下。",
+        "Check whether the mount is removable.",
+        "Controlla se puoi staccare la pianta."
+      ],
+      [
+        "适合冲洗的品种可取下冲叶，避开开放的花。",
+        "For species suited to rinsing, wet the leaves and avoid open flowers.",
+        "Per le specie adatte al risciacquo bagna le foglie evitando i fiori aperti."
+      ],
+      [
+        "倒置沥水，确认叶心不再滴水再放回。",
+        "Drain upside down and check the centre for drips before remounting.",
+        "Lascia sgocciolare a testa in giù e controlla il centro prima di rimontarla."
+      ]
+    ]
+  },
+  "snake-soft": {
+    "zh": [
+      "part-1",
+      "part-2"
+    ],
+    "captions": [
+      [
+        "沿软叶向下检查叶基。",
+        "Follow the soft leaf to its base.",
+        "Segui la foglia floscia fino alla base."
+      ],
+      [
+        "把折痕高度和窗扣位置对照，排查挤压。",
+        "Compare the crease height with the latch to check for pressure damage.",
+        "Confronta l’altezza della piega con la chiusura della finestra per individuare pressioni."
+      ],
+      [
+        "从排水孔看底土，再掂盆重。",
+        "Check the mix through the drainage holes and lift the pot to gauge weight.",
+        "Osserva il substrato dai fori e solleva il vaso per valutarne il peso."
+      ]
+    ]
+  },
+  "monstera-support": {
+    "zh": [
+      "part-1",
+      "part-4"
+    ],
+    "captions": [
+      [
+        "先分清主茎和叶柄。",
+        "Identify the main stem and leaf stalks.",
+        "Distingui il fusto principale dai piccioli."
+      ],
+      [
+        "顺同一条主茎找连续三片已展开的叶。",
+        "Follow one stem to find three consecutive expanded leaves.",
+        "Segui lo stesso fusto e individua tre foglie consecutive già aperte."
+      ],
+      [
+        "新叶定型后量最宽处，和前两片比较。",
+        "Once the leaf firms up, compare its widest span with the previous two.",
+        "Quando la foglia si è indurita confronta la larghezza massima con le due precedenti."
+      ]
+    ]
+  },
+  "succulent-collapse": {
+    "zh": [
+      "part-1",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "从最下层叶片查起。",
+        "Begin with the lowest leaves.",
+        "Inizia dalle foglie più basse."
+      ],
+      [
+        "侧光下看半透明区域是否延伸到茎。",
+        "Use side light to see whether translucency reaches the stem.",
+        "Con luce laterale verifica se la zona traslucida raggiunge il fusto."
+      ],
+      [
+        "需要保留顶芽时，检查切面是否坚实，每次下刀前清洁刀片。",
+        "When saving a rosette, check for a firm cut surface and clean the blade between cuts.",
+        "Per salvare la rosetta verifica che il taglio sia sodo e pulisci la lama tra i tagli."
+      ]
+    ]
+  },
+  "orchid-buds": {
+    "zh": [
+      "part-1",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "选两枚饱满花苞跟踪变化。",
+        "Track two plump buds.",
+        "Segui due boccioli turgidi."
+      ],
+      [
+        "模拟夜间拉帘，查看花苞是否夹在冷玻璃与窗帘之间。",
+        "Close the curtains and check whether buds end up next to cold glass.",
+        "Chiudi la tenda e controlla se i boccioli restano contro il vetro freddo."
+      ],
+      [
+        "怀疑有虫时在花下垫白纸轻拍，找细长的移动小点。",
+        "If you suspect pests, tap over white paper and look for slender moving specks.",
+        "Se sospetti parassiti, picchietta sopra carta bianca e cerca puntini allungati in movimento."
+      ]
+    ]
+  },
+  "travel-water": {
+    "zh": [
+      "part-2",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "出发前先试跑供水装置。",
+        "Test the watering setup before departure.",
+        "Prova il sistema prima di partire."
+      ],
+      [
+        "润湿棉绳，一端固定在根旁，另一端伸到水杯底部。",
+        "Wet the wick. Anchor one end near the roots and the other at the bottom of the glass.",
+        "Bagna lo stoppino. Fissa un capo vicino alle radici e l’altro sul fondo del bicchiere."
+      ],
+      [
+        "用色签对应代养清单，写明哪天检查和什么情况下浇水。",
+        "Match coloured tags to a checklist with dates and watering criteria.",
+        "Abbina i cartellini colorati alle istruzioni con date e criteri per annaffiare."
+      ]
+    ]
+  },
+  "bathroom-light": {
+    "zh": [
+      "part-2",
+      "part-4"
+    ],
+    "captions": [
+      [
+        "在叶片所在处判断亮度。",
+        "Judge light where the leaves sit.",
+        "Valuta la luce all’altezza delle foglie."
+      ],
+      [
+        "关灯后比较磨砂窗旁和下方搁板的亮度。",
+        "Switch off the light and compare the frosted sill with the shelf below.",
+        "Spegni la luce e confronta il davanzale della finestra satinata con il ripiano sotto."
+      ],
+      [
+        "洗澡通风后，分别摸吊盆边缘和中心的土。",
+        "After airing the bathroom, feel the mix at the edge and centre.",
+        "Dopo aver arieggiato il bagno tocca il terriccio al bordo e al centro."
+      ]
+    ]
+  },
+  "soil-crust": {
+    "zh": [
+      "part-1",
+      "part-2"
+    ],
+    "captions": [
+      [
+        "先取少量白色颗粒观察。",
+        "Start with a small sample of white grains.",
+        "Preleva pochi granelli bianchi."
+      ],
+      [
+        "在深色碟上滴水，观察颗粒是否仍保持形状。",
+        "Add drops of water on a dark plate and see which grains hold their shape.",
+        "Aggiungi gocce d’acqua su un piatto scuro e osserva quali granelli restano intatti."
+      ],
+      [
+        "排水通畅的吊兰到浇水时再用清水浇透，弃去流出液。",
+        "At the next watering, let fresh water drain through the spider plant and discard runoff.",
+        "Alla prossima annaffiatura lascia scorrere acqua pulita nel vaso del falangio ed elimina lo scolo."
+      ]
+    ]
+  },
+  "leaf-specks": {
+    "zh": [
+      "part-1",
+      "part-3"
+    ],
+    "captions": [
+      [
+        "先辨别斑点是否附在表面。",
+        "Check whether marks sit on the surface.",
+        "Controlla se i segni sono superficiali."
+      ],
+      [
+        "托住叶背，只擦一小块，等干后和旁边对照。",
+        "Support the leaf, wipe one patch and compare after drying.",
+        "Sostieni la foglia, pulisci una zona e confrontala quando è asciutta."
+      ],
+      [
+        "白纸上没发现虫，再放大查看嫩叶折缝。",
+        "If the paper is clear, magnify the folds of young leaves.",
+        "Se il foglio resta pulito, osserva con una lente le pieghe delle foglie giovani."
+      ]
+    ]
+  },
+  "water-cloudy": {
+    "zh": [
+      "part-3",
+      "part-2"
+    ],
+    "captions": [
+      [
+        "先让瓶底和根系看得清楚。",
+        "Keep the jar bottom and roots visible.",
+        "Tieni visibili il fondo e le radici."
+      ],
+      [
+        "健康枝和可疑枝分瓶，另留一杯同源清水作对照。",
+        "Separate healthy and suspect cuttings. Keep a glass of the same water as a control.",
+        "Separa le talee sane da quelle sospette e tieni un bicchiere della stessa acqua come controllo."
+      ],
+      [
+        "比较浑浊度后轻触根系，记下哪些根已变软。",
+        "Compare cloudiness, then gently feel the roots and note any softness.",
+        "Confronta la torbidità, poi tocca delicatamente le radici e annota quelle molli."
+      ]
+    ]
+  }
+}
