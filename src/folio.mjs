@@ -1,3 +1,4 @@
+import {illustrate} from './illustrations.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {visual} from './visual.mjs';
@@ -37,7 +38,7 @@ export async function publishLayout(root,built,plants,pages){
    const search=i?`<form class="findplant" action="${url('encyclopedia')}"><input name="q" type="search" aria-label="${library}" placeholder="${t('','Find a plant…','Cerca una pianta…')}"><button aria-label="${library}">→</button></form>`:html.match(/<div class="search">[\s\S]*?id="searchResults"><\/div>\s*<\/div>/)[0].replace(/placeholder="[^"]+"/,'placeholder="搜索植物或养护问题…"');
    const heading=(label,k,all)=>`<div class="shelf"><h2>${label}</h2><a href="${url(k)}">${all} ↗</a></div>`;
    const cards=(list,cls)=>`<div class="collection ${cls}">${list.map(([k,img,label])=>`<a href="${url(k)}">${photo(img,name(k))}<span>${label}</span><strong>${name(k)}</strong></a>`).join('')}</div>`;
-   const featured=[['repotting-guide','card-repot',t('换盆','Repotting','Rinvaso')],['watering-guide','card-watering',t('浇水','Watering','Acqua')],['lighting-guide','card-light',t('光照','Light','Luce')]];
+   const featured=[['repotting-guide','card-repot',t('换盆','Repotting','Rinvaso')],['pothos-rescue','encyclopedia/plant-pothos',t('烂根','Root rot','Marciume radicale')],['pothos-yellow','encyclopedia/plant-pothos',t('黄叶','Yellow leaves','Foglie gialle')]];
    const picks=['monstera','pothos','phalaenopsis','snake'].map(s=>['plant-'+s,'encyclopedia/plant-'+s,plants.find(p=>p.slug===s).nameLa]);
    const extras=i?'':html.slice(html.indexOf('<section class="checker"'),html.indexOf('</main>'));
    const daily=i?'':html.match(/<div class="daily-tip reveal">[\s\S]*?<\/section>/)?.[0];
@@ -76,6 +77,6 @@ export async function publishLayout(root,built,plants,pages){
   });
   html=html.replace(/<footer( class="footer")?>/,'<footer$1><div class="endmark">'+logo+'</div>');
   if(html.match(/<h1[ >]/g)?.length!==1)throw Error(item.file);
-  await writeFile(path,html);
+  await writeFile(path,illustrate(html,id,i,articles,name,plants));
  }
 }

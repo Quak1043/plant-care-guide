@@ -110,3 +110,11 @@ html:is([lang=en],[lang=it]) main:has(>picture){max-width:740px}
 .front .copy>a{display:inline-block;text-wrap:balance}
 @media(max-width:370px){.mast .routes{font-size:12px}.mast .editions{gap:0;font-size:11px}.mast .wordmark{font-size:14px}.mast>div{gap:4px}}
 @media(min-width:981px) and (max-width:1100px){.mast>div{gap:10px}.mast .routes{gap:12px}}
+
+body[data-reading] article figure.field{display:block;width:100%;max-width:502px;margin:1.75rem auto;padding:0;background:transparent;border:0}
+body[data-reading] article figure.field img{display:block;width:100%;height:auto;max-height:none;border-radius:16px}
+body[data-reading] article figure.field figcaption{margin:.65rem 0;font-size:.95rem;line-height:1.6;text-align:start;color:inherit}
+.field small,.art-note{opacity:.8}
+.field small{display:inline-block;margin-inline-end:.4rem;font-weight:600}
+.art-note{display:block;text-align:center;padding:1rem}
+body[data-reading] article picture img[src^="assets/field/"]:not([src*="propagation-methods"]),main>picture img[src^="assets/field/"]{display:block;max-width:min(100%,480px);margin-inline:auto;height:auto;object-fit:contain}
