@@ -137,3 +137,19 @@ for prefix in ('','en-','it-'):
     for anchor in ('diagnose','season-plan','window-test','pest-atlas','habit','care-plant'):
         assert garden.count('id="'+anchor+'"')==1,anchor
 print('Garden tools and diagnostic routes checked in three languages')
+
+# Species references and practical observations across all three editions.
+practice=json.loads((root/'src/data/profile-practice.json').read_text('utf8'))
+assert set(practice)==set(profiles)
+original=set()
+for plant,record in practice.items():
+    for i,prefix in enumerate(('en-','it-','')):
+        source=pages['/'+prefix+plant+'.html']
+        refs=re.search(r'<section class="plant-sources">(.*?)</section>',source,re.S)
+        assert refs and record['url'] in refs[1],plant
+        if not prefix: continue
+        assert record['setting'][i] in source,plant
+        for row in record['sections'][1:]:
+            assert row[i] in source and row[i] not in original and len(row[i].split())>=20,plant
+            original.add(row[i])
+print(len(original),'distinct case study paragraphs and all plant references verified')

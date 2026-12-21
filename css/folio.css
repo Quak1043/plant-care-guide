@@ -169,3 +169,14 @@ main .kit summary{display:flex;align-items:center;gap:1rem;cursor:pointer;font-w
 .kit details[open] summary:after{content:'−'}
 #choose,#mix,#plan{scroll-margin-top:6rem}
 @media(max-width:620px){.kit-row{grid-template-columns:1fr;gap:0}main>.kit{width:92%}.kit-links{padding:0 .4rem}.kit summary svg{width:64px}}
+
+main .field-case,main .plant-sources{margin:2rem auto;max-width:68ch;line-height:1.75;color:var(--ink)}
+main .field-case h2,main .plant-sources h2{font:600 clamp(1.45rem,3vw,2rem)/1.22 var(--display);margin:0 0 .85rem}
+main .field-case h3{font-size:1.05rem;margin:1.25rem 0 .35rem}
+main .field-case p{margin:0 0 .8rem}
+main .plant-position{border-inline-start:3px solid var(--quiet);padding-inline-start:1rem;margin-block:1.4rem}
+main .plant-position strong{display:block;color:var(--ink)}
+main .plant-sources{padding:1.25rem;border-radius:16px;background:var(--wash);box-sizing:border-box;font-size:.95rem}
+main .plant-sources h2{font-size:1.35rem}
+main .plant-sources a{display:block;padding:.65rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere;color:var(--ink);text-underline-offset:.2em}
+main .plant-sources p{margin:.5rem 0 .9rem}

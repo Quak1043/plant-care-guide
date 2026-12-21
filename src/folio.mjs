@@ -1,3 +1,4 @@
+import {profileNotes} from './references.mjs';
 import {toolkit} from './toolkit.mjs';
 import {addTopics} from './topics.mjs';
 import {illustrate} from './illustrations.mjs';
@@ -79,6 +80,8 @@ export async function publishLayout(root,built,plants,pages){
   });
   html=html.replace(/<footer( class="footer")?>/,'<footer$1><div class="endmark">'+logo+'</div>');
   if(html.match(/<h1[ >]/g)?.length!==1)throw Error(item.file);
-  await writeFile(path,toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t));
+  const plant=plants.find(p=>p.id===id);
+  const rendered=toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t);
+  await writeFile(path,plant?profileNotes(rendered,plant,i):rendered);
  }
 }

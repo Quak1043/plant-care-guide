@@ -1,3 +1,4 @@
+import {reference} from './references.mjs';
 import {visual} from './visual.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -102,7 +103,7 @@ export async function editions(root,site,plants,pages,categories,built){
   <button>${t('Calculate','Calcola')}</button><output></output></form>
   <script type="application/json" id="data">${JSON.stringify(Object.fromEntries(plants.map(p=>[p.id,{light:light(p),easy:p.difficulty==='新手',name:name(p.id),html:fields(p)+a(p.id),url:file(p.id,l)}])))}</script>`;
   const info={
-   about:t('Plant Care Guide helps home growers make decisions from light, soil moisture and new growth. These concise English editions link to the full Chinese articles. Use the contact page to suggest a correction.','La guida aiuta chi coltiva in casa a valutare luce, umidità della terra e nuovi germogli. Queste edizioni italiane sintetiche rimandano agli articoli integrali in cinese. Per correzioni usa la pagina dei contatti.'),
+   about:t('Plant Care Guide helps home growers make decisions from light, soil moisture and new growth. Plant profiles distinguish observations from suggested follow-up checks. Links identify the horticultural institution and the plant or topic covered. We use AI to assist writing and create illustrations. For corrections, send the page title, plant label and growing conditions through the contact page.','La guida aiuta chi coltiva in casa a valutare luce, umidità della terra e nuovi germogli. Le schede distinguono le osservazioni dai controlli successivi. Le fonti indicano l’istituzione e la specie o il tema trattato. Usiamo l’IA come supporto alla scrittura e per creare illustrazioni. Per correzioni indica nella pagina dei contatti il titolo, il nome sul cartellino e le condizioni di coltivazione.'),
    contact:t('For corrections or image enquiries, include the page address and the plant name.','Per correzioni o domande sulle immagini indica la pagina e il nome della pianta.')+` <a href="mailto:${site.email}">${site.email}</a>`,
    credits:t('Plant and care images are AI-generated illustrations. Contact us about reuse or to report a rights issue. The full inventory is available in Chinese.','Le immagini di piante e cure sono generate con IA. Contattaci per il riutilizzo o per segnalare problemi di diritti. Inventario completo in cinese.'),
    privacy:t('These localised pages use no advertising or analytics scripts. Saved plants and dates are stored in this browser and shared with the Chinese garden. Remove entries in My garden or clear site data. Email opens your mail application. Chinese pages have separate analytics and advertising controls.','Queste pagine localizzate non caricano script pubblicitari o di analisi. Piante e date sono salvate nel browser e condivise con il giardino cinese. Rimuovi le voci dal giardino o cancella i dati del sito. L’email apre il programma di posta. Le pagine cinesi hanno controlli separati per analisi e pubblicità.')
@@ -111,7 +112,7 @@ export async function editions(root,site,plants,pages,categories,built){
    const p=plants.find(x=>x.id===id),cat=cats.find(x=>'category-'+x.slug===id),article=articles.find(x=>x.id===id);
    let body,desc;
    if(p){
-    desc=trans.get(id)[i+2];
+    desc=name(id)+' · '+trans.get(id)[i+2];
     const guides=[...new Set([notes.get(p.slug).at(-1),practice.get(p.slug)])];
     body=photo(p,true)+fields(p)+a('garden',labels.garden+' →','?plant='+id)+' · '+a('index',t('Check symptoms','Controlla i sintomi'),'#visual-check')+'<h2>'+labels.articles+'</h2>'+links(guides.map(id=>({id})))+cats.filter(c=>p.categories.includes(c.id)).map(c=>a('category-'+c.slug)).join(' · ');
    }else if(article){
@@ -126,7 +127,7 @@ export async function editions(root,site,plants,pages,categories,built){
     const extra=questionLinks(id,l);
     const steps=sections[id].map(row=>`<section><h2>${row[i]}</h2><p>${row[i+2]}</p></section>`).join('\n');
     const tool=id==='watering-guide'?journal:id==='fertilizer-guide'?dose:'';
-    const sources=refs.map(u=>`<a href="${u}">${new URL(u).hostname}</a>`).join(' · ');
+    const sources=refs.map(u=>reference(u)).join('<br>');
     body=`<article class="guide"><p>${desc}</p>${extra.nav||''}${photo(sample,true)}
     ${steps}${extra.body||''}${tool}</article>
     <h2>${t('Plant profiles','Schede delle piante')}</h2>${links(examples.slice(0,4))}
