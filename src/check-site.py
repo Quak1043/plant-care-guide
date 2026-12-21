@@ -184,9 +184,9 @@ print(readers,'reader controls and three responsive homepages verified')
 for prefix in ('','en-','it-'):
     home=(root/(prefix+'index.html')).read_text('utf8')
     assert re.search(r'imagesrcset="([^"]+)"',home)[1]==re.search(r'<source type="image/avif" srcset="([^"]+)"',home)[1]
-    guides=[s for s in pages.values() if 'data-reading="true"' in s and ('href="'+prefix+'articles.html#topic-') in s]
-    assert len(guides)==31,(prefix,len(guides))
-    for guide in guides:
+    rendered_guides=[s for s in pages.values() if 'data-reading="true"' in s and ('href="'+prefix+'articles.html#topic-') in s]
+    assert len(rendered_guides)==31,(prefix,len(rendered_guides))
+    for guide in rendered_guides:
         nav=re.search(r'<nav class="topic-next".*?</nav>',guide)[0]
         paths=re.findall(r'href="([^"]+)"><span>',nav)
         assert len(set(paths))==2 and all(re.match(r'^(en-|it-)?',p)[0]==prefix for p in paths),paths
@@ -203,3 +203,19 @@ for prefix in ('','en-','it-'):
         assert re.match(r'^(en-|it-)?',target)[0]==prefix,target
         assert 'class="read-options"' in pages['/'+target],target
 print('213 direct links and language sitemap partitions verified')
+
+direct_maps=re.findall(r'^Sitemap: (.+)$',(root/'robots.txt').read_text('utf8'),re.M)
+assert set(parts)<=set(direct_maps)
+assert all((root/urlsplit(u).path[1:]).is_file() for u in direct_maps)
+for prefix in ('','en-','it-'):
+    targets=set()
+    for slug in guides:
+        source=pages['/'+prefix+slug+'.html']
+        panel=re.search(r'<section class="case-links">(.*?)</section>',source)[1]
+        links=re.findall(r'href="([^"]+)#care-case"',panel)
+        assert links and len(set(links))==len(links),slug
+        for link in links:
+            assert pages['/'+link].count('id="care-case"')==1,link
+        targets.update(links)
+    assert targets=={prefix+p['id']+'.html' for p in plants},prefix
+print('All 120 plant cases reachable from same-language care guides')

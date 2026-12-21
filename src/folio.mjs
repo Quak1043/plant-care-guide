@@ -1,3 +1,4 @@
+import {caseLinks} from './case-links.mjs';
 import {directory} from './directory.mjs';
 import {discover} from './discovery.mjs';
 import {mobile} from './mobile.mjs';
@@ -13,6 +14,11 @@ export async function publishLayout(root,built,plants,pages){
  const read=async n=>(await readFile(join(root,'src/data/locales',n+'.txt'),'utf8')).trim().split(/\r?\n/).map(x=>x.split('|'));
  const local=new Map([...(await read('plants')).map(([slug,...args])=>['plant-'+slug,args]),...(await read('articles')).map(([slug,...args])=>[slug,args])]);
  const groups=(await read('categories')).slice(0,6);
+ const practice=JSON.parse(await readFile(join(root,'src/data/profile-practice.json'),'utf8'));
+ const topics=[new Map((await readFile(join(root,'src/data/plant-practice.txt'),'utf8')).trim().split(/\r?\n/).map(line=>{
+   const [slug,title]=line.split('|');
+   return ['plant-'+slug,title];
+ })),...[0,1].map(n=>new Map(Object.entries(practice).map(([id,p])=>[id,p.sections[0][n]])))];
  const articles=pages.filter(x=>x.kind==='article');
  for(const item of built){
   const path=join(root,item.file);
@@ -88,6 +94,7 @@ export async function publishLayout(root,built,plants,pages){
   html=html.replace('<div class="endmark">'+logo,'<div class="endmark">'+logo+'<a class="directory-link" href="'+url('index')+'#directory">'+t('养护速查目录','Care directory','Indice di consultazione')+'</a>')
     .replaceAll('href="index.html','href="./');
   const rendered=toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t);
-  await writeFile(path,mobile(discover(plant?profileNotes(rendered,plant,i):rendered,id,i,plant),id,plant||current,t));
+  const page=discover(plant?profileNotes(rendered,plant,i):rendered,id,i,plant);
+  await writeFile(path,mobile(caseLinks(page,id,i,name,url,t,topics[i]),id,plant||current,t));
  }
 }

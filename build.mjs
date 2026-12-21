@@ -1256,7 +1256,7 @@ async function main() {
   // 避免它们被当成「内容稀薄的页面」收录。
   await writeFile(
     join(ROOT, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/pages.xml\nSitemap: ${site.url}/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/pages.xml\n${Object.keys(byLanguage).map(lang => "Sitemap: "+site.url+"/sitemap-"+lang+".xml").join("\n")}\n`,
     'utf8'
   );
 
