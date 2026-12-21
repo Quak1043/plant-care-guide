@@ -1,3 +1,4 @@
+import {addTopics} from './topics.mjs';
 import {illustrate} from './illustrations.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -77,6 +78,6 @@ export async function publishLayout(root,built,plants,pages){
   });
   html=html.replace(/<footer( class="footer")?>/,'<footer$1><div class="endmark">'+logo+'</div>');
   if(html.match(/<h1[ >]/g)?.length!==1)throw Error(item.file);
-  await writeFile(path,illustrate(html,id,i,articles,name,plants));
+  await writeFile(path,addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t));
  }
 }

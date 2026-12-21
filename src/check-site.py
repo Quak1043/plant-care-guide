@@ -104,3 +104,24 @@ for slug,rows in profiles.items():
             assert (root/src).is_file() and f'src="{src}"' in figure,src
             assert row[i] and row[i] in html.unescape(figure.split('<figcaption>')[1]),(prefix,src)
 print(len(profiles)*3,'plant profiles checked for matching illustrations and captions')
+
+# Check routes from the canonical homepage using ordinary HTML links only.
+graph={}
+for path,source in pages.items():
+    assert not re.search(r'<meta[^>]+name="(?:robots|googlebot)"[^>]+noindex',source,re.I),path
+    targets={urlsplit(urljoin(path,link)).path for link in re.findall(r'<a\b[^>]* href="([^"]+)"',source)}
+    graph[path]={('/' if target=='/index.html' else target) for target in targets} & pages.keys()
+distance={'/':0}
+for depth in range(len(pages)):
+    layer={target for path in distance if distance[path]==depth for target in graph[path]}-distance.keys()
+    if not layer: break
+    distance.update(dict.fromkeys(layer,depth+1))
+assert not pages.keys()-distance.keys(),pages.keys()-distance.keys()
+print('All pages reachable, maximum link depth',max(distance.values()))
+for prefix in ('','en-','it-'):
+    hub=pages['/'+prefix+'articles.html']
+    assert hub.count('class="topic-card"')==6
+    assert 'id="pot-fit"' in pages['/'+prefix+'repotting-guide.html']
+    for slug in guides:
+        source=pages['/'+prefix+slug+'.html']
+        assert 'class="topic-next"' in source and prefix+'articles.html#topic-' in source,slug

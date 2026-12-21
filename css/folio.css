@@ -127,3 +127,28 @@ main figure.botanical figcaption{font-size:.96rem;line-height:1.65;text-align:st
 .botanical-pair h2{grid-column:1/-1;margin:0}
 main .botanical-pair figure.botanical{margin:0 auto}
 @media(max-width:620px){.botanical-pair{grid-template-columns:1fr}}
+
+/* Topic routes and pot fit */
+.topics,.topic-next{width:min(92%,1080px);margin:2rem auto;box-sizing:border-box}
+.topic-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 1.5rem}
+.topic-nav a,.topic-card small{background:var(--wash);color:var(--ink);border-radius:2rem;padding:.45rem .95rem;text-decoration:none;font-size:.95rem}
+.topic-nav a:hover,.topic-nav a:focus-visible{background:var(--ink);color:var(--sheet)}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:1rem}
+.topic-card,.topic-next,.pot-fit{border:1px solid var(--line);border-radius:18px;padding:1.3rem;background:var(--paper);color:var(--ink);overflow-wrap:anywhere;scroll-margin-top:6rem}
+main .topic-grid .topic-card{margin:0;display:block}
+.topic-card img{float:right;width:82px;height:68px;object-fit:cover;border-radius:12px;margin:0 0 .75rem .75rem}
+.topic-card small{display:inline-block}
+.topic-card h3{margin:.8rem 0;font:600 1.32rem/1.35 var(--display)}
+.topic-card p{clear:both;font-size:1rem;color:var(--quiet);line-height:1.7}
+.topic-card>a,.topic-next>a,.topic-card>div{display:block;border-top:1px solid var(--line);padding:.65rem 0;font-size:.98rem;line-height:1.5}
+.topic-card a,.topic-next a{color:var(--ink);text-underline-offset:.2em}
+.topic-next{max-width:740px;background:var(--wash)}
+.topic-next strong{display:block;margin-bottom:.65rem}
+.pot-fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1.5rem 0}
+.pot-fit>*:not(label){grid-column:1/-1;margin:0}
+.pot-fit label{display:grid;align-content:space-between;font-size:1rem;gap:.4rem}
+.pot-fit input,.pot-fit button{padding:.75rem;min-width:0;width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--ink)}
+.pot-fit button{background:var(--ink);color:var(--sheet);cursor:pointer}
+.pot-fit output{font-weight:bold}
+.pot-fit output:empty{display:none}
+.pot-fit small{color:var(--quiet);line-height:1.55}
