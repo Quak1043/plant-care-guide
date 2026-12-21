@@ -1,3 +1,4 @@
+import {discover} from './discovery.mjs';
 import {mobile} from './mobile.mjs';
 import {profileNotes} from './references.mjs';
 import {toolkit} from './toolkit.mjs';
@@ -83,6 +84,6 @@ export async function publishLayout(root,built,plants,pages){
   if(html.match(/<h1[ >]/g)?.length!==1)throw Error(item.file);
   const plant=plants.find(p=>p.id===id);
   const rendered=toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t);
-  await writeFile(path,mobile(plant?profileNotes(rendered,plant,i):rendered,id,plant||current,t));
+  await writeFile(path,mobile(discover(plant?profileNotes(rendered,plant,i):rendered,id,i,plant),id,plant||current,t));
  }
 }

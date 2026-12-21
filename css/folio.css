@@ -197,3 +197,7 @@ body.large-text:has(.read-options) main :is(p,li,td,th,summary,blockquote,figcap
   main .table-scroll{overflow-x:auto;max-width:100%}
 }
 @media print{.read-options{display:none}}
+.topic-next>a span{display:block;color:var(--quiet);font-size:.9em;text-decoration:none;font-weight:600}
+.topic-next>a:has(span){text-decoration:none;padding-block:.85rem}
+.topic-next>a:has(span):is(:hover,:focus-visible){text-decoration:underline}
+body.large-text .topic-next>a{font-size:1.2rem}

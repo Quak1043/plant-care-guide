@@ -8,3 +8,7 @@ for(const key of ['hero','repotting-guide','pothos-rescue','pothos-yellow','plan
       .toFile('assets/mobile/'+key+'-'+w+'.webp');
   }
 }
+for(const w of [480,768,1080,1526]){
+  await sharp('assets/field/hero.webp').resize(w).avif({quality:43,effort:5})
+    .toFile('assets/mobile/hero-'+w+'.avif');
+}

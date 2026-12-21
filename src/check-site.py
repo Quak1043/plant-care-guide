@@ -166,3 +166,14 @@ for page in root.glob('*.html'):
         assert 'js/editions.js' in markup,page
 assert readers==213,readers
 print(readers,'reader controls and three responsive homepages verified')
+
+for prefix in ('','en-','it-'):
+    home=(root/(prefix+'index.html')).read_text('utf8')
+    assert re.search(r'imagesrcset="([^"]+)"',home)[1]==re.search(r'<source type="image/avif" srcset="([^"]+)"',home)[1]
+    guides=[s for s in pages.values() if 'data-reading="true"' in s and ('href="'+prefix+'articles.html#topic-') in s]
+    assert len(guides)==31,(prefix,len(guides))
+    for guide in guides:
+        nav=re.search(r'<nav class="topic-next".*?</nav>',guide)[0]
+        paths=re.findall(r'href="([^"]+)"><span>',nav)
+        assert len(set(paths))==2 and all(re.match(r'^(en-|it-)?',p)[0]==prefix for p in paths),paths
+print('Three preloads and 186 contextual recommendations verified')

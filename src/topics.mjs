@@ -1,3 +1,4 @@
+import {cues} from './discovery.mjs';
 const routes={
  "pest-article": [
   "leaf-specks",
@@ -173,7 +174,10 @@ export function addTopics(html,id,i,url,name,t){
  if(!topic)return html;
  const related=routes[id]||[];
  const title=related.length?topic[1][i]:t('更多养护问题','More care questions','Altre domande')+' · '+topic[1][i];
- const next='<nav class="topic-next" aria-label="'+heading+'"><strong>'+link('articles',title,'#topic-'+topic[0])+' ↗</strong>'+related.map(k=>link(k,name(k))).join('')+'</nav>';
+ const next='<nav class="topic-next" aria-label="'+heading+'"><strong>'+link('articles',title,'#topic-'+topic[0])+' ↗</strong>'+related.map(k=>{
+    const cue=cues[k]?.[i]||t('查看这种植物的养护步骤','Care steps for this species','Cure per questa specie');
+    return link(k,'<span>'+cue+'</span>'+name(k));
+  }).join('')+'</nav>';
  if(id==='repotting-guide'){
   const labels=[t('根团最宽处','Root ball width','Larghezza della zolla'),t('花盆内径','Inside pot diameter','Diametro interno del vaso')];
   const calc='<form id="pot-fit" class="pot-fit"><h3>'+t('试盆间隙计算器','Pot clearance calculator','Spazio attorno alla zolla')+'</h3>'+labels.map((v,n)=>'<label>'+v+' (cm)<input type="number" name="'+(n?'pot':'ball')+'" min="0.1" step="0.1" required placeholder="'+(n?14:12)+'"></label>').join('')+'<button type="submit">'+t('计算','Calculate','Calcola')+'</button><output aria-live="polite"></output><small>'+t('按圆盆居中估算。还要试放深度，修根后请重新量。','Assumes a centred root ball in a round pot. Check depth and measure again after trimming.','Stima per una zolla centrata in un vaso tondo. Verifica la profondità e misura di nuovo dopo la potatura delle radici.')+'</small></form><script defer src="js/pot-fit.js"></script>';

@@ -14,6 +14,13 @@ export function mobile(html,id,reading,t){
         return tag.replace('<img ','<img srcset="'+candidates.join(', ')+'" sizes="'+sizes+'" ');
       });
   }
+  if(id==='index'){
+    const set=[480,768,1080,1526].map(w=>'assets/mobile/hero-'+w+'.avif '+w+'w').join(', ');
+    const sizes=html.match(/<img srcset="assets\/mobile\/hero-[^"]+" sizes="([^"]+)"/)[1];
+    const preload='<link rel="preload" as="image" type="image/avif" imagesrcset="'+set+'" imagesizes="'+sizes+'" fetchpriority="high">';
+    html=html.replace('</title>','</title>'+preload)
+      .replace('<picture><img srcset="assets/mobile/hero-', '<picture><source type="image/avif" srcset="'+set+'" sizes="'+sizes+'"><img srcset="assets/mobile/hero-');
+  }
   if(!reading)return html;
   const label=t('大字阅读','Large text','Testo grande');
   return html.replace('</head>','<script defer src="js/reader.js"></script></head>')
