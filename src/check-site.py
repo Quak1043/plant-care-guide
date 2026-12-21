@@ -271,3 +271,22 @@ for slug,target,*labels in rows:
             related={prefix+p['id']+'.html#care-case' for p in plants if slug[9:] in p['categories']}
             assert related and related==set(re.findall('href="([^"]+#care-case)"',block)),slug
 print(len(rows),'topics verified in three languages')
+dates=json.loads((root/'src/data/content-dates.json').read_text('utf8'))
+for file in ['sitemap.xml','pages.xml','sitemap-zh.xml','sitemap-en.xml','sitemap-it.xml']:
+    for entry in ET.parse(root/file).getroot():
+        path=urlsplit(entry.findtext(ns+'loc')).path[1:] or 'index.html'
+        assert entry.findtext(ns+'lastmod')==dates.get(path),path
+for prefix in ('','en-','it-'):
+    home=pages['/'+prefix+'index.html' if prefix else '/']
+    choices=re.search(r'<nav class="guide-choices".*?</nav>',home,re.S)[0]
+    starts=set(re.findall(r'href="([^"]+\.html)"',choices))
+    assert len(starts)==8
+    targets={prefix+slug+'.html' for slug in guides}
+    reached=starts.copy()
+    for file in targets:
+        nav=re.search(r'<nav class="topic-next".*?</nav>',pages['/'+file],re.S)[0]
+        links=re.findall(r'href="([^"]+\.html)"',nav)
+        assert 'class="guide-question"' in nav and file not in links and len(set(links))==len(links),file
+        if file in starts: reached.update(targets.intersection(links))
+    assert reached==targets,targets-reached
+print('Verified localized reading paths and sitemap dates')

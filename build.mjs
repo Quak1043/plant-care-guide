@@ -19,7 +19,6 @@
  *   5. 区块由数据生成，杜绝手写副本走形：
  *        {{plants}}            植物百科 15 张卡片（src/data/plants.json）
  *        {{articles}}          文章列表（src/data/pages.json）
- *        {{related:<id>}}      相关推荐 3 张卡（自动排除当前页，修掉 v7 的自链接）
  *        {{faq:<id>}}          可见 FAQ（原生 <details>），与 JSON-LD 的 FAQPage 同源
  *        {{breadcrumb}}        面包屑，与 JSON-LD 的 BreadcrumbList 对应
  *   6. 由 src/data/{pages,plants,faq}.json 生成 js/search-index.json —— 单一数据源，
@@ -405,54 +404,6 @@ ${cards}
   </section>`;
 }
 
-/** 相关推荐：从 pages.json 里挑同栏目、优先级高的 3 篇，自动排除当前页。
- *  v7 的 article-detail 相关推荐 3 张卡全部链接到自己（自链接死循环）。 */
-function renderRelated(currentId, pages, manifest) {
-  const current = pages.find((page) => page.id === currentId);
-  const pool = pages.filter((page) => page.kind === 'article' && page.id !== currentId);
-  const rank = (page) => (page.active === current?.active ? 0 : 1);
-
-  const picked = pool
-    .sort(
-      (a, b) =>
-        rank(a) - rank(b) || (b.priority || 0) - (a.priority || 0) || (a.date < b.date ? 1 : -1)
-    )
-    .slice(0, 3);
-
-  const cards = picked
-    .map((page) => {
-      const picture = renderPicture(
-        `${page.image}|sizes=(max-width:560px) 92vw, (max-width:900px) 45vw, 300px|alt=${
-          page.imageAlt || page.title
-        }`,
-        manifest
-      );
-      return `<article class="card">
-        <a class="card__media" href="${page.file}" tabindex="-1" aria-hidden="true">
-          ${indent(picture, 10).trimStart()}
-        </a>
-        <div class="card__body">
-          <span class="card__tag">${page.crumb || page.title}</span>
-          <h3 class="card__title"><a href="${page.file}">${page.title}</a></h3>
-          <p class="card__text">${page.description}</p>
-        </div>
-      </article>`;
-    })
-    .join('\n\n')
-    .split('\n')
-    .map((line) => (line ? `          ${line}` : line))
-    .join('\n');
-
-  return `<section class="related">
-    <div class="container">
-      <h2>相关推荐</h2>
-      <div class="card-grid">
-        ${cards}
-      </div>
-    </div>
-  </section>`;
-}
-
 /** 可见 FAQ：用原生 <details>/<summary>，零 JS、键盘可达、可折叠。
  *  FAQPage 结构化数据要求问答在本页可见，所以这份渲染是必需项而非可选装饰。 */
 function renderFaq(items) {
@@ -793,7 +744,6 @@ function renderShortcodes(html, ctx) {
       }), manifest, true)
     )
     .replace(/\{\{articles\}\}/g, () => renderArticleList(pages, manifest))
-    .replace(/\{\{related:([a-z0-9-]+)\}\}/g, (_, id) => renderRelated(id, pages, manifest))
     .replace(/\{\{relatedPlants:([^}]+)\}\}/g, (_, ids) => renderRelatedPlants(ids, plants, manifest))
     .replace(/\{\{faq:([a-z0-9-]+)\}\}/g, (_, id) => renderFaq(faq[id]))
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
@@ -1227,6 +1177,9 @@ async function main() {
   const locations = Array.from(urls.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
   if (locations.length !== built.length || new Set(locations).size !== built.length) throw Error('站点地图与页面数量不符');
   // Keep independently readable language maps and list editorial images on the primary map.
+  // Editorial dates are updated only for substantive changes, never from build time.
+  const dates=JSON.parse(await readFile(join(ROOT,'src/data/content-dates.json'),'utf8'));
+  const modified=new Map();
   const primary=[];
   const byLanguage = {zh:[],en:[],it:[]};
   for (const location of locations) {
@@ -1235,6 +1188,7 @@ async function main() {
     const lang = page.match(/<html[^>]+lang="([a-z]{2})/)[1];
     if (!page.includes('rel="canonical" href="'+location+'"')) throw Error(location);
     byLanguage[lang].push(location);
+    if(dates[file])modified.set(location,'<lastmod>'+dates[file]+'</lastmod>');
     const content = page.split('<main').pop().split('</main>')[0];
     const slug = file.replace(/^(en|it)-/,'').replace(/\.html$/,'');
     const pictures = new Set();
@@ -1244,13 +1198,14 @@ async function main() {
       }
     }
     primary.push('  <url>','    <loc>'+location.replaceAll('&','&amp;')+'</loc>',
+      ...(modified.has(location)?['    '+modified.get(location)]:[]),
       ...Array.from(pictures,path=>'    <image:image><image:loc>'+new URL(path,location).href+'</image:loc></image:image>'),
       '  </url>');
   }
   const xmlFor = links => [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...links.map(url => '  <url><loc>' + url.replaceAll('&', '&amp;') + '</loc></url>'),
+    ...links.map(url => '  <url><loc>' + url.replaceAll('&', '&amp;') + '</loc>'+(modified.get(url)||'')+'</url>'),
     '</urlset>', ''
   ].join('\n');
   await writeFile(join(ROOT,'pages.xml'),xmlFor(locations));

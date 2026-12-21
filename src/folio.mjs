@@ -1,3 +1,4 @@
+import {readingPaths} from './reading-paths.mjs';
 import {checkpoint} from './checkpoints.mjs';
 import {checkRoutes} from './check-routes.mjs';
 import {plantSearch} from './plant-search.mjs';
@@ -24,6 +25,7 @@ export async function publishLayout(root,built,plants,pages){
    const [slug,title]=line.split('|');
    return ['plant-'+slug,title];
  })),...[0,1].map(n=>new Map(Object.entries(practice).map(([id,p])=>[id,p.sections[0][n]])))];
+ const dates=JSON.parse(await readFile(join(root,'src/data/content-dates.json'),'utf8'));
  const articles=pages.filter(x=>x.kind==='article');
  for(const item of built){
   const path=join(root,item.file);
@@ -71,6 +73,12 @@ export async function publishLayout(root,built,plants,pages){
   }
   const current=articles.find(a=>a.id===id);
   if(current){
+    const changed=dates[item.file];
+    if(changed){
+      const [y,m,d]=changed.split('-').map(Number);
+      html=html.replace(/("dateModified"\s*:\s*")[^"]+"/g,(_,start)=>start+changed+'"')
+        .replace(/更新于 <time datetime="[^"]+">[^<]+<\/time>/,'更新于 <time datetime="'+changed+'">'+y+'年'+m+'月'+d+'日</time>');
+    }
     if(i && current.image.startsWith('card-')){
       html=html.replace(/(<article class="guide">[\s\S]*?)<picture>[\s\S]*?<\/picture>/,(_,intro)=>intro+photo(current.image,name(id)));
     }
@@ -99,7 +107,7 @@ export async function publishLayout(root,built,plants,pages){
   html=html.replace('<div class="endmark">'+logo,'<div class="endmark">'+logo+'<a class="directory-link" href="'+url('index')+'#directory">'+t('养护速查目录','Care directory','Indice di consultazione')+'</a>')
     .replaceAll('href="index.html','href="./');
   const rendered=toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t);
-  const page=discover(plant?profileNotes(rendered,plant,i):rendered,id,i);
+  const page=readingPaths(discover(plant?profileNotes(rendered,plant,i):rendered,id,i),id,i,url,name,t);
   const linked=caseLinks(checkRoutes(page,id,i,url,t),id,i,name,url,t,topics[i]);
   await writeFile(path,mobile(checkpoint(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),{id,i,t,rows,url,name,plants,questions}),id,plant||current,t));
  }

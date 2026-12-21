@@ -235,3 +235,9 @@ main .care-check li+li,main .care-check .next-check{border-top:1px solid var(--l
 main .care-check .next-check{font-weight:600;padding-bottom:.2rem}
 main .care-check b{display:block}
 body.large-text .care-check a{font-size:1.2rem}
+.guide-choices{width:min(92%,1080px);margin:2rem auto;color:var(--ink);text-align:start}
+.guide-choices>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 1.4rem}
+.guide-choices a{display:flex;align-items:center;justify-content:space-between;gap:1em;line-height:1.55;padding:1rem 0;border-top:1px solid var(--line);color:inherit;text-underline-offset:.2em;overflow-wrap:anywhere}
+.guide-choices a::after{content:"→";color:var(--quiet)}
+main .topic-next .guide-question{color:inherit;font-size:1.25rem;line-height:1.35;margin:1rem 0 .4rem}
+main .topic-next p{margin:0 0 1rem;line-height:1.7}
