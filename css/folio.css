@@ -201,3 +201,11 @@ body.large-text:has(.read-options) main :is(p,li,td,th,summary,blockquote,figcap
 .topic-next>a:has(span){text-decoration:none;padding-block:.85rem}
 .topic-next>a:has(span):is(:hover,:focus-visible){text-decoration:underline}
 body.large-text .topic-next>a{font-size:1.2rem}
+.care-directory{width:min(92%,1080px);margin:3rem auto;text-align:left;color:var(--ink)}
+.care-directory>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.5rem}
+.care-directory details{border-top:1px solid var(--line);margin:0;padding:0}
+.care-directory summary{padding:1rem .25rem;cursor:pointer;font-weight:600}
+.care-directory ul{list-style:none;padding:0;margin:0;background:var(--wash)}
+.care-directory li a{display:block;color:var(--ink);padding:.75rem 1rem;line-height:1.55;text-underline-offset:.2em}
+footer .endmark{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer .directory-link{display:inline-block;padding-block:.8rem;text-underline-offset:.2em}

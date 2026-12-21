@@ -4,7 +4,21 @@ from xml.etree import ElementTree as ET
 import re,json,html
 root=Path(__file__).resolve().parents[1]
 urls=(root/'sitemap.txt').read_text('utf8').splitlines()
-assert urls==[x.text for x in ET.parse(root/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+maps=ET.parse(root/'sitemap.xml').getroot()
+assert maps.tag==ns+'sitemapindex'
+parts=[x.text for x in maps.iter(ns+'loc')]
+assert parts==[urljoin(urls[0],'sitemap-'+lang+'.xml') for lang in ('zh','en','it')]
+combined=[]
+for part in parts:
+    lang=part.split('-')[-1][:2]
+    items=[x.text for x in ET.parse(root/urlsplit(part).path[1:]).iter(ns+'loc')]
+    assert items
+    for item in items:
+        source=(root/(urlsplit(item).path[1:] or 'index.html')).read_text('utf8')
+        assert re.search('<html[^>]+lang="'+lang,source),item
+    combined.extend(items)
+assert sorted(combined)==sorted(urls)
 assert urls == [x.text for x in ET.parse(root/'pages.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert len(set(urls))==len(urls)
 titles=set()
@@ -177,3 +191,15 @@ for prefix in ('','en-','it-'):
         paths=re.findall(r'href="([^"]+)"><span>',nav)
         assert len(set(paths))==2 and all(re.match(r'^(en-|it-)?',p)[0]==prefix for p in paths),paths
 print('Three preloads and 186 contextual recommendations verified')
+
+for path,source in pages.items():
+    assert 'href="index.html' not in source and 'class="directory-link"' in source,path
+for prefix in ('','en-','it-'):
+    start='/'+prefix+'index.html' if prefix else '/'
+    directory=re.search(r'<section id="directory".*?</section>',pages[start],re.S)[0]
+    links=re.findall(r'<a href="([^"]+)"',directory)
+    assert len(links)==len(set(links))==71,start
+    for target in links:
+        assert re.match(r'^(en-|it-)?',target)[0]==prefix,target
+        assert 'class="read-options"' in pages['/'+target],target
+print('213 direct links and language sitemap partitions verified')

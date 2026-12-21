@@ -1,3 +1,4 @@
+import {directory} from './directory.mjs';
 import {discover} from './discovery.mjs';
 import {mobile} from './mobile.mjs';
 import {profileNotes} from './references.mjs';
@@ -83,6 +84,9 @@ export async function publishLayout(root,built,plants,pages){
   html=html.replace(/<footer( class="footer")?>/,'<footer$1><div class="endmark">'+logo+'</div>');
   if(html.match(/<h1[ >]/g)?.length!==1)throw Error(item.file);
   const plant=plants.find(p=>p.id===id);
+  if(id==='index')html=html.replace('</main>',directory({articles,plants,groups,url,name,t})+'</main>');
+  html=html.replace('<div class="endmark">'+logo,'<div class="endmark">'+logo+'<a class="directory-link" href="'+url('index')+'#directory">'+t('养护速查目录','Care directory','Indice di consultazione')+'</a>')
+    .replaceAll('href="index.html','href="./');
   const rendered=toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t);
   await writeFile(path,mobile(discover(plant?profileNotes(rendered,plant,i):rendered,id,i,plant),id,plant||current,t));
  }

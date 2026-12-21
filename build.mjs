@@ -1226,14 +1226,29 @@ async function main() {
 
   const locations = Array.from(urls.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
   if (locations.length !== built.length || new Set(locations).size !== built.length) throw Error('站点地图与页面数量不符');
-  // Serve identical XML at both public paths.
-  const entries = locations.map(url => '  <url><loc>' + url.replaceAll('&', '&amp;') + '</loc></url>');
-  const xml = [
+  // Keep the successful flat endpoint and group the index by document language.
+  const byLanguage = {zh:[],en:[],it:[]};
+  for (const location of locations) {
+    const file = new URL(location).pathname.slice(1) || 'index.html';
+    const page = await readFile(join(ROOT,file),'utf8');
+    const lang = page.match(/<html[^>]+lang="([a-z]{2})/)[1];
+    if (!page.includes('rel="canonical" href="'+location+'"')) throw Error(location);
+    byLanguage[lang].push(location);
+  }
+  const xmlFor = links => [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...entries, '</urlset>', ''
+    ...links.map(url => '  <url><loc>' + url.replaceAll('&', '&amp;') + '</loc></url>'),
+    '</urlset>', ''
   ].join('\n');
-  for (const file of ['sitemap.xml','pages.xml']) await writeFile(join(ROOT,file),xml,'utf8');
+  await writeFile(join(ROOT,'pages.xml'),xmlFor(locations));
+  const sitemapIndex=['<?xml version="1.0" encoding="UTF-8"?>','<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+  for (const [lang,links] of Object.entries(byLanguage)) {
+    const file='sitemap-'+lang+'.xml';
+    await writeFile(join(ROOT,file),xmlFor(links));
+    sitemapIndex.push('  <sitemap><loc>'+site.url+'/'+file+'</loc></sitemap>');
+  }
+  await writeFile(join(ROOT,'sitemap.xml'),[...sitemapIndex,'</sitemapindex>',''].join('\n'));
   await writeFile(join(ROOT, 'sitemap.txt'), locations.join('\n') + '\n', 'utf8');
 
   // v7 的 robots.txt 屏蔽了 /css/ 与 /js/，会让 Google 无法抓取渲染所需的样式与脚本。
@@ -1241,7 +1256,7 @@ async function main() {
   // 避免它们被当成「内容稀薄的页面」收录。
   await writeFile(
     join(ROOT, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/pages.xml\nSitemap: ${site.url}/sitemap.txt\n`,
+    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/pages.xml\nSitemap: ${site.url}/sitemap.xml\n`,
     'utf8'
   );
 
