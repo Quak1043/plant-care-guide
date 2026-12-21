@@ -219,3 +219,22 @@ for prefix in ('','en-','it-'):
         targets.update(links)
     assert targets=={prefix+p['id']+'.html' for p in plants},prefix
 print('All 120 plant cases reachable from same-language care guides')
+
+for prefix,hub in [('', '/encyclopedia.html'),('en-','/care-en.html'),('it-','/care-it.html')]:
+    source=pages[hub]
+    assert source.count('class="plant-question"')==len(plants)
+    assert '40' in re.search('<title>(.*?)</title>',source)[1]
+    snippets=set()
+    for plant in plants:
+        path='/'+prefix+plant['id']+'.html'
+        detail=pages[path]
+        question=re.search(r'class="plant-jump" href="#care-case">(.+?) ↓</a>',detail)[1]
+        assert question in source and question in re.search('<title>(.*?)</title>',detail)[1],path
+        desc=re.search('<meta name="description" content="([^"]+)"',detail)[1]
+        assert len(desc)>35 and desc not in snippets,path
+        snippets.add(desc)
+        if prefix:
+            trail=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',detail)[1])
+            assert trail['@type']=='BreadcrumbList'
+            assert [urlsplit(item['item']).path for item in trail['itemListElement']]==['/'+prefix+'index.html',hub,path]
+print('120 plant questions, snippets and 80 localized breadcrumb trails verified')

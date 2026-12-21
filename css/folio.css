@@ -215,3 +215,10 @@ main .case-links a{display:grid;gap:.25rem;padding:.8rem 0;border-top:1px solid 
 main .case-links span{text-decoration:underline;text-underline-offset:.2em}
 main #care-case{scroll-margin-top:5rem}
 body.large-text .case-links a{font-size:1.2rem}
+.plant-query{display:block;color:var(--ink);margin-bottom:1rem}
+.plant-query input{display:block;box-sizing:border-box;width:100%;margin-top:.45rem;border:1px solid var(--quiet);padding:.7rem 1rem;border-radius:.75rem;font:inherit;color:var(--ink);background:var(--paper)}
+main .plant-question,main .plant-jump,.plant-trail{display:block;color:var(--ink);font-size:1rem;line-height:1.55;overflow-wrap:anywhere;padding-block:.65rem;text-underline-offset:.2em}
+main .plant-jump{font-weight:600}
+main .plant-trail a{color:inherit;text-underline-offset:.2em}
+main .tile .plant-question{border-top:1px solid var(--line);margin-top:.55rem}
+body.large-text .plant-jump{font-size:1.2rem}

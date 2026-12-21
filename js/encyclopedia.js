@@ -5,7 +5,7 @@
  *   · 筛选项原本是 <span class="filter-pill"> + 内联 onclick，span 既不可聚焦、
  *     也没有任何状态语义。键盘用户完全无法筛选，读屏用户听到的是一串纯文本。
  *     现在改成 <button type="button" aria-pressed>，并给结果计数加了 live region；
- *   · 15 张植物卡各自内联一份 onclick="togglePlantDetail(this)"，展开状态靠
+ *   · 40 张植物卡各自内联一份 onclick="togglePlantDetail(this)"，展开状态靠
  *     直接改 style.display。现在展开区是原生 <details>，本模块完全不参与折叠逻辑；
  *   · 搜索跳转到 encyclopedia.html#plant-pothos 时，卡片只是被 :target 描个边，
  *     详情依然折着。现在会自动展开并滚动到位，并把焦点交给该卡片。
@@ -44,6 +44,7 @@ export function initEncyclopedia() {
   const count = $('#resultCount');
   const info = $('.results-info');
 
+  const query = $('#plant-query');
   const active = { light: 'all', diff: 'all', func: 'all' };
 
   const syncPills = () => {
@@ -54,9 +55,10 @@ export function initEncyclopedia() {
   };
 
   const apply = () => {
+    const term = query?.value.trim().toLowerCase() || '';
     let shown = 0;
     for (const card of cards) {
-      const ok =
+      const ok = card.textContent.toLowerCase().includes(term) &&
         (active.light === 'all' || card.dataset.light === active.light) &&
         (active.diff === 'all' || card.dataset.diff === active.diff) &&
         (active.func === 'all' || card.dataset.func === active.func);
@@ -69,6 +71,7 @@ export function initEncyclopedia() {
     if (count) count.textContent = String(shown); // 父级 role=status 会播报变化
   };
 
+  query?.addEventListener('input', apply);
   // 事件委托：3 组共十几个按钮只挂一个监听
   bar?.addEventListener('click', (event) => {
     const pill = event.target.closest('.filter-pill');
@@ -85,6 +88,7 @@ export function initEncyclopedia() {
     const card = id ? document.getElementById(id) : null;
     if (card && card.classList.contains('plant-card') && card.dataset.hidden === 'true') {
       for (const key of FILTER_KEYS) active[key] = 'all';
+      if (query) query.value = '';
       syncPills();
       apply();
     }

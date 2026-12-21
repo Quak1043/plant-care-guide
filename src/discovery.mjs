@@ -15,16 +15,12 @@ const featured={
   ['Radici fuori dai fori? Quando rinvasare e quale vaso scegliere','Controlla la zolla prima di rinvasare. Inserisci la larghezza della zolla e il diametro interno del vaso per calcolare lo spazio su ogni lato.']
  ]
 };
-export function discover(html,id,i,plant){
+export function discover(html,id,i){
  let title,desc;
  if(id==='index'){
    [title,desc]=home[i];
  }else if(featured[id]){
    [title,desc]=featured[id][i];
- }else if(plant){
-   const common=html.match(/<h1>(.*?)<\/h1>/)[1];
-   const issue=html.match(/<h2>([^<]+)<\/h2>/)[1];
-   title=[common+'｜'+issue,common+' care | '+issue,common+' | '+issue][i];
  }else return html;
  html=html.replace(/<title>.*?<\/title>/,()=>'<title>'+title+'</title>')
    .replace(/(<meta (?:name="twitter:title"|property="og:title") content=")[^"]+"/g,(_,start)=>start+title+'"');

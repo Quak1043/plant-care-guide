@@ -1,3 +1,4 @@
+import {plantSearch} from './plant-search.mjs';
 import {caseLinks} from './case-links.mjs';
 import {directory} from './directory.mjs';
 import {discover} from './discovery.mjs';
@@ -13,6 +14,7 @@ import {visual} from './visual.mjs';
 export async function publishLayout(root,built,plants,pages){
  const read=async n=>(await readFile(join(root,'src/data/locales',n+'.txt'),'utf8')).trim().split(/\r?\n/).map(x=>x.split('|'));
  const local=new Map([...(await read('plants')).map(([slug,...args])=>['plant-'+slug,args]),...(await read('articles')).map(([slug,...args])=>[slug,args])]);
+ const questions=new Map((await read('plant-questions')).map(([slug,...row])=>['plant-'+slug,row]));
  const groups=(await read('categories')).slice(0,6);
  const practice=JSON.parse(await readFile(join(root,'src/data/profile-practice.json'),'utf8'));
  const topics=[new Map((await readFile(join(root,'src/data/plant-practice.txt'),'utf8')).trim().split(/\r?\n/).map(line=>{
@@ -94,7 +96,8 @@ export async function publishLayout(root,built,plants,pages){
   html=html.replace('<div class="endmark">'+logo,'<div class="endmark">'+logo+'<a class="directory-link" href="'+url('index')+'#directory">'+t('养护速查目录','Care directory','Indice di consultazione')+'</a>')
     .replaceAll('href="index.html','href="./');
   const rendered=toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t);
-  const page=discover(plant?profileNotes(rendered,plant,i):rendered,id,i,plant);
-  await writeFile(path,mobile(caseLinks(page,id,i,name,url,t,topics[i]),id,plant||current,t));
+  const page=discover(plant?profileNotes(rendered,plant,i):rendered,id,i);
+  const linked=caseLinks(page,id,i,name,url,t,topics[i]);
+  await writeFile(path,mobile(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),id,plant||current,t));
  }
 }

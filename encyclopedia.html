@@ -5,8 +5,8 @@
 <!-- 主题在首次绘制前应用：v7 把这段逻辑放在 body 末尾的 main.js 里，深色模式用户每次都会先闪一帧白底 -->
 <script>!function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>植物百科 - 绿植养护指南</title>
-<meta name="description" content="按光照、难度、功能筛选最适合你的室内植物。包含15种常见室内植物的详细养护信息，绿萝、虎皮兰、龟背竹、吊兰等。">
+<title>室内植物百科｜40 种植物的浇水、光照与常见问题</title>
+<meta name="description" content="按植物名称、学名或症状查找 40 种植物的养护方法。对照叶片、根系和新芽，判断卷叶、掉叶或不开花时先检查什么。">
 <meta name="theme-color" content="#2d6a4f">
 <link rel="canonical" href="https://plant-care-guide.xyz/encyclopedia.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -14,13 +14,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="绿植养护指南">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="植物百科 - 绿植养护指南">
-<meta property="og:description" content="按光照、难度、功能筛选最适合你的室内植物。包含15种常见室内植物的详细养护信息，绿萝、虎皮兰、龟背竹、吊兰等。">
+<meta property="og:title" content="室内植物百科｜40 种植物的浇水、光照与常见问题">
+<meta property="og:description" content="按植物名称、学名或症状查找 40 种植物的养护方法。对照叶片、根系和新芽，判断卷叶、掉叶或不开花时先检查什么。">
 <meta property="og:url" content="https://plant-care-guide.xyz/encyclopedia.html">
 <meta property="og:image" content="https://plant-care-guide.xyz/assets/field/plant-monstera.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="植物百科 - 绿植养护指南">
-<meta name="twitter:description" content="按光照、难度、功能筛选最适合你的室内植物。包含15种常见室内植物的详细养护信息，绿萝、虎皮兰、龟背竹、吊兰等。">
+<meta name="twitter:title" content="室内植物百科｜40 种植物的浇水、光照与常见问题">
+<meta name="twitter:description" content="按植物名称、学名或症状查找 40 种植物的养护方法。对照叶片、根系和新芽，判断卷叶、掉叶或不开花时先检查什么。">
 <meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/plant-monstera.webp">
 
 <link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
@@ -162,7 +162,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 
 <header class="page-header">
   <div class="container">
-    <h1>植物百科</h1>
+    <h1>40 种植物养护图鉴</h1>
     <p><a href="garden.html">按房间选植物与收藏</a> · <a href="care-en.html">English</a> · <a href="care-it.html">Italiano</a></p>
     <p>按光照、难度、功能筛选最适合你的室内植物</p>
   </div>
@@ -171,7 +171,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <!-- 筛选栏：按钮由 build.mjs 从 plants.json 的取值生成，
      不会出现「数据里加了新功能但按钮忘了加」的情况。
      无 JS 时全部卡片保持可见，只是筛选按钮不生效。 -->
-<section class="filter-section" aria-label="植物筛选">
+<section class="filter-section" aria-label="植物筛选"><div class="container"><label class="plant-query">输入植物名、学名或问题，例如“卷叶”<input id="plant-query" type="search"></label></div>
   <div class="container">
     <div class="filter-group" role="group" aria-label="光照需求">
         <span class="filter-label" aria-hidden="true">光照需求</span>
@@ -224,7 +224,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-pothos.webp" width="374" height="246" alt="绿萝" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-pothos.html">绿萝 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-pothos.html">绿萝 ↗</a></h3><a class="plant-question" href="plant-pothos.html#care-case">长藤中间光秃怎么剪？</a>
                   <p class="plant-card__latin">Epipremnum aureum</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -255,7 +255,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-snake.webp" width="374" height="246" alt="虎皮兰" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-snake.html">虎皮兰 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-snake.html">虎皮兰 ↗</a></h3><a class="plant-question" href="plant-snake.html#care-case">叶片起纵沟是缺水吗？</a>
                   <p class="plant-card__latin">Sansevieria trifasciata</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -286,7 +286,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-monstera.webp" width="374" height="246" alt="龟背竹" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-monstera.html">龟背竹 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-monstera.html">龟背竹 ↗</a></h3><a class="plant-question" href="plant-monstera.html#care-case">气生根伸出花盆怎么办？</a>
                   <p class="plant-card__latin">Monstera deliciosa</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -317,7 +317,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-spider.webp" width="374" height="246" alt="吊兰" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-spider.html">吊兰 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-spider.html">吊兰 ↗</a></h3><a class="plant-question" href="plant-spider.html#care-case">叶尖发褐怎么查盐分？</a>
                   <p class="plant-card__latin">Chlorophytum comosum</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -348,7 +348,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-fiddle.webp" width="374" height="246" alt="琴叶榕" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-fiddle.html">琴叶榕 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-fiddle.html">琴叶榕 ↗</a></h3><a class="plant-question" href="plant-fiddle.html#care-case">新叶背面有红点怎么办？</a>
                   <p class="plant-card__latin">Ficus lyrata</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -379,7 +379,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-succulent.webp" width="374" height="246" alt="多肉" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-succulent.html">多肉 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-succulent.html">多肉 ↗</a></h3><a class="plant-question" href="plant-succulent.html#care-case">莲座变松是光照不足吗？</a>
                   <p class="plant-card__latin">Succulent</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -410,7 +410,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-lucky-bamboo.webp" width="374" height="246" alt="富贵竹" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-lucky-bamboo.html">富贵竹 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-lucky-bamboo.html">富贵竹 ↗</a></h3><a class="plant-question" href="plant-lucky-bamboo.html#care-case">瓶水反复浑浊怎么查？</a>
                   <p class="plant-card__latin">Dracaena sanderiana</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -441,7 +441,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-dracaena.webp" width="374" height="246" alt="巴西铁树" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-dracaena.html">巴西铁树 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-dracaena.html">巴西铁树 ↗</a></h3><a class="plant-question" href="plant-dracaena.html#care-case">叶心发褐还能喷水吗？</a>
                   <p class="plant-card__latin">Dracaena fragrans</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -472,7 +472,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-english-ivy.webp" width="374" height="246" alt="常春藤" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-english-ivy.html">常春藤 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-english-ivy.html">常春藤 ↗</a></h3><a class="plant-question" href="plant-english-ivy.html#care-case">靠墙一面掉叶怎么办？</a>
                   <p class="plant-card__latin">Hedera helix</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -503,7 +503,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-bird-of-paradise.webp" width="374" height="246" alt="天堂鸟" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-bird-of-paradise.html">天堂鸟 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-bird-of-paradise.html">天堂鸟 ↗</a></h3><a class="plant-question" href="plant-bird-of-paradise.html#care-case">新叶卷着不展开怎么办？</a>
                   <p class="plant-card__latin">Strelitzia reginae</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -534,7 +534,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-zz.webp" width="374" height="246" alt="金钱树" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-zz.html">金钱树 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-zz.html">金钱树 ↗</a></h3><a class="plant-question" href="plant-zz.html#care-case">根撑变形了要换盆吗？</a>
                   <p class="plant-card__latin">Zamioculcas zamiifolia</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -565,7 +565,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-evergreen.webp" width="374" height="246" alt="万年青" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-evergreen.html">万年青 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-evergreen.html">万年青 ↗</a></h3><a class="plant-question" href="plant-evergreen.html#care-case">下部光杆还能保留株形吗？</a>
                   <p class="plant-card__latin">Dieffenbachia</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -596,7 +596,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-orchid.webp" width="374" height="246" alt="兰花" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-orchid.html">兰花 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-orchid.html">兰花 ↗</a></h3><a class="plant-question" href="plant-orchid.html#care-case">外层干里面湿要浇水吗？</a>
                   <p class="plant-card__latin">Orchidaceae</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -627,7 +627,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-fern.webp" width="374" height="246" alt="蕨类" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-fern.html">蕨类 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-fern.html">蕨类 ↗</a></h3><a class="plant-question" href="plant-fern.html#care-case">新卷芽发黑怎么排查？</a>
                   <p class="plant-card__latin">Fern</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -658,7 +658,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-fortune.webp" width="374" height="246" alt="发财树" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-fortune.html">发财树 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-fortune.html">发财树 ↗</a></h3><a class="plant-question" href="plant-fortune.html#care-case">树冠大花盆小要换盆吗？</a>
                   <p class="plant-card__latin">Pachira aquatica</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -689,7 +689,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-peacock-calathea.webp" width="374" height="246" alt="孔雀竹芋" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-peacock-calathea.html">孔雀竹芋 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-peacock-calathea.html">孔雀竹芋 ↗</a></h3><a class="plant-question" href="plant-peacock-calathea.html#care-case">中午卷叶是热还是缺水？</a>
                   <p class="plant-card__latin">Calathea makoyana</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -720,7 +720,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-watermelon-peperomia.webp" width="374" height="246" alt="西瓜皮椒草" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-watermelon-peperomia.html">西瓜皮椒草 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-watermelon-peperomia.html">西瓜皮椒草 ↗</a></h3><a class="plant-question" href="plant-watermelon-peperomia.html#care-case">新叶凹凸不平怎么办？</a>
                   <p class="plant-card__latin">Peperomia argyraea</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -751,7 +751,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-rubber-plant.webp" width="374" height="246" alt="橡皮树" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-rubber-plant.html">橡皮树 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-rubber-plant.html">橡皮树 ↗</a></h3><a class="plant-question" href="plant-rubber-plant.html#care-case">叶面有白圈怎么清洁？</a>
                   <p class="plant-card__latin">Ficus elastica</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -782,7 +782,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-parlor-palm.webp" width="374" height="246" alt="袖珍椰子" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-parlor-palm.html">袖珍椰子 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-parlor-palm.html">袖珍椰子 ↗</a></h3><a class="plant-question" href="plant-parlor-palm.html#care-case">一盆太密要不要分株？</a>
                   <p class="plant-card__latin">Chamaedorea elegans</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
@@ -813,7 +813,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-hoya.webp" width="374" height="246" alt="球兰" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-hoya.html">球兰 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-hoya.html">球兰 ↗</a></h3><a class="plant-question" href="plant-hoya.html#care-case">长藤不长叶要剪吗？</a>
                   <p class="plant-card__latin">Hoya carnosa</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -844,7 +844,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-pachyphytum.webp" width="374" height="246" alt="桃蛋" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-pachyphytum.html">桃蛋 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-pachyphytum.html">桃蛋 ↗</a></h3><a class="plant-question" href="plant-pachyphytum.html#care-case">掉下的叶子能叶插吗？</a>
                   <p class="plant-card__latin">Graptopetalum amethystinum</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -875,7 +875,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-bear-paw.webp" width="374" height="246" alt="熊童子" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-bear-paw.html">熊童子 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-bear-paw.html">熊童子 ↗</a></h3><a class="plant-question" href="plant-bear-paw.html#care-case">爪尖为什么不变红？</a>
                   <p class="plant-card__latin">Cotyledon tomentosa</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -906,7 +906,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-haworthia.webp" width="374" height="246" alt="玉露" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-haworthia.html">玉露 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-haworthia.html">玉露 ↗</a></h3><a class="plant-question" href="plant-haworthia.html#care-case">根系受损怎么判断？</a>
                   <p class="plant-card__latin">Haworthia cooperi</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -937,7 +937,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-golden-barrel.webp" width="374" height="246" alt="金琥" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-golden-barrel.html">金琥 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-golden-barrel.html">金琥 ↗</a></h3><a class="plant-question" href="plant-golden-barrel.html#care-case">球底一圈褐色要切掉吗？</a>
                   <p class="plant-card__latin">Echinocactus grusonii</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -968,7 +968,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-dragon-bone.webp" width="374" height="246" alt="量天尺" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-dragon-bone.html">量天尺 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-dragon-bone.html">量天尺 ↗</a></h3><a class="plant-question" href="plant-dragon-bone.html#care-case">茎上长出一排细根怎么办？</a>
                   <p class="plant-card__latin">Hylocereus undatus</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -999,7 +999,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-turtle-back.webp" width="374" height="246" alt="龟甲龙" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-turtle-back.html">龟甲龙 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-turtle-back.html">龟甲龙 ↗</a></h3><a class="plant-question" href="plant-turtle-back.html#care-case">休眠后什么时候恢复浇水？</a>
                   <p class="plant-card__latin">Dioscorea elephantipes</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -1030,7 +1030,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-aloe.webp" width="374" height="246" alt="芦荟" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-aloe.html">芦荟 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-aloe.html">芦荟 ↗</a></h3><a class="plant-question" href="plant-aloe.html#care-case">叶片平摊、叶心变浅怎么办？</a>
                   <p class="plant-card__latin">Aloe vera</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -1061,7 +1061,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-lithops.webp" width="374" height="246" alt="生石花" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-lithops.html">生石花 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-lithops.html">生石花 ↗</a></h3><a class="plant-question" href="plant-lithops.html#care-case">同盆蜕皮不同步怎么浇水？</a>
                   <p class="plant-card__latin">Lithops</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -1092,7 +1092,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-phalaenopsis.webp" width="374" height="246" alt="蝴蝶兰" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-phalaenopsis.html">蝴蝶兰 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-phalaenopsis.html">蝴蝶兰 ↗</a></h3><a class="plant-question" href="plant-phalaenopsis.html#care-case">长出来的是根还是花梗？</a>
                   <p class="plant-card__latin">Phalaenopsis</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -1123,7 +1123,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-dendrobium.webp" width="374" height="246" alt="石斛兰" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-dendrobium.html">石斛兰 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-dendrobium.html">石斛兰 ↗</a></h3><a class="plant-question" href="plant-dendrobium.html#care-case">老茎长出小苗怎么办？</a>
                   <p class="plant-card__latin">Dendrobium</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -1154,7 +1154,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-hyacinth.webp" width="374" height="246" alt="风信子" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-hyacinth.html">风信子 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-hyacinth.html">风信子 ↗</a></h3><a class="plant-question" href="plant-hyacinth.html#care-case">花穗太矮就开花怎么办？</a>
                   <p class="plant-card__latin">Hyacinthus orientalis</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -1185,7 +1185,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-jasmine.webp" width="374" height="246" alt="茉莉" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-jasmine.html">茉莉 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-jasmine.html">茉莉 ↗</a></h3><a class="plant-question" href="plant-jasmine.html#care-case">开花后从哪里修剪？</a>
                   <p class="plant-card__latin">Jasminum sambac</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -1216,7 +1216,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-gardenia.webp" width="502" height="331" alt="栀子花" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-gardenia.html">栀子花 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-gardenia.html">栀子花 ↗</a></h3><a class="plant-question" href="plant-gardenia.html#care-case">花苞没开就掉怎么排查？</a>
                   <p class="plant-card__latin">Gardenia jasminoides</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -1247,7 +1247,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-areca-palm.webp" width="502" height="331" alt="散尾葵" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-areca-palm.html">散尾葵 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-areca-palm.html">散尾葵 ↗</a></h3><a class="plant-question" href="plant-areca-palm.html#care-case">叶柄黑点是虫还是斑纹？</a>
                   <p class="plant-card__latin">Dypsis lutescens</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -1278,7 +1278,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-yucca.webp" width="502" height="331" alt="荷兰铁" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-yucca.html">荷兰铁 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-yucca.html">荷兰铁 ↗</a></h3><a class="plant-question" href="plant-yucca.html#care-case">树干顶部的蜡要去掉吗？</a>
                   <p class="plant-card__latin">Yucca elephantipes</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -1309,7 +1309,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-water-lily.webp" width="502" height="331" alt="睡莲" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-water-lily.html">睡莲 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-water-lily.html">睡莲 ↗</a></h3><a class="plant-question" href="plant-water-lily.html#care-case">浮叶多却不开花怎么办？</a>
                   <p class="plant-card__latin">Nymphaea</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -1340,7 +1340,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-pennywort.webp" width="502" height="331" alt="铜钱草" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-pennywort.html">铜钱草 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-pennywort.html">铜钱草 ↗</a></h3><a class="plant-question" href="plant-pennywort.html#care-case">水面绿膜怎么清理？</a>
                   <p class="plant-card__latin">Hydrocotyle vulgaris</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -1371,7 +1371,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-tillandsia.webp" width="502" height="331" alt="空气凤梨" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-tillandsia.html">空气凤梨 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-tillandsia.html">空气凤梨 ↗</a></h3><a class="plant-question" href="plant-tillandsia.html#care-case">花后侧芽要不要掰？</a>
                   <p class="plant-card__latin">Tillandsia</p>
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
@@ -1402,7 +1402,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-sundew.webp" width="502" height="331" alt="捕蝇草" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-sundew.html">捕蝇草 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-sundew.html">捕蝇草 ↗</a></h3><a class="plant-question" href="plant-sundew.html#care-case">新夹子越来越小怎么办？</a>
                   <p class="plant-card__latin">Dionaea muscipula</p>
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
@@ -1433,7 +1433,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <picture><img src="assets/field/plant-moss.webp" width="502" height="331" alt="白发藓" loading="lazy"></picture>
                 </div>
                 <div class="plant-card__body">
-                  <h3 class="plant-card__name"><a href="plant-moss.html">白发藓 ↗</a></h3>
+                  <h3 class="plant-card__name"><a href="plant-moss.html">白发藓 ↗</a></h3><a class="plant-question" href="plant-moss.html#care-case">生态瓶结雾、苔藓翘边怎么办？</a>
                   <p class="plant-card__latin">Leucobryum glaucum</p>
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
