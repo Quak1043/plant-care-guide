@@ -1,6 +1,7 @@
 import {readdirSync,readFileSync} from 'node:fs';
 const assets=new Set(readdirSync(new URL('../assets/field/',import.meta.url)).map(f=>f.replace(/\.webp$/,'')));
 const steps=JSON.parse(readFileSync(new URL('./data/step-images.json',import.meta.url),'utf8'));
+const profiles=JSON.parse(readFileSync(new URL('./data/profile-images.json',import.meta.url),'utf8'));
 const lessons={
  'pothos-rescue':[
  ['pothos-rescue','深色根与浅色根并排。轻捏检查硬度，别只凭颜色剪根。','Compare dark and pale roots. Check firmness before cutting.','Confronta radici scure e chiare. Verifica la consistenza prima di tagliare.'],
@@ -27,9 +28,9 @@ export function illustrate(html,id,i,articles,name,plants){
   if(!assets.has(key)||!plan.captions[n][i])throw Error('Missing illustration '+key+' '+i);
   return figure([key,...plan.captions[n]],n?'502 374':'374 246');
  }
- function figure(row,size='502 331'){
+ function figure(row,size='502 331',kind='field'){
   const caption=row[i+1];
-  return '<figure class="field"><img src="'+src(row[0])+'" width="'+size.split(' ')[0]+'" height="'+size.split(' ')[1]+'" loading="lazy" alt="'+caption+'"><figcaption><small>'+label+'</small> '+caption+'</figcaption></figure>';
+  return '<figure class="'+kind+'"><img src="'+src(row[0])+'" width="'+size.split(' ')[0]+'" height="'+size.split(' ')[1]+'" loading="lazy" alt="'+caption+'"><figcaption><small>'+label+'</small> '+caption+'</figcaption></figure>';
  }
  const start=html.search(/<article class="(?:guide|prose(?: quick)?)">/);
  const end=html.indexOf('</article>',start);
@@ -63,6 +64,21 @@ export function illustrate(html,id,i,articles,name,plants){
    html=html.replace(new RegExp('(<h2[^>]*id="'+anchor+'">[^<]+</h2>\\s*<p>[\\s\\S]*?</p>)'),'$1'+figure(lesson[n+1]));
   });
   if(html.split('class="field"').length!==4)throw Error(id+i);
+ }
+ if(plants.some(p=>p.id===id)){
+  const pictures=profiles[id].map((translations,n)=>{
+   const key=id+'-view-'+(n+1);
+   if(!assets.has(key)||!translations[i])throw Error('Missing plant detail '+key+' '+i);
+   return figure([key,...translations],'502 374','field botanical');
+  });
+  if(i){
+   const heading=i===1?'What to look for':'Cosa osservare';
+   html=html.replace('</aside>','</aside><section class="botanical-pair"><h2>'+heading+'</h2>'+pictures.join('')+'</section>');
+  }else{
+   let n=0;
+   html=html.replace(/<h2>[^<]+<\/h2>\s*<p>[\s\S]*?<\/p>/g,block=>block+(pictures[n++]||''));
+  }
+  if(html.split('class="field botanical"').length!==3)throw Error('Check plant figures '+id+' '+i);
  }
  return html.replace(/<meta property="og:image:(?:width|height)"[^>]*>\s*/g,'').replace(/<link rel="preload" as="image" [^>]*assets\/hero-[^>]*>/g,'<link rel="preload" as="image" href="assets/field/hero.webp">')
  .replace(/https:\/\/plant-care-guide\.xyz\/assets\/(?:encyclopedia\/)?([\w-]+?)-\d+\.jpg/g,(_,old)=>'https://plant-care-guide.xyz/'+src(assets.has(id)?id:key(old)))

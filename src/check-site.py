@@ -89,3 +89,18 @@ for lang in ('en','it'):
     for target,label in cards:
         assert '<h1>'+label+'</h1>' in pages['/'+target],(target,label)
 print('All 14 translated home cards match their destinations')
+
+profiles=json.loads((root/'src/data/profile-images.json').read_text('utf8'))
+plants=json.loads((root/'src/data/plants.json').read_text('utf8'))
+assert set(profiles)=={p['id'] for p in plants}
+for slug,rows in profiles.items():
+    assert len(rows)==2 and all(len(row)==3 for row in rows),slug
+    for i,prefix in enumerate(('', 'en-', 'it-')):
+        page=pages[f'/{prefix}{slug}.html']
+        figures=re.findall(r'<figure class="field botanical">(.*?)</figure>',page,re.S)
+        assert len(figures)==2,(prefix,slug)
+        for n,(figure,row) in enumerate(zip(figures,rows),1):
+            src=f'assets/field/{slug}-view-{n}.webp'
+            assert (root/src).is_file() and f'src="{src}"' in figure,src
+            assert row[i] and row[i] in html.unescape(figure.split('<figcaption>')[1]),(prefix,src)
+print(len(profiles)*3,'plant profiles checked for matching illustrations and captions')

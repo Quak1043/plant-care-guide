@@ -1,0 +1,482 @@
+{
+  "plant-pothos": [
+    [
+      "绿萝多条藤同时黄叶时，提起内盆查积水。",
+      "If several vines yellow, lift the inner pot and check for standing water.",
+      "Se ingialliscono più tralci, solleva il vaso e cerca ristagni."
+    ],
+    [
+      "把绿萝的节浸入水中，叶片留在水面上。",
+      "Submerge a pothos node and keep the leaf above water.",
+      "Immergi un nodo del pothos lasciando la foglia fuori dall’acqua."
+    ]
+  ],
+  "plant-snake": [
+    [
+      "沿倒伏的虎皮兰叶片找到折弯处。",
+      "Trace the leaning snake plant leaf to the bend.",
+      "Segui la foglia inclinata della sansevieria fino alla piega."
+    ],
+    [
+      "轻捏叶基。若仍坚实，再查深层干湿。",
+      "Gently squeeze the base. If firm, check moisture deeper down.",
+      "Premi piano la base. Se è soda, controlla il terreno in profondità."
+    ]
+  ],
+  "plant-monstera": [
+    [
+      "比较连续几片龟背竹叶的大小和开孔。",
+      "Compare size and openings on successive monstera leaves.",
+      "Confronta dimensioni e aperture delle ultime foglie di monstera."
+    ],
+    [
+      "将柔软的气生根慢慢引向盆土，遇阻就停。",
+      "Guide a flexible aerial root towards the mix. Stop if it resists.",
+      "Guida la radice aerea flessibile verso il terriccio senza forzarla."
+    ]
+  ],
+  "plant-spider": [
+    [
+      "让吊兰小苗的根点贴上微润土面，扎根后再剪。",
+      "Rest the plantlet’s root buds on moist mix until rooted, then detach.",
+      "Appoggia gli abbozzi radicali sul terriccio umido e separa la piantina quando attecchisce."
+    ],
+    [
+      "叶尖干褐时，顺着盆沿找白色沉积。",
+      "With brown tips, look for white deposits around the rim.",
+      "Se le punte seccano, cerca depositi bianchi sul bordo."
+    ]
+  ],
+  "plant-fiddle": [
+    [
+      "记下琴叶榕落叶来自朝窗侧还是背窗侧。",
+      "Note whether the dropped fig leaf faced the window.",
+      "Segna se la foglia caduta era rivolta verso la finestra."
+    ],
+    [
+      "拍下嫩叶背面的红点，隔几天对照范围。",
+      "Photograph red specks beneath a young leaf and compare in a few days.",
+      "Fotografa i puntini rossi sotto la foglia giovane e ricontrollali dopo qualche giorno."
+    ]
+  ],
+  "plant-succulent": [
+    [
+      "多肉只有底层老叶变薄时，先看莲座中心。",
+      "If only old lower leaves thin out, check the rosette centre.",
+      "Se si assottigliano solo le foglie basse, osserva il centro della rosetta."
+    ],
+    [
+      "从侧面比较叶层间距，越长越疏时检查遮挡。",
+      "Check the gaps between leaf layers from the side. Look for shade if they widen.",
+      "Guarda di lato la distanza tra le foglie. Se aumenta, cerca ostacoli alla luce."
+    ]
+  ],
+  "plant-lucky-bamboo": [
+    [
+      "在富贵竹根系上缘标记水位，避免泡叶。",
+      "Mark the waterline at the top of the roots, below the leaves.",
+      "Segna il livello all’altezza delle radici, sotto le foglie."
+    ],
+    [
+      "按茎底硬度分瓶，次日比较水色。",
+      "Separate canes by base firmness and compare water clarity tomorrow.",
+      "Separa i fusti in base alla consistenza della base e confronta l’acqua domani."
+    ]
+  ],
+  "plant-dracaena": [
+    [
+      "分别摸高低两根巴西铁木桩旁的土。",
+      "Check the mix beside each cane separately.",
+      "Controlla il terriccio accanto a ogni tronchetto."
+    ],
+    [
+      "拨开外围叶，用纸角吸走叶心积水。",
+      "Part the outer leaves and wick standing water from the crown with tissue.",
+      "Scosta le foglie esterne e assorbi l’acqua al centro con carta."
+    ]
+  ],
+  "plant-english-ivy": [
+    [
+      "放大看常春藤叶背，再轻拍到白纸上找移动小点。",
+      "Magnify the underside of an ivy leaf, then tap it over white paper to spot movement.",
+      "Osserva con una lente il retro della foglia d’edera e picchiettala su carta bianca per cercare puntini mobili."
+    ],
+    [
+      "把吊盆移离墙面，让内层藤叶也见光。",
+      "Move the basket away from the wall so light reaches the inner vines.",
+      "Allontana il vaso dal muro per dare luce anche ai tralci interni."
+    ]
+  ],
+  "plant-bird-of-paradise": [
+    [
+      "沿天堂鸟侧脉检查裂口，给叶片留出摆动空间。",
+      "Check splits along the side veins and leave room for the blade to move.",
+      "Controlla gli strappi lungo le nervature laterali e lascia spazio alla foglia."
+    ],
+    [
+      "记录叶筒伸出的长度，几天后复量，别硬掰。",
+      "Measure the emerging roll again in a few days without prying it open.",
+      "Misura di nuovo la foglia arrotolata dopo qualche giorno senza forzarla."
+    ]
+  ],
+  "plant-zz": [
+    [
+      "金钱树冒出浅色新芽时，先掂盆重再决定是否浇水。",
+      "When pale ZZ shoots appear, lift the pot before deciding to water.",
+      "Quando spuntano germogli chiari, valuta il peso del vaso prima di annaffiare."
+    ],
+    [
+      "地下茎膨大时，查看内盆是否变形、排水是否通畅。",
+      "As rhizomes expand, check pot shape and drainage.",
+      "Con la crescita dei rizomi controlla la forma del vaso e il drenaggio."
+    ]
+  ],
+  "plant-evergreen": [
+    [
+      "在同样光线下比较花叶万年青成熟叶的斑纹。",
+      "Compare markings on mature leaves in the same light.",
+      "Confronta le variegature delle foglie mature nella stessa luce."
+    ],
+    [
+      "沿裸茎向下找节和靠近盆面的侧芽。",
+      "Follow the bare cane down to look for nodes and basal shoots.",
+      "Segui il fusto spoglio verso il basso e cerca nodi e germogli basali."
+    ]
+  ],
+  "plant-orchid": [
+    [
+      "对比粗树皮和细密水苔，选植料前先确认兰花属名。",
+      "Compare coarse bark and moss. Identify the orchid genus before choosing a medium.",
+      "Confronta corteccia e sfagno. Identifica il genere dell’orchidea prima di scegliere il substrato."
+    ],
+    [
+      "从透明盆侧面找颜色较深、干得较慢的中心团。",
+      "Look through the pot for a darker core that dries more slowly.",
+      "Cerca attraverso il vaso un nucleo più scuro che asciuga lentamente."
+    ]
+  ],
+  "plant-fern": [
+    [
+      "把蕨类吊盆取下，比较边缘和中心的湿度。",
+      "Lower the fern basket and compare moisture at the rim and centre.",
+      "Abbassa il vaso della felce e confronta l’umidità al bordo e al centro."
+    ],
+    [
+      "抬起老叶，检查卷芽周围是否压着湿枯叶。",
+      "Lift older fronds and check for damp debris around the curled shoots.",
+      "Solleva le fronde vecchie e cerca residui umidi attorno ai germogli arrotolati."
+    ]
+  ],
+  "plant-fortune": [
+    [
+      "沿发财树编干逐根检查土面处的硬度和绑带松紧。",
+      "Check each braided trunk at soil level and look for tight ties.",
+      "Controlla ogni tronco intrecciato alla base e verifica i legacci."
+    ],
+    [
+      "找到原土团边界，分别检查内外的水分。",
+      "Locate the original root ball and check moisture on both sides of its edge.",
+      "Individua il bordo della zolla originale e controlla l’umidità dentro e fuori."
+    ]
+  ],
+  "plant-peacock-calathea": [
+    [
+      "早晚从同一角度对照孔雀竹芋的叶片倾角。",
+      "Compare the leaf angle from the same spot morning and evening.",
+      "Confronta l’inclinazione delle foglie dallo stesso punto mattina e sera."
+    ],
+    [
+      "白天仍卷叶时，在叶片高度检查热风。",
+      "If leaves stay curled by day, check for hot air at leaf height.",
+      "Se di giorno le foglie restano arrotolate, verifica se arriva aria calda alla loro altezza."
+    ]
+  ],
+  "plant-watermelon-peperomia": [
+    [
+      "西瓜皮椒草叶片下垂时，先查叶柄基部和盆土。",
+      "When peperomia leaves droop, check the stalk bases and potting mix.",
+      "Se la peperomia si affloscia, controlla la base dei piccioli e il terriccio."
+    ],
+    [
+      "等嫩叶展平，再与前两片比较起伏。",
+      "Let the new leaf flatten before comparing it with the previous two.",
+      "Aspetta che la nuova foglia si distenda e confrontala con le due precedenti."
+    ]
+  ],
+  "plant-rubber-plant": [
+    [
+      "橡皮树的红色托叶会随新叶伸长自然脱落。",
+      "Let the red sheath fall naturally as the new leaf extends.",
+      "Lascia cadere naturalmente la guaina rossa mentre la foglia cresce."
+    ],
+    [
+      "托住叶背，用清水湿布试擦小块水渍。",
+      "Support the leaf and test a damp cloth on one water mark.",
+      "Sostieni la foglia e prova a togliere un alone con un panno umido."
+    ]
+  ],
+  "plant-parlor-palm": [
+    [
+      "袖珍椰子只修干尖，避开中央枪形新叶。",
+      "Trim dry tips only and protect the central palm spear.",
+      "Rifila solo le punte secche e proteggi la foglia centrale a lancia."
+    ],
+    [
+      "从盆边看细茎出土的位置，清走夹在中间的枯叶。",
+      "Trace the stems to the soil and clear loose debris between them.",
+      "Segui i fusti fino al terreno e togli le foglie secche rimaste tra loro."
+    ]
+  ],
+  "plant-hoya": [
+    [
+      "球兰花谢后保留短花梗，原处还可能再开。",
+      "Keep the short hoya spur. It may flower again.",
+      "Conserva il corto peduncolo della Hoya. Può rifiorire."
+    ],
+    [
+      "把柔韧的长藤松松引上支架，给节留出空间。",
+      "Guide the supple runner loosely onto a support, leaving nodes free.",
+      "Guida il tralcio flessibile sul tutore senza stringere i nodi."
+    ]
+  ],
+  "plant-pachyphytum": [
+    [
+      "桃蛋叶面的均匀白粉容易留下手印，搬动时拿盆。",
+      "Lift the pot to avoid marking the powdery bloom on the leaves.",
+      "Solleva il vaso per non lasciare impronte sulla pruina."
+    ],
+    [
+      "挑叶基完整的硬叶，等伤口干爽后平放。",
+      "Choose a firm leaf with an intact base. Lay it flat once the wound dries.",
+      "Scegli una foglia soda con base integra e appoggiala quando la ferita è asciutta."
+    ]
+  ],
+  "plant-bear-paw": [
+    [
+      "雨后检查熊童子绒叶夹缝，拉开盆距晾干。",
+      "Check between the furry leaves after rain and space pots apart to dry.",
+      "Dopo la pioggia controlla tra le foglie pelose e distanzia i vasi per farli asciugare."
+    ],
+    [
+      "爪尖没变红时，先比较叶片饱满度和节间距。",
+      "If the tips stay green, check leaf fullness and node spacing.",
+      "Se le punte restano verdi, controlla il turgore e la distanza tra i nodi."
+    ]
+  ],
+  "plant-haworthia": [
+    [
+      "对着散射光，比较玉露两侧透明窗的颜色。",
+      "Compare translucent leaf tips on both sides in diffuse light.",
+      "Confronta le punte traslucide sui due lati in luce diffusa."
+    ],
+    [
+      "长期松动又消瘦时，托起根团检查短根是否坚实。",
+      "If the plant stays loose and shrivels, support the root ball and check root firmness.",
+      "Se resta instabile e avvizzisce, sostieni la zolla e verifica la consistenza delle radici."
+    ]
+  ],
+  "plant-golden-barrel": [
+    [
+      "沿金琥球顶往下比较新旧刺座间距。",
+      "Compare the spacing of spine clusters at the crown and lower down.",
+      "Confronta la distanza tra le areole in cima e più in basso."
+    ],
+    [
+      "用刺座作参照，复拍基部褐色区域的边界。",
+      "Use the spine clusters as landmarks when photographing the brown margin again.",
+      "Usa le areole come riferimento per fotografare di nuovo il margine bruno."
+    ]
+  ],
+  "plant-dragon-bone": [
+    [
+      "在量天尺长枝受力处用宽软带支撑。",
+      "Support the heavy cactus stem with a soft wide tie.",
+      "Sostieni il fusto pesante della pitaya con un legaccio largo e morbido."
+    ],
+    [
+      "观察细根是否从靠近支柱的一面长出。",
+      "Check whether aerial roots emerge on the side facing the support.",
+      "Verifica se le radici aeree crescono sul lato rivolto al tutore."
+    ]
+  ],
+  "plant-turtle-back": [
+    [
+      "龟甲龙藤叶黄化时，观察藤尖是否停止伸长。",
+      "When leaves yellow, check whether the vine tip has stopped growing.",
+      "Quando le foglie ingialliscono, verifica se l’apice ha smesso di crescere."
+    ],
+    [
+      "在新藤旁立细支架，避开块茎顶部的芽点。",
+      "Place a slender support beside the vine, clear of the bud on the caudex.",
+      "Metti un sostegno sottile accanto al tralcio, lontano dalla gemma sul caudice."
+    ]
+  ],
+  "plant-aloe": [
+    [
+      "芦荟侧芽有了自己的根，再考虑分盆。",
+      "Wait for the aloe pup to grow its own roots before separating it.",
+      "Prima di separare il pollone di aloe aspetta che abbia radici proprie."
+    ],
+    [
+      "比较内外圈叶形，中心叶拉长变薄时逐步增加光照。",
+      "Compare inner and outer leaves. Increase light gradually if new leaves stretch and thin.",
+      "Confronta le foglie interne ed esterne. Aumenta la luce gradualmente se le nuove si allungano e assottigliano."
+    ]
+  ],
+  "plant-lithops": [
+    [
+      "生石花新叶从裂缝中长出，留着皱缩的老叶自然干枯。",
+      "Let the wrinkled outer leaves dry naturally as the new pair emerges.",
+      "Lascia seccare le vecchie foglie rugose mentre emerge la nuova coppia."
+    ],
+    [
+      "逐头记录开缝和旧皮干枯的进度。",
+      "Track the split and drying of the old skin for each head separately.",
+      "Segui per ogni testa l’apertura della fessura e l’essiccazione delle vecchie foglie."
+    ]
+  ],
+  "plant-phalaenopsis": [
+    [
+      "蝴蝶兰外层根变银白后，再检查盆心水苔。",
+      "When outer roots turn silver, check the moss in the centre.",
+      "Quando le radici esterne diventano argentate, controlla lo sfagno al centro."
+    ],
+    [
+      "看尖端轮廓，根尖常圆润，花梗尖常略扁。",
+      "Look at the outline. Root tips tend to be rounded and spike tips flatter.",
+      "Osserva il profilo. Le punte radicali sono spesso tonde, quelle degli steli più piatte."
+    ]
+  ],
+  "plant-dendrobium": [
+    [
+      "石斛兰落叶后保留仍坚实的老茎。",
+      "Keep firm dendrobium canes even after leaf fall.",
+      "Conserva le canne sode del Dendrobium anche dopo la caduta delle foglie."
+    ],
+    [
+      "沿老茎的节找小苗，确认叶片和独立根系。",
+      "Look along the cane for a plantlet with leaves and its own roots.",
+      "Cerca sui nodi una piantina con foglie e radici proprie."
+    ]
+  ],
+  "plant-hyacinth": [
+    [
+      "让风信子根伸入水中，球体留在水面上方。",
+      "Keep the hyacinth bulb above water with only the roots submerged.",
+      "Tieni il bulbo del giacinto sopra l’acqua immergendo solo le radici."
+    ],
+    [
+      "花穗在叶丛中显色时，移到明亮凉爽处观察。",
+      "When colour appears low among the leaves, choose a cool bright spot.",
+      "Se i fiori prendono colore tra le foglie, scegli un posto fresco e luminoso."
+    ]
+  ],
+  "plant-jasmine": [
+    [
+      "记录茉莉枝梢每天真正晒到太阳的时间。",
+      "Record how long direct sun reaches the jasmine shoot tips.",
+      "Annota per quanto tempo il sole diretto raggiunge gli apici del gelsomino."
+    ],
+    [
+      "从残花向下找第一对健壮叶，在朝外的芽上方剪。",
+      "Find the first strong leaf pair below spent blooms and cut above an outward bud.",
+      "Trova la prima coppia di foglie robuste sotto i fiori appassiti e taglia sopra una gemma esterna."
+    ]
+  ],
+  "plant-gardenia": [
+    [
+      "栀子花新叶脉间发黄时，先查排水和基质酸碱度。",
+      "When new leaves yellow between veins, check drainage and soil pH.",
+      "Se le nuove foglie ingialliscono tra le nervature, verifica drenaggio e pH."
+    ],
+    [
+      "落蕾时分别摸主干旁的原土和盆边新土。",
+      "If buds drop, compare moisture near the trunk and at the rim.",
+      "Se cadono i boccioli, confronta l’umidità vicino al fusto e al bordo."
+    ]
+  ],
+  "plant-areca-palm": [
+    [
+      "对照散尾葵迎风面和内侧叶尖的干枯程度。",
+      "Compare dry tips on exposed and sheltered fronds.",
+      "Confronta le punte secche delle fronde esposte e riparate."
+    ],
+    [
+      "借侧光看叶柄黑点是否平贴，再比较其他叶柄。",
+      "Use side light to check whether the dark marks lie flat. Compare several stalks.",
+      "Con luce laterale verifica se i puntini sono piatti e confronta più piccioli."
+    ]
+  ],
+  "plant-yucca": [
+    [
+      "荷兰铁向阳面发白时先遮挡强光，再观察新叶。",
+      "If the sunny side bleaches, filter harsh light and monitor new leaves.",
+      "Se il lato al sole scolorisce, filtra la luce intensa e osserva le nuove foglie."
+    ],
+    [
+      "沿截干封蜡下方找侧芽，保留干硬的封层。",
+      "Look for side shoots below the sealed cut and leave hard wax intact.",
+      "Cerca i germogli sotto il taglio sigillato e lascia intatta la cera dura."
+    ]
+  ],
+  "plant-water-lily": [
+    [
+      "从睡莲生长点量到水面，按品种要求垫高种植篮。",
+      "Measure from the crown to the surface and raise the basket to suit the variety.",
+      "Misura dal punto di crescita alla superficie e alza il cestello secondo la varietà."
+    ],
+    [
+      "跟踪浮叶上移动的阴影，记录实际日照时长。",
+      "Follow shadows across the pads and record hours of direct sun.",
+      "Segui le ombre sulle foglie galleggianti e annota le ore di sole diretto."
+    ]
+  ],
+  "plant-pennywort": [
+    [
+      "铜钱草午后倒伏时，对照早晨标记的水位。",
+      "When pennywort droops in the afternoon, compare the level with the morning mark.",
+      "Se le foglie cedono nel pomeriggio, confronta il livello con il segno del mattino."
+    ],
+    [
+      "撇走漂浮绿膜，避开连接叶柄的走茎。",
+      "Skim off the green film without pulling the runners.",
+      "Rimuovi la pellicola verde senza tirare gli stoloni."
+    ]
+  ],
+  "plant-tillandsia": [
+    [
+      "把空气凤梨取出倒置沥水，植株和玻璃都干后再放回。",
+      "Drain the air plant upside down and return it only when plant and glass are dry.",
+      "Fai sgocciolare la tillandsia capovolta e rimettila nel vetro quando entrambi sono asciutti."
+    ],
+    [
+      "从花序下方找小莲座，先让侧芽连着母株生长。",
+      "Find the small rosette below the flowers and leave it attached to grow.",
+      "Cerca la rosetta sotto i fiori e lasciala crescere sulla pianta madre."
+    ]
+  ],
+  "plant-sundew": [
+    [
+      "捕蝇草单个老夹变黑时，先看中心是否还在长新夹。",
+      "If one old trap blackens, look for new traps in the centre.",
+      "Se una vecchia trappola annerisce, cerca nuove trappole al centro."
+    ],
+    [
+      "观察新夹大小，记录直射光时长和供水来源。",
+      "Track new trap size, hours of direct sun and water source.",
+      "Annota la dimensione delle nuove trappole, le ore di sole e la fonte dell’acqua."
+    ]
+  ],
+  "plant-moss": [
+    [
+      "白发藓瓶壁整天挂水时，短时开盖通风。",
+      "If condensation lasts all day, open the moss jar briefly.",
+      "Se la condensa dura tutto il giorno, apri brevemente il vaso del muschio."
+    ],
+    [
+      "从侧面找翘边下的空隙，轻按至贴合湿润基底。",
+      "Look for gaps beneath lifted edges and gently press them against the damp base.",
+      "Cerca vuoti sotto i bordi rialzati e premili delicatamente sul fondo umido."
+    ]
+  ]
+}
