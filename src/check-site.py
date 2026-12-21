@@ -219,7 +219,8 @@ for prefix in ('','en-','it-'):
 print('213 direct links and language sitemap partitions verified')
 
 direct_maps=re.findall(r'^Sitemap: (.+)$',(root/'robots.txt').read_text('utf8'),re.M)
-assert set(parts+[urljoin(urls[0],'sitemap.xml')])<=set(direct_maps)
+assert direct_maps[0]==urljoin(urls[0],'sitemap.xml?v=72d6546')
+assert set(parts+[urljoin(urls[0],'pages.xml')])<=set(direct_maps)
 assert all((root/urlsplit(u).path[1:]).is_file() for u in direct_maps)
 for prefix in ('','en-','it-'):
     targets=set()

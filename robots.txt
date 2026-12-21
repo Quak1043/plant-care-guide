@@ -4,7 +4,7 @@ Allow: /
 Disallow: /src/
 Disallow: /_build/
 
-Sitemap: https://plant-care-guide.xyz/sitemap.xml
+Sitemap: https://plant-care-guide.xyz/sitemap.xml?v=72d6546
 Sitemap: https://plant-care-guide.xyz/pages.xml
 Sitemap: https://plant-care-guide.xyz/sitemap-zh.xml
 Sitemap: https://plant-care-guide.xyz/sitemap-en.xml

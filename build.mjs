@@ -1267,12 +1267,14 @@ async function main() {
   ].join('\n'));
   await writeFile(join(ROOT, 'sitemap.txt'), locations.join('\n') + '\n', 'utf8');
 
+  // Stable Search Console URL verified against the same live sitemap.xml. Do not rotate per build.
+  const submittedMap = "sitemap.xml?v=72d6546";
   // v7 的 robots.txt 屏蔽了 /css/ 与 /js/，会让 Google 无法抓取渲染所需的样式与脚本。
   // 仓库里的 src/ 是构建输入（片段与模板），不是可访问的页面，单独屏蔽掉，
   // 避免它们被当成「内容稀薄的页面」收录。
   await writeFile(
     join(ROOT, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/sitemap.xml\nSitemap: ${site.url}/pages.xml\n${Object.keys(byLanguage).map(lang => "Sitemap: "+site.url+"/sitemap-"+lang+".xml").join("\n")}\n`,
+    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/${submittedMap}\nSitemap: ${site.url}/pages.xml\n${Object.keys(byLanguage).map(lang => "Sitemap: "+site.url+"/sitemap-"+lang+".xml").join("\n")}\n`,
     'utf8'
   );
 
