@@ -29,14 +29,17 @@ async function boot() {
     initSearch();
   }
 
-  if (has('#dailyTipText')) {
-    const { initDailyTip } = await import('./tools.js');
-    await initDailyTip();
-  }
-
-  if (has('#checkerWidget')) {
-    const { initChecker } = await import('./tools.js');
-    await initChecker();
+  for (const [selector, method] of [['#dailyTipText','initDailyTip'], ['#checkerWidget','initChecker']]) {
+    const target = document.querySelector(selector);
+    if (!target) continue;
+    const start = () => import('./tools.js').then(tools => tools[method]());
+    if (!window.IntersectionObserver) { start(); continue; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      start();
+    }, { rootMargin: '350px' });
+    observer.observe(target);
   }
 
   if (has('#plantGrid')) {

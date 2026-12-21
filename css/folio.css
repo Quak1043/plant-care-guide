@@ -180,3 +180,20 @@ main .plant-sources{padding:1.25rem;border-radius:16px;background:var(--wash);bo
 main .plant-sources h2{font-size:1.35rem}
 main .plant-sources a{display:block;padding:.65rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere;color:var(--ink);text-underline-offset:.2em}
 main .plant-sources p{margin:.5rem 0 .9rem}
+
+.read-options{max-width:740px;margin: .75rem auto;min-height:44px}
+.read-options button:not([hidden]){display:inline-flex;align-items:center;gap:.55em;min-height:44px;padding:0 1rem;border-radius:2rem;border:1px solid var(--quiet);background:var(--sheet);color:var(--ink);font:500 15px/1.3 system-ui;cursor:pointer}
+.read-options button span{font:600 19px Georgia,serif}
+.read-options button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.read-options button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+body.large-text:has(.read-options) main :is(p,li,td,th,summary,blockquote,figcaption,.plant-sources a){font-size:1.28rem;line-height:1.8;overflow-wrap:anywhere}
+@media(max-width:980px){
+  .mast .routes a,.mast .editions a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box}
+  .mast .routes{padding-block:0}
+  body:has(.read-options) main :is(p,li,summary){font-size:1.075rem;line-height:1.78;overflow-wrap:anywhere}
+  body:has(.read-options) main p{text-wrap:pretty;margin-block:1em}
+  body:has(.read-options) :is(h1,h2,h3){text-wrap:balance;overflow-wrap:anywhere}
+  main details summary{padding-block:.65rem;cursor:pointer}
+  main .table-scroll{overflow-x:auto;max-width:100%}
+}
+@media print{.read-options{display:none}}

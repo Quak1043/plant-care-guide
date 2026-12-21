@@ -14,6 +14,7 @@
    ========================================================================== */
 
 /* ---------- 自托管标题字体（子集化 woff2，仅中文码位触发下载）---------- */
+@media(min-width:981px){
 @font-face {
   font-family: "Noto Serif SC";
   src: url("../fonts/noto-serif-sc-600.woff2") format("woff2");
@@ -21,6 +22,7 @@
   font-style: normal;
   font-display: swap;
   unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF, U+2010-2015, U+2018-201D;
+}
 }
 
 /* ---------- 设计令牌 ---------- */

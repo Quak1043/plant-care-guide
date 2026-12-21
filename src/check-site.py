@@ -153,3 +153,16 @@ for plant,record in practice.items():
             assert row[i] in source and row[i] not in original and len(row[i].split())>=20,plant
             original.add(row[i])
 print(len(original),'distinct case study paragraphs and all plant references verified')
+
+readers=0
+for page in root.glob('*.html'):
+    markup=page.read_text('utf8')
+    if 'class="read-options"' in markup:
+        assert markup.count('js/reader.js')==1 and markup.count('class="read-options"')==1,page
+        readers+=1
+    if page.name in ('index.html','en-index.html','it-index.html'):
+        assert 'assets/mobile/hero-768.webp 768w' in markup and 'href="assets/field/hero.webp"' not in markup,page
+    if re.search(r'id="(?:filter|plan|dose|exposure)"',markup) and page.name.startswith(('en-','it-','care-')):
+        assert 'js/editions.js' in markup,page
+assert readers==213,readers
+print(readers,'reader controls and three responsive homepages verified')
