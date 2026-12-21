@@ -94,11 +94,11 @@ export async function editions(root,site,plants,pages,categories,built){
   <select id="exposure" aria-label="${t('Light','Luce')}">${['耐阴','散射光','强光'].map(v=>'<option>'+light({light:v})+'</option>').join('')}</select>
   <label><input id="simple" type="checkbox" style="display:inline;width:auto"> ${t('Easy care only','Solo piante facili')}</label><ul id="matches"></ul></details>
   <div class="pair">${['first','second'].map((id,n)=>`<div><label>${n?t('Compare with','Confronta con'):labels.encyclopedia}<select id="${id}">${options}</select></label><div id="${id}Info"></div></div>`).join('')}</div>
-  <form id="plan"><label>${t('Next check','Prossimo controllo')} <input type="date" id="day"></label>
+  <p>${t('Save one check per plant in this browser. Import the calendar file for a 09:00 event with a reminder 15 minutes earlier.','Salva un controllo per pianta in questo browser. Importa il file per un evento alle 9 con avviso 15 minuti prima.')}</p><form id="plan"><label>${t('Next check','Prossimo controllo')} <input type="date" id="day"></label>
   <button>${t('Save plant','Salva pianta')}</button><button type="button" id="calendar">${t('Download calendar event','Scarica evento')}</button></form>
   <p id="status" role="status"></p><ul id="saved"></ul>
   <h2>${t('Potting mix by volume','Substrato in volume')}</h2><form id="mix"><label>${t('Total litres','Litri totali')}<input type="number" min=".01" step="any" value="5" required></label>
-  ${['A','B','C'].map((x,n)=>`<label>${t('Parts','Parti')} ${x}<input type="number" min="0" step="any" required value="${n?1:2}"></label>`).join('')}
+  ${['A','B','C'].map((x,n)=>`<label>${t(['Base mix','Aeration material','Bark'][n],['Terriccio','Materiale drenante','Corteccia'][n])} (${t('parts','parti')})<input type="number" min="0" step="any" required value="${n?1:2}"></label>`).join('')}
   <button>${t('Calculate','Calcola')}</button><output></output></form>
   <script type="application/json" id="data">${JSON.stringify(Object.fromEntries(plants.map(p=>[p.id,{light:light(p),easy:p.difficulty==='新手',name:name(p.id),html:fields(p)+a(p.id),url:file(p.id,l)}])))}</script>`;
   const info={

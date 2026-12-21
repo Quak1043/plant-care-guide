@@ -125,3 +125,15 @@ for prefix in ('','en-','it-'):
     for slug in guides:
         source=pages['/'+prefix+slug+'.html']
         assert 'class="topic-next"' in source and prefix+'articles.html#topic-' in source,slug
+
+# Localised interactive tools reference the same set of real plant profiles.
+for prefix in ('','en-','it-'):
+    garden=pages['/'+prefix+'garden.html']
+    kit=json.loads(re.search(r'<script type="application/json" id="kit-data">(.*?)</script>',garden,re.S)[1])
+    assert len(kit['months'])==12 and set(kit['tips'])==set(profiles)
+    assert len(kit['cases'])==18 and len(set(row[3] for row in kit['cases']))==18
+    for _,target,clue,advice in kit['cases']:
+        assert target.startswith(prefix) and '/'+target in pages and clue and advice
+    for anchor in ('diagnose','season-plan','window-test','pest-atlas','habit','care-plant'):
+        assert garden.count('id="'+anchor+'"')==1,anchor
+print('Garden tools and diagnostic routes checked in three languages')

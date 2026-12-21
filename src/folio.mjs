@@ -1,3 +1,4 @@
+import {toolkit} from './toolkit.mjs';
 import {addTopics} from './topics.mjs';
 import {illustrate} from './illustrations.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -49,7 +50,7 @@ export async function publishLayout(root,built,plants,pages){
    ${cards(featured,'features')}${visual(lang)}
    ${heading(t('认识你的植物','Meet the plants','Scopri le piante'),'encyclopedia',library)}
    ${cards(picks,'species')}<div class="type-links" id="collections">${types}</div>
-   <a class="gardenband" href="${url('garden')}"><strong>${garden} ↗</strong><span>${t('收藏植物，安排下一次检查，计算配土用量。','Save plants, plan checks and calculate potting mix.','Salva le piante, pianifica i controlli e calcola il substrato.')}</span></a>
+   <a class="gardenband" href="${url('garden')}"><strong>${garden} ↗</strong><span>${t('查症状、认虫害、匹配光照，按月安排养护。','Check symptoms, identify pests, match light and plan monthly care.','Controlla sintomi, parassiti e luce e pianifica le cure mensili.')}</span></a>
    </div>${daily?'<section class="section"><div class="container">'+daily:''}${extras}`;
    html=html.replace(/(<main[^>]*>)[\s\S]*?<\/main>/,(_,start)=>start+home+'</main>');
   }
@@ -78,6 +79,6 @@ export async function publishLayout(root,built,plants,pages){
   });
   html=html.replace(/<footer( class="footer")?>/,'<footer$1><div class="endmark">'+logo+'</div>');
   if(html.match(/<h1[ >]/g)?.length!==1)throw Error(item.file);
-  await writeFile(path,addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t));
+  await writeFile(path,toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t));
  }
 }
