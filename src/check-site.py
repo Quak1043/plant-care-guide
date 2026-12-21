@@ -252,3 +252,21 @@ for prefix,hub in [('', '/encyclopedia.html'),('en-','/care-en.html'),('it-','/c
             assert trail['@type']=='BreadcrumbList'
             assert [urlsplit(item['item']).path for item in trail['itemListElement']]==['/'+prefix+'index.html',hub,path]
 print('120 plant questions, snippets and 80 localized breadcrumb trails verified')
+
+rows=[line.split('|') for line in (root/'src/data/locales/checkpoints.txt').read_text('utf-8-sig').splitlines()]
+expected=set(guides)|set(profiles)|{p[1:-5] for p in pages if p.startswith('/category-')}
+assert len(rows)==len(expected) and {r[0] for r in rows}==expected
+for column in range(2,5):
+    assert len({r[column] for r in rows})==len(rows)
+for slug,target,*labels in rows:
+    assert target in guides and target!=slug and len(labels)==3
+    for prefix,label in zip(('', 'en-', 'it-'),labels):
+        page=pages['/'+prefix+slug+'.html']
+        assert page.count('id="next-check"')==1,slug
+        block=page.split('id="next-check">')[1].split('</section>')[0]
+        assert label in block and 'href="'+prefix+target+'.html"' in block,slug
+        if slug.startswith('category-'):
+            assert label in re.search('<title>(.*?)</title>',page)[1]
+            related={prefix+p['id']+'.html#care-case' for p in plants if slug[9:] in p['categories']}
+            assert related and related==set(re.findall('href="([^"]+#care-case)"',block)),slug
+print(len(rows),'topics verified in three languages')

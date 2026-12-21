@@ -1,3 +1,4 @@
+import {checkpoint} from './checkpoints.mjs';
 import {checkRoutes} from './check-routes.mjs';
 import {plantSearch} from './plant-search.mjs';
 import {caseLinks} from './case-links.mjs';
@@ -15,6 +16,7 @@ import {visual} from './visual.mjs';
 export async function publishLayout(root,built,plants,pages){
  const read=async n=>(await readFile(join(root,'src/data/locales',n+'.txt'),'utf8')).trim().split(/\r?\n/).map(x=>x.split('|'));
  const local=new Map([...(await read('plants')).map(([slug,...args])=>['plant-'+slug,args]),...(await read('articles')).map(([slug,...args])=>[slug,args])]);
+ const rows=new Map((await read('checkpoints')).map(([id,...data])=>[id,data]));
  const questions=new Map((await read('plant-questions')).map(([slug,...row])=>['plant-'+slug,row]));
  const groups=(await read('categories')).slice(0,6);
  const practice=JSON.parse(await readFile(join(root,'src/data/profile-practice.json'),'utf8'));
@@ -99,6 +101,6 @@ export async function publishLayout(root,built,plants,pages){
   const rendered=toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t);
   const page=discover(plant?profileNotes(rendered,plant,i):rendered,id,i);
   const linked=caseLinks(checkRoutes(page,id,i,url,t),id,i,name,url,t,topics[i]);
-  await writeFile(path,mobile(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),id,plant||current,t));
+  await writeFile(path,mobile(checkpoint(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),{id,i,t,rows,url,name,plants,questions}),id,plant||current,t));
  }
 }

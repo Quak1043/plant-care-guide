@@ -226,3 +226,12 @@ main .sign-links{margin:1rem auto 1.5rem;padding:.8rem 1rem;background:var(--was
 main .sign-links a{display:block;color:inherit;padding:.7rem 0;line-height:1.55;text-underline-offset:.2em;overflow-wrap:anywhere}
 main .sign-links a+a{border-top:1px solid var(--line)}
 body.large-text .sign-links{font-size:1.2rem}
+main .care-check{box-sizing:border-box;width:min(100%,740px);margin:1.75rem auto;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:14px;background:var(--wash);color:var(--ink);text-align:start;overflow-wrap:anywhere}
+main .care-check h2{margin:0 0 .55rem;font-size:1.2rem;line-height:1.4;color:inherit}
+main .care-check ul{list-style:none;padding:0;margin:0}
+main .care-check a,main .care-check summary{display:block;color:inherit;text-underline-offset:.2em;line-height:1.5;padding:.7rem 0}
+main .care-check summary{display:list-item;cursor:pointer}
+main .care-check li+li,main .care-check .next-check{border-top:1px solid var(--line)}
+main .care-check .next-check{font-weight:600;padding-bottom:.2rem}
+main .care-check b{display:block}
+body.large-text .care-check a{font-size:1.2rem}
