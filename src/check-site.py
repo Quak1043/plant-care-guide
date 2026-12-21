@@ -6,9 +6,23 @@ root=Path(__file__).resolve().parents[1]
 urls=(root/'sitemap.txt').read_text('utf8').splitlines()
 ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
 maps=ET.parse(root/'sitemap.xml').getroot()
-assert maps.tag==ns+'sitemapindex'
-parts=[x.text for x in maps.iter(ns+'loc')]
-assert parts==[urljoin(urls[0],'sitemap-'+lang+'.xml') for lang in ('zh','en','it')]
+assert maps.tag==ns+'urlset'
+assert [x.text for x in maps.iter(ns+'loc')]==urls
+parts=[urljoin(urls[0],'sitemap-'+lang+'.xml') for lang in ('zh','en','it')]
+image_ns='{http://www.google.com/schemas/sitemap-image/1.1}'
+illustrated=0
+for entry in maps:
+    loc=entry.findtext(ns+'loc')
+    images=[x.text for x in entry.iter(image_ns+'loc')]
+    page=(root/(urlsplit(loc).path[1:] or 'index.html')).read_text('utf8')
+    assert len(set(images))==len(images)
+    for image in images:
+        path=urlsplit(image).path[1:]
+        assert image==urljoin(urls[0],path) and (root/path).is_file() and 'src="'+path+'"' in page,image
+    if 'class="read-options"' in page:
+        assert len(images)>=3,loc
+        illustrated+=1
+print(illustrated,'illustrated pages in primary sitemap')
 combined=[]
 for part in parts:
     lang=part.split('-')[-1][:2]
@@ -205,7 +219,7 @@ for prefix in ('','en-','it-'):
 print('213 direct links and language sitemap partitions verified')
 
 direct_maps=re.findall(r'^Sitemap: (.+)$',(root/'robots.txt').read_text('utf8'),re.M)
-assert set(parts)<=set(direct_maps)
+assert set(parts+[urljoin(urls[0],'sitemap.xml')])<=set(direct_maps)
 assert all((root/urlsplit(u).path[1:]).is_file() for u in direct_maps)
 for prefix in ('','en-','it-'):
     targets=set()

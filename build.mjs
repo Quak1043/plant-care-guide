@@ -1226,7 +1226,8 @@ async function main() {
 
   const locations = Array.from(urls.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
   if (locations.length !== built.length || new Set(locations).size !== built.length) throw Error('站点地图与页面数量不符');
-  // Keep the successful flat endpoint and group the index by document language.
+  // Keep independently readable language maps and list editorial images on the primary map.
+  const primary=[];
   const byLanguage = {zh:[],en:[],it:[]};
   for (const location of locations) {
     const file = new URL(location).pathname.slice(1) || 'index.html';
@@ -1234,6 +1235,17 @@ async function main() {
     const lang = page.match(/<html[^>]+lang="([a-z]{2})/)[1];
     if (!page.includes('rel="canonical" href="'+location+'"')) throw Error(location);
     byLanguage[lang].push(location);
+    const content = page.split('<main').pop().split('</main>')[0];
+    const slug = file.replace(/^(en|it)-/,'').replace(/\.html$/,'');
+    const pictures = new Set();
+    if (page.includes('class="read-options"')) {
+      for (const [,path,key] of content.matchAll(/<img\b[^>]*\bsrc="(assets\/field\/([\w-]+)\.webp)"/g)) {
+        if (content.includes('<figure class="field"><img src="'+path+'"') || key===slug || key.startsWith(slug+'-step-') || key.startsWith(slug+'-view-')) pictures.add(path);
+      }
+    }
+    primary.push('  <url>','    <loc>'+location.replaceAll('&','&amp;')+'</loc>',
+      ...Array.from(pictures,path=>'    <image:image><image:loc>'+new URL(path,location).href+'</image:loc></image:image>'),
+      '  </url>');
   }
   const xmlFor = links => [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1242,13 +1254,17 @@ async function main() {
     '</urlset>', ''
   ].join('\n');
   await writeFile(join(ROOT,'pages.xml'),xmlFor(locations));
-  const sitemapIndex=['<?xml version="1.0" encoding="UTF-8"?>','<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+
   for (const [lang,links] of Object.entries(byLanguage)) {
     const file='sitemap-'+lang+'.xml';
     await writeFile(join(ROOT,file),xmlFor(links));
-    sitemapIndex.push('  <sitemap><loc>'+site.url+'/'+file+'</loc></sitemap>');
+
   }
-  await writeFile(join(ROOT,'sitemap.xml'),[...sitemapIndex,'</sitemapindex>',''].join('\n'));
+  await writeFile(join(ROOT,'sitemap.xml'),[
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...primary, '</urlset>', ''
+  ].join('\n'));
   await writeFile(join(ROOT, 'sitemap.txt'), locations.join('\n') + '\n', 'utf8');
 
   // v7 的 robots.txt 屏蔽了 /css/ 与 /js/，会让 Google 无法抓取渲染所需的样式与脚本。
@@ -1256,7 +1272,7 @@ async function main() {
   // 避免它们被当成「内容稀薄的页面」收录。
   await writeFile(
     join(ROOT, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/pages.xml\n${Object.keys(byLanguage).map(lang => "Sitemap: "+site.url+"/sitemap-"+lang+".xml").join("\n")}\n`,
+    `User-agent: *\nAllow: /\n\nDisallow: /src/\nDisallow: /_build/\n\nSitemap: ${site.url}/sitemap.xml\nSitemap: ${site.url}/pages.xml\n${Object.keys(byLanguage).map(lang => "Sitemap: "+site.url+"/sitemap-"+lang+".xml").join("\n")}\n`,
     'utf8'
   );
 
