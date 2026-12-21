@@ -1,3 +1,4 @@
+import {checkRoutes} from './check-routes.mjs';
 import {plantSearch} from './plant-search.mjs';
 import {caseLinks} from './case-links.mjs';
 import {directory} from './directory.mjs';
@@ -97,7 +98,7 @@ export async function publishLayout(root,built,plants,pages){
     .replaceAll('href="index.html','href="./');
   const rendered=toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t);
   const page=discover(plant?profileNotes(rendered,plant,i):rendered,id,i);
-  const linked=caseLinks(page,id,i,name,url,t,topics[i]);
+  const linked=caseLinks(checkRoutes(page,id,i,url,t),id,i,name,url,t,topics[i]);
   await writeFile(path,mobile(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),id,plant||current,t));
  }
 }

@@ -222,3 +222,7 @@ main .plant-jump{font-weight:600}
 main .plant-trail a{color:inherit;text-underline-offset:.2em}
 main .tile .plant-question{border-top:1px solid var(--line);margin-top:.55rem}
 body.large-text .plant-jump{font-size:1.2rem}
+main .sign-links{margin:1rem auto 1.5rem;padding:.8rem 1rem;background:var(--wash);color:var(--ink);border-inline-start:3px solid var(--quiet);text-align:start}
+main .sign-links a{display:block;color:inherit;padding:.7rem 0;line-height:1.55;text-underline-offset:.2em;overflow-wrap:anywhere}
+main .sign-links a+a{border-top:1px solid var(--line)}
+body.large-text .sign-links{font-size:1.2rem}

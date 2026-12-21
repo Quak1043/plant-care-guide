@@ -4,6 +4,11 @@ const home=[
  ['Piante da interno | Foglie gialle, marciume radicale e rinvaso','Consulta le schede di 40 piante da appartamento. Parti dai sintomi sulle foglie, controlla le radici e valuta quando annaffiare o cambiare vaso.']
 ];
 const featured={
+ articles:[
+  ['室内植物养护指南｜黄叶、烂根、虫害与换盆排查','从叶片白点、根系变软或盆土久湿开始，在 31 篇图解指南中查找处理步骤。用白纸检查叶背，或根据根团宽度计算换盆余量。'],
+  ['Houseplant problems | Yellow leaves, root rot, pests and repotting','Find the right check in 31 illustrated guides. Test white specks for mites, distinguish soft roots from stained ones and measure the gap around a root ball.'],
+  ['Cura delle piante in casa | Foglie gialle, parassiti e rinvaso','Scegli fra 31 guide illustrate. Controlla se i puntini sulle foglie si muovono, esamina le radici molli e misura lo spazio tra la zolla e il vaso.']
+ ],
  'pest-article':[
   ['叶子有白点是红蜘蛛吗？白纸测试与介壳虫辨别','把白纸垫在叶下轻拍，看看小点会不会动。再对照叶背细网、叶柄褐壳和黏液，判断该检查红蜘蛛还是介壳虫。'],
   ['White spots on leaves? Test for spider mites and scale','Tap a leaf over white paper to look for moving specks. Compare fine webbing under leaves with raised scale on stems and check for fresh damage.'],
