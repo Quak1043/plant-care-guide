@@ -2,7 +2,7 @@ name: Notify IndexNow
 on:
   push:
     branches: [master]
-    paths: ['*.html', 'sitemap.txt']
+    paths: ['*.html', 'sitemap.txt', 'js/*.js']
 permissions:
   contents: read
 jobs:

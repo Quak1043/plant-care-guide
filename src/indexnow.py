@@ -18,22 +18,34 @@ def routes(text):
 old = routes(subprocess.check_output(['git','show',before+':sitemap.txt'],text=True))
 new = routes((root/'sitemap.txt').read_text('utf8'))
 changed = set(subprocess.check_output(['git','diff','--name-only',before,'HEAD'],text=True).splitlines())
-paths = sorted((changed & (new.keys() | old.keys())) | (new.keys() ^ old.keys()))
+# Only notify pages that embed a changed interactive tool.
+tools = changed & {'js/'+name+'.js' for name in
+                   ('pot-fit','pothos-check','kit','dose','water-log','tools','garden')}
+affected, assets = set(), set()
+if tools:
+    for path in new:
+        page = (root/path).read_text('utf8')
+        scripts = set(re.findall(r'<script\b[^>]*\bsrc="(js/[\w-]+\.js)"', page))
+        if scripts & tools:
+            affected.add(path)
+            assets.update(scripts & tools)
+paths = sorted(affected | (changed & (new.keys() | old.keys())) | (new.keys() ^ old.keys()))
 urls = [new.get(p) or old[p] for p in paths]
 print(len(urls), 'changed URLs', urls[:3], flush=True)
 if not urls or '--send' not in sys.argv:
     sys.exit()
 def ready(path):
-    url = base+path if path == keyfile.name else new.get(path) or old[path]
+    static = path == keyfile.name or path in assets
+    url = base+path if static else new.get(path) or old[path]
     try:
         with http.urlopen(url+'?release='+release, timeout=15) as response:
-            return (path == keyfile.name or path in new) and response.read().splitlines() == (root/path).read_bytes().splitlines()
+            return (static or path in new) and response.read().splitlines() == (root/path).read_bytes().splitlines()
     except http.HTTPError as error:
         return error.code in (404,410) and path in old and path not in new
     except OSError:
         return False
 
-pending = [keyfile.name] + paths
+pending = [keyfile.name] + sorted(assets) + paths
 with concurrent.futures.ThreadPoolExecutor(6) as pool:
     for retry in range(14):
         release = subprocess.check_output(['git','rev-parse','--short','HEAD'],text=True).strip()+str(retry)
