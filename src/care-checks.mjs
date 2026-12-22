@@ -1231,6 +1231,416 @@ const specs = {
       ],
     ],
   },
+
+  'propagation-guide': {
+    id: 'propagation-check',
+    rule: 'propagation',
+    title: [
+      '手里的枝叶能繁殖吗？该选水插、土插还是分株？',
+      'Can this cutting root: water, soil or division?',
+      'Questa talea può radicare: acqua, terra o divisione?',
+    ],
+    intro: [
+      '先确认取材部位有没有带芽点的茎节或独立根系，再按目标和插穗状态决定下一步。',
+      'Check whether you have a stem node or rooted offset first, then match your method and current cutting signs.',
+      'Verifica prima se è presente un nodo o un pollone con radici, poi scegli il metodo e controlla lo stato della talea.',
+    ],
+    link: {
+      slug: 'hydroponic-guide',
+      hash: '',
+      label: ['水插生根后怎么继续养', 'What to do after roots form in water', 'Come proseguire dopo le radici in acqua'],
+    },
+    ref: {
+      url: 'https://extension.missouri.edu/publications/g6560',
+      label: 'University of Missouri Extension · Home propagation of houseplants',
+    },
+    fields: [
+      [
+        ['手里的繁殖材料', 'Propagation material', 'Materiale a disposizione'],
+        ['带健康茎节与芽点的藤段或枝段', 'Stem or vine section with a healthy node', 'Tratto di fusto o tralcio con nodo sano'],
+        ['只有叶片和叶柄，未连主茎', 'Leaf and petiole only, no stem node', 'Solo foglia e picciolo, senza nodo'],
+        ['丛生带根侧芽或匍匐茎小苗', 'Rooted offset, pup or runner plantlet', 'Pollone con radici o piantina su stolone'],
+      ],
+      [
+        ['打算用的方法', 'Preferred method', 'Metodo scelto'],
+        ['水插（方便观察生根）', 'Water rooting (watch roots develop)', 'Radicazione in acqua'],
+        ['直接土插（最终土培）', 'Direct soil rooting', 'Talea diretta in terriccio'],
+        ['脱盆分株', 'Dividing a clumping plant', 'Divisione dei cespi'],
+      ],
+      [
+        ['插穗目前状态', 'Current cutting state', 'Stato attuale della talea'],
+        ['刚取材，切口和枝叶坚实', 'Freshly cut, firm tissue', 'Appena preparata, tessuti sodi'],
+        ['几周没长根，但依然坚实无异味', 'No roots yet, still firm with no odour', 'Nessuna radice ma ancora soda e senza odore'],
+        ['茎基开始透明发软或有异味', 'Submerged base turning translucent or soft', 'Base immersa traslucida o molle'],
+      ],
+    ],
+    tips: [
+      [
+        ['单叶无节通常难以抽藤成株', 'A single leaf without a node rarely forms a new stem', 'Una sola foglia senza nodo di rado forma una nuova pianta'],
+        '龟背竹、绿萝、球兰、橡皮树等需要带芽点的茎节（别把气生根当成芽点）。仅非洲堇等少数植物适合叶插，不可套用到所有品种。',
+        'Monstera, pothos, hoya and rubber plants need a stem node with a bud—not just a leaf or aerial root. Only a few species like African violets grow new shoots from leaf cuttings alone.',
+        'Monstera, pothos, hoya e ficus richiedono un nodo con gemma, non una sola foglia. Solo poche specie come la violetta africana si riproducono da talea fogliare.',
+      ],
+      [
+        ['水插：节浸清水、叶留水面以上', 'Water rooting: submerge the node, keep leaves dry', 'In acqua: immergi il nodo, foglie fuori'],
+        '在节下方留余量下剪，摘掉会泡水的下部叶片，置明亮散射光处并及时清洗发滑或浑浊的容器。根开始分枝后转入小号有孔盆。',
+        'Cut below a node leaving spare tissue, strip lower leaves that would sit in water and place in bright indirect light. Refresh cloudy jars and pot into a small drainage pot once roots branch.',
+        'Taglia sotto un nodo, togli le foglie basse e metti in luce diffusa. Pulisci il vaso se l’acqua intorbida e rinvasa in un piccolo vaso drenante quando le radici si ramificano.',
+      ],
+      [
+        ['土插：先润松土，避烈日和直吹风', 'Soil rooting: pre-moisten airy mix & skip daily pulling', 'In terra: substrato soffice umido, senza estrarre la talea'],
+        '先润匀疏松基质再戳孔埋入下部茎节（勿埋叶片），避开烈日和风口，透明罩凝水过多要通风，切忌每天拔出来看根。',
+        'Pre-moisten airy mix, poke a hole for the node without burying leaves and keep out of harsh sun or draughts. Vent foggy domes and avoid tugging cuttings out to inspect roots.',
+        'Inumidisci prima un terriccio arioso, inserisci il nodo senza interrare le foglie, ripara da sole forte e spifferi e non estrarre la talea per controllare le radici.',
+      ],
+      [
+        ['分株：顺根先分，每份保留独立根与生长点', 'Division: separate gently & keep roots on each piece', 'Divisione: separa con calma lasciando radici e apici'],
+        '脱盆后先试着顺根系自然分开而不急着下刀，避免拆得过碎；吊兰走茎小苗先压土生根再剪断。分好的小株配刚好容根的小盆。',
+        'Tease clumping roots apart gently before cutting and avoid splitting too small. Root spider-plant runners in a small pot before snipping from the mother, and match each division to a snug pot.',
+        'Separa delicatamente le radici prima di tagliare e non dividere in porzioni troppo piccole. Fai radicare i getti del clorofito prima di staccarli e usa vasi proporzionati.',
+      ],
+      [
+        ['无异味且坚实：耐心拍照对照芽点', 'Firm with no odour: stay patient and track the bud', 'Soda e senza odore: attendi e fotografa la gemma'],
+        '插穗坚实没动静时不必频繁折腾。从同一角度拍下芽点，等新叶持续展开、根系能稳住基质后再考虑移盆。',
+        'If tissue stays firm and clean, wait rather than disturbing it. Photograph the bud from one angle and repot only after new leaves unfurl and roots anchor the mix.',
+        'Se la talea è soda e sana, lascia tempo senza disturbarla. Fotografa la gemma dalla stessa angolazione e rinvasa solo a nuove foglie ben avviate.',
+      ],
+      [
+        ['茎基发软透明：立即取出查健康节', 'Translucent soft base: inspect & recut above rot', 'Base molle o traslucida: controlla subito'],
+        '立刻取出检查腐烂范围，仅当上方仍留有完全坚实且带完整节的茎段时，用清洁刀具重切后再单独重新培养。',
+        'Remove and inspect right away. Recut with a clean blade only if a firm, undamaged node remains well above the softened tissue.',
+        'Estrai subito la talea e controlla fin dove arriva il marcio. Ritaglia con lama pulita solo se sopra resta un nodo sano e sodo.',
+      ],
+    ],
+  },
+
+  'lighting-guide': {
+    id: 'lighting-check',
+    rule: 'lighting',
+    title: [
+      '这个摆放位置光照够吗，要挪位还是补光？',
+      'Is this spot bright enough: stay, move or add a grow light?',
+      'Questo punto ha abbastanza luce: resta, sposta o aggiungi una lampada?',
+    ],
+    intro: [
+      '把视线降到叶片高度，早中晚各测一次手影与天空视野，再结合近期新叶变化判断。',
+      'Lower your view to leaf height, compare hand shadows morning to afternoon and match recent leaf growth.',
+      'Abbassati all’altezza delle foglie, confronta l’ombra della mano durante il giorno e osserva le foglie nuove.',
+    ],
+    link: {
+      slug: 'large-plant-guide',
+      hash: '',
+      label: ['大盆植物怎样在房间试摆', 'Test-fit large plants in your room', 'Come posizionare piante grandi'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/lighting-for-indoor-plants',
+      label: 'University of Minnesota Extension · Lighting for indoor plants',
+    },
+    fields: [
+      [
+        ['叶片高度的白纸手影', 'Hand shadow at leaf height', 'Ombra della mano su carta'],
+        ['手影轮廓清晰锐利（有直射光斑）', 'Sharp crisp shadow (direct sun patch)', 'Ombra netta e definita (sole diretto)'],
+        ['手影边缘柔和模糊（明亮散射光）', 'Soft blurred shadow (bright indirect)', 'Ombra morbida e sfumata (luce diffusa)'],
+        ['几乎看不清手影，偏暗', 'Faint or no shadow (dim)', 'Ombra quasi assente (scarsa)'],
+      ],
+      [
+        ['位置与天空视野', 'Spot & sky view', 'Posizione e vista del cielo'],
+        ['窗台或窗前开阔天空视野', 'Windowsill / wide open sky view', 'Davanzale o ampia vista del cielo'],
+        ['窗侧架或平时拉着纱帘', 'Side shelf or behind a sheer curtain', 'Mensola laterale o dietro tenda leggera'],
+        ['书柜下层、墙角或无窗室内深处', 'Deep shelf, corner or windowless spot', 'Ripiano interno, angolo o zona senza finestra'],
+      ],
+      [
+        ['近两三片新叶反应', 'Last 2–3 new leaves', 'Ultime 2–3 foglie nuove'],
+        ['首次选位，尚未摆放', 'Planning first placement', 'Prima collocazione'],
+        ['越长越稀、总朝亮处倾斜拉长', 'Stretching toward light, smaller leaves', 'Pianta che si allunga verso la luce'],
+        ['搬动后朝窗一面出现漂白干斑', 'Bleached dry patches facing the glass', 'Chiazze chiare e secche verso il vetro'],
+      ],
+    ],
+    tips: [
+      [
+        ['强定向光：记录光斑时段与西晒热量', 'Strong directional sun: time the sunbeam & heat', 'Sole diretto: annota orari e calore'],
+        '额外记下直射光斑开始和离开的时间（三次抽查不能直接相加当日照时长）。西窗注意午后高温，观叶植物需逐步适应。',
+        'Note when direct sunbeams arrive and leave—spot checks are not total daily hours. Watch afternoon heat at west windows and introduce foliage plants gradually.',
+        'Annota inizio e fine del raggio diretto e controlla il calore pomeridiano a ovest. Abitua gradualmente le piante da foglia.',
+      ],
+      [
+        ['明亮散射光：适合多数观叶植物的稳妥起点', 'Bright indirect light: strong baseline for foliage', 'Luce diffusa: ottima base per le piante da foglia'],
+        '绿萝、竹芋等多数观叶植物可先在此观察新叶。树叶落叶、换窗帘或换季后，记得在叶片高度重新测一次。',
+        'A reliable zone for pothos, calathea and many houseplants. Re-check at leaf height when seasons, curtains or outdoor tree cover change.',
+        'Posizione equilibrata per pothos, calathea e molte piante d’appartamento. Ripeti la verifica al cambio di stagione o di tende.',
+      ],
+      [
+        ['自然光偏弱：先从叶高看天空再决定挪位', 'Low natural light: check sky view from leaf height', 'Luce naturale scarsa: verifica la vista del cielo'],
+        '能看到开阔天空的北窗也可能比正对楼墙的南窗亮。若从叶高几乎看不到天空，先试着移出书柜或靠近窗侧。',
+        'An open north window can beat a south window blocked by walls. If leaves barely see the sky, shift out of deep shelves or closer to the window.',
+        'Una finestra aperta a nord può essere più luminosa di una a sud coperta da edifici. Se le foglie non vedono il cielo, avvicina il vaso alla finestra.',
+      ],
+      [
+        ['无窗或深处补光：看距离下的 PPFD 与覆盖面', 'Grow light tip: check PPFD & footprint at distance', 'Lampada per piante: verifica PPFD e copertura'],
+        '选灯别只看瓦数，先量叶冠宽度并核对厂家在具体高度下的中心/边缘 PPFD。用定时器保持规律明暗周期，保留夜间黑暗。',
+        'Do not judge by watts alone—measure canopy width and check published PPFD and spread at hanging height. Use a timer so plants still get dark nights.',
+        'Non guardare solo i watt: misura la chioma e controlla PPFD e area coperta alla distanza d’uso, impostando un timer con ore di buio notturno.',
+      ],
+      [
+        ['徒长变稀：逐步移近亮处，对比后续新叶', 'Stretching: move closer to light & compare new leaves', 'Allungamento: avvicina alla luce e confronta'],
+        '连续比较之后长出的两三片叶的大小与节间长度；若逐步变宽紧凑，说明新位置有效。',
+        'Shift gradually nearer brighter light and compare the size and node spacing of the next two or three leaves to confirm improvement.',
+        'Avvicina gradualmente la pianta alla luce e confronta dimensioni e internodi delle 2–3 foglie successive.',
+      ],
+      [
+        ['向窗面晒斑：退回薄帘后，看新叶是否不再增斑', 'Bleached patches: pull behind a sheer curtain', 'Chiazze sbiancate: filtra con una tenda leggera'],
+        '立刻移回纱帘后或略远离玻璃。已漂白的旧斑不会复绿，后续重点观察有没有新增损伤。',
+        'Step back behind a sheer curtain right away. Existing bleached patches will not turn green again, so watch for fresh marks only.',
+        'Ripristina una tenda leggera: le vecchie macchie non tornano verdi, ma verifica che non ne compaiano di nuove.',
+      ],
+    ],
+  },
+
+  'hydroponic-guide': {
+    id: 'hydroponic-check',
+    rule: 'hydroponic',
+    title: [
+      '水培瓶下一步：补水、洗瓶、加液还是转土？',
+      'Hydroponic jar next step: top up, scrub, feed or pot in soil?',
+      'Idrocoltura: rabboccare, lavare, concimare o passare in terra?',
+    ],
+    intro: [
+      '按你的目标（短期水插、长期清水瓶养或营养液水培）与当前水质、根系状态决定处理顺序。',
+      'Match your goal (rooting for soil, plain-water vase or nutrient system) with current water clarity and root state.',
+      'Abbina l’obiettivo (talea per terra, vaso con acqua o soluzione nutritiva) a stato dell’acqua e radici.',
+    ],
+    link: {
+      slug: 'propagation-guide',
+      hash: '',
+      label: ['核对插穗是否有完整茎节', 'Check stem nodes for cuttings', 'Verifica i nodi della talea'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/small-scale-hydroponics',
+      label: 'University of Minnesota Extension · Small-scale hydroponics',
+    },
+    fields: [
+      [
+        ['你的栽培目标', 'Your goal', 'Il tuo obiettivo'],
+        ['短期水插，准备后续转土', 'Short-term water rooting to move to soil', 'Talea in acqua da trasferire in terra'],
+        ['长期清水瓶养（如已生根富贵竹）', 'Long-term plain-water vase (e.g. lucky bamboo)', 'Vaso con acqua a lungo termine (es. dracaena)'],
+        ['长期营养液水培系统', 'Long-term hydroponic nutrient system', 'Coltura a lungo termine con soluzione nutritiva'],
+      ],
+      [
+        ['瓶内水质状况', 'Water condition', 'Stato dell’acqua'],
+        ['水变少但依然清澈', 'Level dropped, water still clear', 'Livello calato ma acqua limpida'],
+        ['瓶壁开始发绿长藻膜', 'Glass walls turning green with algae', 'Pareti del vetro che diventano verdi'],
+        ['水浑浊发滑或有明显异味', 'Cloudy water with slime or sour odour', 'Acqua torbida o con cattivo odore'],
+      ],
+      [
+        ['根系与容器空间', 'Roots & container fit', 'Radici e contenitore'],
+        ['切口与根坚实，瓶内宽松', 'Firm roots/nodes with room to spare', 'Radici sode con spazio nel vaso'],
+        ['已长出多条白色分枝根', 'Multiple branched white roots formed', 'Più radici bianche ramificate'],
+        ['有发软脱皮根或根团挤满窄瓶口', 'Soft/slipping roots or tight narrow neck', 'Radici molli o strette nel collo del vaso'],
+      ],
+    ],
+    tips: [
+      [
+        ['水少清澈：先看根再补到标线', 'Clear low water: inspect roots & top up to mark', 'Acqua limpida bassa: controlla radici e rabbocca'],
+        '清水瓶先确认根系健康再补清水；营养液系统中蒸发与吸收不同步，切勿每次按蒸发量补加全量浓缩肥。',
+        'Check roots before topping up plain water. In nutrient setups, evaporation outpaces uptake—never replace pure evaporation with full-strength concentrate every time.',
+        'Controlla le radici prima di rabboccare. Con soluzione nutritiva non aggiungere sempre concime pieno per la sola evaporazione.',
+      ],
+      [
+        ['瓶壁发绿：洗净容器并给瓶身套遮光套', 'Green walls: scrub jar & add a removable sleeve', 'Pareti verdi: lava il vaso e scherma il vetro'],
+        '取出植株彻底刷洗瓶壁，给瓶身套上可拆卸的遮光套，上方叶片仍留在明亮散射光处，下次取套检查藻膜是否复发。',
+        'Scrub the container clean and slip a removable opaque sleeve around the vessel while keeping leaves in bright light.',
+        'Pulisci bene le pareti e copri il vetro con una guaina rimovibile lasciando le foglie alla luce diffusa.',
+      ],
+      [
+        ['浑浊有异味：修除坏死组织，别靠加肥掩盖', 'Cloudy with odour: trim soft rot, never mask with feed', 'Torbida con odore: taglia il marcio, non concimare'],
+        '分开检查根和茎基，剪去发软、脱皮或发臭部分，彻底洗瓶换清水；若整段茎已软烂则重新选健康材料。',
+        'Inspect roots and stem base separately, remove soft or smelly tissue and wash the jar thoroughly. Start fresh if the stem itself has collapsed—fertiliser will not cure rot.',
+        'Controlla radici e fusto, elimina i tessuti molli o maleodoranti e lava il vaso. Se il fusto è compromesso riparti da una talea sana senza aggiungere concime.',
+      ],
+      [
+        ['分枝根已就绪：可转入小号有孔盆', 'Branched roots ready: transition to a small soil pot', 'Radici ramificate pronte: trasferisci in vaso piccolo'],
+        '选刚好容下根团的有孔盆，先润湿基质、挖宽穴让新根自然垂下再回填。初期保持略润、避烈日，等新叶展开再转常规干湿节奏。',
+        'Use a snug drainage pot with pre-moistened mix so new roots hang naturally. Keep lightly moist out of harsh sun until new leaves establish, then ease into normal watering.',
+        'Usa un piccolo vaso con fori e terriccio già umido sistemando le radici senza piegarle. Mantieni leggermente umido al riparo dal sole forte finché spuntano foglie nuove.',
+      ],
+      [
+        ['画好水位线与提醒线，根挤满时换宽口瓶', 'Mark two water lines & use a wide-mouth jar', 'Segna due linee d’acqua su un vaso a bocca larga'],
+        '选伸得进瓶刷、能完整取出根团的宽口容器，标出正常水位线和提醒线；只让节或根接触水、摘掉水下叶片，根长长后更新标线。',
+        'Pick a wide-mouth jar easy to brush and pull roots through. Mark both normal and refill lines, keep leaves out of water and redraw lines as roots grow.',
+        'Scegli un contenitore a bocca larga facile da pulire, segna livello normale e minimo, tieni le foglie asciutte e aggiorna le linee con la crescita.',
+      ],
+      [
+        ['长期水培需完整水培配方与根部供氧', 'Long-term hydroponics needs complete formula & oxygen', 'Serve una formula idroponica completa e ossigeno'],
+        '清水无法长期提供全部养分。选明确标明水培专用的完整营养液，确认容器如何保证根部供氧，并按产品说明定期整瓶更换溶液。',
+        'Plain water cannot supply complete nutrition indefinitely. Use a balanced hydroponic nutrient formula, ensure root oxygenation and replace the solution on schedule.',
+        'La sola acqua non fornisce tutti i nutrienti nel tempo: usa una formula idroponica completa, garantisci ossigenazione alle radici e rinnova la soluzione periodicamente.',
+      ],
+    ],
+  },
+
+  'cactus-guide': {
+    id: 'cactus-check',
+    rule: 'cactus',
+    title: [
+      '仙人掌变尖、底褐或刚买回家，怎么处理？',
+      'Cactus stretching, browning at the base or newly bought?',
+      'Cactus allungato, base scura o appena acquistato: cosa fare?',
+    ],
+    intro: [
+      '先按品种原生习性区分沙漠球类、柱状与附生型，再对照形态变化和盆内原土团。',
+      'Separate desert globes, tall columns and forest cacti first, then match visible changes and hidden nursery soil.',
+      'Distingui prima cactus sferici da deserto, colonnari ed epifiti, poi valuta forma e terriccio interno.',
+    ],
+    link: {
+      slug: 'repotting-guide',
+      hash: '#pot-fit',
+      label: ['核对换盆尺寸与排水孔', 'Check pot fit and drainage', 'Verifica misura del vaso e drenaggio'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/cacti-and-succulents',
+      label: 'University of Minnesota Extension · Cacti and succulents',
+    },
+    fields: [
+      [
+        ['仙人掌形态类型', 'Cactus type', 'Tipo di cactus'],
+        ['圆球沙漠型（如金琥）', 'Desert globe (e.g. golden barrel)', 'Sferico da deserto (es. Echinocactus)'],
+        ['高大柱状（如量天尺）', 'Tall columnar (e.g. dragon bone)', 'Colonnare alto (es. Hylocereus)'],
+        ['扁平茎节附生型（如蟹爪兰）', 'Flat-segmented forest type (holiday cactus)', 'Epifita a segmenti piatti (es. Schlumbergera)'],
+      ],
+      [
+        ['当前观察到的变化', 'What changed', 'Cosa osservi ora'],
+        ['刚入手或日常确认照料方向', 'Newly bought or routine check', 'Appena acquistato o controllo di routine'],
+        ['顶部变细尖、色浅、刺座间距拉大', 'Top narrowing, pale & wide-spaced spines', 'Cima stretta, chiara e spine distanziate'],
+        ['靠近土面的底部出现褐色', 'Browning near the soil line', 'Imbrunimento vicino al terriccio'],
+      ],
+      [
+        ['盆器、铺面与日照变动', 'Pot, top-dressing & recent sun', 'Vaso, ghiaia e sole recente'],
+        ['透气颗粒土、有排水孔且光照稳定', 'Gritty mix, drainage holes & steady light', 'Substrato drenante con fori e luce stabile'],
+        ['铺满装饰砂或套在无孔瓷盆里', 'Decorative sand hiding peat or no-hole cachepot', 'Sabbia decorativa o coprivaso senza fori'],
+        ['刚搬去强暴晒，朝阳面出现浅黄斑', 'Sudden harsh sun left pale yellow patches', 'Sole improvviso con chiazze giallastre'],
+      ],
+    ],
+    tips: [
+      [
+        ['按原生习性区分，别用同一套管法', 'Match light & watering to cactus habitat', 'Adatta luce e acqua al tipo di cactus'],
+        '金琥需逐步适应强光宽窗台；量天尺长枝重需稳固侧撑（自然微垂未必缺水）；蟹爪兰喜避午后烈日的明亮窗边，别按沙漠球长期断水。',
+        'Give desert globes a bright sill, support heavy columnar stems (slight droop is not always thirst) and keep holiday cacti in bright filtered light with airy mix—not desert drought.',
+        'Dai ai cactus da deserto un davanzale luminoso, sostieni i fusti colonnari pesanti e tieni la Schlumbergera in luce filtrata senza siccità prolungata.',
+      ],
+      [
+        ['拨开装饰砂查中心泥炭，脱出无孔套盆再浇', 'Inspect under decorative sand & drain outside cachepots', 'Controlla sotto la sabbia decorativa e scola fuori'],
+        '花店装饰砂下常藏着保水细泥炭，外圈干时中心仍可能湿。用手托盆底防扎刺，浇水时取出无孔套盆待彻底沥干再放回。',
+        'Brush aside a corner of decorative sand to check for dense nursery peat—the core may stay wet while outer grit feels dry. Always remove from closed cachepots to drain.',
+        'Sposta un angolo di sabbia decorativa per verificare se sotto c’è torba umida. Estrai sempre dal coprivaso chiuso per far scolare del tutto.',
+      ],
+      [
+        ['球顶变细尖多为缺光徒长：拍照对照并逐步增光', 'Narrow pale top signals low light: brighten gradually', 'Cima stretta e chiara: aumenta gradualmente la luce'],
+        '翻出旧照并放直尺对比：新增部分变窄、色浅、刺座拉开应改善光照。已拉长的段落很难变圆，重点保护后续新生长。',
+        'Compare with a purchase photo next to a ruler. Narrow pale growth needs stronger light—stretched sections stay narrow, so focus on compact new growth.',
+        'Confronta con una vecchia foto e un righello: la crescita stretta indica poca luce. Il tratto allungato resta tale, ma la nuova crescita migliorerà con più luce.',
+      ],
+      [
+        ['区分木栓化与腐烂：拍下含土面的边界照', 'Separate dry corking from spreading rot', 'Distingui suberificazione secca da marciume'],
+        '靠近土面若均匀硬实、干燥且长期稳定，常为木栓化；若短期向上扩展并伴凹陷、软化或异味，立刻隔离并脱盆查根。',
+        'Even, firm, dry browning that stays stable is often corking. Fast upward spread with softness, sunken tissue or odour calls for immediate isolation and root inspection.',
+        'Un imbrunimento duro, asciutto e fermo è spesso suberificazione. Se avanza in fretta ed è molle, infossato o maleodorante, isola subito e controlla le radici.',
+      ],
+      [
+        ['暴晒晒斑靠浇水消不掉，先退回晨光过渡', 'Sunburn scars stay: step back to morning light', 'Scottature da sole: passa alla luce del mattino'],
+        '刚从室内搬到强光处留下的浅黄晒斑无法靠多浇水恢复。先退回温和晨光逐步适应，确认不再出现新斑。',
+        'Pale sunburn patches will not clear up with extra water. Acclimate with gentle morning light first and watch that no fresh marks appear.',
+        'Le chiazze da sole improvviso non guariscono con più acqua: riabitua la pianta con luce mattutina morbida.',
+      ],
+      [
+        ['结合冬温与生长期判断干湿，别套死日期', 'Judge drying by warmth & season, not a fixed calendar', 'Regola l’acqua in base a stagione e temperatura'],
+        '仅在根团干透且植株处于生长期时浇透；冬季低温弱光下干得极慢，而温暖补光环境需另行检查盆重与中心干湿。',
+        'Water thoroughly only when the core dries during active growth. Cool dim winters dry very slowly, whereas warm grow-lit shelves need separate checks.',
+        'Bagna a fondo solo a substrato asciutto durante la crescita attiva; al fresco invernale asciuga molto lentamente, mentre al caldo con lampade va controllato a parte.',
+      ],
+    ],
+  },
+
+  'aquatic-plant-guide': {
+    id: 'aquatic-check',
+    rule: 'aquatic',
+    title: [
+      '小水缸养睡莲与铜钱草，水深和上盆怎么算？',
+      'Bowl water lily & pennywort: depth, potting or few blooms?',
+      'Ninfea in ciotola e idrocotile: profondità, vaso o pochi fiori?',
+    ],
+    intro: [
+      '把尺子竖到缸底，从睡莲生长点而非空缸高度算水深，再结合容器、光照与季节调整。',
+      'Measure water depth above the lily’s growing point (not empty bowl height), then check container, sun and season.',
+      'Misura la profondità sopra il punto di crescita della ninfea (non l’altezza del contenitore vuoto), poi controlla luce e stagione.',
+    ],
+    link: {
+      slug: 'lighting-guide',
+      hash: '',
+      label: ['记录水面真正晒到太阳的时段', 'Log direct sun hours on the water', 'Annota le ore di sole sull’acqua'],
+    },
+    ref: {
+      url: 'https://www.rhs.org.uk/plants/waterlilies/growing-guide',
+      label: 'RHS · Waterlilies growing guide',
+    },
+    fields: [
+      [
+        ['当前栽培对象或阶段', 'Plant or setup stage', 'Pianta o fase'],
+        ['水缸种植篮小型睡莲', 'Dwarf water lily in a basket', 'Ninfea nana in cestello'],
+        ['独立浅盆铜钱草', 'Shallow-water pennywort', 'Idrocotile (pennywort) in ciotola bassa'],
+        ['准备给睡莲新上盆入水', 'Potting a water lily for submersion', 'Rinvaso della ninfea prima di immergerla'],
+      ],
+      [
+        ['生长点上方实测水深', 'Measured depth above growing point', 'Profondità sopra il punto di crescita'],
+        ['符合标签建议深度', 'Matches variety label depth', 'Conforme alla profondità consigliata'],
+        ['太深，新浮叶始终伸不到水面', 'Too deep—new pads stay underwater', 'Troppo profonda, le foglie restano sott’acqua'],
+        ['蒸发下降或暴雨后水位突变', 'Water level dropped or jumped after rain', 'Livello calato o salito dopo la pioggia'],
+      ],
+      [
+        ['重点排查问题', 'Main question', 'Problema principale'],
+        ['日常巡检与垫高换算', 'Routine check & raising height', 'Controllo di routine e spessore'],
+        ['浮叶很多却很少开花', 'Many floating pads but few blooms', 'Molte foglie ma pochi fiori'],
+        ['防浑水入缸或换季越冬准备', 'Prevent cloudy potting / winter care', 'Evitare acqua torbida / svernamento'],
+      ],
+    ],
+    tips: [
+      [
+        ['从同一缸底量两次，算出种植篮垫高厘米数', 'Measure twice from the base to calculate spacer height', 'Misura due volte dal fondo per calcolare lo spessore'],
+        '用水面高度减去种植篮内生长点高度，即为实际水深；超出标签建议值多少，就将种植篮稳固垫高相应厘米数并复测一次。',
+        'Subtract the growing-point height from the water-surface height (both measured from the bowl floor). Raise the basket steadily by any excess and re-measure.',
+        'Sottrai l’altezza del punto di crescita da quella del pelo dell’acqua (entrambe dal fondo) e solleva stabilmente il cestello della differenza.',
+      ],
+      [
+        ['铜钱草用独立浅盆，别和睡莲混缸沉深水', 'Keep pennywort in a separate shallow pot', 'Tieni l’idrocotile in un contenitore basso separato'],
+        '浅水植物切勿连叶沉入深缸；用独立浅盆限制匍匐茎蔓延，避免把睡莲水面盖住，晴天午后注意检查盘边是否露出干泥。',
+        'Never submerge shallow-water foliage deeply. Grow pennywort in a separate shallow dish so runners cannot shade lilies, and check afternoon moisture at the rim.',
+        'Non immergere in profondità le piante da acqua bassa: coltiva l’idrocotile in un vaso basso separato perché non copra la ninfea e controlla il livello nel pomeriggio.',
+      ],
+      [
+        ['睡莲防浑水：用重质水生土、薄铺洗净石子慢入水', 'Avoid cloudy water: heavy aquatic soil & slow submersion', 'Acqua limpida: terriccio pesante e immersione lenta'],
+        '避免轻质普通盆土浮散；网孔大先垫水生篮衬布，露出生长点后表面薄铺洗净小石子压土，先润湿篮内土再缓慢沉入水中。',
+        'Use heavy aquatic soil rather than light potting mix, line coarse baskets, keep the growing point exposed, cap with rinsed gravel, pre-wet and lower slowly.',
+        'Usa terra pesante per acquatiche, rivesti il cestello se ha maglie larghe, lascia scoperto il punto di crescita, copri con ghiaia lavata, bagna e immergi lentamente.',
+      ],
+      [
+        ['新叶一直在水下：先浅放适应，再查叶柄是否被卡', 'Pads stuck underwater: start shallower & check snags', 'Foglie sott’acqua: inizia più in alto'],
+        '核对实际水深并检查叶柄有无被篮沿或石子卡住。幼株可先将种植篮垫高浅放，等新浮叶顺利抵达并摊开后再逐步降低。',
+        'Check whether petioles are snagged and re-check crown depth. Raise young lilies shallower until new pads reach and open on the surface, then lower gradually.',
+        'Controlla che i piccioli non siano impigliati e riduci temporaneamente la profondità finché le nuove foglie si aprono bene in superficie.',
+      ],
+      [
+        ['叶多花少：实测水面直晒时段与展开空间', 'Many pads, few flowers: log direct sun & spread room', 'Pochi fiori: verifica ore di sole diretto e spazio'],
+        '记录水面真正晒到直射阳光的小时数（留意围栏和屋檐阴影），同时核对小水缸直径是否足够该品种成熟叶丛展开。',
+        'Track true direct sunlight hours hitting the water surface (watch fences and eaves) and confirm the bowl width fits the cultivar’s mature pad spread.',
+        'Annota quante ore di sole diretto colpiscono davvero lo specchio d’acqua (attento a ringhiere e tettoie) e verifica che il diametro basti alla varietà.',
+      ],
+      [
+        ['缸内标正常水位线，雨后复测并按品种越冬', 'Mark waterline, re-measure after rain & plan winter', 'Segna il livello dell’acqua e prepara l’inverno'],
+        '在缸内壁标出正常水位线，雨后水位突增及时复测并清理腐叶。换季前核对耐寒型还是热带型，小容器比地面池塘更容易整体受冻。',
+        'Mark normal water depth inside the rim, re-measure after heavy rain and clear decaying pads. Check hardy vs tropical needs early—small bowls chill far faster than ground ponds.',
+        'Segna il livello normale sulla parete interna, ricontrolla dopo la pioggia, togli le foglie marce e distingui varietà rustiche e tropicali (le ciotole piccole raffreddano prima).',
+      ],
+    ],
+  },
 };
 
 export function careCheck(id, i) {
@@ -1299,6 +1709,11 @@ const checkLabels = {
   'succulent-summer': ['多肉连雨放晴怎么度夏', 'Succulents after rain and sudden sun', 'Succulente dopo pioggia e sole'],
   'fern-care-guide': ['室内蕨类焦边或下垂排查', 'Fern fronds crisping or drooping', 'Felce con bordi secchi o fronde cadenti'],
   'air-plant-guide': ['空气凤梨怎么补水和晾干', 'Air plant watering and drying', 'Come bagnare e asciugare la tillandsia'],
+  'propagation-guide': ['扦插还是分株繁殖判断', 'Propagating by cuttings or division', 'Propagazione per talea o divisione'],
+  'lighting-guide': ['室内窗边光照与补光评估', 'Checking indoor window light', 'Valutare la luce naturale in casa'],
+  'hydroponic-guide': ['水培瓶补水洗瓶还是转土', 'Managing a hydroponic jar or transition', 'Gestire una pianta in idrocoltura'],
+  'cactus-guide': ['仙人掌徒长底褐与养护区分', 'Cactus stretching, browning & types', 'Cactus allungati, base scura e cure'],
+  'aquatic-plant-guide': ['小水缸睡莲水深与上盆', 'Bowl water lily depth & potting', 'Profondità e rinvaso della ninfea'],
 };
 
 export function checkDirectory(i, url) {

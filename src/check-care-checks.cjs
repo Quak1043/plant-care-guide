@@ -19,6 +19,11 @@ const tools = [
   ['succulent-summer', 'summer-check', ([a, b, c]) => { const out = [a === 0 ? 5 : a === 1 ? 0 : 2]; if (b >= 1) out.push(3); if (c === 1) out.push(1); else if (c === 2) out.push(4); return out; }],
   ['fern-care-guide', 'fern-check', ([a, b, c]) => { const out = [c === 2 ? 2 : c === 1 ? 1 : b === 0 ? 0 : 5]; out.push(a === 0 ? 4 : 3); return out; }],
   ['air-plant-guide', 'airplant-check', ([a, b, c]) => { const out = [c === 2 ? 5 : c === 1 ? 4 : 0]; if (a >= 1) out.push(1); out.push(b === 1 ? 3 : 2); return out; }],
+  ['propagation-guide', 'propagation-check', ([a, b, c]) => { const out = [a === 1 ? 0 : (a === 2 || b === 2) ? 3 : b === 1 ? 2 : 1]; if (c === 1) out.push(4); else if (c === 2) out.push(5); return out; }],
+  ['lighting-guide', 'lighting-check', ([a, b, c]) => { const out = [a === 0 ? 0 : a === 1 ? 1 : 2]; if (b === 2) out.push(3); if (c === 1) out.push(4); else if (c === 2) out.push(5); return out; }],
+  ['hydroponic-guide', 'hydroponic-check', ([a, b, c]) => { const out = [b === 2 ? 2 : b === 1 ? 1 : 0]; if (a === 0 && c === 1) out.push(3); else if (a === 2) out.push(5); else out.push(4); return out; }],
+  ['cactus-guide', 'cactus-check', ([a, b, c]) => { const out = [b === 2 ? 3 : b === 1 ? 2 : 0]; if (c === 1) out.push(1); else if (c === 2) out.push(4); else out.push(5); return out; }],
+  ['aquatic-plant-guide', 'aquatic-check', ([a, b, c]) => { const out = [a === 2 ? 2 : a === 1 ? 1 : b === 1 ? 3 : 0]; if (c === 1) out.push(4); else if (c === 2 || b === 2) out.push(5); return out; }],
 ];
 
 (async () => {

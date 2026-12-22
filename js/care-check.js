@@ -85,6 +85,39 @@
       out.push(drying === 1 ? 3 : 2);
       return out;
     },
+    propagation: ([material, method, sign]) => {
+      const out = [material === 1 ? 0 : material === 2 || method === 2 ? 3 : method === 1 ? 2 : 1];
+      if (sign === 1) out.push(4);
+      else if (sign === 2) out.push(5);
+      return out;
+    },
+    lighting: ([shadow, spot, response]) => {
+      const out = [shadow === 0 ? 0 : shadow === 1 ? 1 : 2];
+      if (spot === 2) out.push(3);
+      if (response === 1) out.push(4);
+      else if (response === 2) out.push(5);
+      return out;
+    },
+    hydroponic: ([goal, water, roots]) => {
+      const out = [water === 2 ? 2 : water === 1 ? 1 : 0];
+      if (goal === 0 && roots === 1) out.push(3);
+      else if (goal === 2) out.push(5);
+      else out.push(4);
+      return out;
+    },
+    cactus: ([type, change, mix]) => {
+      const out = [change === 2 ? 3 : change === 1 ? 2 : 0];
+      if (mix === 1) out.push(1);
+      else if (mix === 2) out.push(4);
+      else out.push(5);
+      return out;
+    },
+    aquatic: ([plant, depth, issue]) => {
+      const out = [plant === 2 ? 2 : plant === 1 ? 1 : depth === 1 ? 3 : 0];
+      if (issue === 1) out.push(4);
+      else if (issue === 2 || depth === 2) out.push(5);
+      return out;
+    },
   };
 
   for (const box of document.querySelectorAll('[data-decision]')) {
