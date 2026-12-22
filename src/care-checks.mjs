@@ -493,6 +493,334 @@ const specs = {
       ],
     ],
   },
+
+  'bathroom-light': {
+    id: 'bathroom-check',
+    rule: 'bathroom',
+    title: [
+      '这间浴室适合摆什么植物，要补光吗？',
+      'Does your bathroom have enough light for plants?',
+      'La luce del bagno basta per le piante?',
+    ],
+    intro: [
+      '白天关灯并按平时习惯带上房门，从预定花盆位置看窗外天空与亮度，再决定选种或补光。',
+      'Turn off the lights by day, close the door as usual and judge sky view from the planned pot spot.',
+      'Di giorno spegni la luce, socchiudi la porta come d’abitudine e valuta la luce naturale dal punto del vaso.',
+    ],
+    link: {
+      slug: 'lighting-guide',
+      hash: '',
+      label: ['画一张室内光照地图', 'Map your indoor light', 'Disegna la mappa della luce'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/lighting-for-indoor-plants',
+      label: 'University of Minnesota Extension · Lighting for indoor plants',
+    },
+    fields: [
+      [
+        ['窗户与自然光', 'Windows & daylight', 'Finestra e luce naturale'],
+        ['无窗，关灯关门后几乎全暗', 'Windowless, dark with lights off', 'Senza finestra, buio a luce spenta'],
+        ['有磨砂窗或高窗，但需看摆放位置', 'Frosted or high window', 'Finestra satinata o alta'],
+        ['已装定时植物灯', 'Scheduled grow light installed', 'Lampada per piante con timer'],
+      ],
+      [
+        ['预定位置手影亮度', 'Hand shadow at pot spot', 'Luminosità nel punto scelto'],
+        ['离窗较远（镜柜下/墙角）', 'Far from window / under cabinet', 'Lontano dalla finestra o in angolo'],
+        ['靠近磨砂窗，白天光线柔和均匀', 'Near frosted window, bright soft light', 'Vicino alla finestra, luce diffusa'],
+        ['早中晚都能看到明亮天空反光', 'Bright sky glow morning to afternoon', 'Luce naturale chiara per gran parte del giorno'],
+      ],
+      [
+        ['排风与近期新叶', 'Exhaust fan & new growth', 'Ventola e foglie nuove'],
+        ['暂未摆放或生长正常', 'Not placed yet / growth steady', 'Non ancora posizionata / crescita regolare'],
+        ['排风常开，吊盆外围干得快', 'Fan runs often, basket dries quickly', 'Ventola frequente, vaso che asciuga in fretta'],
+        ['新叶连续变小、节间拉长', 'New leaves shrinking & stems stretching', 'Foglie nuove piccole e fusti allungati'],
+      ],
+    ],
+    tips: [
+      [
+        ['短暂洗漱灯光不够长期养护', 'Brief bathroom lighting is not enough', 'La sola luce d’uso non basta'],
+        '关灯关门几乎全暗时，绿萝几周发绿也可能只是在消耗储备。建议把花架移到门外有窗处，或加装定时植物灯。',
+        'Brief vanity lighting cannot sustain growth even if a pothos stays green for weeks. Place plants outside a lit doorway or add a dedicated grow light.',
+        'La luce accesa solo per lavarsi non basta a lungo termine. Sposta il vaso fuori dove c’è una finestra o installa una lampada per piante.',
+      ],
+      [
+        ['离窗偏暗：先换靠近窗边或选耐阴绿萝', 'Dim corner: move closer or pick tolerant pothos', 'Zona scura: avvicina alla finestra o scegli pothos'],
+        '高窗下方墙角与镜柜下往往比想象暗得多。先试靠近窗户、避开淋浴水流的架子，光线偏弱时优先试绿萝。',
+        'Corners under high windows and mirrors are dimmer than they look. Try a splash-free shelf nearer the glass, starting with tolerant pothos.',
+        'Gli angoli sotto finestre alte o specchi sono più scuri del previsto. Prova una mensola vicina al vetro fuori dagli schizzi, partendo dal pothos.',
+      ],
+      [
+        ['明亮散射光处可试蕨类', 'Bright indirect window suits ferns', 'Luce diffusa adatta alle felci'],
+        '早、中、晚都能看到明亮柔和光线时，靠近磨砂窗且避开直淋的位置可以试养蕨类，定期观察新卷芽。',
+        'When light stays soft and bright morning through afternoon, ferns do well near a frosted window away from direct shower spray.',
+        'Se la luce resta morbida e chiara tutto il giorno, le felci crescono bene vicino alla finestra satinata lontano dal getto della doccia.',
+      ],
+      [
+        ['按照射范围分层布光并定时', 'Follow lamp distance & light schedule', 'Rispetta distanza e fotoperiodo della lampada'],
+        '给植物灯设置规律的昼夜定时；多层架单独检查被大叶遮挡的下层，记录成熟叶宽度与叶柄间距来评估效果。',
+        'Use a timer for consistent day and night cycles. Check lower shelves shaded by upper leaves and log leaf width and node spacing.',
+        'Usa un timer per un ritmo regolare giorno/notte. Controlla i ripiani inferiori ombreggiati e annota larghezza delle foglie e internodi.',
+      ],
+      [
+        ['洗澡起雾不等于盆土不会干', 'Steam does not keep potting mix wet', 'Il vapore non sostituisce il controllo del vaso'],
+        '排风开启后吊盆外围仍可能快速失水。浇水前仍要分别检查根团中心与外沿，别仅凭浴室潮湿就少看或多浇。',
+        'An exhaust fan dries hanging baskets surprisingly fast after a shower. Check both rim and centre of the mix before watering.',
+        'Dopo la doccia la ventola può asciugare in fretta i vasi appesi. Controlla sempre bordo e centro del terriccio prima di bagnare.',
+      ],
+      [
+        ['新叶变小拉长：优先增光而非加肥', 'Increase light, do not fertilise', 'Aumenta la luce, non il concime'],
+        '新叶连续变小、节间拉长是光照不足的信号。先挪近窗户或调整灯距，不要靠追加肥料来补偿缺光。',
+        'Shrinking leaves and longer stems point to insufficient light. Move closer to light or adjust lamp height rather than adding fertiliser.',
+        'Foglie più piccole e internodi lunghi indicano poca luce: avvicina la pianta alla luce o regola la lampada invece di concimare.',
+      ],
+    ],
+  },
+
+  'fiddle-leaf-fig-care': {
+    id: 'fiddle-check',
+    rule: 'fiddle',
+    title: [
+      '琴叶榕掉叶或长褐斑，先查哪一步？',
+      'Fiddle-leaf fig dropping leaves or spotting: where to start?',
+      'Ficus lyrata con foglie cadute o macchie brune: da dove iniziare?',
+    ],
+    intro: [
+      '在盆沿贴一小段胶带标记朝窗面，再对照落叶层级、大盆中心土团与套盆底部来决定顺序。',
+      'Tape a marker on the window side of the pot, then match leaf position, inner root ball and outer pot drainage.',
+      'Segna con un nastro il lato rivolto alla finestra, poi confronta altezza delle foglie, zolla centrale e fondo del coprivaso.',
+    ],
+    link: {
+      slug: 'lighting-guide',
+      hash: '',
+      label: ['对比搬动前后的光照', 'Compare light before and after moving', 'Confronta la luce prima e dopo'],
+    },
+    ref: {
+      url: 'https://plants.ces.ncsu.edu/plants/ficus-lyrata/common-name/fiddle-leaf-fig/',
+      label: 'NC State Extension · Fiddle-leaf fig',
+    },
+    fields: [
+      [
+        ['落叶或褐斑位置', 'Where leaves drop or spot', 'Dove si nota il problema'],
+        ['仅底部一片老叶，顶部仍有新叶', 'One lower old leaf, tip still active', 'Solo una foglia bassa vecchia, cima attiva'],
+        ['朝窗上层叶出现褐斑', 'Spots on upper window-facing leaves', 'Macchie sulle foglie alte verso la finestra'],
+        ['多层叶片同时下垂或成片掉叶', 'Several layers drooping or dropping together', 'Più livelli flosci o caduta diffusa'],
+      ],
+      [
+        ['大盆中心与套盆底', 'Inner root ball & outer pot', 'Zolla interna e coprivaso'],
+        ['还没检查中心和套盆底缝', 'Not checked inside yet', 'Non ancora controllato dentro'],
+        ['外圈新土湿，原育苗土团偏干', 'New outer mix damp, old core dry', 'Terriccio nuovo umido, nucleo vecchio secco'],
+        ['两处都长期湿重且有异味', 'Both damp/heavy with sour smell', 'Entrambi pesanti e con odore sgradevole'],
+      ],
+      [
+        ['近期变动与干扰', 'Recent changes', 'Cambiamenti recenti'],
+        ['环境稳定无变动', 'Spot & routine unchanged', 'Posizione e abitudini invariate'],
+        ['刚搬家、撤纱帘或换盆修枝', 'Recently moved, removed curtain or repotted', 'Spostata, tolta la tenda o rinvasata di recente'],
+        ['靠门一侧有冷风或反复摩擦', 'Near door draught or frequent bumping', 'Vicino alla porta con correnti o urti'],
+      ],
+    ],
+    tips: [
+      [
+        ['底部单叶老化：先记录观察', 'Single older leaf: log and watch', 'Una sola foglia vecchia: annota e osserva'],
+        '顶芽健康且只有最底部一片老叶脱落时，先记录日期与朝窗标记，观察后续是否继续向上蔓延，无需急着换盆或重肥。',
+        'With a healthy top and just one lower leaf lost, note the date and keep the window-side marker steady to see whether loss spreads upward.',
+        'Se la cima è sana e cade una sola foglia bassa, segna la data e tieni stabile il lato finestra per capire se il fenomeno avanza.',
+      ],
+      [
+        ['外湿内干：分次慢浇润透原根团', 'Dry inner core: rehydrate slowly', 'Nucleo secco: reidrata lentamente'],
+        '刚换大盆时水常绕开收缩的原育苗土团。下次浇水时分几轮慢慢润湿中心，并避开粗根检查，避免硬物反复深扎同一处。',
+        'Water often bypasses a shrunken nursery ball in a larger pot. Rehydrate the core slowly in small passes next watering without repeatedly jabbing thick roots.',
+        'Nei vasi grandi l’acqua può aggirare la vecchia zolla ristretta. Bagnala lentamente in più riprese evitando di forare sempre nello stesso punto vicino alle radici grosse.',
+      ],
+      [
+        ['长期湿重有异味：先排积水查根', 'Soggy with odour: clear water & inspect roots', 'Troppo bagnato e odore: drena e controlla radici'],
+        '用手电检查套盆底部，立刻倒空积水并停止继续补水；若异味与掉叶持续，脱盆排查根系，修除软烂部分。',
+        'Shine a torch between inner and outer pots, empty standing water and pause watering. If odour and drop continue, lift and inspect roots.',
+        'Controlla il fondo del coprivaso con una torcia, elimina i ristagni e fermati con l’acqua. Se odore e caduta persistono, esamina le radici.',
+      ],
+      [
+        ['先查大盆中心与套盆底排水孔', 'Inspect core & drainage before watering', 'Controlla centro e drenaggio prima di bagnare'],
+        '多层同时下垂时不要盲目补水或施肥。先核对排水孔是否泡在水里，再对比外围新土与中心原土团湿度。',
+        'Before adding water or feed when layers droop together, confirm drainage holes are not submerged and compare outer mix against the original root ball.',
+        'Prima di bagnare o concimare quando più livelli si afflosciano, controlla che i fori non siano immersi e confronta bordo e centro della zolla.',
+      ],
+      [
+        ['上层褐斑：遮强光并带尺拍照跟踪', 'Upper spots: filter sun & track with a ruler', 'Macchie alte: filtra il sole e fotografa con righello'],
+        '若刚撤掉纱帘，先恢复过滤强光。把尺子放在斑点旁定期拍照：稳定旧斑可保留绿叶；若水渍边缘迅速扩张或波及邻株，立即隔离并咨询园艺机构。',
+        'Restore sheer shade if a curtain was removed. Photograph spots next to a ruler—keep stable spots with plenty of green, isolate fast-expanding wet margins.',
+        'Rimetti una tenda leggera se hai aumentato il sole di colpo. Fotografa le macchie con un righello: conserva le foglie con macchie ferme e isola quelle con margini umidi in espansione.',
+      ],
+      [
+        ['消除局部干扰，避免叠加折腾', 'Remove draughts & stop stacking stresses', 'Elimina correnti e non sovrapporre interventi'],
+        '靠门一侧连掉叶时先避开冷风和磕碰。刚搬家或变动后，尽量不要连续叠加换盆、修枝与施肥，让掉叶先减缓、盆土重新变轻。',
+        'Shield the tree from door draughts and bumps. After a move, avoid stacking repotting, pruning and feeding so leaf drop can settle.',
+        'Ripara la pianta da spifferi e urti vicino alla porta. Dopo uno spostamento evita di sovrapporre rinvaso, potatura e concimazione.',
+      ],
+    ],
+  },
+
+  'calathea-care': {
+    id: 'calathea-check',
+    rule: 'calathea',
+    title: [
+      '竹芋卷叶或焦边，先摸土、移位置还是换水？',
+      'Calathea curling or browning: soil, spot or water?',
+      'Calathea con foglie arrotolate o bordi secchi: terra, luce o acqua?',
+    ],
+    intro: [
+      '先分清夜间正常抬叶与持续向内卷成筒状，再对照盆重、损伤分布与常用水源。',
+      'Separate normal night-time leaf folding from sustained inward curling, then check pot weight, pattern and water source.',
+      'Distingui il normale movimento serale dall’arrotolamento persistente, poi controlla peso del vaso, posizione e acqua.',
+    ],
+    link: {
+      slug: 'pest-article',
+      hash: '#pest-atlas',
+      label: ['用白纸排查叶螨', 'Check leaf undersides for mites', 'Controlla gli acari su carta bianca'],
+    },
+    ref: {
+      url: 'https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/common-name/peacock-calathea/',
+      label: 'NC State Extension · Peacock calathea',
+    },
+    fields: [
+      [
+        ['叶片动作与形态', 'Leaf movement & pattern', 'Movimento e segni sulle foglie'],
+        ['仅傍晚整片抬起，次日又舒展', 'Lifts at dusk, flat again by morning', 'Si solleva la sera e torna piatta il giorno dopo'],
+        ['叶缘持续向内卷筒或边缘焦脆', 'Edges stay curled inward or crisp', 'Bordi arrotolati a lungo o secchi e fragili'],
+        ['叶面细密失绿，背面有小点', 'Fine stippling with specks underneath', 'Puntinatura chiara con puntini sul retro'],
+      ],
+      [
+        ['盆重与盆底湿度', 'Pot weight & bottom mix', 'Peso del vaso e fondo'],
+        ['重量适中，表层微润不积水', 'Moderate weight, evenly damp', 'Peso medio, umidità uniforme'],
+        ['盆很轻，土团边缘缩出缝隙', 'Very light, mix pulls from rim', 'Molto leggero, terriccio ritirato dai bordi'],
+        ['盆很沉或套盆底部有积水', 'Heavy pot or water in outer pot', 'Vaso pesante o ristagno nel coprivaso'],
+      ],
+      [
+        ['水源、光照与气流', 'Water, light & draughts', 'Acqua, luce e correnti'],
+        ['低矿水、柔光、无直吹气流', 'Soft water, soft light, no draught', 'Acqua leggera, luce morbida, niente correnti'],
+        ['硬水浇灌或盆沿结白垢、近期追肥', 'Hard water, rim crust or recent feed', 'Acqua calcarea, crosta sul bordo o concime recente'],
+        ['靠过道出风口或午间直射光斑', 'Near heater/hall draught or noon sunbeam', 'Vicino a correnti d’aria o sole di mezzogiorno'],
+      ],
+    ],
+    tips: [
+      [
+        ['属竹芋正常夜间合叶，维持原状', 'Normal prayer-plant movement', 'Normale movimento serale'],
+        '叶柄关节在傍晚调节角度、叶片保持舒展且次日恢复，是竹芋常见习性。同一时间连拍两天确认无异常即可。',
+        'Leaves tilting upward at night while staying flat and reopening in the morning is normal. Take photos at the same hour over two days to confirm.',
+        'Il sollevamento serale con ritorno piatto al mattino è tipico della calathea. Scatta due foto alla stessa ora per conferma.',
+      ],
+      [
+        ['轻盆缺水：分次慢润并沥干', 'Very light pot: soak slowly & drain', 'Vaso molto leggero: bagna in più riprese e scola'],
+        '别急着只给叶面喷雾。土团缩缝时分几轮慢慢润湿，确认中心吸到水后将余水流尽，观察叶缘能否重新舒展。',
+        'Skip leaf misting first—rehydrate a shrunken root ball in slow passes until the centre wets, then drain excess water fully.',
+        'Prima di nebulizzare le foglie, reidrata lentamente la zolla in più riprese finché il centro si inumidisce, poi lascia scolare del tutto.',
+      ],
+      [
+        ['沉盆偏湿：立刻提盆停水排水', 'Heavy soggy pot: pause watering', 'Vaso pesante: fermati con l’acqua'],
+        '表土发干而深处湿重时继续浇水会延长缺氧。立刻把内盆提离套盆检查积水与异味，先暂停浇水与喷水。',
+        'Watering a dry top over soggy bottom mix starves roots of air. Lift the inner pot to check standing water or odour and hold off watering.',
+        'Bagnare ancora una zolla pesante sul fondo toglie ossigeno alle radici. Solleva il vaso interno, verifica ristagni o odori e sospendi l’acqua.',
+      ],
+      [
+        ['移出气流路径并过滤午间强光', 'Move from draughts & filter noon sun', 'Allontana da correnti e filtra il sole'],
+        '靠过道焦脆多与门缝/暖气气流有关，顶部褪色干白则常见于穿过窗缝的午间直射光。加薄帘或微调摆位，留住旧叶薄褐边作对照。',
+        'Crisp corridor-facing edges point to draughts; bleached top patches point to noon sunbeams. Shift out of airflow or add a sheer curtain, leaving a thin brown margin when tidying.',
+        'Bordi secchi verso il corridoio indicano correnti; chiazze scolorite in alto indicano sole diretto. Sposta la pianta o filtra con una tenda leggera, lasciando un sottile margine secco se rifinisci.',
+      ],
+      [
+        ['隔离并重点检查叶背叶脉交界', 'Isolate & inspect for spider mites', 'Isola e cerca acari sotto le foglie'],
+        '细密失绿配合叶背小点提示可能有虫害。先与其他植物隔开，垫白纸轻拍叶片检查叶背主脉和叶柄交界处。',
+        'Fine stippling with underside specks points to pests. Isolate the pot first and tap a leaf over white paper while inspecting vein junctions.',
+        'Puntinatura fine e puntini sul retro fanno pensare a parassiti. Isola subito la pianta e controlla le nervature su carta bianca.',
+      ],
+      [
+        ['对照低矿物质水，注意静置不去盐', 'Trial low-mineral water (standing will not remove salts)', 'Prova acqua a basso residuo fisso'],
+        '多片叶尖逐渐褐变且盆沿有白垢时，可在接下来几次正常浇水改用低矿物质水并保持其他条件不变。静置一晚不会去掉溶解盐。',
+        'When several tips brown alongside rim deposits, switch normal waterings to low-mineral water while keeping other factors steady. Resting tap water overnight does not remove dissolved salts.',
+        'Se più punte si seccano con depositi sul bordo, prova per alcune annaffiature acqua a basso residuo fisso lasciando invariato il resto. Lasciare riposare l’acqua non elimina i sali disciolti.',
+      ],
+    ],
+  },
+
+  'monstera-support': {
+    id: 'monstera-check',
+    rule: 'monstera',
+    title: [
+      '龟背竹不开背或茎横着长，怎么调整？',
+      'Monstera without splits or leaning sideways: what next?',
+      'Monstera senza incisioni o che si piega di lato: come regolarla?',
+    ],
+    intro: [
+      '沿同一条主茎对比最近三片完全展开的叶（避开同盆幼苗小叶），再按光照和茎向决定下一步。',
+      'Compare the last three fully open leaves along one main stem (not smaller seedlings in the same pot).',
+      'Confronta le ultime tre foglie aperte lungo lo stesso fusto principale (senza confonderle con piantine giovani).',
+    ],
+    link: {
+      slug: 'lighting-guide',
+      hash: '',
+      label: ['检查窗口天空视野与光照', 'Check sky view at leaf height', 'Controlla la vista del cielo'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/propagating-monstera-deliciosa',
+      label: 'University of Minnesota Extension · Monstera care',
+    },
+    fields: [
+      [
+        ['同一主茎近三片叶变化', 'Last 3 leaves on one stem', 'Ultime 3 foglie sullo stesso fusto'],
+        ['一片比一片宽，已有边缘裂口', 'Wider each time, early edge splits', 'Sempre più larghe con prime incisioni'],
+        ['新叶变小且节间明显拉长', 'Smaller leaves & longer internodes', 'Foglie più piccole e internodi più lunghi'],
+        ['叶越长越小并伴随持续黄叶', 'Shrinking leaves plus yellowing', 'Foglie sempre più piccole e ingiallimento'],
+      ],
+      [
+        ['叶片高度看到的天空', 'Sky view at leaf height', 'Luce dal cielo alle foglie'],
+        ['视野开阔明亮、无突增暴晒', 'Bright open sky, filtered sun', 'Ampia luce naturale senza sole improvviso'],
+        ['被高柜、厚纱帘或阳台顶棚遮挡', 'Blocked by shelves, thick curtains or roof', 'Coperta da mobili, tende spesse o tettoia'],
+        ['刚移到强直射光处', 'Suddenly moved to harsh direct sun', 'Spostata di colpo in pieno sole'],
+      ],
+      [
+        ['主茎方向与复查计划', 'Main stem posture', 'Posizione del fusto'],
+        ['主茎直立或仍为单节幼苗', 'Upright stem or young cutting', 'Fusto dritto o giovane talea'],
+        ['叶片不小，但主茎明显向侧面倾倒', 'Mature stem leaning sideways with aerial roots', 'Fusto maturo piegato di lato con radici aeree'],
+        ['已调整位置，准备验收下一片叶', 'Already adjusted, checking next leaf', 'Già spostata, in attesa della nuova foglia'],
+      ],
+    ],
+    tips: [
+      [
+        ['幼株正在积累体型：保持稳定不剪孔', 'Juvenile progress: keep steady, do not cut holes', 'Crescita regolare: non incidere le foglie'],
+        '如果叶片逐片变宽并已开始出现边缘裂口，内部暂未开孔属正常阶段。保持现有环境即可，切勿手工剪孔造成伤口。',
+        'Leaves getting wider with edge splits show healthy maturing even before inner holes form. Stay steady and never cut artificial fenestrations.',
+        'Foglie più grandi con le prime incisioni esterne indicano uno sviluppo sano. Mantieni l’ambiente stabile e non tagliare mai fori artificiali.',
+      ],
+      [
+        ['先扩大明亮天空视野，暂停额外加肥', 'Increase indirect sky view, hold feed steady', 'Aumenta la luce diffusa e lascia stabile il concime'],
+        '高柜、厚帘和顶棚会大幅减少有效光量。尝试移近能看见更多天空、又避开突然暴晒的位置，并保持施肥习惯不变先观察。',
+        'Move closer to an unobstructed sky view while avoiding harsh midday burn, and keep feeding unchanged while comparing new growth.',
+        'Sposta la pianta dove vede più cielo evitando bruciature dirette e mantieni invariata la concimazione per valutare le nuove foglie.',
+      ],
+      [
+        ['先复查根团干湿，再调整光照', 'Check root ball moisture before light/feed', 'Controlla prima la zolla se ingiallisce'],
+        '新叶越来越小并伴随持续黄叶时，根系供水可能已受阻。先核对盆土深层干湿和排水孔，再决定是否移位。',
+        'Shrinking leaves paired with steady yellowing suggest root trouble. Inspect deep mix moisture and drainage before pushing for stronger light.',
+        'Foglie rimpicciolite con ingiallimento continuo possono indicare problemi radicali: verifica umidità profonda e drenaggio prima di cambiare posizione.',
+      ],
+      [
+        ['在气生根一侧加支架，宽软带松绑主茎', 'Stake behind aerial roots with soft ties', 'Metti un tutore dietro le radici aeree'],
+        '把支撑杆放在气生根较集中的背面（避开粗根或使用盆外支撑），用宽软带松松固定主茎——避开新芽与会转动的叶柄，让叶面朝主光源。',
+        'Place the pole behind the aerial-root side (or outside the pot if thick roots block). Tie only the main stem loosely with soft wide straps—never new shoots or moving petioles.',
+        'Posiziona il tutore sul lato delle radici aeree (o fuori dal vaso se intralcia). Lega con fascette morbide solo il fusto principale, lasciando liberi germogli e piccioli.',
+      ],
+      [
+        ['避免突然暴晒，让叶面逐步适应', 'Avoid sudden harsh sun', 'Evita bruciature da sole improvviso'],
+        '突然暴露在强直射光下易晒伤叶面。先用薄帘过渡并拍下当前位置照片，确认向阳面无焦斑后再逐步拉长日照。',
+        'Introduce direct sun gradually behind a sheer curtain and photograph exposed leaves to watch for scorch patches.',
+        'Abitua la pianta al sole in modo graduale dietro una tenda leggera e fotografa le foglie esposte per individuare eventuali bruciature.',
+      ],
+      [
+        ['等下一片新叶完全硬化后再测', 'Re-measure once the next leaf hardens', 'Misura la prossima foglia a maturazione'],
+        '卷筒中的新叶暂不计分。等完全展开硬化后，再记录叶宽、节间距离与主茎是否稳定向上，作为本轮调整是否见效的依据。',
+        'Wait until the unfurling leaf hardens before logging its width, node spacing and upright growth to judge whether the change worked.',
+        'Attendi che la nuova foglia si distenda e si irrobustisca prima di misurare larghezza, internodi e stabilità del fusto.',
+      ],
+    ],
+  },
 };
 
 export function careCheck(id, i) {

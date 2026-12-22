@@ -654,6 +654,29 @@ const decisionMatrix = {
     const primary = where === 2 || test === 2 ? 3 : test === 0 ? 0 : where === 1 ? 1 : 2;
     return habit ? [primary, habit + 3] : [primary];
   },
+  bathroom: ([win, spot, fan]) => {
+    const primary = win === 0 ? 0 : win === 2 ? 3 : spot === 0 ? 1 : 2;
+    return fan ? [primary, fan + 3] : [primary];
+  },
+  fiddle: ([loss, soil, change]) => {
+    const primary = soil === 2 ? 2 : loss === 0 ? 0 : loss === 1 ? 4 : soil === 1 ? 1 : 3;
+    return change ? [primary, 5] : [primary];
+  },
+  calathea: ([pattern, weight, water]) => {
+    const primary = pattern === 2 ? 4 : pattern === 0 ? 0 : weight === 1 ? 1 : weight === 2 ? 2 : 3;
+    const out = [primary];
+    if (water === 1) out.push(5);
+    else if (water === 2 && primary !== 3) out.push(3);
+    return out;
+  },
+  monstera: ([leaves, light, stem]) => {
+    const primary = leaves === 2 ? 2 : leaves === 1 || light === 1 ? 1 : 0;
+    const out = [primary];
+    if (stem === 1) out.push(3);
+    else if (stem === 2) out.push(5);
+    if (light === 2) out.push(4);
+    return out;
+  },
 };
 
 for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
@@ -684,12 +707,12 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
       form.dispatchEvent(new MockEvent('submit'));
       const visible = tips.map((p, idx) => (!p.hidden ? idx : -1)).filter((idx) => idx >= 0);
-      assert.deepEqual(visible, expectedFn(choices), `Decision mismatch (${rule}/${lang}) for ${choices}`);
+      assert.deepEqual(visible, [...expectedFn(choices)].sort((a, b) => a - b), `Decision mismatch (${rule}/${lang}) for ${choices}`);
     }
   }
 }
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (6 tools x 27x3), dose (3-lang), garden-store + editions, water-log, and list-filter verified.'
+    'pot-fit, pothos-check (27x3), care-check (10 tools x 27x3), dose (3-lang), garden-store + editions, water-log, and list-filter verified.'
 );

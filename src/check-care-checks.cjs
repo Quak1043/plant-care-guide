@@ -1,0 +1,78 @@
+// Run from the repository root with Node, playwright-core and Chrome.
+const fs = require('fs');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright-core');
+
+const tools = [
+  ['snake-soft', 'snake-check', ([a, b, c]) => { const p = a === 2 ? 3 : a === 0 ? 0 : b === 1 ? 3 : b === 2 ? 2 : 1; return c ? [p, c + 3] : [p]; }],
+  ['succulent-collapse', 'succulent-check', ([a, b, c]) => { const p = b === 2 ? 3 : b === 1 ? 2 : a === 0 ? 0 : 1; return c ? [p, c + 3] : [p]; }],
+  ['travel-water', 'travel-check', ([a, b, c]) => { const p = b === 0 ? 0 : (a === 0 || (b === 2 && a === 1)) ? 1 : c === 0 ? 2 : c === 1 ? 3 : 4; return (b !== 0 && a >= 1) ? [p, 5] : [p]; }],
+  ['water-cloudy', 'water-cloudy-check', ([a, b, c]) => { const p = (b === 2 || a === 2) ? 3 : b === 1 ? 2 : a === 0 ? 0 : 1; return c ? [p, c + 3] : [p]; }],
+  ['orchid-buds', 'orchid-buds-check', ([a, b, c]) => { const p = a === 2 ? 3 : a === 0 ? 0 : b > 0 ? 1 : c === 2 ? 4 : 2; return a === 1 ? [p, 5] : [p]; }],
+  ['soil-crust', 'soil-crust-check', ([a, b, c]) => { const p = (a === 2 || b === 2) ? 3 : b === 0 ? 0 : a === 1 ? 1 : 2; return c ? [p, c + 3] : [p]; }],
+  ['bathroom-light', 'bathroom-check', ([a, b, c]) => { const p = a === 0 ? 0 : a === 2 ? 3 : b === 0 ? 1 : 2; return c ? [p, c + 3] : [p]; }],
+  ['fiddle-leaf-fig-care', 'fiddle-check', ([a, b, c]) => { const p = b === 2 ? 2 : a === 0 ? 0 : a === 1 ? 4 : b === 1 ? 1 : 3; return c ? [p, 5] : [p]; }],
+  ['calathea-care', 'calathea-check', ([a, b, c]) => { const p = a === 2 ? 4 : a === 0 ? 0 : b === 1 ? 1 : b === 2 ? 2 : 3; const out = [p]; if (c === 1) out.push(5); else if (c === 2 && p !== 3) out.push(3); return out; }],
+  ['monstera-support', 'monstera-check', ([a, b, c]) => { const p = a === 2 ? 2 : (a === 1 || b === 1) ? 1 : 0; const out = [p]; if (c === 1) out.push(3); else if (c === 2) out.push(5); if (b === 2) out.push(4); return out; }],
+];
+
+(async () => {
+  const b = await chromium.launch({ channel: 'chrome', headless: true });
+  try {
+    await Promise.all(['', 'en-', 'it-'].map(async (l) => {
+      const p = await b.newPage({ viewport: { width: 320, height: 844 }, javaScriptEnabled: true, deviceScaleFactor: 2, isMobile: true });
+      const errors = [];
+      p.on('pageerror', (e) => errors.push(e.message));
+      const fallback = await b.newPage({ viewport: { width: 320, height: 844 }, javaScriptEnabled: false });
+      for (const page of [p, fallback]) await page.route('**/*', (r) => {
+        const u = new URL(r.request().url());
+        const path = u.pathname.slice(1);
+        if (u.hostname !== 'localhost' || !fs.existsSync(path)) return r.abort();
+        return r.fulfill({ path });
+      });
+      for (const [slug, anchor, expectFn] of tools) {
+        const url = 'http://localhost/' + l + slug + '.html#' + anchor;
+        await Promise.all([p.goto(url), fallback.goto(url)]);
+        const section = fallback.locator('#' + anchor);
+        assert.equal(await section.locator('form[hidden]').count(), 1, url);
+        const tips = section.locator('[aria-live] p:visible');
+        assert.equal(await tips.count(), 6, url);
+        assert.ok(await section.locator('form').isHidden(), url);
+        assert.ok(await tips.evaluateAll(els => els.every(el =>
+          !el.closest('[aria-hidden="true"],[inert]') && el.textContent.trim())), url);
+        await p.evaluate(([anchorId, fnSrc]) => {
+          const fn = eval('(' + fnSrc + ')');
+          const box = document.getElementById(anchorId);
+          if (!box || !box.querySelector('form').offsetWidth) throw Error('hidden form ' + anchorId);
+          if (document.documentElement.scrollWidth > 320) throw Error('overflow ' + anchorId);
+          const inputs = box.querySelectorAll('select');
+          const results = [...box.querySelectorAll('[aria-live] p')];
+          if (results.length !== 6 || results.some(t => !t.hidden)) throw Error('initial tips ' + anchorId);
+          const labels = [...inputs].map(i => i.labels[0]?.firstChild?.textContent.trim());
+          if (labels.length !== 3 || labels.some(name => !name) || new Set(labels).size !== 3)
+            throw Error('missing or duplicate label ' + anchorId);
+          for (const input of inputs) {
+            const values = [...input.options].map(o => o.value);
+            if (!input.required || input.selectedIndex !== 0 || values.join('|') !== '|0|1|2')
+              throw Error('invalid choices ' + anchorId);
+          }
+          for (let i = 0; i < 27; i++) {
+            const choices = [i % 3, Math.floor(i / 3) % 3, Math.floor(i / 9)];
+            inputs.forEach((s, j) => { s.value = String(choices[j]); });
+            inputs[0].dispatchEvent(new Event('change', { bubbles: true }));
+            if (results.some((el) => el.offsetWidth)) throw Error('stale output ' + anchorId);
+            box.querySelector('button').click();
+            const visible = results.map((el, j) => (el.offsetWidth ? j : -1)).filter((j) => j >= 0);
+            const expected = [...fn(choices)].sort((a, b) => a - b);
+            if (visible.join(',') !== expected.join(',')) throw Error(anchorId + ' ' + choices + ' got ' + visible + ' want ' + expected);
+            if (document.documentElement.scrollWidth > 320) throw Error('overflow after submit ' + anchorId);
+          }
+        }, [anchor, expectFn.toString()]);
+      }
+      assert.deepEqual(errors, [], 'pageerrors on ' + (l || 'zh'));
+      console.log((l || 'zh-') + ' passed (' + tools.length + ' tools x 27)');
+    }));
+  } finally {
+    await b.close();
+  }
+})();
