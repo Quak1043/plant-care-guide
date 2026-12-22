@@ -1,0 +1,53 @@
+"""Notify IndexNow only about published canonical pages changed since a Git revision."""
+from pathlib import Path
+import concurrent.futures, json, re, subprocess, sys, time, urllib.request as http
+from urllib.parse import urlsplit
+
+root = Path(__file__).resolve().parents[1]
+host = 'plant-care-guide.xyz'
+base = 'https://' + host + '/'
+keyfile, = [f for f in root.glob('*.txt') if re.fullmatch('[a-f0-9]{32}', f.stem)]
+key = keyfile.stem
+assert keyfile.read_text('ascii') == key
+before = sys.argv[1]
+if not re.fullmatch('[a-f0-9]{7,40}', before):
+    raise ValueError('Expected a Git commit hash')
+def routes(text):
+    return {urlsplit(u).path[1:] or 'index.html': u for u in text.splitlines()
+            if u.startswith(base) and re.fullmatch(r'[a-z0-9-]+\.html|', u[len(base):])}
+old = routes(subprocess.check_output(['git','show',before+':sitemap.txt'],text=True))
+new = routes((root/'sitemap.txt').read_text('utf8'))
+changed = set(subprocess.check_output(['git','diff','--name-only',before,'HEAD'],text=True).splitlines())
+paths = sorted((changed & (new.keys() | old.keys())) | (new.keys() ^ old.keys()))
+urls = [new.get(p) or old[p] for p in paths]
+print(len(urls), 'changed URLs', urls[:3], flush=True)
+if not urls or '--send' not in sys.argv:
+    sys.exit()
+def ready(path):
+    url = base+path if path == keyfile.name else new.get(path) or old[path]
+    try:
+        with http.urlopen(url+'?release='+release, timeout=15) as response:
+            return (path == keyfile.name or path in new) and response.read().splitlines() == (root/path).read_bytes().splitlines()
+    except http.HTTPError as error:
+        return error.code in (404,410) and path in old and path not in new
+    except OSError:
+        return False
+
+pending = [keyfile.name] + paths
+with concurrent.futures.ThreadPoolExecutor(6) as pool:
+    for retry in range(14):
+        release = subprocess.check_output(['git','rev-parse','--short','HEAD'],text=True).strip()+str(retry)
+        if ready(pending[0]):
+            pending = [p for p, ok in zip(pending,pool.map(ready,pending)) if not ok]
+        if not pending:
+            break
+        print('Waiting for Pages',len(pending),flush=True)
+        time.sleep(10)
+if pending:
+    sys.exit('Deployment mismatch. No URLs sent.')
+data = json.dumps(dict(host=host,key=key,keyLocation=base+keyfile.name,urlList=urls)).encode()
+request = http.Request('https://api.indexnow.org/indexnow', data, {'Content-Type':'application/json; charset=utf-8'})
+with http.urlopen(request,timeout=30) as r:
+    print('IndexNow HTTP',r.status,len(urls),'URLs')
+    if r.status not in (200,202):
+        sys.exit(1)
