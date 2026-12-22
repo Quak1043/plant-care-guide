@@ -33,16 +33,24 @@
  };
  const month=el('care-month'),hemisphere=el('hemisphere'),plant=el('care-plant');
  const target=el(zh?'target':'first'),day=el(zh?'when':'day');
- const now=new Date();
+ let now,midnightTimer,manualMonth=false;
  for(let n=0;n<12;n++)month.add(new Option(new Intl.DateTimeFormat(lang,{month:'long'}).format(new Date(2024,n,1)),n));
- month.selectedIndex=now.getMonth();
  const localDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
- day.min=localDate(now);
+ function syncToday(){
+  now=new Date();
+  const tomorrow=new Date(now);
+  tomorrow.setHours(24,0,0,0);
+  clearTimeout(midnightTimer);
+  midnightTimer=setTimeout(refresh,tomorrow-now);
+  day.min=localDate(now);
+  if(!manualMonth)month.selectedIndex=now.getMonth();
+ }
  function nextDate(){
   const m=month.selectedIndex;
   return m===now.getMonth()?now:new Date(now.getFullYear()+(m<now.getMonth()?1:0),m,1);
  }
  function refresh(){
+  syncToday();
   el('date-preview').textContent=(zh?'建议复查日期（可修改）':it?'Data modificabile · ':'Suggested check · ')+nextDate().toLocaleDateString(lang);
   el('month-note').textContent=data.months[(month.selectedIndex+6*hemisphere.selectedIndex)%12];
   el('plant-note').textContent=data.tips[plant.value]||'';
@@ -56,7 +64,10 @@
  if(!target.options.length)new MutationObserver((_,observer)=>{if(target.options.length){observer.disconnect();init()}}).observe(target,{childList:true});
  init();
  target.addEventListener('change',()=>{plant.value=target.value;refresh()});
- month.onchange=hemisphere.onchange=plant.onchange=refresh;
+ month.onchange=()=>{manualMonth=month.selectedIndex!==new Date().getMonth();refresh()};
+ hemisphere.onchange=plant.onchange=refresh;
+ window.addEventListener('focus',refresh);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
  el('apply-date').onclick=()=>{
   target.value=plant.value;
   target.dispatchEvent(new Event('change'));
