@@ -10,14 +10,32 @@ const featured={
   ['Cura delle piante in casa | Foglie gialle, parassiti e rinvaso','Scegli fra 31 guide illustrate. Controlla se i puntini sulle foglie si muovono, esamina le radici molli e misura lo spazio tra la zolla e il vaso.']
  ],
  'pest-article':[
-  ['叶子有白点是红蜘蛛吗？白纸测试与介壳虫辨别','把白纸垫在叶下轻拍，看看小点会不会动。再对照叶背细网、叶柄褐壳和黏液，判断该检查红蜘蛛还是介壳虫。'],
-  ['White spots on leaves? Test for spider mites and scale','Tap a leaf over white paper to look for moving specks. Compare fine webbing under leaves with raised scale on stems and check for fresh damage.'],
-  ['Puntini bianchi sulle foglie? Ragnetto rosso o cocciniglia','Scuoti una foglia sopra un foglio bianco e osserva se i puntini si muovono. Confronta le ragnatele sotto le foglie con gli scudetti sui fusti.']
+  [
+    "叶片白点能擦掉吗？水渍、红蜘蛛和介壳虫对照",
+    "先拍照，再用湿棉签轻擦一处白点。对照残留水印、叶背细网和叶柄硬壳，看看白纸上有没有移动的小点。"
+  ],
+  [
+    "White spots on leaves: water marks, spider mites or scale?",
+    "Try a damp swab on one spot. Compare dried droplet rings, fine webbing and raised bumps, then tap a leaf over white paper to check for moving specks."
+  ],
+  [
+    "Macchie bianche sulle foglie: calcare, acari o cocciniglia?",
+    "Passa un bastoncino umido su una macchia. Confronta aloni, ragnatele sottili e scudetti. Scuoti la foglia su carta bianca e cerca puntini in movimento."
+  ]
  ],
  'repotting-guide':[
-  ['根从盆底钻出来要换盆吗？附花盆尺寸计算器','先看根团是否挤满盆，再输入根团宽度和新盆内径，算出两侧余量。了解旧土怎么处理、换盆后何时浇水。'],
-  ['Roots out of the pot? When to repot and what size to choose','Check the root ball before moving up a size. Enter its width and the inside diameter of a new pot to calculate the gap on each side, then check watering needs.'],
-  ['Radici fuori dai fori? Quando rinvasare e quale vaso scegliere','Controlla la zolla prima di rinvasare. Inserisci la larghezza della zolla e il diametro interno del vaso per calcolare lo spazio su ogni lato.']
+  [
+    "根钻出盆底要换盆吗？量根团算新盆尺寸",
+    "一条根伸出排水孔，先看土团外侧有没有密集绕根。用 12 厘米根团对比两种花盆，再输入自己的尺寸计算单侧余量。"
+  ],
+  [
+    "Roots coming out of drainage holes? Calculate your next pot size",
+    "Check for circling roots before repotting. Compare a 12 cm root ball in two pots, then calculate the space on each side using your own measurements."
+  ],
+  [
+    "Radici dai fori di drenaggio: come scegliere il vaso per il rinvaso",
+    "Controlla se le radici girano attorno alla zolla. Confronta due vasi per una zolla di 12 cm e calcola lo spazio per lato con le tue misure."
+  ]
  ]
 };
 export function discover(html,id,i){

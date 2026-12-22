@@ -1,0 +1,25 @@
+# Plant Care Guide · 室内植物养护指南 · Cura delle piante in casa
+
+[中文](https://plant-care-guide.xyz/) · [English](https://plant-care-guide.xyz/en-index.html) · [Italiano](https://plant-care-guide.xyz/it-index.html)
+
+## 叶片有白点，先检查哪里？ / White spots on leaves / Macchie bianche sulle foglie
+
+- 中文 · 留一个白点作对照，再用湿棉签轻擦另一个。[看擦拭结果](https://plant-care-guide.xyz/pest-article.html#compare) · [对照虫害图鉴](https://plant-care-guide.xyz/pest-article.html#pest-atlas)
+- English · Leave one spot untouched and wipe another with a damp swab. [Compare the results](https://plant-care-guide.xyz/en-pest-article.html#compare) · [Identify pest signs](https://plant-care-guide.xyz/en-pest-article.html#pest-atlas)
+- Italiano · Lascia intatta una macchia e puliscine un’altra con un bastoncino umido. [Confronta i risultati](https://plant-care-guide.xyz/it-pest-article.html#compare) · [Riconosci i parassiti](https://plant-care-guide.xyz/it-pest-article.html#pest-atlas)
+
+## 换盆选多大？ / Choosing a pot / Come scegliere il vaso
+
+- 中文 · 量根团最宽处和同一高度的花盆内径。[查看 12 厘米根团示例](https://plant-care-guide.xyz/repotting-guide.html#compare) · [计算两侧余量](https://plant-care-guide.xyz/repotting-guide.html#pot-fit)
+- English · Measure the widest part of the root ball and the inside of the pot at that height. [See the 12 cm example](https://plant-care-guide.xyz/en-repotting-guide.html#compare) · [Calculate the gap](https://plant-care-guide.xyz/en-repotting-guide.html#pot-fit)
+- Italiano · Misura la larghezza massima della zolla e il diametro interno del vaso alla stessa altezza. [Esempio con una zolla di 12 cm](https://plant-care-guide.xyz/it-repotting-guide.html#compare) · [Calcola lo spazio per lato](https://plant-care-guide.xyz/it-repotting-guide.html#pot-fit)
+
+## Local development
+
+Edit the sources in `src/`, then regenerate and check the static pages from the repository root.
+
+```sh
+node build.mjs
+python -X utf8 src/check-site.py
+python -m http.server 8000
+```

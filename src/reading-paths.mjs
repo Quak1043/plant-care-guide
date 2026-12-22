@@ -26,6 +26,57 @@ const paths=[
  '关灯看白天的自然光。蕨类再看卷芽，空气凤梨则要看湿叶能否及时晾干。','Check daylight with the lights off. Inspect young fern fronds or check how well an air plant dries.','Valuta la luce naturale a lampade spente. Osserva i germogli delle felci o verifica come si asciuga la tillandsia.']
 ].map(([ids,...copy])=>({ids:ids.split(' '),copy}));
 
+const comparisons={
+  "pest-article": [
+    [
+      "白点擦得掉，就能排除虫害吗？",
+      "只擦一处，留一处作对照。白圈沿水滴边缘分布、擦后叶色正常，可能是水渍。若擦下的是棉絮状小团，检查叶腋里是否还有同样的团块。",
+      "擦不掉的浅色针点可能是叶组织受损。把白纸垫在同一片叶下轻拍，再用放大镜找移动的小点。只有旧斑点，不能证明还有活虫。",
+      "对照虫害图鉴"
+    ],
+    [
+      "If the white spots wipe off, can I rule out pests?",
+      "Leave one spot untouched for comparison. A ring that follows a dried droplet and wipes away to reveal green tissue suggests residue. If a cottony tuft comes off, look for more where the leaf meets the stem.",
+      "Pale pinpricks that stay put may be damaged tissue. Tap that leaf over white paper and use a magnifier to check for moving specks. Old marks alone cannot tell you whether mites are still present.",
+      "Compare pest signs"
+    ],
+    [
+      "Se le macchie vanno via, posso escludere i parassiti?",
+      "Lascia intatta una macchia per confronto. Se un alone a forma di goccia si stacca e sotto la foglia è verde, potrebbe essere un deposito minerale. Se si stacca un ciuffetto cotonoso, cercane altri alle ascelle delle foglie.",
+      "I puntini chiari che restano possono indicare danni al tessuto. Scuoti la stessa foglia su carta bianca e cerca con una lente eventuali puntini in movimento. I vecchi segni da soli non confermano la presenza di acari vivi.",
+      "Confronta i segni dei parassiti"
+    ]
+  ],
+  "repotting-guide": [
+    [
+      "根团宽 12 厘米，选 14 还是 18 厘米的盆？",
+      "按根团最宽处所在高度量盆内径。把根团居中，14 厘米的盆每边留 1 厘米，18 厘米的盆每边留 3 厘米。盆口外径不能代替这个数。",
+      "如果只露出一条根，土团侧面仍有不少松土，可以先用原盆。若根已密集绕圈、浇透后又很快干，先试放较小的候选盆，确认根不用折弯。",
+      "用自己的尺寸计算"
+    ],
+    [
+      "A 12 cm root ball: should I use a 14 or 18 cm pot?",
+      "Measure inside the pot at the height where the root ball is widest. Centred in a 14 cm pot, it has 1 cm on each side. In an 18 cm pot it has 3 cm. An outside rim measurement can overstate the space.",
+      "If one root pokes through and loose mix still surrounds the sides, keep the current pot for now. If a dense mat circles the ball and the mix dries quickly after a thorough watering, try the smaller option first. Check that the roots fit without bending.",
+      "Calculate the gap for your pot"
+    ],
+    [
+      "Per una zolla di 12 cm serve un vaso da 14 o da 18 cm?",
+      "Misura il diametro interno del vaso alla stessa altezza del punto più largo della zolla. Con la zolla al centro, nel vaso da 14 cm resta 1 cm per lato. In quello da 18 cm ne restano 3. Il bordo esterno può trarre in inganno.",
+      "Se spunta una sola radice e ai lati resta terriccio sciolto, puoi tenere il vaso attuale. Se le radici formano una rete fitta attorno alla zolla e il terriccio asciuga in fretta dopo una buona annaffiatura, prova prima il vaso più piccolo senza piegare le radici.",
+      "Calcola lo spazio per lato"
+    ]
+  ]
+};
+export function compareGuide(html,id,i){
+ if(Object.hasOwn(comparisons,id)){
+   const [heading,first,second,action]=comparisons[id][i];
+   const target=id==='pest-article'?'pest-atlas':'pot-fit';
+   const block='<section class="care-check" id="compare"><h2>'+heading+'</h2><p>'+first+'</p><p>'+second+'</p><a href="#'+target+'">'+action+' →</a></section>';
+   html=html.replace(/<section class="care-check" id="next-check"[\s\S]*?<\/section>/,match=>match+block);
+ }
+ return html;
+}
 export function readingPaths(html,id,i,url,name,t){
  const label=t('按症状和场景查找','Find a guide by situation','Trova la guida per situazione');
  if(id==='index'){

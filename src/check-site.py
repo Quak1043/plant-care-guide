@@ -290,3 +290,12 @@ for prefix in ('','en-','it-'):
         if file in starts: reached.update(targets.intersection(links))
     assert reached==targets,targets-reached
 print('Verified localized reading paths and sitemap dates')
+for link in re.findall(r'\]\((https://plant-care-guide\.xyz/[^)]*)\)',(root/'README.md').read_text('utf8')):
+    ref=urlsplit(link)
+    assert ref.path in pages,link
+    if ref.fragment:
+        assert pages[ref.path].count('id="'+ref.fragment+'"')==1,link
+for prefix in ('','en-','it-'):
+    for slug in ('pest-article','repotting-guide'):
+        assert 'id="compare"' in pages['/'+prefix+slug+'.html']
+print('README destinations and six comparison sections verified')
