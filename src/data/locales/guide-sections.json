@@ -87,8 +87,8 @@
     [
       "Check the units on the bottle",
       "Controlla le unità sul flacone",
-      "A label giving 10 ml for 5 litres means 2 ml per litre. Enter 2 in the calculator and 1.5 for a jug holding one and a half litres. The result should be 3 ml. A capful is useful only if you know its volume. For powdered fertiliser measured in grams, use the mass instructions instead.",
-      "Se l’etichetta indica 10 ml per 5 litri, la dose è 2 ml al litro. Inserisci 2 nel calcolatore e 1,5 per una brocca da un litro e mezzo. Il risultato è 3 ml. Usa il tappo solo se ne conosci la capacità. Per un concime in polvere dosato in grammi segui le istruzioni in peso."
+      "A label giving 10 ml for 5 litres means 2 ml per litre. Enter 10 and 5 from the label, then 1.5 L or 1500 ml for your jug. The result should be 3 ml. A capful is useful only if you know its volume. For powdered fertiliser measured in grams, use the mass instructions instead.",
+      "Se l’etichetta indica 10 ml per 5 litri, la dose è 2 ml al litro. Inserisci 10 e 5 come in etichetta, poi 1,5 L oppure 1500 ml per la brocca. Il risultato è 3 ml. Usa il tappo solo se ne conosci la capacità. Per un concime in polvere dosato in grammi segui le istruzioni in peso."
     ],
     [
       "When to put the bottle away",

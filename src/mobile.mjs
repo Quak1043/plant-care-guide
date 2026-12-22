@@ -23,7 +23,7 @@ function previews(html,id){
 
 export function mobile(html,id,reading,t){
   if(reading||id==='index')html=previews(html,id);
-  if(!/id="(?:filter|plan|dose|exposure)"/.test(html)){
+  if(!/id="(?:filter|plan|exposure)"/.test(html)){
     html=html.replace('<script defer src="js/editions.js"></script>','');
   }
   if(id==='index'){

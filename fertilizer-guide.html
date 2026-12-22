@@ -5,8 +5,8 @@
 <!-- 主题在首次绘制前应用：v7 把这段逻辑放在 body 末尾的 main.js 里，深色模式用户每次都会先闪一帧白底 -->
 <script>!function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>黄叶一定缺肥吗？从排查原因到看懂液肥标签 - 绿植养护指南</title>
-<meta name="description" content="区分缺光、根部积水和养分问题，用标签用量换算小水壶需要的液肥，并识别重复施肥。">
+<title>液肥用量计算器｜按标签换算一壶水要加多少毫升</title>
+<meta name="description" content="输入标签上的原液毫升数和对应水量，再选升或毫升，换算小水壶用量。施肥前先排查黄叶是否与光照、积水或根系有关。">
 <meta name="theme-color" content="#2d6a4f">
 <link rel="canonical" href="https://plant-care-guide.xyz/fertilizer-guide.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -120,8 +120,8 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-fertilizer-guide.html">
 <link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-fertilizer-guide.html">
 <link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/fertilizer-guide.html">
-<link rel="stylesheet" href="css/folio.css"><meta property="og:title" content="黄叶一定缺肥吗？从排查原因到看懂液肥标签 - 绿植养护指南">
-<meta property="og:description" content="区分缺光、根部积水和养分问题，用标签用量换算小水壶需要的液肥，并识别重复施肥。">
+<link rel="stylesheet" href="css/folio.css"><meta property="og:title" content="液肥用量计算器｜按标签换算一壶水要加多少毫升">
+<meta property="og:description" content="输入标签上的原液毫升数和对应水量，再选升或毫升，换算小水壶用量。施肥前先排查黄叶是否与光照、积水或根系有关。">
 <meta property="og:url" content="https://plant-care-guide.xyz/fertilizer-guide.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://plant-care-guide.xyz/assets/field/fertilizer-guide.webp">
@@ -129,8 +129,8 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <meta property="og:image:width" content="374">
 <meta property="og:image:height" content="246">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="黄叶一定缺肥吗？从排查原因到看懂液肥标签 - 绿植养护指南">
-<meta name="twitter:description" content="区分缺光、根部积水和养分问题，用标签用量换算小水壶需要的液肥，并识别重复施肥。">
+<meta name="twitter:title" content="液肥用量计算器｜按标签换算一壶水要加多少毫升">
+<meta name="twitter:description" content="输入标签上的原液毫升数和对应水量，再选升或毫升，换算小水壶用量。施肥前先排查黄叶是否与光照、积水或根系有关。">
 <meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/fertilizer-guide.webp">
 <meta name="twitter:image:alt" content="核对量具和水壶的单位。">
 <script defer src="js/reader.js"></script></head>
@@ -233,7 +233,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
     <div class="table-scroll" tabindex="0" role="region" aria-label="手头的产品"><table><thead><tr><th scope="col">手头的产品</th><th scope="col">使用前检查</th><th scope="col">容易重复的地方</th></tr></thead><tbody><tr><th scope="row">液体浓缩肥</th><td>每升水需要多少毫升</td><td>把原液当成即用液</td></tr><tr><th scope="row">水溶粉肥</th><td>标签按克还是按量勺计算</td><td>把克直接换成毫升</td></tr><tr><th scope="row">缓释肥</th><td>适用盆径、有效期和温度条件</td><td>新买的土已经拌了肥</td></tr><tr><th scope="row">即用型营养液</th><td>是否还要兑水</td><td>与另一种全量肥同用</td></tr></tbody></table></div>
     <h2 id="part-3">小水壶怎样换算</h2>
     <p>举个算例，假如某款液肥写着“每 2 升水加 4 毫升”，你只打算配 750 毫升水。先用 4 除以 2 得到每升 2 毫升，再乘 0.75，结果是 1.5 毫升。这个数只适用于示例标签。量具刻度不够细时，按标签配一个容易量取的体积，别凭瓶盖大小估算。</p><figure class="field"><img src="assets/field/fertilizer-guide-step-1.webp" width="502" height="374" loading="lazy" alt="按实际水量换算后，用专用刻度筒量取肥液。"><figcaption><small>AI 示意图</small> 按实际水量换算后，用专用刻度筒量取肥液。</figcaption></figure>
-    <form id="dose" class="method-card" hidden><h3>液肥用量换算</h3><p>仅适用于按水量标注毫升数的浓缩液。请填入你手中产品的标签值。</p><label>标签原液（毫升）<input type="number" step="any" min="0.000001" required placeholder="4"></label><label>对应水量（升）<input type="number" step="any" min="0.000001" required placeholder="2"></label><label>实际用水（毫升）<input type="number" step="any" min="0.000001" required placeholder="750"></label><button class="btn btn-primary" type="submit">计算用量</button><output aria-live="polite"></output></form><script defer src="js/dose.js"></script>
+    <form id="dose" class="method-card" hidden><h3>液肥用量换算</h3><p>仅适用于按水量标注毫升数的浓缩液。请填入你手中产品的标签值。</p><label>标签原液（毫升）<input name="concentrate" type="number" step="any" min="0.000001" required placeholder="4"></label><label>对应水量（升）<input name="baseWater" type="number" step="any" min="0.000001" required placeholder="2"></label><label>实际用水量<input name="water" type="number" step="any" min="0.000001" required placeholder="750"></label><label>实际用水单位<select name="unit"><option>ml</option><option>L</option></select></label><button class="btn btn-primary" type="submit">计算用量</button><output aria-live="polite"></output></form><script defer src="js/dose.js"></script>
     <h2 id="part-4">什么时候暂停</h2>
     <p>换入含肥新土、刚伤过根、干到萎蔫或进入休眠时，先别追肥。冬季有补光且持续长新叶的植株，和窗边已经停长的同品种可以分开管理。每次记下产品、浓度和日期，下一次先看标签间隔和实际长势。若加肥后突然焦边，先停用，检查排水和剂量，不要再加另一瓶肥来补救。</p><figure class="field"><img src="assets/field/fertilizer-guide-step-2.webp" width="502" height="374" loading="lazy" alt="盆沿反复出现白圈，先暂停追肥，核查水源。"><figcaption><small>AI 示意图</small> 盆沿反复出现白圈，先暂停追肥，核查水源。</figcaption></figure>
     <p>接着看 · <a href="repotting-guide.html">检查根系和盆土</a></p>

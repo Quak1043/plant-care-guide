@@ -254,3 +254,6 @@ main .topic-next p{margin:0 0 1rem;line-height:1.7}
 #waterEntries li{overflow-wrap:anywhere}
 #waterEntries button{margin-inline-start:.5rem;min-height:44px}
 #waterLog[hidden]{display:none}
+#dose[hidden]{display:none}
+#dose select{font:inherit;color:inherit;background:var(--paper);min-height:44px;padding:.5rem;border:1px solid var(--line);border-radius:.5rem}
+#dose output:not(:empty){display:block;overflow-wrap:anywhere;line-height:1.55;padding:.8rem 0;font-weight:600}

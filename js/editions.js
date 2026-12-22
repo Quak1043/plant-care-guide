@@ -87,14 +87,6 @@ if(get('plan')){
     e.target.querySelector('output').value=total?parts.map((n,i)=>(it?['Terriccio','Materiale drenante','Corteccia']:['Base mix','Aeration material','Bark'])[i]+' '+(litres*n/total).toLocaleString(it?'it':'en')+' L').join(' · '):(it?'Inserisci almeno una parte':'Enter at least one part');
   };
 }
-if(get('dose')){
-  const form=get('dose');
-  form.oninput=()=>form.querySelector('output').value='';
-  form.onsubmit=e=>{
-    e.preventDefault();
-    form.querySelector('output').value=(form.elements[0].valueAsNumber*form.elements[1].valueAsNumber).toLocaleString(it?'it':'en',{maximumFractionDigits:6})+' ml';
-  };
-}
 if(get('exposure')){
   const choices=Object.values(JSON.parse(get('data').textContent));
   const dry=['plant-zz','plant-snake','plant-aloe','plant-golden-barrel','plant-haworthia'];

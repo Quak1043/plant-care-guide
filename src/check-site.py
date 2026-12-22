@@ -97,7 +97,10 @@ for slug,blocks in guides.items():
             seen.add(body)
         lengths.append(sum(len(x.split()) for x in re.findall('<p>([^<]+)</p>',article)))
         if slug=='watering-guide': assert 'id="waterLog"' in article
-        if slug=='fertilizer-guide': assert 'id="dose"' in article
+        if slug=='fertilizer-guide':
+            assert 'id="dose"' in article and 'src="js/dose.js"' in article
+            for field in ('concentrate','baseWater','water','unit'):
+                assert 'name="'+field+'"' in article
 print(len(lengths),'guides',len(seen),'unique sections',min(lengths),max(lengths),'words')
 
 for path,source in pages.items():
@@ -190,7 +193,7 @@ for page in root.glob('*.html'):
         readers+=1
     if page.name in ('index.html','en-index.html','it-index.html'):
         assert 'assets/mobile/hero-768.webp 768w' in markup and 'href="assets/field/hero.webp"' not in markup,page
-    if re.search(r'id="(?:filter|plan|dose|exposure)"',markup) and page.name.startswith(('en-','it-','care-')):
+    if re.search(r'id="(?:filter|plan|exposure)"',markup) and page.name.startswith(('en-','it-','care-')):
         assert 'js/editions.js' in markup,page
 assert readers==213,readers
 print(readers,'reader controls and three responsive homepages verified')

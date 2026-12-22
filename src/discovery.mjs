@@ -4,6 +4,11 @@ const home=[
  ['Piante da interno | Foglie gialle, marciume radicale e rinvaso','Consulta le schede di 40 piante da appartamento. Parti dai sintomi sulle foglie, controlla le radici e valuta quando annaffiare o cambiare vaso.']
 ];
 const featured={
+ 'fertilizer-guide':[
+  ['液肥用量计算器｜按标签换算一壶水要加多少毫升','输入标签上的原液毫升数和对应水量，再选升或毫升，换算小水壶用量。施肥前先排查黄叶是否与光照、积水或根系有关。'],
+  ['Liquid fertiliser calculator for houseplants | ml per watering can','Enter the concentrate and water amounts from the label, then your jug size in litres or millilitres. Check drainage and light before treating yellow leaves.'],
+  ['Calcolatore per concime liquido | Quanti ml per annaffiatoio?','Inserisci la dose e il volume di acqua indicati in etichetta. Calcola i ml per il tuo annaffiatoio e verifica se le foglie gialle dipendono da luce o ristagni.']
+ ],
  'watering-guide':[
   ['室内植物多久浇一次水？掂盆重、查干湿，记录浇水时机','盆土表面干了，里面还湿怎么办？比较浇透沥干和接近需水时的盆重，检查根团深处，再用浇水记录本记下每次判断。'],
   ['How often should I water houseplants? Check pot weight and soil','Dry on top but damp below? Compare the weight of the same pot after draining and before watering. Keep a watering log for each plant in your browser.'],

@@ -88,8 +88,13 @@ export async function editions(root,site,plants,pages,categories,built){
   <label>${t('Soil moisture and pot weight','Umidità e peso del vaso')}<input name="soil" required></label>
   <label>${t('Action','Intervento')}<input name="action"></label><label>Note<input name="memo"></label>
   <button>${t('Save check','Salva controllo')}</button></form><p id="logStatus" role="status"></p><ul id="waterEntries"></ul><script defer src="js/water-log.js"></script>`;
-  const dose=`<form id="dose"><label>${t('Label dose in ml per litre','Dose da etichetta in ml per litro')}<input type="number" step="any" min="0" required></label>
-  <label>${t('Water in litres','Acqua in litri')}<input type="number" step="any" min="0" required></label><button>${t('Calculate','Calcola')}</button><output></output></form>`;
+  const dose=`<form id="dose" hidden><h3>${t('Liquid fertiliser calculator','Calcolatore per concime liquido')}</h3>
+  <p>${t('Use only for liquid concentrate labelled in ml for a given volume of water. Copy both numbers from the label.','Solo per concentrati liquidi con dosi in ml per un volume di acqua. Copia entrambi i valori riportati in etichetta.')}</p>
+  <label>${t('Concentrate on label (ml)','Concentrato in etichetta (ml)')}<input name="concentrate" type="number" step="any" min="0.000001" required placeholder="10"></label>
+  <label>${t('Water on label (L)','Acqua in etichetta (L)')}<input name="baseWater" type="number" step="any" min="0.000001" required placeholder="5"></label>
+  <label>${t('Water in your jug','Acqua nella brocca')}<input name="water" type="number" step="any" min="0.000001" required></label>
+  <label>${t('Jug unit','Unità della brocca')}<select name="unit"><option>L</option><option>ml</option></select></label>
+  <button type="submit">${t('Calculate','Calcola')}</button><output aria-live="polite"></output></form><script defer src="js/dose.js"></script>`;
   const garden=`<p>${t('Compare needs and schedule a check. Always inspect the plant before watering.','Confronta le esigenze e programma un controllo. Verifica sempre le condizioni prima di bagnare.')}</p>
   <details><summary>${t('Choose by light and experience','Scegli per luce ed esperienza')}</summary>
   <select id="exposure" aria-label="${t('Light','Luce')}">${['耐阴','散射光','强光'].map(v=>'<option>'+light({light:v})+'</option>').join('')}</select>
