@@ -49,7 +49,12 @@ export function mobile(html,id,reading,t){
   }
   if(!reading)return html;
   const label=t('大字阅读','Large text','Testo grande');
-  return html.replace('</head>','<script defer src="js/reader.js"></script></head>')
-    .replace('</h1>','</h1><div class="read-options"><button type="button" aria-pressed="false" hidden><span aria-hidden="true">Aa</span> '+label+'</button></div>')
+  const isPlant=id.startsWith('plant-');
+  const printBtn=isPlant?'<button type="button" class="print-card" hidden>'+t('打印养护卡','Print care card','Stampa scheda')+'</button>':'';
+  const sitterBox=isPlant?'<section class="sitter-card-note" aria-hidden="true"><h2>'+t('托养与浇水记录卡','Plant sitter check-off card','Scheda per chi cura la pianta')+'</h2><p>'+t('打印后贴在花盆旁或交给代养人：每次补水前先摸土掂重，记录日期与状态。','Leave beside the pot for a plant sitter: check soil and pot weight before watering and note each visit.','Lascia accanto al vaso: controlla terriccio e peso prima di bagnare e annota ogni controllo.')+'</p><div class="sitter-lines"><span>'+t('日期 / 盆土干湿 / 处理','Date / Soil check / Action','Data / Terreno / Intervento')+'</span><span></span><span></span></div></section>':'';
+  let out=html.replace('</head>','<script defer src="js/reader.js"></script></head>')
+    .replace('</h1>','</h1><div class="read-options"><button type="button" aria-pressed="false" hidden><span aria-hidden="true">Aa</span> '+label+'</button>'+printBtn+'</div>')
     .replace(/<img [^>]*src="assets\/field\/[^>]*>/,tag=>tag.replace('loading="lazy"','fetchpriority="high"'));
+  if(sitterBox)out=out.replace('</main>',sitterBox+'</main>');
+  return out;
 }

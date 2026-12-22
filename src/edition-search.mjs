@@ -1,0 +1,154 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { checkEntries } from './care-checks.mjs';
+
+export async function writeEditionSearchIndexes(root, plants, articles) {
+  const readRows = async (name) =>
+    (await readFile(join(root, 'src/data/locales', name + '.txt'), 'utf8'))
+      .trim()
+      .split(/\r?\n/)
+      .map((line) => line.split('|'));
+
+  const plantRows = new Map((await readRows('plants')).map(([slug, ...rest]) => ['plant-' + slug, rest]));
+  const articleRows = new Map((await readRows('articles')).map(([slug, ...rest]) => [slug, rest]));
+  const categoryRows = await readRows('categories');
+  const questionRows = new Map((await readRows('plant-questions')).map(([slug, ...rest]) => ['plant-' + slug, rest]));
+
+  const langs = [
+    { lang: 'en', idx: 1, col: 0 },
+    { lang: 'it', idx: 2, col: 1 },
+  ];
+
+  for (const { lang, idx, col } of langs) {
+    const it = lang === 'it';
+    const t = (en, ita) => (it ? ita : en);
+    const url = (id) => (id === 'encyclopedia' ? `care-${lang}.html` : `${lang}-${id}.html`);
+    const lightText = (light) =>
+      [t('Low light', 'Poca luce'), t('Indirect light', 'Luce diffusa'), t('Bright light', 'Luce intensa')][
+        ['耐阴', '散射光', '强光'].indexOf(light)
+      ];
+    const petSub = (pet) =>
+      ({
+        safe: t('Pet-safe', 'Sicura per animali'),
+        caution: t('Check species / spines', 'Verifica specie o spine'),
+        toxic: t('Toxic to pets', 'Tossica per animali'),
+      })[pet || 'caution'];
+    const petKeywords = (pet) =>
+      pet === 'safe'
+        ? t('pet-safe non-toxic cat dog safe pets', 'sicura per animali non tossica gatti cani animali domestici')
+        : pet === 'toxic'
+          ? t('toxic poisonous keep away from cats dogs pets', 'tossica velenosa tenere lontano da cani gatti animali')
+          : t('caution check species spines pets', 'attenzione verifica specie spine animali');
+    const droughtKeywords = (drought) =>
+      drought === 'high' ? t('drought tolerant low maintenance travel', 'tollera siccita poca acqua vacanza viaggi') : '';
+    const sizeKeywords = (size) =>
+      ({
+        compact: t('compact small desk windowsill', 'compatta piccola scrivania davanzale'),
+        medium: t('medium shelf hanging tabletop', 'media mensola ricadente'),
+        floor: t('large floor living room tree', 'grande pavimento soggiorno albero'),
+      })[size || 'medium'];
+
+    const entries = [];
+
+    for (const p of plants) {
+      const row = plantRows.get(p.id);
+      if (!row) throw new Error('Missing localized plant row: ' + p.id);
+      const q = questionRows.get(p.id)?.[idx] || '';
+      const traits = p.traits || {};
+      entries.push({
+        kind: 'plant',
+        title: row[col],
+        sub: `${t('Plant', 'Pianta')} · ${lightText(p.light)} · ${petSub(traits.pet)}`,
+        url: url(p.id),
+        keywords: [
+          p.nameLa,
+          p.slug.replaceAll('-', ' '),
+          lightText(p.light),
+          petKeywords(traits.pet),
+          droughtKeywords(traits.drought),
+          sizeKeywords(traits.size),
+          q,
+        ]
+          .filter(Boolean)
+          .join(' '),
+      });
+    }
+
+    const guideSynonyms = {
+      'fertilizer-guide': t('fertilizer fertiliser feeding plant food nutrients', 'concime concimare fertilizzante nutrienti'),
+      'watering-guide': t('watering water schedule moisture root rot', 'annaffiare annaffiature acqua umidita'),
+      'repotting-guide': t('repot repotting soil mix pot size roots', 'rinvaso rinvasare vaso terriccio substrato'),
+      'pest-article': t('pests bugs spider mites scale mealybugs fungus gnats thrips', 'parassiti insetti ragnetto cocciniglia sciaridi tripidi'),
+      'lighting-guide': t('light window sun shade grow light', 'luce finestra sole ombra lampada'),
+      'propagation-guide': t('propagate propagation stem cutting division roots', 'propagazione talea divisione radici'),
+    };
+    for (const a of articles) {
+      const row = articleRows.get(a.id);
+      if (!row) throw new Error('Missing localized article row: ' + a.id);
+      const summary = row[col + 2] || '';
+      entries.push({
+        kind: 'guide',
+        title: row[col],
+        sub: t('Care guide', 'Guida alla cura'),
+        url: url(a.id),
+        keywords: [a.id.replaceAll('-', ' '), guideSynonyms[a.id] || '', summary.slice(0, 180)].filter(Boolean).join(' '),
+      });
+    }
+
+    const coreTools = [
+      {
+        title: t('My garden planner & care calendar', 'Il mio giardino e calendario cure'),
+        sub: t('Tool · Compare, save & export JSON', 'Strumento · Confronta, salva ed esporta JSON'),
+        url: url('garden'),
+        keywords: t('garden compare schedule calendar ics backup json pet safe light matcher', 'giardino confronta calendario ics backup json sicurezza animali luce'),
+      },
+      {
+        title: t('Potting mix & soil volume calculator', 'Calcolatore del terriccio per rinvaso'),
+        sub: t('Tool · Repotting calculator', 'Strumento · Calcolo litri di terriccio'),
+        url: url('repotting-guide') + '#soil-volume',
+        keywords: t('pot volume litres soil mix calculator repotting measurements', 'vaso volume litri terriccio calcolatore rinvaso misure'),
+      },
+      {
+        title: t('Liquid fertiliser dose calculator', 'Calcolatore dose concime liquido'),
+        sub: t('Tool · Fertiliser dilution', 'Strumento · Diluizione concime'),
+        url: url('fertilizer-guide') + '#dose',
+        keywords: t('fertiliser fertilizer dose ml litres jug dilution calculator', 'concime fertilizzante dose ml litri brocca calcolatore'),
+      },
+      {
+        title: t('Watering log by pot', 'Diario delle annaffiature per vaso'),
+        sub: t('Tool · Track soil checks & JSON export', 'Strumento · Diario umidità ed esportazione JSON'),
+        url: url('watering-guide') + '#waterLog',
+        keywords: t('watering log journal moisture weight pot check backup', 'diario annaffiature umidita peso vaso controlli backup'),
+      },
+    ];
+    for (const tool of coreTools) {
+      entries.push({ kind: 'tool', ...tool });
+    }
+
+    for (const item of checkEntries(idx, url)) {
+      entries.push({
+        kind: 'tool',
+        title: item.title,
+        sub: t('Interactive symptom check', 'Verifica guidata interattiva'),
+        url: item.url,
+        keywords: [item.slug.replaceAll('-', ' '), item.anchor.replaceAll('-', ' '), t('check tool diagnose', 'verifica strumento diagnosi')].join(' '),
+      });
+    }
+
+    for (const [slug, enName, itName, enDesc, itDesc] of categoryRows) {
+      entries.push({
+        kind: 'category',
+        title: it ? itName : enName,
+        sub: t('Plant collection', 'Raccolta piante'),
+        url: url('category-' + slug),
+        keywords: [slug.replaceAll('-', ' '), (it ? itDesc : enDesc).slice(0, 140)].join(' '),
+      });
+    }
+
+    const json = JSON.stringify(entries, null, 2) + '\n';
+    if (/undefined|[\u4e00-\u9fff]/.test(json)) {
+      throw new Error(`Invalid content in js/search-index-${lang}.json`);
+    }
+    await writeFile(join(root, 'js', `search-index-${lang}.json`), json, 'utf8');
+  }
+}

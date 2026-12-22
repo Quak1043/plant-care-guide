@@ -62,7 +62,12 @@ if(get('plan')){
       get('status').textContent=it?'File di backup non valido. Dati invariati.':'Invalid backup file. Existing plants unchanged.';
     }
   };
-  backupBar.append(exportBtn,importBtn,importInput);
+  const printBtn=document.createElement('button');
+  printBtn.type='button';
+  printBtn.id='garden-print';
+  printBtn.textContent=it?'Stampa lista':'Print list';
+  printBtn.onclick=()=>window.print();
+  backupBar.append(exportBtn,importBtn,printBtn,importInput);
   get('saved').after(backupBar);
   function render(){
     const restoreFocus=store.rememberFocus(get('saved'),first);

@@ -2131,13 +2131,21 @@ const checkLabels = {
   'large-plant-guide': ['客厅大盆绿植空间与受光试摆', 'Test-fitting a large floor plant', 'Posizionare una pianta grande in casa'],
 };
 
+export function checkEntries(i, url) {
+  const pothos = ['绿萝黄叶今天要浇水吗', 'Should I water my potted pothos today?', 'Devo annaffiare il pothos oggi?'][i];
+  return [
+    { slug: 'pothos-yellow', anchor: 'pothos-check', title: pothos, url: url('pothos-yellow') + '#pothos-check' },
+    ...Object.entries(checkLabels).map(([slug, labels]) => ({
+      slug,
+      anchor: specs[slug].id,
+      title: labels[i],
+      url: url(slug) + '#' + specs[slug].id,
+    })),
+  ];
+}
+
 export function checkDirectory(i, url) {
   const title = ['按问题选择养护工具', 'Choose a check by problem', 'Scegli una verifica per problema'][i];
-  const pothos = ['绿萝黄叶今天要浇水吗', 'Should I water my potted pothos today?', 'Devo annaffiare il pothos oggi?'][i];
-  const links = [
-    '<li><a href="' + url('pothos-yellow') + '#pothos-check">' + pothos + '</a></li>',
-    ...Object.entries(checkLabels).map(([slug, labels]) =>
-      '<li><a href="' + url(slug) + '#' + specs[slug].id + '">' + labels[i] + '</a></li>'),
-  ];
+  const links = checkEntries(i, url).map((item) => '<li><a href="' + item.url + '">' + item.title + '</a></li>');
   return '<details id="care-checks"><summary>' + title + ' (' + links.length + ')</summary><ul>' + links.join('') + '</ul></details>';
 }

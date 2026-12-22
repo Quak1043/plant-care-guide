@@ -10,6 +10,7 @@ import {profileNotes} from './references.mjs';
 import {toolkit} from './toolkit.mjs';
 import {addTopics} from './topics.mjs';
 import {illustrate} from './illustrations.mjs';
+import {writeEditionSearchIndexes} from './edition-search.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {visual} from './visual.mjs';
@@ -27,6 +28,7 @@ export async function publishLayout(root,built,plants,pages){
  })),...[0,1].map(n=>new Map(Object.entries(practice).map(([id,p])=>[id,p.sections[0][n]])))];
  const dates=JSON.parse(await readFile(join(root,'src/data/content-dates.json'),'utf8'));
  const articles=pages.filter(x=>x.kind==='article');
+ await writeEditionSearchIndexes(root,plants,articles);
  for(const item of built){
   const path=join(root,item.file);
   let html=await readFile(path,'utf8');
@@ -45,7 +47,7 @@ export async function publishLayout(root,built,plants,pages){
   html=html.replace(/<div style="padding:\.6rem 5%;text-align:right;font-size:\.95rem">.*?<\/div>/,'')
    .replace(i?/<header>.*?<\/header>/:/<header class="navbar">[\s\S]*?<\/header>/,header)
    .replaceAll('assets/favicon.svg','assets/sprig.svg')
-   .replace('</head>','<link rel="stylesheet" href="css/folio.css"></head>');
+   .replace('</head>','<link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>');
   const photo=(src,alt,hero=false)=>{
    const widths=hero?[640,960,1368]:src.startsWith('card-')?[400,800]:[320,640];
    const set=widths.map(w=>'assets/'+src+'-'+w+'.avif '+w+'w').join(', ');
@@ -54,7 +56,7 @@ export async function publishLayout(root,built,plants,pages){
   if(id==='index'){
    const hero=t('读懂叶片，<br>养好每一盆。','Get to know<br>your plants.','Conosci le<br>tue piante.');
    const intro=t('从窗边的光线到盆里的水分，找到适合你家植物的照料方法。','From window light to soil moisture, find care advice for the plants you live with.','Dalla luce della finestra all’umidità del terreno, scopri come curare le piante di casa.');
-   const search=i?`<form class="findplant" action="${url('encyclopedia')}"><input name="q" type="search" aria-label="${library}" placeholder="${t('','Find a plant…','Cerca una pianta…')}"><button aria-label="${library}">→</button></form>`:html.match(/<div class="search">[\s\S]*?id="searchResults"><\/div>\s*<\/div>/)[0].replace(/placeholder="[^"]+"/,'placeholder="搜索植物或养护问题…"');
+   const search=i?`<div class="findplant-wrap"><form class="findplant" action="${url('encyclopedia')}"><input name="q" type="search" aria-label="${t('','Search plants, guides and tools','Cerca piante, guide e strumenti')}" placeholder="${t('','Search plants, guides & tools…','Cerca piante, guide e strumenti…')}"><button aria-label="${library}">→</button></form></div>`:html.match(/<div class="search">[\s\S]*?id="searchResults"><\/div>\s*<\/div>/)[0].replace(/placeholder="[^"]+"/,'placeholder="搜索植物或养护问题…"');
    const heading=(label,k,all)=>`<div class="shelf"><h2>${label}</h2><a href="${url(k)}">${all} ↗</a></div>`;
    const cards=(list,cls)=>`<div class="collection ${cls}">${list.map(([k,img,label])=>`<a href="${url(k)}">${photo(img,name(k))}<span>${label}</span><strong>${name(k)}</strong></a>`).join('')}</div>`;
    const featured=[['repotting-guide','card-repot',t('换盆','Repotting','Rinvaso')],['pothos-rescue','encyclopedia/plant-pothos',t('烂根','Root rot','Marciume radicale')],['pothos-yellow','encyclopedia/plant-pothos',t('黄叶','Yellow leaves','Foglie gialle')]];
@@ -70,6 +72,7 @@ export async function publishLayout(root,built,plants,pages){
    <a class="gardenband" href="${url('garden')}"><strong>${garden} ↗</strong><span>${t('查症状、认虫害、匹配光照，按月安排养护。','Check symptoms, identify pests, match light and plan monthly care.','Controlla sintomi, parassiti e luce e pianifica le cure mensili.')}</span></a>
    </div>${daily?'<section class="section"><div class="container">'+daily:''}${extras}`;
    html=html.replace(/(<main[^>]*>)[\s\S]*?<\/main>/,(_,start)=>start+home+'</main>');
+   if(i)html=html.replace('</head>','<script defer src="js/edition-search.js"></script></head>');
   }
   const current=articles.find(a=>a.id===id);
   if(current){

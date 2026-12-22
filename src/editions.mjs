@@ -219,7 +219,7 @@ export async function editions(root,site,plants,pages,categories,built){
 ${ogTags}
 ${alts(id)}
 ${articleSchema}
-${id==='index'?'<link rel="stylesheet" href="css/triage.css">':''}<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/editions.css"><script defer src="js/editions.js"></script></head>
+${id==='index'?'<link rel="stylesheet" href="css/triage.css">':''}<meta name="theme-color" content="#184936"><link rel="icon" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/editions.css"><script defer src="js/editions.js"></script></head>
 <body><a class="skip-link" href="#content">${t('Skip to main content','Vai al contenuto principale')}</a><header>${switcher(id)}<nav>${['index','encyclopedia','articles','garden'].map(x=>a(x)).join(' ')}</nav></header>
 <div id="content" tabindex="-1"></div><main><h1>${name(id)}</h1>${body}</main>
 <footer>${['about','privacy','credits','contact'].map(x=>a(x)).join(' · ')}</footer></body></html>\n`;

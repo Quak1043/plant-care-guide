@@ -94,7 +94,9 @@ function start(plants) {
       $('saved').textContent='备份文件无效，未修改现有记录。';
     }
   };
-  backupBar.append(exportBtn,importBtn,importInput);
+  const printBtn=button('打印照料清单',()=>window.print());
+  printBtn.id='garden-print';
+  backupBar.append(exportBtn,importBtn,printBtn,importInput);
   $('tasks').after(backupBar);
   function render() {
     const restoreFocus=store.rememberFocus($('tasks'),$('target'));

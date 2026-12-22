@@ -30,6 +30,10 @@ function checkSyntax(dir, ext) {
 
 const jsCount = checkSyntax('js', '.js');
 const mjsCount = checkSyntax('src', '.mjs');
+{
+  const res = spawnSync(process.execPath, ['--check', join(ROOT, 'sw.js')], { encoding: 'utf8' });
+  if (res.status !== 0) throw new Error(`Syntax check failed for sw.js:\n${res.stderr}`);
+}
 
 /* --------------------------------------------------------- Minimal DOM mock */
 
@@ -37,6 +41,7 @@ class MockEvent {
   constructor(type, opts = {}) {
     this.type = type;
     this.bubbles = Boolean(opts.bubbles);
+    this.key = opts.key || '';
     this.defaultPrevented = false;
   }
   preventDefault() {
@@ -168,6 +173,13 @@ class MockElement {
   getAttribute(k) {
     return this.attrs.has(k) ? this.attrs.get(k) : null;
   }
+  removeAttribute(k) {
+    this.attrs.delete(k);
+  }
+  contains(node) {
+    if (node === this) return true;
+    return this.children.some((c) => c.contains(node));
+  }
   addEventListener(type, fn) {
     if (!this.listeners.has(type)) this.listeners.set(type, []);
     this.listeners.get(type).push(fn);
@@ -218,6 +230,12 @@ class MockElement {
     return selector.split(',').some((part) => {
       const s = part.trim();
       if (!s) return false;
+      if (s === '.read-options button[aria-pressed]') {
+        return this.tagName === 'BUTTON' && this.attrs.has('aria-pressed') && this.parent && this.parent.className.split(/\s+/).includes('read-options');
+      }
+      if (s === '.read-options .print-card') {
+        return this.className.split(/\s+/).includes('print-card') && this.parent && this.parent.className.split(/\s+/).includes('read-options');
+      }
       if (s.startsWith('#')) return this.id === s.slice(1);
       if (s.startsWith('.')) return this.className.split(/\s+/).includes(s.slice(1));
       if (s === 'input[type=number]') return this.tagName === 'INPUT' && this.type === 'number';
@@ -227,6 +245,9 @@ class MockElement {
       if (s === '[aria-live] p') {
         return this.tagName === 'P' && this.parent && this.parent.attrs.has('aria-live');
       }
+      if (s === 'form.findplant') return this.tagName === 'FORM' && this.className.split(/\s+/).includes('findplant');
+      if (s === 'input[type="search"]') return this.tagName === 'INPUT' && this.type === 'search';
+      if (s === 'a.edition-search-item') return this.tagName === 'A' && this.className.split(/\s+/).includes('edition-search-item');
       return this.tagName === s.toUpperCase();
     });
   }
@@ -264,6 +285,10 @@ function makeSandbox(lang, rootNode, { url = 'https://plant-care-guide.xyz/repot
     },
     createElement(tag) {
       return new MockElement(tag);
+    },
+    addEventListener(type, fn) {
+      if (!winListeners.has('doc:' + type)) winListeners.set('doc:' + type, []);
+      winListeners.get('doc:' + type).push(fn);
     },
   };
   const win = {
@@ -708,6 +733,63 @@ for (const lang of ['en', 'it']) {
   assert.equal(new URL(fWin.location.href).searchParams.has('care'), false);
 }
 
+/* ------------------------------------ 8. Test js/edition-search.js & reader.js */
+
+for (const lang of ['en', 'it']) {
+  const root = new MockElement('main');
+  const form = new MockElement('form', { className: 'findplant', attrs: { action: `care-${lang}.html` } });
+  const input = new MockElement('input', { type: 'search', name: 'q' });
+  form.append(input);
+  root.append(form);
+
+  const sampleIndex = JSON.parse(readFileSync(join(ROOT, 'js', `search-index-${lang}.json`), 'utf8'));
+  let pendingTimer = null;
+  const { context, win } = makeSandbox(lang, root, { url: `https://plant-care-guide.xyz/${lang}-index.html` });
+  win.setTimeout = (fn) => { pendingTimer = fn; return 1; };
+  win.clearTimeout = () => { pendingTimer = null; };
+  context.fetch = () => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(sampleIndex) });
+
+  runScript('js/edition-search.js', context);
+  const listbox = root.querySelector('#edition-search-results');
+  assert.ok(listbox && listbox.hidden, `Edition search listbox must start hidden (${lang})`);
+  assert.equal(input.getAttribute('role'), 'combobox');
+
+  input.value = lang === 'it' ? 'concime' : 'fertiliser';
+  input.dispatchEvent(new MockEvent('input'));
+  assert.ok(typeof pendingTimer === 'function');
+  await pendingTimer();
+  assert.equal(listbox.hidden, false, `Edition search should open on match (${lang})`);
+  const opts = listbox.querySelectorAll('a.edition-search-item');
+  assert.ok(opts.length >= 2, `Edition search should match guide + tool (${lang})`);
+  assert.ok(opts.some((a) => a.href.includes('#dose')), `Edition search should surface dose tool (${lang})`);
+
+  input.dispatchEvent(new MockEvent('keydown', { key: 'ArrowDown' }));
+  await Promise.resolve();
+  assert.equal(input.getAttribute('aria-activedescendant'), 'edition-search-option-0');
+
+  input.dispatchEvent(new MockEvent('keydown', { key: 'Escape' }));
+  assert.equal(listbox.hidden, true, `Escape must close edition search (${lang})`);
+}
+
+{
+  const root = new MockElement('main');
+  const opts = new MockElement('div', { className: 'read-options' });
+  const aaBtn = new MockElement('button', { hidden: true, attrs: { 'aria-pressed': 'false' } });
+  const printBtn = new MockElement('button', { className: 'print-card', hidden: true });
+  opts.append(aaBtn, printBtn);
+  root.append(opts);
+
+  let printed = 0;
+  const { context, win } = makeSandbox('en', root);
+  win.print = () => { printed += 1; };
+  context.document.body = { classList: { toggle() {} } };
+  runScript('js/reader.js', context);
+  assert.equal(aaBtn.hidden, false);
+  assert.equal(printBtn.hidden, false);
+  printBtn.click();
+  assert.equal(printed, 1, 'Print care card button must invoke window.print()');
+}
+
 /* ----------------------------------------------- 8. Test js/care-check.js */
 
 const decisionMatrix = {
@@ -998,6 +1080,6 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 }
 
 console.log(
-  `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions, water-log, and list-filter verified.'
+  `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions, water-log, list-filter, edition-search & reader verified.'
 );

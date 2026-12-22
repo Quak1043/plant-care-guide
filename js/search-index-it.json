@@ -1,0 +1,898 @@
+[
+  {
+    "kind": "plant",
+    "title": "Pothos",
+    "sub": "Pianta · Poca luce · Tossica per animali",
+    "url": "it-plant-pothos.html",
+    "keywords": "Epipremnum aureum pothos Poca luce tossica velenosa tenere lontano da cani gatti animali media mensola ricadente Come potare i tralci spogli?"
+  },
+  {
+    "kind": "plant",
+    "title": "Sansevieria",
+    "sub": "Pianta · Poca luce · Tossica per animali",
+    "url": "it-plant-snake.html",
+    "keywords": "Sansevieria trifasciata snake Poca luce tossica velenosa tenere lontano da cani gatti animali tollera siccita poca acqua vacanza viaggi media mensola ricadente Perché le foglie si piegano?"
+  },
+  {
+    "kind": "plant",
+    "title": "Monstera",
+    "sub": "Pianta · Luce diffusa · Tossica per animali",
+    "url": "it-plant-monstera.html",
+    "keywords": "Monstera deliciosa monstera Luce diffusa tossica velenosa tenere lontano da cani gatti animali grande pavimento soggiorno albero Dove mettere il tutore?"
+  },
+  {
+    "kind": "plant",
+    "title": "Falangio",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-spider.html",
+    "keywords": "Chlorophytum comosum spider Luce diffusa sicura per animali non tossica gatti cani animali domestici media mensola ricadente Come far radicare i nuovi getti?"
+  },
+  {
+    "kind": "plant",
+    "title": "Ficus a foglia di violino",
+    "sub": "Pianta · Luce intensa · Tossica per animali",
+    "url": "it-plant-fiddle.html",
+    "keywords": "Ficus lyrata fiddle Luce intensa tossica velenosa tenere lontano da cani gatti animali grande pavimento soggiorno albero Perché le foglie nuove hanno punti rossi?"
+  },
+  {
+    "kind": "plant",
+    "title": "Succulente a rosetta",
+    "sub": "Pianta · Luce intensa · Verifica specie o spine",
+    "url": "it-plant-succulent.html",
+    "keywords": "Succulent succulent Luce intensa attenzione verifica specie spine animali tollera siccita poca acqua vacanza viaggi compatta piccola scrivania davanzale Perché si apre la rosetta?"
+  },
+  {
+    "kind": "plant",
+    "title": "Bambù della fortuna",
+    "sub": "Pianta · Luce diffusa · Tossica per animali",
+    "url": "it-plant-lucky-bamboo.html",
+    "keywords": "Dracaena sanderiana lucky bamboo Luce diffusa tossica velenosa tenere lontano da cani gatti animali compatta piccola scrivania davanzale Perché l’acqua diventa torbida?"
+  },
+  {
+    "kind": "plant",
+    "title": "Tronchetto della felicità",
+    "sub": "Pianta · Poca luce · Tossica per animali",
+    "url": "it-plant-dracaena.html",
+    "keywords": "Dracaena fragrans dracaena Poca luce tossica velenosa tenere lontano da cani gatti animali grande pavimento soggiorno albero Perché un ciuffo diventa marrone?"
+  },
+  {
+    "kind": "plant",
+    "title": "Edera comune",
+    "sub": "Pianta · Luce diffusa · Tossica per animali",
+    "url": "it-plant-english-ivy.html",
+    "keywords": "Hedera helix english ivy Luce diffusa tossica velenosa tenere lontano da cani gatti animali media mensola ricadente Perché perde foglie da un lato?"
+  },
+  {
+    "kind": "plant",
+    "title": "Strelitzia",
+    "sub": "Pianta · Luce intensa · Tossica per animali",
+    "url": "it-plant-bird-of-paradise.html",
+    "keywords": "Strelitzia reginae bird of paradise Luce intensa tossica velenosa tenere lontano da cani gatti animali grande pavimento soggiorno albero Perché la foglia nuova non si apre?"
+  },
+  {
+    "kind": "plant",
+    "title": "Zamioculcas",
+    "sub": "Pianta · Poca luce · Tossica per animali",
+    "url": "it-plant-zz.html",
+    "keywords": "Zamioculcas zamiifolia zz Poca luce tossica velenosa tenere lontano da cani gatti animali tollera siccita poca acqua vacanza viaggi media mensola ricadente Quando cambiare un vaso deformato?"
+  },
+  {
+    "kind": "plant",
+    "title": "Dieffenbachia",
+    "sub": "Pianta · Luce diffusa · Tossica per animali",
+    "url": "it-plant-evergreen.html",
+    "keywords": "Dieffenbachia evergreen Luce diffusa tossica velenosa tenere lontano da cani gatti animali media mensola ricadente Come recuperare un fusto spoglio?"
+  },
+  {
+    "kind": "plant",
+    "title": "Orchidee",
+    "sub": "Pianta · Luce diffusa · Verifica specie o spine",
+    "url": "it-plant-orchid.html",
+    "keywords": "Orchidaceae orchid Luce diffusa attenzione verifica specie spine animali compatta piccola scrivania davanzale La corteccia è asciutta anche al centro?"
+  },
+  {
+    "kind": "plant",
+    "title": "Felci da interno",
+    "sub": "Pianta · Poca luce · Verifica specie o spine",
+    "url": "it-plant-fern.html",
+    "keywords": "Fern fern Poca luce attenzione verifica specie spine animali media mensola ricadente Perché anneriscono i germogli?"
+  },
+  {
+    "kind": "plant",
+    "title": "Pachira",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-fortune.html",
+    "keywords": "Pachira aquatica fortune Luce diffusa sicura per animali non tossica gatti cani animali domestici grande pavimento soggiorno albero Serve un vaso più grande?"
+  },
+  {
+    "kind": "plant",
+    "title": "Calatea pavone",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-peacock-calathea.html",
+    "keywords": "Calathea makoyana peacock calathea Luce diffusa sicura per animali non tossica gatti cani animali domestici media mensola ricadente Perché le foglie si arrotolano a mezzogiorno?"
+  },
+  {
+    "kind": "plant",
+    "title": "Peperomia anguria",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-watermelon-peperomia.html",
+    "keywords": "Peperomia argyraea watermelon peperomia Luce diffusa sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale Perché le nuove foglie sono deformate?"
+  },
+  {
+    "kind": "plant",
+    "title": "Ficus elastica",
+    "sub": "Pianta · Luce intensa · Tossica per animali",
+    "url": "it-plant-rubber-plant.html",
+    "keywords": "Ficus elastica rubber plant Luce intensa tossica velenosa tenere lontano da cani gatti animali grande pavimento soggiorno albero Come togliere gli aloni bianchi?"
+  },
+  {
+    "kind": "plant",
+    "title": "Palma della fortuna",
+    "sub": "Pianta · Poca luce · Sicura per animali",
+    "url": "it-plant-parlor-palm.html",
+    "keywords": "Chamaedorea elegans parlor palm Poca luce sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale Conviene dividere le palme?"
+  },
+  {
+    "kind": "plant",
+    "title": "Fiore di cera",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-hoya.html",
+    "keywords": "Hoya carnosa hoya Luce diffusa sicura per animali non tossica gatti cani animali domestici tollera siccita poca acqua vacanza viaggi media mensola ricadente Tagliare il tralcio senza foglie?"
+  },
+  {
+    "kind": "plant",
+    "title": "Graptopetalo ametista",
+    "sub": "Pianta · Luce intensa · Verifica specie o spine",
+    "url": "it-plant-pachyphytum.html",
+    "keywords": "Graptopetalum amethystinum pachyphytum Luce intensa attenzione verifica specie spine animali tollera siccita poca acqua vacanza viaggi compatta piccola scrivania davanzale Perché cadono le foglie carnose?"
+  },
+  {
+    "kind": "plant",
+    "title": "Zampa d’orso",
+    "sub": "Pianta · Luce intensa · Tossica per animali",
+    "url": "it-plant-bear-paw.html",
+    "keywords": "Cotyledon tomentosa bear paw Luce intensa tossica velenosa tenere lontano da cani gatti animali tollera siccita poca acqua vacanza viaggi compatta piccola scrivania davanzale Come asciugare le foglie bagnate?"
+  },
+  {
+    "kind": "plant",
+    "title": "Haworthia traslucida",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-haworthia.html",
+    "keywords": "Haworthia cooperi haworthia Luce diffusa sicura per animali non tossica gatti cani animali domestici tollera siccita poca acqua vacanza viaggi compatta piccola scrivania davanzale Perché le punte diventano opache?"
+  },
+  {
+    "kind": "plant",
+    "title": "Cuscino della suocera",
+    "sub": "Pianta · Luce intensa · Verifica specie o spine",
+    "url": "it-plant-golden-barrel.html",
+    "keywords": "Echinocactus grusonii golden barrel Luce intensa attenzione verifica specie spine animali tollera siccita poca acqua vacanza viaggi compatta piccola scrivania davanzale Perché la cima diventa appuntita?"
+  },
+  {
+    "kind": "plant",
+    "title": "Pitaya",
+    "sub": "Pianta · Luce intensa · Verifica specie o spine",
+    "url": "it-plant-dragon-bone.html",
+    "keywords": "Hylocereus undatus dragon bone Luce intensa attenzione verifica specie spine animali tollera siccita poca acqua vacanza viaggi grande pavimento soggiorno albero Come sostenere i rami pesanti?"
+  },
+  {
+    "kind": "plant",
+    "title": "Dioscorea elefantina",
+    "sub": "Pianta · Luce diffusa · Tossica per animali",
+    "url": "it-plant-turtle-back.html",
+    "keywords": "Dioscorea elephantipes turtle back Luce diffusa tossica velenosa tenere lontano da cani gatti animali tollera siccita poca acqua vacanza viaggi compatta piccola scrivania davanzale Come riconoscere il riposo?"
+  },
+  {
+    "kind": "plant",
+    "title": "Aloe vera",
+    "sub": "Pianta · Luce intensa · Tossica per animali",
+    "url": "it-plant-aloe.html",
+    "keywords": "Aloe vera aloe Luce intensa tossica velenosa tenere lontano da cani gatti animali tollera siccita poca acqua vacanza viaggi compatta piccola scrivania davanzale Quando staccare un pollone?"
+  },
+  {
+    "kind": "plant",
+    "title": "Pietre vive",
+    "sub": "Pianta · Luce intensa · Sicura per animali",
+    "url": "it-plant-lithops.html",
+    "keywords": "Lithops lithops Luce intensa sicura per animali non tossica gatti cani animali domestici tollera siccita poca acqua vacanza viaggi compatta piccola scrivania davanzale Perché una testa si raggrinzisce prima?"
+  },
+  {
+    "kind": "plant",
+    "title": "Orchidea farfalla",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-phalaenopsis.html",
+    "keywords": "Phalaenopsis phalaenopsis Luce diffusa sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale Radici argentate dopo aver bagnato?"
+  },
+  {
+    "kind": "plant",
+    "title": "Dendrobium",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-dendrobium.html",
+    "keywords": "Dendrobium dendrobium Luce diffusa sicura per animali non tossica gatti cani animali domestici media mensola ricadente Tagliare le canne senza foglie?"
+  },
+  {
+    "kind": "plant",
+    "title": "Giacinto",
+    "sub": "Pianta · Luce intensa · Tossica per animali",
+    "url": "it-plant-hyacinth.html",
+    "keywords": "Hyacinthus orientalis hyacinth Luce intensa tossica velenosa tenere lontano da cani gatti animali compatta piccola scrivania davanzale Perché fiorisce tra le foglie?"
+  },
+  {
+    "kind": "plant",
+    "title": "Gelsomino d’Arabia",
+    "sub": "Pianta · Luce intensa · Sicura per animali",
+    "url": "it-plant-jasmine.html",
+    "keywords": "Jasminum sambac jasmine Luce intensa sicura per animali non tossica gatti cani animali domestici media mensola ricadente Perché fa tanti rami e pochi fiori?"
+  },
+  {
+    "kind": "plant",
+    "title": "Gardenia",
+    "sub": "Pianta · Luce diffusa · Tossica per animali",
+    "url": "it-plant-gardenia.html",
+    "keywords": "Gardenia jasminoides gardenia Luce diffusa tossica velenosa tenere lontano da cani gatti animali media mensola ricadente Foglie gialle con nervature verdi?"
+  },
+  {
+    "kind": "plant",
+    "title": "Palma areca",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-areca-palm.html",
+    "keywords": "Dypsis lutescens areca palm Luce diffusa sicura per animali non tossica gatti cani animali domestici grande pavimento soggiorno albero Puntini scuri sui piccioli o parassiti?"
+  },
+  {
+    "kind": "plant",
+    "title": "Yucca senza spine",
+    "sub": "Pianta · Luce intensa · Tossica per animali",
+    "url": "it-plant-yucca.html",
+    "keywords": "Yucca elephantipes yucca Luce intensa tossica velenosa tenere lontano da cani gatti animali tollera siccita poca acqua vacanza viaggi grande pavimento soggiorno albero Togliere la cera dal tronco?"
+  },
+  {
+    "kind": "plant",
+    "title": "Ninfea",
+    "sub": "Pianta · Luce intensa · Verifica specie o spine",
+    "url": "it-plant-water-lily.html",
+    "keywords": "Nymphaea water lily Luce intensa attenzione verifica specie spine animali media mensola ricadente Perché fa foglie ma non fiori?"
+  },
+  {
+    "kind": "plant",
+    "title": "Soldinella d’acqua",
+    "sub": "Pianta · Luce intensa · Verifica specie o spine",
+    "url": "it-plant-pennywort.html",
+    "keywords": "Hydrocotyle vulgaris pennywort Luce intensa attenzione verifica specie spine animali compatta piccola scrivania davanzale Perché le foglie si afflosciano di pomeriggio?"
+  },
+  {
+    "kind": "plant",
+    "title": "Tillandsia",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-tillandsia.html",
+    "keywords": "Tillandsia tillandsia Luce diffusa sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale Quando separare i polloni?"
+  },
+  {
+    "kind": "plant",
+    "title": "Dionea",
+    "sub": "Pianta · Luce intensa · Sicura per animali",
+    "url": "it-plant-sundew.html",
+    "keywords": "Dionaea muscipula sundew Luce intensa sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale È normale che una trappola annerisca?"
+  },
+  {
+    "kind": "plant",
+    "title": "Muschio a cuscino",
+    "sub": "Pianta · Poca luce · Sicura per animali",
+    "url": "it-plant-moss.html",
+    "keywords": "Leucobryum glaucum moss Poca luce sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale Perché il muschio si solleva nel terrario?"
+  },
+  {
+    "kind": "guide",
+    "title": "Quando bagnare questa pianta?",
+    "sub": "Guida alla cura",
+    "url": "it-watering-guide.html",
+    "keywords": "watering guide annaffiare annaffiature acqua umidita Pesa il vaso dopo aver bagnato e fatto scolare. Pesalo di nuovo quando la terra raggiunge il grado di asciutto adatto alla specie. Usa sempre lo stesso sottovaso. Quando la superfi"
+  },
+  {
+    "kind": "guide",
+    "title": "Come scegliere tra dieci piante",
+    "sub": "Guida alla cura",
+    "url": "it-top10-plants.html",
+    "keywords": "top10 plants Parti dallo spazio disponibile. Con poca luce valuta pothos, zamioculcas o palma della fortuna. Con luce intensa diffusa confronta falangio, monstera, ficus elastica e hoya per dim"
+  },
+  {
+    "kind": "guide",
+    "title": "Talea o divisione?",
+    "sub": "Guida alla cura",
+    "url": "it-propagation-guide.html",
+    "keywords": "propagation guide propagazione talea divisione radici Individua il punto di crescita. Per il pothos taglia sotto un nodo e immergi il nodo lasciando fuori la foglia. Per un cespo cerca una separazione naturale con radici e un germogli"
+  },
+  {
+    "kind": "guide",
+    "title": "La tua prima pianta",
+    "sub": "Guida alla cura",
+    "url": "it-article-detail.html",
+    "keywords": "article detail Osserva il posto a mezzogiorno e considera le tue assenze. Scegli una specie adatta a entrambe le condizioni. In negozio controlla il retro delle foglie e i fori di drenaggio. A ca"
+  },
+  {
+    "kind": "guide",
+    "title": "Mappare la luce di una stanza",
+    "sub": "Guida alla cura",
+    "url": "it-lighting-guide.html",
+    "keywords": "lighting guide luce finestra sole ombra lampada Al mattino, a mezzogiorno e nel tardo pomeriggio segna dove batte il sole. Ripeti con le tende nella posizione abituale. Controlla i ripiani all’altezza delle foglie perché sotto u"
+  },
+  {
+    "kind": "guide",
+    "title": "Radici fuori dal vaso? Quando rinvasare e come annaffiare dopo",
+    "sub": "Guida alla cura",
+    "url": "it-repotting-guide.html",
+    "keywords": "repotting guide rinvaso rinvasare vaso terriccio substrato Una radice fuori dal foro può convivere con molto terriccio libero. Se l’acqua scorre subito via o il vaso asciuga troppo presto, sfila delicatamente la zolla. Se le radici avvolgo"
+  },
+  {
+    "kind": "guide",
+    "title": "Prima di concimare",
+    "sub": "Guida alla cura",
+    "url": "it-fertilizer-guide.html",
+    "keywords": "fertilizer guide concime concimare fertilizzante nutrienti Controlla drenaggio e luce prima di intervenire sulle foglie gialle. Leggi specie, dose e intervallo in etichetta e cerca eventuali granuli a lenta cessione. Se la dose indicata è "
+  },
+  {
+    "kind": "guide",
+    "title": "Puntini bianchi sulle foglie? Come riconoscere ragnetto rosso e cocciniglia",
+    "sub": "Guida alla cura",
+    "url": "it-pest-article.html",
+    "keywords": "pest article parassiti insetti ragnetto cocciniglia sciaridi tripidi Puntini chiari e ragnatele sottili? Cerca il ragnetto rosso sotto le foglie e la cocciniglia sui fusti. Scuoti le foglie su carta bianca. Isola il vaso e cerca tripidi o afidi sui "
+  },
+  {
+    "kind": "guide",
+    "title": "Guidare le aracee rampicanti",
+    "sub": "Guida alla cura",
+    "url": "it-araceae-guide.html",
+    "keywords": "araceae guide Segui il fusto oltre due foglie. Il picciolo che si muove con la foglia deve restare libero. Passa un legaccio morbido tra i nodi attorno al fusto e fissalo al tutore dietro le rad"
+  },
+  {
+    "kind": "guide",
+    "title": "Bordi secchi sulla calatea",
+    "sub": "Guida alla cura",
+    "url": "it-calathea-care.html",
+    "keywords": "calathea care Confronta il bordo verso il termosifone con quello protetto. Se la zolla è ancora umida, devia la corrente prima di aggiungere acqua. Cerca puntini sul retro e incrostazioni sul va"
+  },
+  {
+    "kind": "guide",
+    "title": "Primo sole dopo la pioggia",
+    "sub": "Guida alla cura",
+    "url": "it-succulent-summer.html",
+    "keywords": "succulent summer Svuota i sottovasi e inclina i vasi per far uscire l’acqua. Nel primo pomeriggio caldo tieni le rosette bagnate in ombra luminosa e ventilata. Reintroduci gradualmente il sole del "
+  },
+  {
+    "kind": "guide",
+    "title": "Tre cactus, tre esigenze",
+    "sub": "Guida alla cura",
+    "url": "it-cactus-guide.html",
+    "keywords": "cactus guide Il cuscino della suocera accumula acqua nel fusto tondeggiante e richiede pause asciutte. La pitaya si arrampica e necessita di sostegno per i rami pesanti. Il cactus di Natale cre"
+  },
+  {
+    "kind": "guide",
+    "title": "Dopo l’ultimo fiore della Phalaenopsis",
+    "sub": "Guida alla cura",
+    "url": "it-phalaenopsis-care.html",
+    "keywords": "phalaenopsis care Segui lo stelo fino alla base. Elimina quello completamente secco con forbici pulite. Su una pianta vigorosa uno stelo verde può ramificare da un nodo. Con foglie flosce o radici v"
+  },
+  {
+    "kind": "guide",
+    "title": "Programmare la fioritura dei bulbi",
+    "sub": "Guida alla cura",
+    "url": "it-bulb-flower-guide.html",
+    "keywords": "bulb flower guide Parti dalla settimana di fioritura desiderata. Verifica le esigenze di radicazione e di freddo della cultivar e chiedi se il bulbo è già stato refrigerato. Annota a parte il trasfe"
+  },
+  {
+    "kind": "guide",
+    "title": "Provare lo spazio prima dell’acquisto",
+    "sub": "Guida alla cura",
+    "url": "it-large-plant-guide.html",
+    "keywords": "large plant guide Segna a terra la larghezza della chioma adulta e metti una sedia al centro. Apri le porte, tira le tende e passa con un annaffiatoio. Guarda la finestra dall’altezza delle future f"
+  },
+  {
+    "kind": "guide",
+    "title": "Quando il Ficus lyrata perde foglie",
+    "sub": "Guida alla cura",
+    "url": "it-fiddle-leaf-fig-care.html",
+    "keywords": "fiddle leaf fig care Annota altezza e orientamento di ogni foglia caduta. Se cadono da un solo lato cerca vetri freddi o bocchette calde. Dopo uno spostamento confronta luce e umidità nelle due posizio"
+  },
+  {
+    "kind": "guide",
+    "title": "Dalla talea all’idrocoltura",
+    "sub": "Guida alla cura",
+    "url": "it-hydroponic-guide.html",
+    "keywords": "hydroponic guide Immergi un nodo sano di pothos lasciando fuori le foglie. Lava il vaso se diventa viscido. Quando le radici si ramificano scegli se trapiantare o continuare in acqua. A lungo termi"
+  },
+  {
+    "kind": "guide",
+    "title": "Misurare la profondità della ninfea",
+    "sub": "Guida alla cura",
+    "url": "it-aquatic-plant-guide.html",
+    "keywords": "aquatic plant guide Appoggia un righello accanto al punto di crescita e misura fino alla superficie dell’acqua. Confronta il valore con l’etichetta della cultivar. Se il cestello è troppo basso, solle"
+  },
+  {
+    "kind": "guide",
+    "title": "Leggere le fronde secche",
+    "sub": "Guida alla cura",
+    "url": "it-fern-care-guide.html",
+    "keywords": "fern care guide Controlla separatamente bordo e centro del cestino. Se asciuga solo il perimetro, bagna lentamente lungo il bordo. Se il centro resta bagnato e i germogli anneriscono, togli i resi"
+  },
+  {
+    "kind": "guide",
+    "title": "Bagnare una tillandsia",
+    "sub": "Guida alla cura",
+    "url": "it-air-plant-guide.html",
+    "keywords": "air plant guide Estrai la pianta dal supporto. Bagna le foglie con il metodo adatto alla specie e scuoti delicatamente le gocce. Lasciala inclinata in un punto ventilato. Controlla le ascelle inte"
+  },
+  {
+    "kind": "guide",
+    "title": "Perché il pothos ingiallisce in terra o in acqua",
+    "sub": "Guida alla cura",
+    "url": "it-pothos-yellow.html",
+    "keywords": "pothos yellow Segui le foglie gialle fino al tralcio. Una vecchia foglia accanto a un germoglio attivo può attendere. Se ingialliscono più apici controlla le radici. In terra svuota il coprivaso"
+  },
+  {
+    "kind": "guide",
+    "title": "Come salvare un pothos con marciume radicale anche senza radici",
+    "sub": "Guida alla cura",
+    "url": "it-pothos-rescue.html",
+    "keywords": "pothos rescue Segui il tralcio appassito fino al terreno. Se la terra bagnata ha odore acido, controlla quella parte della zolla. Rimuovi le radici che si sfaldano. Rinvasa quelle sode in un sub"
+  },
+  {
+    "kind": "guide",
+    "title": "Foglie molli di sansevieria",
+    "sub": "Guida alla cura",
+    "url": "it-snake-soft.html",
+    "keywords": "snake soft Tocca la foglia dalla punta alla base. Una piega asciutta con base soda suggerisce un danno meccanico. Con rughe longitudinali e zolla asciutta bagna lentamente e fai scolare. Una "
+  },
+  {
+    "kind": "guide",
+    "title": "Perché la monstera resta senza fori",
+    "sub": "Guida alla cura",
+    "url": "it-monstera-support.html",
+    "keywords": "monstera support Misura tre foglie aperte sullo stesso fusto. Annota larghezza, incisioni e distanza tra nodi. La larghezza può aumentare prima dei fori. Foglie più piccole e internodi lunghi sugge"
+  },
+  {
+    "kind": "guide",
+    "title": "Foglie traslucide nelle succulente",
+    "sub": "Guida alla cura",
+    "url": "it-succulent-collapse.html",
+    "keywords": "succulent collapse Isola il vaso ed esamina il fusto sotto le foglie colpite. Una foglia inferiore cartacea può essere esaurita. Con tessuti gelatinosi rimuovi i residui staccati e sospendi le nebuli"
+  },
+  {
+    "kind": "guide",
+    "title": "Boccioli che cadono prima di aprirsi",
+    "sub": "Guida alla cura",
+    "url": "it-orchid-buds.html",
+    "keywords": "orchid buds Fotografa i boccioli dalla base alla punta. Ripensa al freddo durante il trasporto, alle bocchette calde e alla frutta matura vicina. Controlla lo sfagno centrale prima di bagnare "
+  },
+  {
+    "kind": "guide",
+    "title": "Quindici giorni fuori casa",
+    "sub": "Guida alla cura",
+    "url": "it-travel-water.html",
+    "keywords": "travel water Misura un ciclo normale di asciugatura. Se una pianta asciuga in sei giorni e l’hai bagnata quattro giorni prima di partire, andrà controllata al secondo giorno. Scrivi su ogni vas"
+  },
+  {
+    "kind": "guide",
+    "title": "Piante in un bagno cieco",
+    "sub": "Guida alla cura",
+    "url": "it-bathroom-light.html",
+    "keywords": "bathroom light Di giorno spegni la luce e chiudi la porta come fai di solito. Una breve illuminazione durante l’uso del bagno raramente basta. Scegli un posto luminoso fuori dalla porta o una lam"
+  },
+  {
+    "kind": "guide",
+    "title": "Crosta bianca sul vaso",
+    "sub": "Guida alla cura",
+    "url": "it-soil-crust.html",
+    "keywords": "soil crust Verifica dove si accumula il bianco. Un anello duro lungo il livello dell’acqua suggerisce depositi minerali. Con peluria su foglie morte elimina i residui. Granuli leggeri e poros"
+  },
+  {
+    "kind": "guide",
+    "title": "La prova del foglio bianco",
+    "sub": "Guida alla cura",
+    "url": "it-leaf-specks.html",
+    "keywords": "leaf specks Scuoti una foglia vecchia e una giovane su zone diverse di un foglio bianco. Ingrandisci i puntini mobili. Ragnatele sottili e punteggiature chiare suggeriscono acari. Cicatrici ar"
+  },
+  {
+    "kind": "guide",
+    "title": "Acqua torbida nel vaso",
+    "sub": "Guida alla cura",
+    "url": "it-water-cloudy.html",
+    "keywords": "water cloudy Versa un campione in un bicchiere davanti a un foglio bianco. Se è limpido lava le pareti del vaso. Altrimenti separa i fusti sospetti da quelli sodi in contenitori puliti con la s"
+  },
+  {
+    "kind": "tool",
+    "title": "Il mio giardino e calendario cure",
+    "sub": "Strumento · Confronta, salva ed esporta JSON",
+    "url": "it-garden.html",
+    "keywords": "giardino confronta calendario ics backup json sicurezza animali luce"
+  },
+  {
+    "kind": "tool",
+    "title": "Calcolatore del terriccio per rinvaso",
+    "sub": "Strumento · Calcolo litri di terriccio",
+    "url": "it-repotting-guide.html#soil-volume",
+    "keywords": "vaso volume litri terriccio calcolatore rinvaso misure"
+  },
+  {
+    "kind": "tool",
+    "title": "Calcolatore dose concime liquido",
+    "sub": "Strumento · Diluizione concime",
+    "url": "it-fertilizer-guide.html#dose",
+    "keywords": "concime fertilizzante dose ml litri brocca calcolatore"
+  },
+  {
+    "kind": "tool",
+    "title": "Diario delle annaffiature per vaso",
+    "sub": "Strumento · Diario umidità ed esportazione JSON",
+    "url": "it-watering-guide.html#waterLog",
+    "keywords": "diario annaffiature umidita peso vaso controlli backup"
+  },
+  {
+    "kind": "tool",
+    "title": "Devo annaffiare il pothos oggi?",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-pothos-yellow.html#pothos-check",
+    "keywords": "pothos yellow pothos check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Sansevieria con foglie molli",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-snake-soft.html#snake-check",
+    "keywords": "snake soft snake check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Pianta grassa molle e afflosciata",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-succulent-collapse.html#succulent-check",
+    "keywords": "succulent collapse succulent check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Orchidea che perde i boccioli",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-orchid-buds.html#orchid-buds-check",
+    "keywords": "orchid buds orchid buds check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Ficus lyrata che perde le foglie",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-fiddle-leaf-fig-care.html#fiddle-check",
+    "keywords": "fiddle leaf fig care fiddle check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Calathea con foglie arrotolate",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-calathea-care.html#calathea-check",
+    "keywords": "calathea care calathea check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Crosta bianca sul terriccio",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-soil-crust.html#soil-crust-check",
+    "keywords": "soil crust soil crust check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Acqua torbida intorno alle radici",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-water-cloudy.html#water-cloudy-check",
+    "keywords": "water cloudy water cloudy check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "C’è abbastanza luce in bagno?",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-bathroom-light.html#bathroom-check",
+    "keywords": "bathroom light bathroom check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Come sostenere una Monstera inclinata",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-monstera-support.html#monstera-check",
+    "keywords": "monstera support monstera check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Come annaffiare le piante in vacanza",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-travel-water.html#travel-check",
+    "keywords": "travel water travel check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Puntini bianchi: acari o tripidi?",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-leaf-specks.html#specks-check",
+    "keywords": "leaf specks specks check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Orchidea sfiorita: stelo o radici?",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-phalaenopsis-care.html#phalaenopsis-check",
+    "keywords": "phalaenopsis care phalaenopsis check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Succulente dopo pioggia e sole",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-succulent-summer.html#summer-check",
+    "keywords": "succulent summer summer check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Felce con bordi secchi o fronde cadenti",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-fern-care-guide.html#fern-check",
+    "keywords": "fern care guide fern check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Come bagnare e asciugare la tillandsia",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-air-plant-guide.html#airplant-check",
+    "keywords": "air plant guide airplant check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Propagazione per talea o divisione",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-propagation-guide.html#propagation-check",
+    "keywords": "propagation guide propagation check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Valutare la luce naturale in casa",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-lighting-guide.html#lighting-check",
+    "keywords": "lighting guide lighting check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Gestire una pianta in idrocoltura",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-hydroponic-guide.html#hydroponic-check",
+    "keywords": "hydroponic guide hydroponic check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Cactus allungati, base scura e cure",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-cactus-guide.html#cactus-check",
+    "keywords": "cactus guide cactus check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Profondità e rinvaso della ninfea",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-aquatic-plant-guide.html#aquatic-check",
+    "keywords": "aquatic plant guide aquatic check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Scegliere tra 10 piante comuni",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-top10-plants.html#top10-check",
+    "keywords": "top10 plants top10 check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Scegliere la prima pianta in casa",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-article-detail.html#starter-check",
+    "keywords": "article detail starter check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Tutori per pothos, monstera e filodendro",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-araceae-guide.html#araceae-check",
+    "keywords": "araceae guide araceae check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Forzatura dei bulbi e tempi di fioritura",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-bulb-flower-guide.html#bulb-check",
+    "keywords": "bulb flower guide bulb check verifica strumento diagnosi"
+  },
+  {
+    "kind": "tool",
+    "title": "Posizionare una pianta grande in casa",
+    "sub": "Verifica guidata interattiva",
+    "url": "it-large-plant-guide.html#large-check",
+    "keywords": "large plant guide large check verifica strumento diagnosi"
+  },
+  {
+    "kind": "category",
+    "title": "Piante da foglia",
+    "sub": "Raccolta piante",
+    "url": "it-category-foliage.html",
+    "keywords": "foliage Scegli in base allo spazio per le foglie. Il pothos può ricadere da una mensola luminosa, purché anche la parte alta della chioma riceva luc"
+  },
+  {
+    "kind": "category",
+    "title": "Piante grasse",
+    "sub": "Raccolta piante",
+    "url": "it-category-succulent.html",
+    "keywords": "succulent Prima di raggruppare i vasi in un vassoio osserva la crescita. Sullo stesso davanzale un’aloe che emette foglie e un Lithops che riassorbe q"
+  },
+  {
+    "kind": "category",
+    "title": "Piante da fiore",
+    "sub": "Raccolta piante",
+    "url": "it-category-flowering.html",
+    "keywords": "flowering Per favorire una nuova fioritura, osserva cosa rimane dopo l’ultima corolla. La hoya può riutilizzare il peduncolo, il gelsomino fiorisce su"
+  },
+  {
+    "kind": "category",
+    "title": "Grandi piante",
+    "sub": "Raccolta piante",
+    "url": "it-category-large-plants.html",
+    "keywords": "large plants Segna a terra la larghezza della chioma e apri le porte vicine. Un angolo stretto può ospitare un fusto eretto, mentre le foglie della strel"
+  },
+  {
+    "kind": "category",
+    "title": "Coltivazione in acqua",
+    "sub": "Raccolta piante",
+    "url": "it-category-hydroponic.html",
+    "keywords": "hydroponic Decidi quale parte immergere. Il bambù della fortuna richiede radici coperte, la soldinella ama il margine bagnato e le foglie della ninfea "
+  },
+  {
+    "kind": "category",
+    "title": "Felci e piante particolari",
+    "sub": "Raccolta piante",
+    "url": "it-category-fern-special.html",
+    "keywords": "fern special Anche in una stanza umida il cestino di una felce può asciugarsi mentre nel vetro della tillandsia ristagna acqua. Osserva dove resta l’umid"
+  },
+  {
+    "kind": "category",
+    "title": "Aracee",
+    "sub": "Raccolta piante",
+    "url": "it-category-araceae.html",
+    "keywords": "araceae Segui il fusto principale. Offri a monstera e pothos un percorso verticale prima che invadano il passaggio. Per la dieffenbachia lascia spaz"
+  },
+  {
+    "kind": "category",
+    "title": "Foglie variegate e striate",
+    "sub": "Raccolta piante",
+    "url": "it-category-calathea.html",
+    "keywords": "calathea Le strisce simili nascondono esigenze diverse. Mantieni una leggera umidità costante per la calatea e lascia asciugare lo strato superiore p"
+  },
+  {
+    "kind": "category",
+    "title": "Piante erette per chi ha poco tempo",
+    "sub": "Raccolta piante",
+    "url": "it-category-dracaena-foliage.html",
+    "keywords": "dracaena foliage Scegli la sansevieria per uno spazio stretto o la zamioculcas dove i rami possono arcuarsi. Entrambe accumulano acqua. Al rientro solleva il"
+  },
+  {
+    "kind": "category",
+    "title": "Rampicanti e ricadenti",
+    "sub": "Raccolta piante",
+    "url": "it-category-vining-foliage.html",
+    "keywords": "vining foliage Controlla gli spigoli della mensola. Fai ricadere edera e pothos su un bordo liscio, lascia pendere gli stoloni del falangio e guida i tralc"
+  },
+  {
+    "kind": "category",
+    "title": "Ficus e palme",
+    "sub": "Raccolta piante",
+    "url": "it-category-ficus-palm.html",
+    "keywords": "ficus palm Valuta la forma che puoi mantenere. Il ficus elastica può ramificare dopo la potatura. Le palme crescono dal centro di ogni fusto, quindi sc"
+  },
+  {
+    "kind": "category",
+    "title": "Rosette e foglie carnose",
+    "sub": "Raccolta piante",
+    "url": "it-category-echeveria.html",
+    "keywords": "echeveria Lascia spazio tra i vasi per esaminare le foglie inferiori senza togliere la pruina o schiacciare la peluria. Un beccuccio stretto aiuta a r"
+  },
+  {
+    "kind": "category",
+    "title": "Cactus",
+    "sub": "Raccolta piante",
+    "url": "it-category-cactus.html",
+    "keywords": "cactus Il cuscino della suocera cresce in larghezza e richiede spazio attorno alle spine. La pitaya produce pesanti fusti rampicanti. Prima di sceg"
+  },
+  {
+    "kind": "category",
+    "title": "Piante con caudice",
+    "sub": "Raccolta piante",
+    "url": "it-category-caudex.html",
+    "keywords": "caudex Usa il tralcio come indicatore stagionale. Fotografa la prima punta e annota quanto impiega il vaso ad asciugarsi quando le foglie si aprono"
+  },
+  {
+    "kind": "category",
+    "title": "Succulente compatte",
+    "sub": "Raccolta piante",
+    "url": "it-category-other-succulent.html",
+    "keywords": "other succulent Confronta il sole a mezzogiorno all’altezza delle foglie. Una tenda leggera protegge la haworthia, mentre l’aloe può abituarsi a più sole. D"
+  },
+  {
+    "kind": "category",
+    "title": "Orchidee",
+    "sub": "Raccolta piante",
+    "url": "it-category-orchid.html",
+    "keywords": "orchid Osserva il fusto prima di tagliare. La Phalaenopsis ha uno stelo floreale distinto dalle foglie. Una canna di Dendrobium conserva riserve e "
+  },
+  {
+    "kind": "category",
+    "title": "Bulbi",
+    "sub": "Raccolta piante",
+    "url": "it-category-bulb-flower.html",
+    "keywords": "bulb flower Per un giacinto in acqua scegli un collo stretto che sostenga il bulbo sopra il livello dell’acqua. Lascia profondità per le radici e verifi"
+  },
+  {
+    "kind": "category",
+    "title": "Arbusti da fiore",
+    "sub": "Raccolta piante",
+    "url": "it-category-woody-flower.html",
+    "keywords": "woody flower Per un posto soleggiato con spazio per i germogli valuta il gelsomino d’Arabia. Per la gardenia verifica che il vaso dreni bene e che tu pos"
+  },
+  {
+    "kind": "category",
+    "title": "Alberi da interno a foglia larga",
+    "sub": "Raccolta piante",
+    "url": "it-category-ficus-tree.html",
+    "keywords": "ficus tree Controlla la luce in cima e alla base della chioma. Una finestra alta può illuminare la sommità mentre il divano ombreggia le foglie basse. "
+  },
+  {
+    "kind": "category",
+    "title": "Chiome tropicali espanse",
+    "sub": "Raccolta piante",
+    "url": "it-category-palm-tree.html",
+    "keywords": "palm tree L’areca allarga le fronde in tante foglioline. La strelitzia apre ampie lamine che possono lacerarsi lungo le nervature al passaggio. Prova "
+  },
+  {
+    "kind": "category",
+    "title": "Piante da interno a tronchetto",
+    "sub": "Raccolta piante",
+    "url": "it-category-dracaena-tree.html",
+    "keywords": "dracaena tree Scegli una posizione più luminosa per la yucca e luce filtrata per il tronchetto della felicità. Nei vasi con più fusti controlla ogni base "
+  },
+  {
+    "kind": "category",
+    "title": "Piante da foglia in acqua",
+    "sub": "Raccolta piante",
+    "url": "it-category-hydroponic-foliage.html",
+    "keywords": "hydroponic foliage Scegli un vaso con apertura sufficiente per estrarre tutte le radici. Prima di aggiungere sassi decorativi verifica di poter vedere le estre"
+  },
+  {
+    "kind": "category",
+    "title": "Piante acquatiche",
+    "sub": "Raccolta piante",
+    "url": "it-category-aquatic.html",
+    "keywords": "aquatic Posiziona il cestello vuoto nel laghetto e misura dal livello previsto del terriccio alla superficie dell’acqua. Confronta la distanza con l"
+  },
+  {
+    "kind": "category",
+    "title": "Piante palustri",
+    "sub": "Raccolta piante",
+    "url": "it-category-semi-aquatic.html",
+    "keywords": "semi aquatic Segna il livello dell’acqua a colazione e ricontrollalo nell’ora più calda. Se la vaschetta si asciuga entro mezzogiorno, aumenta la riserva"
+  },
+  {
+    "kind": "category",
+    "title": "Felci ornamentali",
+    "sub": "Raccolta piante",
+    "url": "it-category-ornamental-fern.html",
+    "keywords": "ornamental fern Prima di appendere il cestino assicurati di poterlo abbassare per farlo scolare. Confronta il bordo verso la finestra con il centro sotto le"
+  },
+  {
+    "kind": "category",
+    "title": "Piante aeree",
+    "sub": "Raccolta piante",
+    "url": "it-category-air-plant.html",
+    "keywords": "air plant Prova il supporto con una pianta estraibile prima di fissarlo. Dopo averla bagnata inclinala in più direzioni. Se restano gocce tra le fogli"
+  },
+  {
+    "kind": "category",
+    "title": "Piccole piante per ambienti diversi",
+    "sub": "Raccolta piante",
+    "url": "it-category-moss-mini.html",
+    "keywords": "moss mini Le dimensioni ridotte non rendono queste piante adatte allo stesso terrario. La dionea richiede molta luce e riposo stagionale. Proteggi il "
+  }
+]

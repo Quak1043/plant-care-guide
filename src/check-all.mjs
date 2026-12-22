@@ -46,6 +46,7 @@ const browserSpecs = [
   ['Browser check: fertilizer dose calculator (src/check-dose.cjs)', 'src/check-dose.cjs'],
   ['Browser check: cross-language garden sync (src/check-garden-sync.cjs)', 'src/check-garden-sync.cjs'],
   ['Browser check: localized list filter & reset (src/check-search.cjs)', 'src/check-search.cjs'],
+  ['Browser check: EN/IT instant search & printable care cards (src/check-edition-search.cjs)', 'src/check-edition-search.cjs'],
   ['Browser check: garden midnight & year refresh (src/check-calendar.cjs)', 'src/check-calendar.cjs'],
   ['Browser check: 25 trilingual decision tools at 320px (src/check-care-checks.cjs)', 'src/check-care-checks.cjs'],
 ];

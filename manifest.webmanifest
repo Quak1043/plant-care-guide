@@ -1,0 +1,30 @@
+{
+  "name": "Plant Care Guide · 绿植养护指南",
+  "short_name": "Plant Care",
+  "description": "Trilingual indoor plant care handbook, diagnostic tools, watering log and offline plant profiles.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf9f3",
+  "theme_color": "#184936",
+  "icons": [
+    {
+      "src": "assets/sprig.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
