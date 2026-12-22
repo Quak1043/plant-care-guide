@@ -5,13 +5,32 @@ const hubs=[
 ];
 function snippet(text,i){
  const sentences=text.split(i?/(?<=[.!?])\s+/:/(?<=。)/);
+ const min=i?75:45,max=i?158:84;
  let result='';
  for(const sentence of sentences){
    const next=result+(i&&result?' ':'')+sentence;
-   if(result&&next.length>(i?155:78))break;
+   if(result&&next.length>max){
+     if(result.length<min){
+       const cut=next.slice(0,max);
+       result=i?cut.replace(/\s+\S*$/,'')+'…':cut.slice(0,-1)+'…';
+     }
+     break;
+   }
    result=next;
  }
  return result;
+}
+function facetBar(i,t){
+ const groups=[
+   ['light',t('','Light','Luce'),[['all',t('','All','Tutte')],['low',t('','Low light','Poca luce')],['indirect',t('','Indirect','Luce diffusa')],['bright',t('','Bright','Luce intensa')]]],
+   ['pet',t('','Pet safety','Animali'),[['all',t('','All','Tutte')],['safe',t('','Pet-safe','Sicure')],['caution',t('','Caution / spines','Attenzione / spine')],['toxic',t('','Toxic','Tossiche')]]],
+   ['care',t('','Care','Cura'),[['all',t('','All','Tutte')],['easy',t('','Easy care','Facili')],['drought',t('','Drought-tolerant','Tollera siccità')]]],
+   ['size',t('','Size','Dimensione'),[['all',t('','All','Tutte')],['compact',t('','Compact','Compatta')],['medium',t('','Medium','Media')],['floor',t('','Floor plant','Grande')]]]
+ ];
+ const rows=groups.map(([key,label,opts])=>'<div class="facet-group" role="group" aria-label="'+label+'"><span class="facet-label" aria-hidden="true">'+label+'</span><div class="facet-pills">'+
+   opts.map(([val,text])=>'<button type="button" class="facet-pill" data-facet="'+key+'" data-value="'+val+'" aria-pressed="'+(val==='all'?'true':'false')+'">'+text+'</button>').join('')+'</div></div>').join('');
+ const note=t('','Pet-safety badges follow ASPCA guidance for cats and dogs; verify exact cultivars for group entries and keep spiny or toxic plants out of reach.','Le etichette per animali seguono il riferimento ASPCA per cani e gatti; per le schede multi-genere verifica la specie esatta e tieni fuori portata piante spinose o tossiche.');
+ return '<section class="facet-bar" aria-label="'+t('','Filter plants','Filtra le piante')+'">'+rows+'<p class="facet-note">'+note+'</p></section>';
 }
 export function plantSearch(html,{id,plant,plants,i,t,name,url,questions}){
  const hub=id==='encyclopedia';
@@ -24,6 +43,7 @@ export function plantSearch(html,{id,plant,plants,i,t,name,url,questions}){
    html=html.replace(/<h1>.*?<\/h1>/,'<h1>'+t('40 种植物养护图鉴','40 plant care profiles','40 schede per la cura delle piante')+'</h1>')
      .replace('Search this list ',intro+' ').replace('Cerca in questo elenco ',intro+' ')
      .replace('<section class="filter-section" aria-label="植物筛选">','$&<div class="container"><label class="plant-query">'+intro+'<input id="plant-query" type="search"></label></div>');
+   if(i)html=html.replace('<output id="count" aria-live="polite"></output>',facetBar(i,t)+'$&');
    for(const p of plants){
      const question=questions.get(p.id)[i];
      if(i){

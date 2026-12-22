@@ -77,10 +77,35 @@ export async function editions(root,site,plants,pages,categories,built){
   const name=id=>labels[id]||catNames[id]?.[i]||trans.get(id)[i];
   const a=(id,txt=name(id),query='')=>`<a href="${file(id,l)}${query}">${txt}</a>`;
   const light=p=>[t('Tolerates lower light','Tollera poca luce'),t('Indirect light','Luce diffusa'),t('Bright light','Luce intensa')][['耐阴','散射光','强光'].indexOf(p.light)];
+  const lightKey=p=>['low','indirect','bright'][['耐阴','散射光','强光'].indexOf(p.light)];
+  const petTag=p=>({
+    safe:t('Pet-safe','Sicura per animali'),
+    caution:t('Check species / spines','Verifica specie o spine'),
+    toxic:t('Toxic to pets','Tossica per animali'),
+  })[p.traits?.pet||'caution'];
+  const petDetail=p=>{
+    const status=p.traits?.pet||'caution';
+    if(status==='safe')return t('Non-toxic to cats and dogs (ASPCA reference; heavy chewing can still upset stomachs).','Non tossica per cani e gatti (riferimento ASPCA; un’ingestione abbondante può comunque irritare lo stomaco).');
+    if(status==='toxic')return t('Toxic to cats and dogs (ASPCA reference); keep out of reach.','Tossica per cani e gatti (riferimento ASPCA); tenere fuori dalla loro portata.');
+    if(['plant-golden-barrel','plant-dragon-bone'].includes(p.id))return t('Sharp spines can injure pets; place out of reach.','Le spine rigide possono ferire gli animali; tenere fuori portata.');
+    if(p.id==='plant-fern')return t('True Boston and maidenhair ferns are non-toxic, but confirm it is not an asparagus fern.','Le vere felci (Nephrolepis, Adiantum) sono sicure, ma verifica che non sia un Asparagus.');
+    if(['plant-orchid','plant-succulent'].includes(p.id))return t('Group entry covering multiple genera; verify the exact species for pets.','Scheda multi-genere: verifica la specie esatta prima di esporla agli animali.');
+    return t('Unlisted or mildly irritating for pets; keep out of chewing reach.','Non confermata come sicura o lievemente irritante: tieni la pianta fuori portata.');
+  };
+  const droughtLabel=p=>({
+    high:t('Drought-tolerant (travel-friendly)','Tollera la siccità (adatta a chi viaggia)'),
+    medium:t('Moderate watering','Annaffiature moderate'),
+    low:t('Keep evenly moist or wet','Richiede umidità costante o acqua'),
+  })[p.traits?.drought||'medium'];
+  const sizeLabel=p=>({
+    compact:t('Compact (desk or sill)','Compatta (scrivania o davanzale)'),
+    medium:t('Medium tabletop or trailing','Media da ripiano o ricadente'),
+    floor:t('Large floor specimen','Grande pianta da pavimento'),
+  })[p.traits?.size||'medium'];
   const photo=(p,hero=false)=>`<picture><source type="image/avif" srcset="${p.image}-320.avif 320w, ${p.image}-640.avif 640w" sizes="${hero?'(max-width:720px) 90vw, 640px':'(max-width:520px) 90vw, 320px'}"><img ${hero?'':'loading="lazy"'} src="${p.image}-640.jpg" alt="${name(p.id)}"></picture>`;
-  const grid=list=>'<div class="grid">'+list.map(p=>`<a class="tile" href="${file(p.id,l)}">${photo(p)}<strong>${name(p.id)}</strong><small>${p.nameLa}</small></a>`).join('')+'</div>';
+  const grid=list=>'<div class="grid">'+list.map(p=>`<a class="tile" href="${file(p.id,l)}" data-light="${lightKey(p)}" data-diff="${p.difficulty==='新手'?'easy':'advanced'}" data-pet="${p.traits?.pet||'caution'}" data-drought="${p.traits?.drought||'medium'}" data-size="${p.traits?.size||'medium'}">${photo(p)}<strong>${name(p.id)}</strong><small>${p.nameLa}</small><span class="tile-pet tile-pet--${p.traits?.pet||'caution'}">${petTag(p)}</span></a>`).join('')+'</div>';
   const links=list=>'<ul>'+list.map(x=>'<li>'+a(x.id)+'</li>').join('')+'</ul>';
-  const fields=p=>`<p><i>${p.nameLa}</i> · ${light(p)}</p><p>${trans.get(p.id)[i+2]}</p><aside>${notes.get(p.slug)[3+i]}</aside>`;
+  const fields=p=>`<p><i>${p.nameLa}</i> · ${light(p)}</p><p>${trans.get(p.id)[i+2]}</p><aside>${notes.get(p.slug)[3+i]}</aside><dl class="plant-traits"><div><dt>${t('Pets (cats & dogs)','Animali (cani e gatti)')}</dt><dd>${petDetail(p)}</dd></div><div><dt>${t('Watering tolerance','Tolleranza alla siccità')}</dt><dd>${droughtLabel(p)}</dd></div><div><dt>${t('Mature size','Dimensione')}</dt><dd>${sizeLabel(p)}</dd></div></dl>`;
   const filter=`<label>${t('Search this list','Cerca in questo elenco')} <input type="search" id="filter"></label><output id="count" aria-live="polite"></output>`;
   const options=plants.map(p=>`<option value="${p.id}">${name(p.id)}</option>`).join('');
   const journal=`<h2 id="journal">${t('Watering log by pot','Diario delle annaffiature per vaso')}</h2><p>${t('Use the same pot name each time. Filter by pot to compare soil readings and actions. A check may mean you skipped watering. Download all entries before clearing browser data.','Usa sempre lo stesso nome per ogni vaso. Filtra per vaso e confronta umidità e interventi. Un controllo può concludersi senza annaffiare. Scarica le voci prima di cancellare i dati del browser.')}</p><form id="waterLog" hidden><label>${t('Pot name','Nome del vaso')}<input name="pot" list="pots" required maxlength="60"></label><datalist id="pots"></datalist>
@@ -98,7 +123,8 @@ export async function editions(root,site,plants,pages,categories,built){
   const garden=`<p>${t('Compare needs and schedule a check. Always inspect the plant before watering.','Confronta le esigenze e programma un controllo. Verifica sempre le condizioni prima di bagnare.')}</p>
   <details><summary>${t('Choose by light and experience','Scegli per luce ed esperienza')}</summary>
   <select id="exposure" aria-label="${t('Light','Luce')}">${['耐阴','散射光','强光'].map(v=>'<option>'+light({light:v})+'</option>').join('')}</select>
-  <label><input id="simple" type="checkbox" style="display:inline;width:auto"> ${t('Easy care only','Solo piante facili')}</label><ul id="matches"></ul></details>
+  <label><input id="simple" type="checkbox" style="display:inline;width:auto"> ${t('Easy care only','Solo piante facili')}</label>
+  <label><input id="pet-safe-only" type="checkbox" style="display:inline;width:auto"> ${t('Pet-safe only (cats & dogs)','Solo sicure per cani e gatti')}</label><ul id="matches"></ul></details>
   <div class="pair">${['first','second'].map((id,n)=>`<div><label>${n?t('Compare with','Confronta con'):labels.encyclopedia}<select id="${id}">${options}</select></label><div id="${id}Info"></div></div>`).join('')}</div>
   <p>${t('Save one check per plant in this browser. Import the calendar file for a 09:00 event with a reminder 15 minutes earlier.','Salva un controllo per pianta in questo browser. Importa il file per un evento alle 9 con avviso 15 minuti prima.')}</p><form id="plan"><label>${t('Next check','Prossimo controllo')} <input type="date" id="day"></label>
   <button>${t('Save plant','Salva pianta')}</button><button type="button" id="calendar">${t('Download calendar event','Scarica evento')}</button></form>
@@ -106,7 +132,7 @@ export async function editions(root,site,plants,pages,categories,built){
   <h2>${t('Potting mix by volume','Substrato in volume')}</h2><form id="mix"><label>${t('Total litres','Litri totali')}<input type="number" min=".01" step="any" value="5" required></label>
   ${['A','B','C'].map((x,n)=>`<label>${t(['Base mix','Aeration material','Bark'][n],['Terriccio','Materiale drenante','Corteccia'][n])} (${t('parts','parti')})<input type="number" min="0" step="any" required value="${n?1:2}"></label>`).join('')}
   <button>${t('Calculate','Calcola')}</button><output></output></form>
-  <script type="application/json" id="data">${JSON.stringify(Object.fromEntries(plants.map(p=>[p.id,{light:light(p),easy:p.difficulty==='新手',name:name(p.id),html:fields(p)+a(p.id),url:file(p.id,l)}])))}</script>`;
+  <script type="application/json" id="data">${JSON.stringify(Object.fromEntries(plants.map(p=>[p.id,{light:light(p),easy:p.difficulty==='新手',pet:p.traits?.pet||'caution',drought:p.traits?.drought||'medium',water:p.categories.includes('hydroponic'),name:name(p.id),html:fields(p)+a(p.id),url:file(p.id,l)}])))}</script>`;
   const info={
    about:t('Plant Care Guide helps home growers make decisions from light, soil moisture and new growth. Plant profiles distinguish observations from suggested follow-up checks. Links identify the horticultural institution and the plant or topic covered. We use AI to assist writing and create illustrations. For corrections, send the page title, plant label and growing conditions through the contact page.','La guida aiuta chi coltiva in casa a valutare luce, umidità della terra e nuovi germogli. Le schede distinguono le osservazioni dai controlli successivi. Le fonti indicano l’istituzione e la specie o il tema trattato. Usiamo l’IA come supporto alla scrittura e per creare illustrazioni. Per correzioni indica nella pagina dei contatti il titolo, il nome sul cartellino e le condizioni di coltivazione.'),
    contact:t('For corrections or image enquiries, include the page address and the plant name.','Per correzioni o domande sulle immagini indica la pagina e il nome della pianta.')+` <a href="mailto:${site.email}">${site.email}</a>`,
@@ -154,7 +180,10 @@ export async function editions(root,site,plants,pages,categories,built){
    }else if(id==='encyclopedia'){
     body='<details><summary>'+t('Browse by group','Esplora per gruppo')+'</summary>'+links(cats.map(c=>({id:'category-'+c.slug})))+'</details>'+filter+grid(plants);
    }else if(id==='articles') body=questionLinks(id,l)+filter+links(articles);
-   else if(id==='garden') body=garden;
+   else if(id==='garden'){
+    desc=t('Match houseplants by window light, care routine and pet safety, compare two plants side by side, save check dates and calculate potting mix by volume.','Scegli le piante per luce, abitudini e sicurezza per animali, confronta due specie, salva le date dei controlli e calcola il substrato in volume.');
+    body=garden;
+   }
    else if(id==='privacy'){
     body='<p>'+info.privacy+'</p><h2>'+t('What stays in this browser','Dati salvati nel browser')+'</h2><p>'+
      t('All three languages share your garden, watering log and large text preference in this browser profile. Clearing site data removes them all.','Le tre lingue condividono il giardino, il diario delle annaffiature e la preferenza per il testo grande nello stesso profilo del browser. Cancellando i dati del sito li rimuovi tutti.')+'</p><ul><li>'+

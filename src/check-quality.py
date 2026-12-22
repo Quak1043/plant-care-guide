@@ -258,8 +258,11 @@ def main() -> int:
                 meta_prop[m["property"].lower()] = m.get("content", "")
 
         desc = meta_name.get("description", "").strip()
+        min_desc = 36 if lang == "zh" else 65
         if not desc:
             fail("meta-desc", f"{fname}: missing meta description")
+        elif len(desc) < min_desc:
+            fail("meta-desc-short", f"{fname}: meta description too short ({len(desc)} < {min_desc}): {desc}")
         elif desc in seen_descs:
             fail("duplicate-desc", f"{fname} duplicates {seen_descs[desc]}: {desc[:60]}")
         else:
@@ -383,6 +386,41 @@ def main() -> int:
             pid = entry.get("id", "")
             if not (ROOT / f"{pid}.html").is_file():
                 fail("garden-json", f"missing plant page for {pid}")
+            tr = entry.get("traits") or {}
+            if tr.get("pet") not in ("safe", "caution", "toxic") or tr.get("drought") not in ("high", "medium", "low") or tr.get("size") not in ("compact", "medium", "floor"):
+                fail("garden-json-traits", f"js/garden.json missing valid traits for {pid}")
+
+    # ASPCA pet-safety & structured plant traits verification
+    plants_src = json.loads((ROOT / "src/data/plants.json").read_text("utf8"))
+    known_toxic = {
+        "plant-pothos", "plant-snake", "plant-monstera", "plant-fiddle",
+        "plant-lucky-bamboo", "plant-dracaena", "plant-english-ivy",
+        "plant-bird-of-paradise", "plant-zz", "plant-evergreen",
+        "plant-rubber-plant", "plant-bear-paw", "plant-turtle-back",
+        "plant-aloe", "plant-hyacinth", "plant-gardenia", "plant-yucca",
+    }
+    for plant in plants_src:
+        pid = plant["id"]
+        tr = plant.get("traits") or {}
+        if tr.get("pet") not in ("safe", "caution", "toxic") or tr.get("drought") not in ("high", "medium", "low") or tr.get("humidity") not in ("low", "medium", "high") or tr.get("size") not in ("compact", "medium", "floor"):
+            fail("plant-traits", f"plants.json invalid traits for {pid}: {tr}")
+        has_pet_cat = "pet-safe" in (plant.get("categories") or [])
+        if has_pet_cat != (tr.get("pet") == "safe"):
+            fail("pet-safe-sync", f"{pid}: categories pet-safe={has_pet_cat} out of sync with traits.pet={tr.get('pet')!r}")
+        if pid in known_toxic and (tr.get("pet") != "toxic" or has_pet_cat):
+            fail("pet-toxicity", f"{pid}: ASPCA-toxic species must be traits.pet='toxic' and never pet-safe")
+        for prefix in ("", "en-", "it-"):
+            profile_html = (ROOT / f"{prefix}{pid}.html").read_text("utf8")
+            marker = "<dt>宠物安全</dt>" if not prefix else 'class="plant-traits"'
+            if marker not in profile_html:
+                fail("profile-traits", f"{prefix}{pid}.html missing pet-safety/traits block ({marker})")
+
+    if 'data-filter="pet"' not in (ROOT / "encyclopedia.html").read_text("utf8"):
+        fail("plant-finder", "encyclopedia.html missing pet-safety filter pills")
+    for hub in ("care-en.html", "care-it.html"):
+        hub_html = (ROOT / hub).read_text("utf8")
+        if 'data-facet="pet"' not in hub_html or 'class="facet-bar"' not in hub_html:
+            fail("plant-finder", f"{hub} missing localized multi-facet filter bar")
 
     check_labels = set()
     # Verify interactive decision tools are rendered on all three editions

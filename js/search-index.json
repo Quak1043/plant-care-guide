@@ -1,283 +1,283 @@
 [
   {
     "title": "绿萝",
-    "sub": "植物 · 耐阴 · 新手 · 净化空气",
+    "sub": "植物 · 耐阴 · 新手 · 对猫狗有毒",
     "url": "plant-pothos.html",
     "icon": "leaf",
     "keywords": "绿萝 Epipremnum aureum 长藤中段光秃，剪哪里还能再长 绿萝 魔鬼藤 黄金葛"
   },
   {
     "title": "虎皮兰",
-    "sub": "植物 · 耐阴 · 新手 · 净化空气",
+    "sub": "植物 · 耐阴 · 新手 · 对猫狗有毒",
     "url": "plant-snake.html",
     "icon": "cactus",
-    "keywords": "虎皮兰 Sansevieria trifasciata 叶面起纵沟，先摸靠土的部分 虎皮兰 虎尾兰 千岁兰"
+    "keywords": "虎皮兰 Sansevieria trifasciata 叶面起纵沟，先摸靠土的部分 耐旱 出差 虎皮兰 虎尾兰 千岁兰"
   },
   {
     "title": "龟背竹",
-    "sub": "植物 · 散射光 · 新手 · 观赏",
+    "sub": "植物 · 散射光 · 新手 · 对猫狗有毒",
     "url": "plant-monstera.html",
     "icon": "herb",
     "keywords": "龟背竹 Monstera deliciosa 气生根伸到过道里怎么办 龟背竹 蓬莱蕉"
   },
   {
     "title": "吊兰",
-    "sub": "植物 · 散射光 · 新手 · 净化空气",
+    "sub": "植物 · 散射光 · 新手 · 猫狗安全",
     "url": "plant-spider.html",
     "icon": "seedling",
-    "keywords": "吊兰 Chlorophytum comosum 叶尖连续变褐，怎么查盐分积累 吊兰 挂兰 钓兰"
+    "keywords": "吊兰 Chlorophytum comosum 叶尖连续变褐，怎么查盐分积累 宠物安全 猫狗安全 无毒 吊兰 挂兰 钓兰"
   },
   {
     "title": "琴叶榕",
-    "sub": "植物 · 强光 · 进阶 · 观赏",
+    "sub": "植物 · 强光 · 进阶 · 对猫狗有毒",
     "url": "plant-fiddle.html",
     "icon": "tree",
     "keywords": "琴叶榕 Ficus lyrata 新叶背面冒出密集红点 琴叶榕 大琴叶榕"
   },
   {
     "title": "多肉",
-    "sub": "植物 · 强光 · 新手 · 观赏",
+    "sub": "植物 · 强光 · 新手 · 需核对或防刺",
     "url": "plant-succulent.html",
     "icon": "flower",
-    "keywords": "多肉 Succulent 莲座中心越长越松 多肉植物 多肉 景天科"
+    "keywords": "多肉 Succulent 莲座中心越长越松 耐旱 出差 多肉植物 多肉 景天科"
   },
   {
     "title": "富贵竹",
-    "sub": "植物 · 散射光 · 新手 · 招财",
+    "sub": "植物 · 散射光 · 新手 · 对猫狗有毒",
     "url": "plant-lucky-bamboo.html",
     "icon": "bamboo",
     "keywords": "富贵竹 Dracaena sanderiana 瓶水很快变浑，先分开哪一枝 富贵竹 转运竹 开运竹"
   },
   {
     "title": "巴西铁树",
-    "sub": "植物 · 耐阴 · 新手 · 净化空气",
+    "sub": "植物 · 耐阴 · 新手 · 对猫狗有毒",
     "url": "plant-dracaena.html",
     "icon": "tree",
     "keywords": "巴西铁树 Dracaena fragrans 叶丛中心发褐，能不能继续喷水 巴西铁树 香龙血树 巴西木"
   },
   {
     "title": "常春藤",
-    "sub": "植物 · 散射光 · 新手 · 净化空气",
+    "sub": "植物 · 散射光 · 新手 · 对猫狗有毒",
     "url": "plant-english-ivy.html",
     "icon": "clover",
     "keywords": "常春藤 Hedera helix 进屋后靠墙那面先掉叶 常春藤 洋常春藤"
   },
   {
     "title": "天堂鸟",
-    "sub": "植物 · 强光 · 进阶 · 观赏",
+    "sub": "植物 · 强光 · 进阶 · 对猫狗有毒",
     "url": "plant-bird-of-paradise.html",
     "icon": "flower",
     "keywords": "天堂鸟 Strelitzia reginae 新叶卷成筒，能帮它展开吗 天堂鸟 鹤望兰"
   },
   {
     "title": "金钱树",
-    "sub": "植物 · 耐阴 · 新手 · 招财",
+    "sub": "植物 · 耐阴 · 新手 · 对猫狗有毒",
     "url": "plant-zz.html",
     "icon": "money",
-    "keywords": "金钱树 Zamioculcas zamiifolia 盆壁被撑出凸包，急着换盆吗 金钱树 雪铁芋 泽米芋"
+    "keywords": "金钱树 Zamioculcas zamiifolia 盆壁被撑出凸包，急着换盆吗 耐旱 出差 金钱树 雪铁芋 泽米芋"
   },
   {
     "title": "万年青",
-    "sub": "植物 · 散射光 · 新手 · 观赏",
+    "sub": "植物 · 散射光 · 新手 · 对猫狗有毒",
     "url": "plant-evergreen.html",
     "icon": "leaf",
     "keywords": "万年青 Dieffenbachia 下部光杆，怎样保留原来的株形 万年青 粉黛万年青"
   },
   {
     "title": "兰花",
-    "sub": "植物 · 散射光 · 进阶 · 观赏",
+    "sub": "植物 · 散射光 · 进阶 · 需核对或防刺",
     "url": "plant-orchid.html",
     "icon": "butterfly",
     "keywords": "兰花 Orchidaceae 刚买的兰花外层干，中心却一直湿 兰花 蝴蝶兰 国兰"
   },
   {
     "title": "蕨类",
-    "sub": "植物 · 耐阴 · 新手 · 净化空气",
+    "sub": "植物 · 耐阴 · 新手 · 需核对或防刺",
     "url": "plant-fern.html",
     "icon": "feather",
     "keywords": "蕨类 Fern 新卷芽变黑，老叶还绿 蕨类 铁线蕨 波士顿蕨"
   },
   {
     "title": "发财树",
-    "sub": "植物 · 散射光 · 新手 · 招财",
+    "sub": "植物 · 散射光 · 新手 · 猫狗安全",
     "url": "plant-fortune.html",
     "icon": "money",
-    "keywords": "发财树 Pachira aquatica 小盆大树冠，怎样知道根到底有多少 发财树 瓜栗 马拉巴栗"
+    "keywords": "发财树 Pachira aquatica 小盆大树冠，怎样知道根到底有多少 宠物安全 猫狗安全 无毒 发财树 瓜栗 马拉巴栗"
   },
   {
     "title": "孔雀竹芋",
-    "sub": "植物 · 散射光 · 进阶 · 观赏",
+    "sub": "植物 · 散射光 · 进阶 · 猫狗安全",
     "url": "plant-peacock-calathea.html",
     "icon": "leaf",
-    "keywords": "孔雀竹芋 Calathea makoyana 叶缘卷起时，怎样区分热风和干土 孔雀竹芋 马克奥竹芋"
+    "keywords": "孔雀竹芋 Calathea makoyana 叶缘卷起时，怎样区分热风和干土 宠物安全 猫狗安全 无毒 孔雀竹芋 马克奥竹芋"
   },
   {
     "title": "西瓜皮椒草",
-    "sub": "植物 · 散射光 · 新手 · 观赏",
+    "sub": "植物 · 散射光 · 新手 · 猫狗安全",
     "url": "plant-watermelon-peperomia.html",
     "icon": "leaf",
-    "keywords": "西瓜皮椒草 Peperomia argyraea 新叶凹凸不平，先看展开顺序 西瓜皮椒草 西瓜椒草"
+    "keywords": "西瓜皮椒草 Peperomia argyraea 新叶凹凸不平，先看展开顺序 宠物安全 猫狗安全 无毒 西瓜皮椒草 西瓜椒草"
   },
   {
     "title": "橡皮树",
-    "sub": "植物 · 强光 · 新手 · 观赏",
+    "sub": "植物 · 强光 · 新手 · 对猫狗有毒",
     "url": "plant-rubber-plant.html",
     "icon": "tree",
     "keywords": "橡皮树 Ficus elastica 叶面留下白圈，能用油擦亮吗 橡皮树 印度榕 黑金刚"
   },
   {
     "title": "袖珍椰子",
-    "sub": "植物 · 耐阴 · 新手 · 观赏",
+    "sub": "植物 · 耐阴 · 新手 · 猫狗安全",
     "url": "plant-parlor-palm.html",
     "icon": "seedling",
-    "keywords": "袖珍椰子 Chamaedorea elegans 新买的袖珍椰子太密，需要拆开吗 袖珍椰子 矮生椰子 客厅棕榈"
+    "keywords": "袖珍椰子 Chamaedorea elegans 新买的袖珍椰子太密，需要拆开吗 宠物安全 猫狗安全 无毒 袖珍椰子 矮生椰子 客厅棕榈"
   },
   {
     "title": "球兰",
-    "sub": "植物 · 散射光 · 新手 · 观赏",
+    "sub": "植物 · 散射光 · 新手 · 猫狗安全",
     "url": "plant-hoya.html",
     "icon": "flower",
-    "keywords": "球兰 Hoya carnosa 一根长藤迟迟不长叶 球兰 蜡兰 樱花葛"
+    "keywords": "球兰 Hoya carnosa 一根长藤迟迟不长叶 宠物安全 猫狗安全 无毒 耐旱 出差 球兰 蜡兰 樱花葛"
   },
   {
     "title": "桃蛋",
-    "sub": "植物 · 强光 · 新手 · 观赏",
+    "sub": "植物 · 强光 · 新手 · 需核对或防刺",
     "url": "plant-pachyphytum.html",
     "icon": "flower",
-    "keywords": "桃蛋 Graptopetalum amethystinum 一碰就掉叶，掉下来的能叶插吗 桃蛋 桃之卵 醉美人"
+    "keywords": "桃蛋 Graptopetalum amethystinum 一碰就掉叶，掉下来的能叶插吗 耐旱 出差 桃蛋 桃之卵 醉美人"
   },
   {
     "title": "熊童子",
-    "sub": "植物 · 强光 · 新手 · 观赏",
+    "sub": "植物 · 强光 · 新手 · 对猫狗有毒",
     "url": "plant-bear-paw.html",
     "icon": "seedling",
-    "keywords": "熊童子 Cotyledon tomentosa 熊童子的爪尖没变红 熊童子 熊掌多肉"
+    "keywords": "熊童子 Cotyledon tomentosa 熊童子的爪尖没变红 耐旱 出差 熊童子 熊掌多肉"
   },
   {
     "title": "玉露",
-    "sub": "植物 · 散射光 · 新手 · 观赏",
+    "sub": "植物 · 散射光 · 新手 · 猫狗安全",
     "url": "plant-haworthia.html",
     "icon": "seedling",
-    "keywords": "玉露 Haworthia cooperi 根缩回去，整棵在盆里晃动 玉露 姬玉露 冰灯玉露"
+    "keywords": "玉露 Haworthia cooperi 根缩回去，整棵在盆里晃动 宠物安全 猫狗安全 无毒 耐旱 出差 玉露 姬玉露 冰灯玉露"
   },
   {
     "title": "金琥",
-    "sub": "植物 · 强光 · 新手 · 观赏",
+    "sub": "植物 · 强光 · 新手 · 需核对或防刺",
     "url": "plant-golden-barrel.html",
     "icon": "cactus",
-    "keywords": "金琥 Echinocactus grusonii 球体底部一圈褐色，需要切掉吗 金琥 金虎 象牙球"
+    "keywords": "金琥 Echinocactus grusonii 球体底部一圈褐色，需要切掉吗 耐旱 出差 金琥 金虎 象牙球"
   },
   {
     "title": "量天尺",
-    "sub": "植物 · 强光 · 新手 · 观赏",
+    "sub": "植物 · 强光 · 新手 · 需核对或防刺",
     "url": "plant-dragon-bone.html",
     "icon": "cactus",
-    "keywords": "量天尺 Hylocereus undatus 茎上长出一排细根 量天尺 霸王鞭 火龙果苗"
+    "keywords": "量天尺 Hylocereus undatus 茎上长出一排细根 耐旱 出差 量天尺 霸王鞭 火龙果苗"
   },
   {
     "title": "龟甲龙",
-    "sub": "植物 · 散射光 · 进阶 · 观赏",
+    "sub": "植物 · 散射光 · 进阶 · 对猫狗有毒",
     "url": "plant-turtle-back.html",
     "icon": "pot",
-    "keywords": "龟甲龙 Dioscorea elephantipes 休眠后冒出细芽，何时恢复供水 龟甲龙 象脚薯蓣"
+    "keywords": "龟甲龙 Dioscorea elephantipes 休眠后冒出细芽，何时恢复供水 耐旱 出差 龟甲龙 象脚薯蓣"
   },
   {
     "title": "芦荟",
-    "sub": "植物 · 强光 · 新手 · 药用",
+    "sub": "植物 · 强光 · 新手 · 对猫狗有毒",
     "url": "plant-aloe.html",
     "icon": "seedling",
-    "keywords": "芦荟 Aloe vera 叶片平摊，中心浅绿 芦荟 库拉索芦荟 不夜城芦荟"
+    "keywords": "芦荟 Aloe vera 叶片平摊，中心浅绿 耐旱 出差 芦荟 库拉索芦荟 不夜城芦荟"
   },
   {
     "title": "生石花",
-    "sub": "植物 · 强光 · 进阶 · 观赏",
+    "sub": "植物 · 强光 · 进阶 · 猫狗安全",
     "url": "plant-lithops.html",
     "icon": "seedling",
-    "keywords": "生石花 Lithops 一盆几头生石花，蜕皮进度不同 生石花 屁股花 石头花"
+    "keywords": "生石花 Lithops 一盆几头生石花，蜕皮进度不同 宠物安全 猫狗安全 无毒 耐旱 出差 生石花 屁股花 石头花"
   },
   {
     "title": "蝴蝶兰",
-    "sub": "植物 · 散射光 · 进阶 · 观赏",
+    "sub": "植物 · 散射光 · 进阶 · 猫狗安全",
     "url": "plant-phalaenopsis.html",
     "icon": "butterfly",
-    "keywords": "蝴蝶兰 Phalaenopsis 侧面冒出的尖尖是根还是花梗 蝴蝶兰 蝶兰"
+    "keywords": "蝴蝶兰 Phalaenopsis 侧面冒出的尖尖是根还是花梗 宠物安全 猫狗安全 无毒 蝴蝶兰 蝶兰"
   },
   {
     "title": "石斛兰",
-    "sub": "植物 · 散射光 · 进阶 · 观赏",
+    "sub": "植物 · 散射光 · 进阶 · 猫狗安全",
     "url": "plant-dendrobium.html",
     "icon": "butterfly",
-    "keywords": "石斛兰 Dendrobium 老茎上长出一棵小苗 石斛兰 石斛 铁皮石斛"
+    "keywords": "石斛兰 Dendrobium 老茎上长出一棵小苗 宠物安全 猫狗安全 无毒 石斛兰 石斛 铁皮石斛"
   },
   {
     "title": "风信子",
-    "sub": "植物 · 强光 · 新手 · 观赏",
+    "sub": "植物 · 强光 · 新手 · 对猫狗有毒",
     "url": "plant-hyacinth.html",
     "icon": "flower",
     "keywords": "风信子 Hyacinthus orientalis 花穗还没抽高就在叶丛里开放 风信子 洋水仙 五色水仙"
   },
   {
     "title": "茉莉",
-    "sub": "植物 · 强光 · 新手 · 芳香",
+    "sub": "植物 · 强光 · 新手 · 猫狗安全",
     "url": "plant-jasmine.html",
     "icon": "flower",
-    "keywords": "茉莉 Jasminum sambac 一轮花开完怎么找剪口 茉莉花 茉莉 香魂"
+    "keywords": "茉莉 Jasminum sambac 一轮花开完怎么找剪口 宠物安全 猫狗安全 无毒 茉莉花 茉莉 香魂"
   },
   {
     "title": "栀子花",
-    "sub": "植物 · 散射光 · 进阶 · 芳香",
+    "sub": "植物 · 散射光 · 进阶 · 对猫狗有毒",
     "url": "plant-gardenia.html",
     "icon": "flower",
     "keywords": "栀子花 Gardenia jasminoides 花苞没开就掉，先查哪一层土 栀子花 栀子 黄栀子"
   },
   {
     "title": "散尾葵",
-    "sub": "植物 · 散射光 · 新手 · 观赏",
+    "sub": "植物 · 散射光 · 新手 · 猫狗安全",
     "url": "plant-areca-palm.html",
     "icon": "seedling",
-    "keywords": "散尾葵 Dypsis lutescens 叶柄上有黑点，怎么区分斑纹和虫 散尾葵 黄椰子 凤尾竹"
+    "keywords": "散尾葵 Dypsis lutescens 叶柄上有黑点，怎么区分斑纹和虫 宠物安全 猫狗安全 无毒 散尾葵 黄椰子 凤尾竹"
   },
   {
     "title": "荷兰铁",
-    "sub": "植物 · 强光 · 新手 · 观赏",
+    "sub": "植物 · 强光 · 新手 · 对猫狗有毒",
     "url": "plant-yucca.html",
     "icon": "tree",
-    "keywords": "荷兰铁 Yucca elephantipes 剪过的粗干顶端封了一层蜡 荷兰铁 巨丝兰 象脚丝兰"
+    "keywords": "荷兰铁 Yucca elephantipes 剪过的粗干顶端封了一层蜡 耐旱 出差 荷兰铁 巨丝兰 象脚丝兰"
   },
   {
     "title": "睡莲",
-    "sub": "植物 · 强光 · 新手 · 观赏",
+    "sub": "植物 · 强光 · 新手 · 需核对或防刺",
     "url": "plant-water-lily.html",
     "icon": "water",
     "keywords": "睡莲 Nymphaea 浮叶铺满水面却看不到花 睡莲 子午莲 水浮莲"
   },
   {
     "title": "铜钱草",
-    "sub": "植物 · 强光 · 新手 · 招财",
+    "sub": "植物 · 强光 · 新手 · 需核对或防刺",
     "url": "plant-pennywort.html",
     "icon": "money",
     "keywords": "铜钱草 Hydrocotyle vulgaris 水面浮着绿膜，怎么清理不伤走茎 铜钱草 金钱草 过路黄"
   },
   {
     "title": "空气凤梨",
-    "sub": "植物 · 散射光 · 新手 · 观赏",
+    "sub": "植物 · 散射光 · 新手 · 猫狗安全",
     "url": "plant-tillandsia.html",
     "icon": "wind",
-    "keywords": "空气凤梨 Tillandsia 开花后母株褪色，侧芽要掰吗 空气凤梨 空气草 铁兰"
+    "keywords": "空气凤梨 Tillandsia 开花后母株褪色，侧芽要掰吗 宠物安全 猫狗安全 无毒 空气凤梨 空气草 铁兰"
   },
   {
     "title": "捕蝇草",
-    "sub": "植物 · 强光 · 进阶 · 趣味",
+    "sub": "植物 · 强光 · 进阶 · 猫狗安全",
     "url": "plant-sundew.html",
     "icon": "clover",
-    "keywords": "捕蝇草 Dionaea muscipula 捕蝇草的新夹子越长越小 捕蝇草 食虫草 维纳斯捕蝇草"
+    "keywords": "捕蝇草 Dionaea muscipula 捕蝇草的新夹子越长越小 宠物安全 猫狗安全 无毒 捕蝇草 食虫草 维纳斯捕蝇草"
   },
   {
     "title": "白发藓",
-    "sub": "植物 · 耐阴 · 新手 · 造景",
+    "sub": "植物 · 耐阴 · 新手 · 猫狗安全",
     "url": "plant-moss.html",
     "icon": "clover",
-    "keywords": "白发藓 Leucobryum glaucum 白发藓边缘翘起，中间却很湿 白发藓 苔藓  cushion moss"
+    "keywords": "白发藓 Leucobryum glaucum 白发藓边缘翘起，中间却很湿 宠物安全 猫狗安全 无毒 白发藓 苔藓 cushion moss"
   },
   {
     "title": "首页",
@@ -316,7 +316,7 @@
   },
   {
     "title": "植物百科",
-    "sub": "页面 · 15种植物详解",
+    "sub": "页面 · 40种植物详解",
     "url": "encyclopedia.html",
     "icon": "grid",
     "keywords": "植物百科 室内植物 植物图鉴 筛选 养护信息"

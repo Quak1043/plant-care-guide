@@ -138,20 +138,23 @@ if(get('exposure')){
   const choices=Object.values(JSON.parse(get('data').textContent));
   const dry=['plant-zz','plant-snake','plant-aloe','plant-golden-barrel','plant-haworthia'];
   const aquatic=['plant-lucky-bamboo','plant-water-lily','plant-pennywort'];
-  const habits=[null,dry,aquatic];
-  get('simple').onchange=get('exposure').onchange=()=>{
+  const matchHabit=(p,mode)=>!mode||(mode===1?(p.drought?p.drought==='high':dry.some(id=>p.url.endsWith(id+'.html'))):(typeof p.water==='boolean'?p.water:aquatic.some(id=>p.url.endsWith(id+'.html'))));
+  const refresh=()=>{
     get('matches').replaceChildren();
     if(get('exposure').value==='none'){
       get('matches').textContent=it?'Scegli una finestra o aggiungi una lampada per piante.':'Choose a window or add a grow light.';
       return;
     }
-    const ids=habits[get('habit')?.selectedIndex||0];
-    for(const p of choices.filter(p=>(!ids||ids.some(id=>p.url.endsWith(id+'.html')))&&p.light===get('exposure').value&&(!get('simple').checked||p.easy))){
+    const mode=get('habit')?.selectedIndex||0;
+    const petOnly=Boolean(get('pet-safe-only')?.checked);
+    for(const p of choices.filter(p=>matchHabit(p,mode)&&p.light===get('exposure').value&&(!get('simple').checked||p.easy)&&(!petOnly||p.pet==='safe'))){
       const li=document.createElement('li'),a=document.createElement('a');
       a.href=p.url;a.textContent=p.name;li.append(a);get('matches').append(li);
     }
     if(!get('matches').childElementCount)get('matches').textContent=it?'Nessun risultato':'No matches';
   };
-  if(get('habit'))get('habit').onchange=get('exposure').onchange;
-  get('exposure').onchange();
+  get('simple').onchange=get('exposure').onchange=refresh;
+  if(get('habit'))get('habit').onchange=refresh;
+  if(get('pet-safe-only'))get('pet-safe-only').onchange=refresh;
+  refresh();
 }

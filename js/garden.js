@@ -113,16 +113,23 @@ function start(plants) {
     }
     restoreFocus();
   }
+  const petText = p => ({
+    safe: '对猫狗无毒（ASPCA）',
+    caution: '视具体品种或带刺需隔离',
+    toxic: '对猫狗有毒，请放高处',
+  })[p.traits?.pet || 'caution'];
   function recommend() {
     const habit=$('habit').selectedIndex;
+    const petOnly=$('pet-filter')?.value==='safe';
     const matches=plants.filter(p=>p.light===$('light').value &&
       ($('level').value==='不限'||p.difficulty==='新手') &&
-      (!habit || (habit===1?['plant-zz','plant-snake','plant-aloe','plant-golden-barrel','plant-haworthia'].includes(p.id):p.categories.includes('hydroponic'))));
+      (!petOnly || p.traits?.pet==='safe') &&
+      (!habit || (habit===1?(p.traits?p.traits.drought==='high':['plant-zz','plant-snake','plant-aloe','plant-golden-barrel','plant-haworthia'].includes(p.id)):p.categories.includes('hydroponic'))));
     $('matches').textContent=$('light').selectedIndex===3?'先增加补光，或换一个有自然光的位置。':
-      matches.length?'符合条件的植物有 '+matches.length+' 种。点击名称看详细养护。':'没有完全匹配的植物，可放宽经验或照料条件。';
+      matches.length?'符合条件的植物有 '+matches.length+' 种。点击名称看详细养护。':'没有完全匹配的植物，可放宽经验、宠物安全或照料条件。';
     $('options').replaceChildren(...matches.map(p=>{
       const card=el('div','');
-      card.append(link(p),el('p',p.care.浇水),button(p.id in entries?'已收藏 · 安排检查':'收藏',()=>{
+      card.append(link(p),el('p',p.care.浇水+' · '+petText(p)),button(p.id in entries?'已收藏 · 安排检查':'收藏',()=>{
         if(p.id in entries) focusPlant(p);
         else {entries[p.id]='';save(p.id);}
       }),button('加入对比',()=>{$('left').value=p.id;compare();location.hash='compare';}));
@@ -135,10 +142,10 @@ function start(plants) {
     out.replaceChildren();
     if(a===b){out.textContent='请选两种不同的植物。';return;}
     const table=el('table','');
-    for(const k of ['植物','难度',...new Set([...Object.keys(a.care),...Object.keys(b.care)])]){
+    for(const k of ['植物','难度','宠物安全',...new Set([...Object.keys(a.care),...Object.keys(b.care)])]){
       const row=table.insertRow();
       row.append(el('th',k,{scope:'row'}));
-      for(const p of [a,b]) row.insertCell().append(k==='植物'?link(p):k==='难度'?p.difficulty:p.care[k]||'—');
+      for(const p of [a,b]) row.insertCell().append(k==='植物'?link(p):k==='难度'?p.difficulty:k==='宠物安全'?petText(p):p.care[k]||'—');
     }
     out.append(table);
   }
@@ -148,7 +155,7 @@ function start(plants) {
     const selected=params.get(id==='right'?'other':'plant');
     selector.value=byId.has(selected)?selected:plants[id==='right' && $('left').value===plants[0].id?1:0].id;
   }
-  for(const id of ['light','level','habit']) $(id).onchange=recommend;
+  for(const id of ['light','level','habit','pet-filter']) if($(id)) $(id).onchange=recommend;
   $('left').onchange=$('right').onchange=compare;
   $('target').onchange=dateForTarget;
   $('schedule').onsubmit=e=>{

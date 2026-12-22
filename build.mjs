@@ -247,23 +247,47 @@ function renderBreadcrumb(page, site) {
     </nav>`;
 }
 
+const PET_LABELS = {
+  safe: '猫狗安全',
+  caution: '需核对或防刺',
+  toxic: '对猫狗有毒',
+};
+
+const DROUGHT_LABELS = {
+  high: '极耐旱（常出差）',
+  medium: '中等耐旱',
+  low: '喜湿需勤管',
+};
+
+const SIZE_LABELS = {
+  compact: '桌面小盆',
+  medium: '中型盆栽',
+  floor: '落地大盆',
+};
+
 /** 筛选栏：维度取值直接从 plants.json 里按出现顺序收集，
  *  避免出现「数据里加了新功能，筛选按钮却忘了加」的静默走形。 */
 const FILTER_GROUPS = [
   { key: 'light', label: '光照需求', field: 'light' },
   { key: 'diff', label: '养护难度', field: 'difficulty' },
+  { key: 'pet', label: '宠物安全', trait: 'pet', values: ['safe', 'caution', 'toxic'], labels: PET_LABELS },
+  { key: 'drought', label: '耐旱出差', trait: 'drought', values: ['high', 'medium', 'low'], labels: DROUGHT_LABELS },
+  { key: 'size', label: '成熟株型', trait: 'size', values: ['compact', 'medium', 'floor'], labels: SIZE_LABELS },
   { key: 'func', label: '植物功能', field: 'function' },
 ];
 
 function renderFilters(plants) {
   return FILTER_GROUPS.map((group) => {
-    const values = [...new Set(plants.map((plant) => plant[group.field]))].filter(Boolean);
+    const values = group.values
+      ? group.values.filter((v) => plants.some((plant) => plant.traits?.[group.trait] === v))
+      : [...new Set(plants.map((plant) => plant[group.field]))].filter(Boolean);
     const pills = ['all', ...values]
       .map((value) => {
         const active = value === 'all';
+        const text = active ? '全部' : escapeAttr(group.labels ? group.labels[value] : value);
         return `<button type="button" class="filter-pill" data-filter="${group.key}" data-value="${escapeAttr(
           value
-        )}" aria-pressed="${active}">${active ? '全部' : escapeAttr(value)}</button>`;
+        )}" aria-pressed="${active}">${text}</button>`;
       })
       .join('\n          ');
 
@@ -324,9 +348,18 @@ function renderPlantCards(plants, manifest) {
         .map(([label, value]) => `<div><strong>${label}：</strong>${value}</div>`)
         .join('\n                ');
 
+      const pet = plant.traits?.pet || 'caution';
+      const drought = plant.traits?.drought || 'medium';
+      const humidity = plant.traits?.humidity || 'medium';
+      const size = plant.traits?.size || 'medium';
+
       return `<article class="plant-card" id="${plant.id}" data-light="${escapeAttr(
         plant.light
-      )}" data-diff="${escapeAttr(plant.difficulty)}" data-func="${escapeAttr(plant.function)}">
+      )}" data-diff="${escapeAttr(plant.difficulty)}" data-func="${escapeAttr(
+        plant.function
+      )}" data-pet="${escapeAttr(pet)}" data-drought="${escapeAttr(drought)}" data-humidity="${escapeAttr(
+        humidity
+      )}" data-size="${escapeAttr(size)}">
         <div class="plant-card__media">
           ${indent(picture, 10).trimStart()}
         </div>
@@ -336,6 +369,7 @@ function renderPlantCards(plants, manifest) {
           <div class="plant-tags">
             <span class="tag-light">${plant.light}</span>
             <span>${plant.difficulty}</span>
+            <span class="tag-pet tag-pet--${escapeAttr(pet)}">${PET_LABELS[pet]}</span>
             <span>${plant.function}</span>
           </div>
           <p class="plant-card__desc">${plant.summary}</p>
@@ -834,7 +868,7 @@ async function main() {
   };
 
   const generated = profiles(plants, pages, await read(join(SRC,'data','plant-notes.txt')), site, await read(join(SRC,'data','plant-practice.txt')));
-  await writeFile(join(ROOT,'js','garden.json'), JSON.stringify(plants.map(({id,nameZh,light,difficulty,care,categories})=>({id,nameZh,light,difficulty,care,categories}))));
+  await writeFile(join(ROOT,'js','garden.json'), JSON.stringify(plants.map(({id,nameZh,light,difficulty,care,categories,traits})=>({id,nameZh,light,difficulty,care,categories,traits}))));
   const pageFiles = existsSync(join(SRC, 'pages')) ? await readdir(join(SRC, 'pages')) : [];
   const sources = [...pageFiles, ...generated.keys()]
     .filter((name) => name.endsWith('.html') && name !== 'category.html')
@@ -1094,12 +1128,14 @@ async function main() {
   const index = [];
 
   for (const plant of plants) {
+    const petWords = plant.traits?.pet === 'safe' ? ['宠物安全', '猫狗安全', '无毒'] : [];
+    const droughtWords = plant.traits?.drought === 'high' ? ['耐旱', '出差'] : [];
     index.push({
       title: plant.nameZh,
-      sub: `植物 · ${plant.light} · ${plant.difficulty} · ${plant.function}`,
+      sub: `植物 · ${plant.light} · ${plant.difficulty} · ${PET_LABELS[plant.traits?.pet || 'caution']}`,
       url: `${plant.id}.html`,
       icon: plant.icon || 'leaf',
-      keywords: [plant.nameZh, plant.nameLa, plant.topic, ...(plant.aliases || [])].join(' '),
+      keywords: [plant.nameZh, plant.nameLa, plant.topic, ...petWords, ...droughtWords, ...(plant.aliases || [])].join(' '),
     });
   }
 

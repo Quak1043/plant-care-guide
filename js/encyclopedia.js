@@ -13,7 +13,7 @@
 
 import { $, $$, prefersReducedMotion } from './dom.js';
 
-const FILTER_KEYS = ['light', 'diff', 'func'];
+const FILTER_KEYS = ['light', 'diff', 'pet', 'drought', 'size', 'func'];
 
 /** URL hash 指向某张植物卡时，展开它并滚过去。 */
 function revealFromHash() {
@@ -45,7 +45,31 @@ export function initEncyclopedia() {
   const info = $('.results-info');
 
   const query = $('#plant-query');
-  const active = { light: 'all', diff: 'all', func: 'all' };
+  const validValues = Object.fromEntries(FILTER_KEYS.map((key) => [key, new Set(['all'])]));
+  for (const pill of pills) {
+    if (validValues[pill.dataset.filter]) validValues[pill.dataset.filter].add(pill.dataset.value);
+  }
+  const active = Object.fromEntries(FILTER_KEYS.map((key) => [key, 'all']));
+  const initialParams = new URLSearchParams(window.location.search);
+  if (query && initialParams.has('q')) query.value = initialParams.get('q') || '';
+  for (const key of FILTER_KEYS) {
+    const param = initialParams.get(key);
+    if (param && validValues[key].has(param)) active[key] = param;
+  }
+
+  const syncUrl = () => {
+    const url = new URL(window.location.href);
+    const trimmed = query ? query.value.trim() : '';
+    if (trimmed) url.searchParams.set('q', trimmed);
+    else url.searchParams.delete('q');
+    for (const key of FILTER_KEYS) {
+      if (active[key] !== 'all') url.searchParams.set(key, active[key]);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== window.location.href) {
+      window.history.replaceState(window.history.state, '', url);
+    }
+  };
 
   const syncPills = () => {
     for (const pill of pills) {
@@ -55,22 +79,21 @@ export function initEncyclopedia() {
   };
 
   const search=window.plantFilter.matcher(cards);
-  const apply = () => {
+  const apply = (writeUrl = true) => {
     const matches=search();
     let shown = 0;
     for (const card of cards) {
       const ok = matches(card) &&
-        (active.light === 'all' || card.dataset.light === active.light) &&
-        (active.diff === 'all' || card.dataset.diff === active.diff) &&
-        (active.func === 'all' || card.dataset.func === active.func);
+        FILTER_KEYS.every((key) => active[key] === 'all' || card.dataset[key] === active[key]);
 
       // 用 data-hidden 而不是改 style.display：状态留在属性上，
       // 也方便 CSS 与测试脚本读取
       card.dataset.hidden = ok ? 'false' : 'true';
       if (ok) shown += 1;
     }
-    window.plantFilter.update(shown,!!query.value||FILTER_KEYS.some(k=>active[k]!=='all'));
+    window.plantFilter.update(shown,Boolean(query && query.value)||FILTER_KEYS.some(k=>active[k]!=='all'));
     if (count) count.textContent = String(shown); // 父级 role=status 会播报变化
+    if (writeUrl) syncUrl();
   };
 
   window.plantFilter.bind(()=>{
@@ -78,8 +101,8 @@ export function initEncyclopedia() {
     syncPills();
     apply();
   });
-  query?.addEventListener('input', apply);
-  // 事件委托：3 组共十几个按钮只挂一个监听
+  query?.addEventListener('input', () => apply());
+  // 事件委托：多组筛选按钮只挂一个监听
   bar?.addEventListener('click', (event) => {
     const pill = event.target.closest('.filter-pill');
     if (!pill || !bar.contains(pill)) return;
@@ -102,7 +125,8 @@ export function initEncyclopedia() {
     revealFromHash();
   });
 
-  apply();
+  syncPills();
+  apply(false);
   if (window.location.hash) revealFromHash();
 
   // 计数变化播报：把结果数也写进 live region 的标题属性，方便读屏定位

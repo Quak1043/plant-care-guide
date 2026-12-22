@@ -27,6 +27,20 @@ export function profiles(plants, pages, notes, site, practice) {
     if(['tillandsia','pothos','sundew','moss','orchid','phalaenopsis'].includes(p.slug)) p.tips=note.water;
     const image=p.image.slice(7);
     const other=plants.find(q=>q.id!==p.id && q.categories[1]===p.categories[1]) || plants.find(q=>q.id!==p.id && q.light===p.light);
+    const petNote = p.traits?.pet === 'safe'
+      ? '对猫狗无毒（参考 ASPCA；仍建议避免大量啃食）'
+      : p.traits?.pet === 'toxic'
+        ? '对猫狗有毒（参考 ASPCA），请置于宠物接触不到的高处或隔离养护'
+        : ['plant-golden-barrel', 'plant-dragon-bone'].includes(p.id)
+          ? '尖刺易造成物理刺伤，建议摆在猫狗接触不到的位置'
+          : p.id === 'plant-fern'
+            ? '波士顿蕨、铁线蕨等真蕨对猫狗无毒，但需核对非天门冬属（如文竹/武竹）'
+            : ['plant-orchid', 'plant-succulent'].includes(p.id)
+              ? '条目涵盖多个科属，请按具体品种标签核对猫狗安全性'
+              : '尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离';
+    const droughtNote = { high: '极耐旱（干透再浇，适合常出差）', medium: '中等耐旱（表土干后再浇）', low: '喜湿或水养（不宜长时间断水）' }[p.traits?.drought || 'medium'];
+    const sizeNote = { compact: '桌面或窗台小盆', medium: '书架、台面或垂吊中型盆栽', floor: '客厅或落地大型盆栽' }[p.traits?.size || 'medium'];
+    const facts = { ...p.care, 宠物安全: petNote, 耐旱程度: droughtNote, 成熟株型: sizeNote };
     register(p.id,p.nameZh+'养护指南 · '+note.question+'？',note.answer,`
 <section class="section"><div class="container container--prose prose">
 <a href="encyclopedia.html#${p.id}">← 植物百科</a>
@@ -35,7 +49,7 @@ export function profiles(plants, pages, notes, site, practice) {
 <p>${p.summary}</p>
 <h2>${note.question}？</h2><p>${note.answer}</p>
 <h2>在家怎么照料</h2>
-<dl class="facts">${Object.entries(p.care).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+<dl class="facts">${Object.entries(facts).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 <h2>${topic}</h2>
 <p>${action}</p><p><strong>复查时</strong>　${review}</p>
 <p><a href="${detail.file}">${detail.title} →</a></p>

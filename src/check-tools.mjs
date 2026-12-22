@@ -657,6 +657,55 @@ for (const lang of ['en', 'it']) {
   assert.equal(tile2.hidden, false);
   assert.equal(resetBtn.hidden, true);
   assert.equal(new URL(win.location.href).searchParams.has('q'), false);
+
+  // Multi-facet filtering + shareable URL state + invalid param guard
+  const fRoot = new MockElement('main');
+  const fInput = new MockElement('input', { id: 'filter', type: 'search' });
+  const fCount = new MockElement('output', { id: 'count' });
+  const pAll = new MockElement('button', { className: 'facet-pill', dataset: { facet: 'pet', value: 'all' } });
+  const pSafe = new MockElement('button', { className: 'facet-pill', dataset: { facet: 'pet', value: 'safe' } });
+  const cAll = new MockElement('button', { className: 'facet-pill', dataset: { facet: 'care', value: 'all' } });
+  const cDrought = new MockElement('button', { className: 'facet-pill', dataset: { facet: 'care', value: 'drought' } });
+  const tSafe = new MockElement('a', {
+    className: 'tile',
+    textContent: 'Haworthia window plant',
+    dataset: { light: 'indirect', diff: 'easy', pet: 'safe', drought: 'high', size: 'compact' },
+  });
+  const tToxic = new MockElement('a', {
+    className: 'tile',
+    textContent: 'Snake plant sansevieria',
+    dataset: { light: 'low', diff: 'easy', pet: 'toxic', drought: 'high', size: 'medium' },
+  });
+  const tMoist = new MockElement('a', {
+    className: 'tile',
+    textContent: 'Calathea peacock',
+    dataset: { light: 'indirect', diff: 'advanced', pet: 'safe', drought: 'low', size: 'medium' },
+  });
+  fRoot.append(fInput, fCount, pAll, pSafe, cAll, cDrought, tSafe, tToxic, tMoist);
+
+  const { context: fCtx, win: fWin } = makeSandbox(lang, fRoot, {
+    url: `https://plant-care-guide.xyz/care-${lang}.html?pet=safe&size=invalid`,
+  });
+  runScript('js/list-filter.js', fCtx);
+  assert.equal(tSafe.hidden, false, `Pet-safe tile should show (${lang})`);
+  assert.equal(tMoist.hidden, false, `Pet-safe calathea should show (${lang})`);
+  assert.equal(tToxic.hidden, true, `Toxic snake plant must hide when pet=safe (${lang})`);
+  assert.equal(pSafe.getAttribute('aria-pressed'), 'true');
+
+  cDrought.click();
+  assert.equal(tSafe.hidden, false, `Pet-safe drought tile should match combo (${lang})`);
+  assert.equal(tMoist.hidden, true, `Moist calathea must hide when care=drought (${lang})`);
+  assert.equal(new URL(fWin.location.href).searchParams.get('care'), 'drought');
+
+  const fReset = fRoot.querySelector('.clear-query');
+  assert.ok(fReset && !fReset.hidden);
+  fReset.click();
+  assert.equal(tSafe.hidden, false);
+  assert.equal(tToxic.hidden, false);
+  assert.equal(tMoist.hidden, false);
+  assert.equal(pSafe.getAttribute('aria-pressed'), 'false');
+  assert.equal(new URL(fWin.location.href).searchParams.has('pet'), false);
+  assert.equal(new URL(fWin.location.href).searchParams.has('care'), false);
 }
 
 /* ----------------------------------------------- 8. Test js/care-check.js */

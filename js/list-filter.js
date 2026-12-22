@@ -38,19 +38,64 @@
    return;
  }
  const cards=Array.from(document.querySelectorAll('.tile,main>ul>li'));
+ const pills=Array.from(document.querySelectorAll('.facet-pill'));
+ const keys=['light','pet','care','size'];
+ const valid=Object.fromEntries(keys.map(k=>[k,new Set(['all'])]));
+ for(const p of pills)if(valid[p.dataset.facet])valid[p.dataset.facet].add(p.dataset.value);
+ const active=Object.fromEntries(keys.map(k=>[k,'all']));
+ const initParams=new URLSearchParams(location.search);
+ for(const k of keys){
+   const v=initParams.get(k);
+   if(v&&valid[k].has(v))active[k]=v;
+ }
+ if(pills.length)reset.textContent=it?'Cancella ricerca e filtri':'Clear search and filters';
+ function syncPills(){
+   for(const p of pills)p.setAttribute('aria-pressed',String(active[p.dataset.facet]===p.dataset.value));
+ }
+ function syncUrl(){
+   const url=new URL(location.href);
+   const q=query.value.trim();
+   if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
+   for(const k of keys){
+     if(active[k]!=='all')url.searchParams.set(k,active[k]);else url.searchParams.delete(k);
+   }
+   if(url.href!==location.href)history.replaceState(history.state,'',url);
+ }
+ function matchFacet(card){
+   if(active.light!=='all'&&card.dataset.light!==active.light)return false;
+   if(active.pet!=='all'&&card.dataset.pet!==active.pet)return false;
+   if(active.size!=='all'&&card.dataset.size!==active.size)return false;
+   if(active.care==='easy'&&card.dataset.diff!=='easy')return false;
+   if(active.care==='drought'&&card.dataset.drought!=='high')return false;
+   return true;
+ }
  const search=matcher(cards);
- function apply(){
+ function apply(writeUrl=true){
    const matches=search();
    let n=0;
    for(const card of cards){
-     card.hidden=!matches(card);
+     card.hidden=!(matches(card)&&matchFacet(card));
      if(!card.hidden)n++;
    }
+   const filtered=Boolean(query.value)||keys.some(k=>active[k]!=='all');
    info.replaceChildren(n+' / '+cards.length,hint);
-   update(n,!!query.value);
+   update(n,filtered);
+   if(writeUrl)syncUrl();
  }
- bind(apply);
- query.value=new URLSearchParams(location.search).get('q')||'';
- query.oninput=apply;
- apply();
+ for(const p of pills){
+   p.onclick=()=>{
+     active[p.dataset.facet]=p.dataset.value;
+     syncPills();
+     apply(true);
+   };
+ }
+ bind(()=>{
+   for(const k of keys)active[k]='all';
+   syncPills();
+   apply(true);
+ });
+ query.value=initParams.get('q')||'';
+ query.oninput=()=>apply(true);
+ syncPills();
+ apply(false);
 })();

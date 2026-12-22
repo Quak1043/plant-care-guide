@@ -1696,6 +1696,36 @@ button {
   background-color: rgba(116, 198, 157, 0.14);
 }
 
+.plant-tags .tag-pet--safe {
+  color: #165238;
+  background-color: #dff2e6;
+}
+
+.plant-tags .tag-pet--caution {
+  color: #6b4506;
+  background-color: #f8ecd2;
+}
+
+.plant-tags .tag-pet--toxic {
+  color: #82221c;
+  background-color: #fae3e0;
+}
+
+[data-theme="dark"] .plant-tags .tag-pet--safe {
+  color: #a6e3be;
+  background-color: rgba(45, 138, 86, 0.24);
+}
+
+[data-theme="dark"] .plant-tags .tag-pet--caution {
+  color: #f3d28c;
+  background-color: rgba(196, 141, 32, 0.22);
+}
+
+[data-theme="dark"] .plant-tags .tag-pet--toxic {
+  color: #f6b0a9;
+  background-color: rgba(196, 63, 52, 0.24);
+}
+
 .plant-card__desc {
   font-size: 0.88rem;
   line-height: 1.65;

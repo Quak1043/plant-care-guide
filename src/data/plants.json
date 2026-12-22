@@ -32,7 +32,13 @@
       "low-light",
       "office",
       "internet-famous"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-snake",
@@ -64,9 +70,14 @@
       "beginner",
       "air-purifying",
       "low-light",
-      "office",
-      "pet-safe"
-    ]
+      "office"
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "high",
+      "humidity": "low",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-monstera",
@@ -96,7 +107,13 @@
       "araceae",
       "beginner",
       "internet-famous"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "floor"
+    }
   },
   {
     "id": "plant-spider",
@@ -128,7 +145,13 @@
       "air-purifying",
       "beginner",
       "pet-safe"
-    ]
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-fiddle",
@@ -158,7 +181,13 @@
       "ficus-tree",
       "internet-famous",
       "advanced"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "floor"
+    }
   },
   {
     "id": "plant-succulent",
@@ -191,7 +220,13 @@
       "internet-famous",
       "desktop-small",
       "sun-loving"
-    ]
+    ],
+    "traits": {
+      "pet": "caution",
+      "drought": "high",
+      "humidity": "low",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-lucky-bamboo",
@@ -224,7 +259,13 @@
       "beginner",
       "office",
       "gift"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "low",
+      "humidity": "medium",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-dracaena",
@@ -257,7 +298,13 @@
       "beginner",
       "low-light",
       "office"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "floor"
+    }
   },
   {
     "id": "plant-english-ivy",
@@ -286,9 +333,14 @@
       "foliage",
       "vining-foliage",
       "air-purifying",
-      "beginner",
-      "pet-safe"
-    ]
+      "beginner"
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "low",
+      "humidity": "medium",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-bird-of-paradise",
@@ -319,7 +371,13 @@
       "internet-famous",
       "gift",
       "advanced"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "floor"
+    }
   },
   {
     "id": "plant-zz",
@@ -352,7 +410,13 @@
       "beginner",
       "low-light",
       "office"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "high",
+      "humidity": "low",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-evergreen",
@@ -383,7 +447,13 @@
       "beginner",
       "low-light",
       "gift"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-orchid",
@@ -415,7 +485,13 @@
       "gift",
       "internet-famous",
       "advanced"
-    ]
+    ],
+    "traits": {
+      "pet": "caution",
+      "drought": "medium",
+      "humidity": "high",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-fern",
@@ -446,9 +522,14 @@
       "ornamental-fern",
       "air-purifying",
       "beginner",
-      "low-light",
-      "pet-safe"
-    ]
+      "low-light"
+    ],
+    "traits": {
+      "pet": "caution",
+      "drought": "low",
+      "humidity": "high",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-fortune",
@@ -480,8 +561,15 @@
       "lucky",
       "beginner",
       "office",
-      "gift"
-    ]
+      "gift",
+      "pet-safe"
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "floor"
+    }
   },
   {
     "id": "plant-peacock-calathea",
@@ -512,7 +600,13 @@
       "internet-famous",
       "pet-safe",
       "advanced"
-    ]
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "low",
+      "humidity": "high",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-watermelon-peperomia",
@@ -543,7 +637,13 @@
       "beginner",
       "desktop-small",
       "pet-safe"
-    ]
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-rubber-plant",
@@ -576,7 +676,13 @@
       "ficus-tree",
       "internet-famous",
       "air-purifying"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "floor"
+    }
   },
   {
     "id": "plant-parlor-palm",
@@ -610,7 +716,13 @@
       "office",
       "pet-safe",
       "desktop-small"
-    ]
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-hoya",
@@ -642,7 +754,13 @@
       "flowering",
       "beginner",
       "pet-safe"
-    ]
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "high",
+      "humidity": "medium",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-pachyphytum",
@@ -675,7 +793,13 @@
       "internet-famous",
       "desktop-small",
       "sun-loving"
-    ]
+    ],
+    "traits": {
+      "pet": "caution",
+      "drought": "high",
+      "humidity": "low",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-bear-paw",
@@ -706,7 +830,13 @@
       "beginner",
       "desktop-small",
       "sun-loving"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "high",
+      "humidity": "low",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-haworthia",
@@ -738,7 +868,13 @@
       "beginner",
       "desktop-small",
       "pet-safe"
-    ]
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "high",
+      "humidity": "low",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-golden-barrel",
@@ -770,7 +906,13 @@
       "beginner",
       "sun-loving",
       "lucky"
-    ]
+    ],
+    "traits": {
+      "pet": "caution",
+      "drought": "high",
+      "humidity": "low",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-dragon-bone",
@@ -801,7 +943,13 @@
       "cactus",
       "beginner",
       "sun-loving"
-    ]
+    ],
+    "traits": {
+      "pet": "caution",
+      "drought": "high",
+      "humidity": "low",
+      "size": "floor"
+    }
   },
   {
     "id": "plant-turtle-back",
@@ -831,7 +979,13 @@
       "caudex",
       "advanced",
       "internet-famous"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "high",
+      "humidity": "low",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-aloe",
@@ -862,9 +1016,14 @@
       "other-succulent",
       "beginner",
       "air-purifying",
-      "sun-loving",
-      "pet-safe"
-    ]
+      "sun-loving"
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "high",
+      "humidity": "low",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-lithops",
@@ -895,8 +1054,15 @@
       "other-succulent",
       "advanced",
       "desktop-small",
-      "sun-loving"
-    ]
+      "sun-loving",
+      "pet-safe"
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "high",
+      "humidity": "low",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-phalaenopsis",
@@ -927,8 +1093,15 @@
       "gift",
       "internet-famous",
       "advanced",
-      "lucky"
-    ]
+      "lucky",
+      "pet-safe"
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "high",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-dendrobium",
@@ -958,8 +1131,15 @@
       "flowering",
       "orchid",
       "advanced",
-      "gift"
-    ]
+      "gift",
+      "pet-safe"
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "high",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-hyacinth",
@@ -991,7 +1171,13 @@
       "beginner",
       "gift",
       "sun-loving"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "low",
+      "humidity": "medium",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-jasmine",
@@ -1022,8 +1208,15 @@
       "woody-flower",
       "beginner",
       "sun-loving",
-      "gift"
-    ]
+      "gift",
+      "pet-safe"
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "low",
+      "humidity": "medium",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-gardenia",
@@ -1054,7 +1247,13 @@
       "woody-flower",
       "advanced",
       "gift"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "low",
+      "humidity": "high",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-areca-palm",
@@ -1088,7 +1287,13 @@
       "air-purifying",
       "beginner",
       "pet-safe"
-    ]
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "high",
+      "size": "floor"
+    }
   },
   {
     "id": "plant-yucca",
@@ -1120,7 +1325,13 @@
       "beginner",
       "low-light",
       "office"
-    ]
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "high",
+      "humidity": "low",
+      "size": "floor"
+    }
   },
   {
     "id": "plant-water-lily",
@@ -1151,7 +1362,13 @@
       "aquatic",
       "sun-loving",
       "advanced"
-    ]
+    ],
+    "traits": {
+      "pet": "caution",
+      "drought": "low",
+      "humidity": "high",
+      "size": "medium"
+    }
   },
   {
     "id": "plant-pennywort",
@@ -1184,7 +1401,13 @@
       "lucky",
       "sun-loving",
       "desktop-small"
-    ]
+    ],
+    "traits": {
+      "pet": "caution",
+      "drought": "low",
+      "humidity": "high",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-tillandsia",
@@ -1217,7 +1440,13 @@
       "desktop-small",
       "pet-safe",
       "internet-famous"
-    ]
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-sundew",
@@ -1248,8 +1477,15 @@
       "moss-mini",
       "advanced",
       "desktop-small",
-      "internet-famous"
-    ]
+      "internet-famous",
+      "pet-safe"
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "low",
+      "humidity": "high",
+      "size": "compact"
+    }
   },
   {
     "id": "plant-moss",
@@ -1259,7 +1495,7 @@
     "aliases": [
       "白发藓",
       "苔藓",
-      " cushion moss"
+      "cushion moss"
     ],
     "icon": "clover",
     "image": "assets/encyclopedia/plant-moss",
@@ -1282,6 +1518,12 @@
       "desktop-small",
       "pet-safe",
       "low-light"
-    ]
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "low",
+      "humidity": "high",
+      "size": "compact"
+    }
   }
 ]

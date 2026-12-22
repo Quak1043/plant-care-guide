@@ -164,7 +164,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <div class="container">
     <h1>40 种植物养护图鉴</h1>
     <p><a href="garden.html">按房间选植物与收藏</a> · <a href="care-en.html">English</a> · <a href="care-it.html">Italiano</a></p>
-    <p>按光照、难度、功能筛选最适合你的室内植物</p>
+    <p>按光照、难度、宠物安全、耐旱程度与株型筛选最适合你的室内植物</p>
   </div>
 </header>
 
@@ -192,6 +192,36 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
         </div>
       </div>
 
+      <div class="filter-group" role="group" aria-label="宠物安全">
+        <span class="filter-label" aria-hidden="true">宠物安全</span>
+        <div class="filter-pills">
+          <button type="button" class="filter-pill" data-filter="pet" data-value="all" aria-pressed="true">全部</button>
+          <button type="button" class="filter-pill" data-filter="pet" data-value="safe" aria-pressed="false">猫狗安全</button>
+          <button type="button" class="filter-pill" data-filter="pet" data-value="caution" aria-pressed="false">需核对或防刺</button>
+          <button type="button" class="filter-pill" data-filter="pet" data-value="toxic" aria-pressed="false">对猫狗有毒</button>
+        </div>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="耐旱出差">
+        <span class="filter-label" aria-hidden="true">耐旱出差</span>
+        <div class="filter-pills">
+          <button type="button" class="filter-pill" data-filter="drought" data-value="all" aria-pressed="true">全部</button>
+          <button type="button" class="filter-pill" data-filter="drought" data-value="high" aria-pressed="false">极耐旱（常出差）</button>
+          <button type="button" class="filter-pill" data-filter="drought" data-value="medium" aria-pressed="false">中等耐旱</button>
+          <button type="button" class="filter-pill" data-filter="drought" data-value="low" aria-pressed="false">喜湿需勤管</button>
+        </div>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="成熟株型">
+        <span class="filter-label" aria-hidden="true">成熟株型</span>
+        <div class="filter-pills">
+          <button type="button" class="filter-pill" data-filter="size" data-value="all" aria-pressed="true">全部</button>
+          <button type="button" class="filter-pill" data-filter="size" data-value="compact" aria-pressed="false">桌面小盆</button>
+          <button type="button" class="filter-pill" data-filter="size" data-value="medium" aria-pressed="false">中型盆栽</button>
+          <button type="button" class="filter-pill" data-filter="size" data-value="floor" aria-pressed="false">落地大盆</button>
+        </div>
+      </div>
+
       <div class="filter-group" role="group" aria-label="植物功能">
         <span class="filter-label" aria-hidden="true">植物功能</span>
         <div class="filter-pills">
@@ -213,6 +243,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
     <!-- 「净化空气」是植物市场上沿用已久的分类标签，容易被读成效果承诺。
          这里如实说明一次，避免读者按标签预期去买植物。 -->
     <p class="tag-disclaimer">关于「净化空气」标签：这是园艺市场上沿用已久的分类方式，指该植物常被归入这一类。<strong>室内植物对空气的实际净化量很小</strong>——相关实验多是在密闭实验舱、高浓度的条件下做的，换算到住宅环境后作用有限。这些植物值得养，是因为耐阴好养、叶片好看；想改善室内空气，开窗通风比摆几十盆植物有效得多。</p>
+    <p class="tag-disclaimer">关于「宠物安全」标签：依据 ASPCA 猫狗毒理资料核对。标注「猫狗安全」表示对猫狗无毒（仍应避免大量啃食导致肠胃不适）；标注「需核对或防刺」包含多品种合集条目、尚缺权威记录的属类或尖刺易伤宠物的仙人掌；标注「对猫狗有毒」的植物（含虎皮兰、常春藤、芦荟、绿萝、龟背竹、金钱树等）请置于猫狗接触不到的位置。</p>
   </div>
 </section>
 
@@ -220,7 +251,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <div class="container">
     <h2 class="sr-only">全部植物列表</h2>
     <div class="plant-grid" id="plantGrid">
-        <article class="plant-card" id="plant-pothos" data-light="耐阴" data-diff="新手" data-func="净化空气">
+        <article class="plant-card" id="plant-pothos" data-light="耐阴" data-diff="新手" data-func="净化空气" data-pet="toxic" data-drought="medium" data-humidity="medium" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-pothos.webp" width="374" height="246" alt="绿萝" loading="lazy"></picture>
                 </div>
@@ -230,6 +261,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>净化空气</span>
                   </div>
                   <p class="plant-card__desc">最受欢迎的室内植物之一，生命力极强，水培土培均可，剪一段枝条插进水里就能生根。</p>
@@ -251,7 +283,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-snake" data-light="耐阴" data-diff="新手" data-func="净化空气">
+        <article class="plant-card" id="plant-snake" data-light="耐阴" data-diff="新手" data-func="净化空气" data-pet="toxic" data-drought="high" data-humidity="low" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-snake.webp" width="374" height="246" alt="虎皮兰" loading="lazy"></picture>
                 </div>
@@ -261,6 +293,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>净化空气</span>
                   </div>
                   <p class="plant-card__desc">植物界的"不死小强"，极度耐旱耐阴，一个月浇一次水也能活，是最省心的室内植物之一。</p>
@@ -282,7 +315,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-monstera" data-light="散射光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-monstera" data-light="散射光" data-diff="新手" data-func="观赏" data-pet="toxic" data-drought="medium" data-humidity="medium" data-size="floor">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-monstera.webp" width="374" height="246" alt="龟背竹" loading="lazy"></picture>
                 </div>
@@ -292,6 +325,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">网红植物代表，叶片宽大带天然孔洞，北欧风家居必备，养护简单颜值高。</p>
@@ -313,7 +347,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-spider" data-light="散射光" data-diff="新手" data-func="净化空气">
+        <article class="plant-card" id="plant-spider" data-light="散射光" data-diff="新手" data-func="净化空气" data-pet="safe" data-drought="medium" data-humidity="medium" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-spider.webp" width="374" height="246" alt="吊兰" loading="lazy"></picture>
                 </div>
@@ -323,6 +357,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>净化空气</span>
                   </div>
                   <p class="plant-card__desc">会从母株垂下走茎、长出一串小吊兰，剪下来就能繁殖，悬挂摆放极具装饰感。</p>
@@ -344,7 +379,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-fiddle" data-light="强光" data-diff="进阶" data-func="观赏">
+        <article class="plant-card" id="plant-fiddle" data-light="强光" data-diff="进阶" data-func="观赏" data-pet="toxic" data-drought="medium" data-humidity="medium" data-size="floor">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-fiddle.webp" width="374" height="246" alt="琴叶榕" loading="lazy"></picture>
                 </div>
@@ -354,6 +389,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片形似小提琴，是室内大型观叶植物的颜值担当。需要充足光照和稳定环境，适合有一定经验的养护者。</p>
@@ -375,7 +411,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-succulent" data-light="强光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-succulent" data-light="强光" data-diff="新手" data-func="观赏" data-pet="caution" data-drought="high" data-humidity="low" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-succulent.webp" width="374" height="246" alt="多肉" loading="lazy"></picture>
                 </div>
@@ -385,6 +421,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--caution">需核对或防刺</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">品种丰富，造型呆萌可爱，极耐干旱，阳光越足颜色越美，是桌面的最佳伴侣。</p>
@@ -406,7 +443,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-lucky-bamboo" data-light="散射光" data-diff="新手" data-func="招财">
+        <article class="plant-card" id="plant-lucky-bamboo" data-light="散射光" data-diff="新手" data-func="招财" data-pet="toxic" data-drought="low" data-humidity="medium" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-lucky-bamboo.webp" width="374" height="246" alt="富贵竹" loading="lazy"></picture>
                 </div>
@@ -416,6 +453,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>招财</span>
                   </div>
                   <p class="plant-card__desc">水培植物首选，寓意富贵吉祥，干净整洁不需土壤，只需定期换水即可茁壮成长。</p>
@@ -437,7 +475,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-dracaena" data-light="耐阴" data-diff="新手" data-func="净化空气">
+        <article class="plant-card" id="plant-dracaena" data-light="耐阴" data-diff="新手" data-func="净化空气" data-pet="toxic" data-drought="medium" data-humidity="medium" data-size="floor">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-dracaena.webp" width="374" height="246" alt="巴西铁树" loading="lazy"></picture>
                 </div>
@@ -447,6 +485,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>净化空气</span>
                   </div>
                   <p class="plant-card__desc">高大挺拔的室内观叶植物，耐阴性极强，适合办公室和光线不足的角落。</p>
@@ -468,7 +507,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-english-ivy" data-light="散射光" data-diff="新手" data-func="净化空气">
+        <article class="plant-card" id="plant-english-ivy" data-light="散射光" data-diff="新手" data-func="净化空气" data-pet="toxic" data-drought="low" data-humidity="medium" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-english-ivy.webp" width="374" height="246" alt="常春藤" loading="lazy"></picture>
                 </div>
@@ -478,6 +517,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>净化空气</span>
                   </div>
                   <p class="plant-card__desc">攀援垂吊两相宜，生长速度快，挂在窗边或书架上都十分雅致，冬天注意避开冷风。</p>
@@ -499,7 +539,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-bird-of-paradise" data-light="强光" data-diff="进阶" data-func="观赏">
+        <article class="plant-card" id="plant-bird-of-paradise" data-light="强光" data-diff="进阶" data-func="观赏" data-pet="toxic" data-drought="medium" data-humidity="medium" data-size="floor">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-bird-of-paradise.webp" width="374" height="246" alt="天堂鸟" loading="lazy"></picture>
                 </div>
@@ -509,6 +549,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">花朵形如仙鹤，叶片宽大呈芭蕉状，热带风情十足，需要充足光照才能开花。</p>
@@ -530,7 +571,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-zz" data-light="耐阴" data-diff="新手" data-func="招财">
+        <article class="plant-card" id="plant-zz" data-light="耐阴" data-diff="新手" data-func="招财" data-pet="toxic" data-drought="high" data-humidity="low" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-zz.webp" width="374" height="246" alt="金钱树" loading="lazy"></picture>
                 </div>
@@ -540,6 +581,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>招财</span>
                   </div>
                   <p class="plant-card__desc">叶片厚实油亮犹如串串铜钱，寓意招财进宝。极度耐阴耐旱，是办公室和商场最常见的植物之一。</p>
@@ -561,7 +603,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-evergreen" data-light="散射光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-evergreen" data-light="散射光" data-diff="新手" data-func="观赏" data-pet="toxic" data-drought="medium" data-humidity="medium" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-evergreen.webp" width="374" height="246" alt="万年青" loading="lazy"></picture>
                 </div>
@@ -571,6 +613,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片宽大带美丽斑纹，四季常青，生命力旺盛，是中式家居的传统绿植之选。</p>
@@ -592,7 +635,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-orchid" data-light="散射光" data-diff="进阶" data-func="观赏">
+        <article class="plant-card" id="plant-orchid" data-light="散射光" data-diff="进阶" data-func="观赏" data-pet="caution" data-drought="medium" data-humidity="high" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-orchid.webp" width="374" height="246" alt="兰花" loading="lazy"></picture>
                 </div>
@@ -602,6 +645,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--caution">需核对或防刺</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">花中君子，姿态优雅，花香清幽。需要通风良好和较高的空气湿度，开花期观赏价值极高。</p>
@@ -623,7 +667,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-fern" data-light="耐阴" data-diff="新手" data-func="净化空气">
+        <article class="plant-card" id="plant-fern" data-light="耐阴" data-diff="新手" data-func="净化空气" data-pet="caution" data-drought="low" data-humidity="high" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-fern.webp" width="374" height="246" alt="蕨类" loading="lazy"></picture>
                 </div>
@@ -633,6 +677,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--caution">需核对或防刺</span>
                     <span>净化空气</span>
                   </div>
                   <p class="plant-card__desc">叶片细密如羽毛，喜欢湿润阴凉的环境，很适合放在浴室或北向房间。</p>
@@ -654,7 +699,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-fortune" data-light="散射光" data-diff="新手" data-func="招财">
+        <article class="plant-card" id="plant-fortune" data-light="散射光" data-diff="新手" data-func="招财" data-pet="safe" data-drought="medium" data-humidity="medium" data-size="floor">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-fortune.webp" width="374" height="246" alt="发财树" loading="lazy"></picture>
                 </div>
@@ -664,6 +709,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>招财</span>
                   </div>
                   <p class="plant-card__desc">中国人最爱的招财植物，树形优美，寓意财源广进。养护简单，注意不要浇水过多。</p>
@@ -685,7 +731,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-peacock-calathea" data-light="散射光" data-diff="进阶" data-func="观赏">
+        <article class="plant-card" id="plant-peacock-calathea" data-light="散射光" data-diff="进阶" data-func="观赏" data-pet="safe" data-drought="low" data-humidity="high" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-peacock-calathea.webp" width="374" height="246" alt="孔雀竹芋" loading="lazy"></picture>
                 </div>
@@ -695,6 +741,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片上精美的花纹如同孔雀羽毛，是竹芋科中最受欢迎的品种之一，喜欢温暖湿润的环境。</p>
@@ -716,7 +763,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-watermelon-peperomia" data-light="散射光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-watermelon-peperomia" data-light="散射光" data-diff="新手" data-func="观赏" data-pet="safe" data-drought="medium" data-humidity="medium" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-watermelon-peperomia.webp" width="374" height="246" alt="西瓜皮椒草" loading="lazy"></picture>
                 </div>
@@ -726,6 +773,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片圆润带西瓜纹路，小巧可爱，是桌面盆栽的热门选择，养护简单适合新手。</p>
@@ -747,7 +795,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-rubber-plant" data-light="强光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-rubber-plant" data-light="强光" data-diff="新手" data-func="观赏" data-pet="toxic" data-drought="medium" data-humidity="medium" data-size="floor">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-rubber-plant.webp" width="374" height="246" alt="橡皮树" loading="lazy"></picture>
                 </div>
@@ -757,6 +805,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片厚实油亮呈深绿色，品种"黑金刚"叶色近黑，气质沉稳，是家居装饰的高级感植物。</p>
@@ -778,7 +827,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-parlor-palm" data-light="耐阴" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-parlor-palm" data-light="耐阴" data-diff="新手" data-func="观赏" data-pet="safe" data-drought="medium" data-humidity="medium" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-parlor-palm.webp" width="374" height="246" alt="袖珍椰子" loading="lazy"></picture>
                 </div>
@@ -788,6 +837,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">体型小巧的棕榈科植物，耐阴性极强，很适合放在书桌或办公室增添热带风情。</p>
@@ -809,7 +859,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-hoya" data-light="散射光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-hoya" data-light="散射光" data-diff="新手" data-func="观赏" data-pet="safe" data-drought="high" data-humidity="medium" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-hoya.webp" width="374" height="246" alt="球兰" loading="lazy"></picture>
                 </div>
@@ -819,6 +869,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片肥厚带蜡质感，花期开出球状伞形花序，花香浓郁，悬挂养护极具装饰感。</p>
@@ -840,7 +891,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-pachyphytum" data-light="强光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-pachyphytum" data-light="强光" data-diff="新手" data-func="观赏" data-pet="caution" data-drought="high" data-humidity="low" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-pachyphytum.webp" width="374" height="246" alt="桃蛋" loading="lazy"></picture>
                 </div>
@@ -850,6 +901,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--caution">需核对或防刺</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片圆润饱满如桃子，出状态后呈粉嫩的粉紫色，是最受欢迎的景天科多肉之一。</p>
@@ -871,7 +923,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-bear-paw" data-light="强光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-bear-paw" data-light="强光" data-diff="新手" data-func="观赏" data-pet="toxic" data-drought="high" data-humidity="low" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-bear-paw.webp" width="374" height="246" alt="熊童子" loading="lazy"></picture>
                 </div>
@@ -881,6 +933,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片肥厚毛茸茸，顶端有红色爪齿，酷似小熊的脚掌，造型呆萌可爱。</p>
@@ -902,7 +955,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-haworthia" data-light="散射光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-haworthia" data-light="散射光" data-diff="新手" data-func="观赏" data-pet="safe" data-drought="high" data-humidity="low" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-haworthia.webp" width="374" height="246" alt="玉露" loading="lazy"></picture>
                 </div>
@@ -912,6 +965,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片顶端透明如水晶，在阳光下晶莹剔透，是百合科瓦苇属的经典多肉品种。</p>
@@ -933,7 +987,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-golden-barrel" data-light="强光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-golden-barrel" data-light="强光" data-diff="新手" data-func="观赏" data-pet="caution" data-drought="high" data-humidity="low" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-golden-barrel.webp" width="374" height="246" alt="金琥" loading="lazy"></picture>
                 </div>
@@ -943,6 +997,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--caution">需核对或防刺</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">球体浑圆呈金黄色，刺座金黄夺目，是仙人掌中的经典品种，寿命可达上百年。</p>
@@ -964,7 +1019,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-dragon-bone" data-light="强光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-dragon-bone" data-light="强光" data-diff="新手" data-func="观赏" data-pet="caution" data-drought="high" data-humidity="low" data-size="floor">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-dragon-bone.webp" width="374" height="246" alt="量天尺" loading="lazy"></picture>
                 </div>
@@ -974,6 +1029,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--caution">需核对或防刺</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">三棱柱状仙人掌，生长迅速，可长至数米高，火龙果就是它的果实，开花硕大美丽。</p>
@@ -995,7 +1051,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-turtle-back" data-light="散射光" data-diff="进阶" data-func="观赏">
+        <article class="plant-card" id="plant-turtle-back" data-light="散射光" data-diff="进阶" data-func="观赏" data-pet="toxic" data-drought="high" data-humidity="low" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-turtle-back.webp" width="374" height="246" alt="龟甲龙" loading="lazy"></picture>
                 </div>
@@ -1005,6 +1061,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">块根表面呈龟甲状裂纹，造型奇特，是块根植物中的经典代表，适合进阶玩家收藏。</p>
@@ -1026,7 +1083,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-aloe" data-light="强光" data-diff="新手" data-func="药用">
+        <article class="plant-card" id="plant-aloe" data-light="强光" data-diff="新手" data-func="药用" data-pet="toxic" data-drought="high" data-humidity="low" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-aloe.webp" width="374" height="246" alt="芦荟" loading="lazy"></picture>
                 </div>
@@ -1036,6 +1093,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>药用</span>
                   </div>
                   <p class="plant-card__desc">最常见的多肉植物之一，叶片肥厚含凝胶，有美容和药用价值，养护极其简单。</p>
@@ -1057,7 +1115,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-lithops" data-light="强光" data-diff="进阶" data-func="观赏">
+        <article class="plant-card" id="plant-lithops" data-light="强光" data-diff="进阶" data-func="观赏" data-pet="safe" data-drought="high" data-humidity="low" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-lithops.webp" width="374" height="246" alt="生石花" loading="lazy"></picture>
                 </div>
@@ -1067,6 +1125,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">外形酷似鹅卵石，是自然界伪装术的极致体现，开花时从中间缝隙绽放，十分神奇。</p>
@@ -1088,7 +1147,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-phalaenopsis" data-light="散射光" data-diff="进阶" data-func="观赏">
+        <article class="plant-card" id="plant-phalaenopsis" data-light="散射光" data-diff="进阶" data-func="观赏" data-pet="safe" data-drought="medium" data-humidity="high" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-phalaenopsis.webp" width="374" height="246" alt="蝴蝶兰" loading="lazy"></picture>
                 </div>
@@ -1098,6 +1157,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">花形如蝴蝶翩翩起舞，花期长达3-4个月，是年宵花的首选，优雅高贵。</p>
@@ -1119,7 +1179,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-dendrobium" data-light="散射光" data-diff="进阶" data-func="观赏">
+        <article class="plant-card" id="plant-dendrobium" data-light="散射光" data-diff="进阶" data-func="观赏" data-pet="safe" data-drought="medium" data-humidity="high" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-dendrobium.webp" width="374" height="246" alt="石斛兰" loading="lazy"></picture>
                 </div>
@@ -1129,6 +1189,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">假鳞茎直立，花量大花色丰富，部分品种如铁皮石斛还有很高的药用价值。</p>
@@ -1150,7 +1211,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-hyacinth" data-light="强光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-hyacinth" data-light="强光" data-diff="新手" data-func="观赏" data-pet="toxic" data-drought="low" data-humidity="medium" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-hyacinth.webp" width="374" height="246" alt="风信子" loading="lazy"></picture>
                 </div>
@@ -1160,6 +1221,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">春季球根花卉代表，花序饱满花色丰富，花香浓郁，水培土培均可，开花非常壮观。</p>
@@ -1181,7 +1243,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-jasmine" data-light="强光" data-diff="新手" data-func="芳香">
+        <article class="plant-card" id="plant-jasmine" data-light="强光" data-diff="新手" data-func="芳香" data-pet="safe" data-drought="low" data-humidity="medium" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-jasmine.webp" width="374" height="246" alt="茉莉" loading="lazy"></picture>
                 </div>
@@ -1191,6 +1253,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>芳香</span>
                   </div>
                   <p class="plant-card__desc">花色洁白花香浓郁，有"天下第一香"的美誉，花期长，养护得当可多次开花。</p>
@@ -1212,7 +1275,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-gardenia" data-light="散射光" data-diff="进阶" data-func="芳香">
+        <article class="plant-card" id="plant-gardenia" data-light="散射光" data-diff="进阶" data-func="芳香" data-pet="toxic" data-drought="low" data-humidity="high" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-gardenia.webp" width="502" height="331" alt="栀子花" loading="lazy"></picture>
                 </div>
@@ -1222,6 +1285,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>芳香</span>
                   </div>
                   <p class="plant-card__desc">花色乳白花形优雅，花香清新怡人，是中国传统名花，但对养护环境要求较高。</p>
@@ -1243,7 +1307,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-areca-palm" data-light="散射光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-areca-palm" data-light="散射光" data-diff="新手" data-func="观赏" data-pet="safe" data-drought="medium" data-humidity="high" data-size="floor">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-areca-palm.webp" width="502" height="331" alt="散尾葵" loading="lazy"></picture>
                 </div>
@@ -1253,6 +1317,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">羽状复叶柔软飘逸，热带风情十足，是客厅和办公室最受欢迎的大型绿植之一。</p>
@@ -1274,7 +1339,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-yucca" data-light="强光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-yucca" data-light="强光" data-diff="新手" data-func="观赏" data-pet="toxic" data-drought="high" data-humidity="low" data-size="floor">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-yucca.webp" width="502" height="331" alt="荷兰铁" loading="lazy"></picture>
                 </div>
@@ -1284,6 +1349,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--toxic">对猫狗有毒</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">茎干粗壮直立，叶片坚硬呈剑形，气质硬朗，是工业风、北欧风家居的绝佳搭配。</p>
@@ -1305,7 +1371,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-water-lily" data-light="强光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-water-lily" data-light="强光" data-diff="新手" data-func="观赏" data-pet="caution" data-drought="low" data-humidity="high" data-size="medium">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-water-lily.webp" width="502" height="331" alt="睡莲" loading="lazy"></picture>
                 </div>
@@ -1315,6 +1381,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--caution">需核对或防刺</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">叶片浮于水面，花朵白天开放夜晚闭合，是水缸和小池塘造景的必选植物。</p>
@@ -1336,7 +1403,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-pennywort" data-light="强光" data-diff="新手" data-func="招财">
+        <article class="plant-card" id="plant-pennywort" data-light="强光" data-diff="新手" data-func="招财" data-pet="caution" data-drought="low" data-humidity="high" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-pennywort.webp" width="502" height="331" alt="铜钱草" loading="lazy"></picture>
                 </div>
@@ -1346,6 +1413,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--caution">需核对或防刺</span>
                     <span>招财</span>
                   </div>
                   <p class="plant-card__desc">叶片圆圆如铜钱，寓意招财进宝，水培土培半水均可，生长迅速极易爆盆。</p>
@@ -1367,7 +1435,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-tillandsia" data-light="散射光" data-diff="新手" data-func="观赏">
+        <article class="plant-card" id="plant-tillandsia" data-light="散射光" data-diff="新手" data-func="观赏" data-pet="safe" data-drought="medium" data-humidity="medium" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-tillandsia.webp" width="502" height="331" alt="空气凤梨" loading="lazy"></picture>
                 </div>
@@ -1377,6 +1445,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">散射光</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>观赏</span>
                   </div>
                   <p class="plant-card__desc">不需要土壤的神奇植物，靠叶片吸收空气中的水分和养分，可随意摆放创意造景。</p>
@@ -1398,7 +1467,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-sundew" data-light="强光" data-diff="进阶" data-func="趣味">
+        <article class="plant-card" id="plant-sundew" data-light="强光" data-diff="进阶" data-func="趣味" data-pet="safe" data-drought="low" data-humidity="high" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-sundew.webp" width="502" height="331" alt="捕蝇草" loading="lazy"></picture>
                 </div>
@@ -1408,6 +1477,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">强光</span>
                     <span>进阶</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>趣味</span>
                   </div>
                   <p class="plant-card__desc">叶片顶端有捕虫夹，能捕食昆虫，是最有名的食虫植物，极具趣味和科普价值。</p>
@@ -1429,7 +1499,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                 </div>
               </article>
 
-        <article class="plant-card" id="plant-moss" data-light="耐阴" data-diff="新手" data-func="造景">
+        <article class="plant-card" id="plant-moss" data-light="耐阴" data-diff="新手" data-func="造景" data-pet="safe" data-drought="low" data-humidity="high" data-size="compact">
                 <div class="plant-card__media">
                   <picture><img src="assets/field/plant-moss.webp" width="502" height="331" alt="白发藓" loading="lazy"></picture>
                 </div>
@@ -1439,6 +1509,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
                   <div class="plant-tags">
                     <span class="tag-light">耐阴</span>
                     <span>新手</span>
+                    <span class="tag-pet tag-pet--safe">猫狗安全</span>
                     <span>造景</span>
                   </div>
                   <p class="plant-card__desc">颜色银白带绿的丛生苔藓，质地松软如绒毯，是苔藓微景观和生态瓶的核心材料。</p>
