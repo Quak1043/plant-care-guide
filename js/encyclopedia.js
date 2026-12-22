@@ -54,11 +54,12 @@ export function initEncyclopedia() {
     }
   };
 
+  const search=window.plantFilter.matcher(cards);
   const apply = () => {
-    const term = query?.value.trim().toLowerCase() || '';
+    const matches=search();
     let shown = 0;
     for (const card of cards) {
-      const ok = card.textContent.toLowerCase().includes(term) &&
+      const ok = matches(card) &&
         (active.light === 'all' || card.dataset.light === active.light) &&
         (active.diff === 'all' || card.dataset.diff === active.diff) &&
         (active.func === 'all' || card.dataset.func === active.func);
@@ -68,9 +69,15 @@ export function initEncyclopedia() {
       card.dataset.hidden = ok ? 'false' : 'true';
       if (ok) shown += 1;
     }
+    window.plantFilter.update(shown,!!query.value||FILTER_KEYS.some(k=>active[k]!=='all'));
     if (count) count.textContent = String(shown); // 父级 role=status 会播报变化
   };
 
+  window.plantFilter.bind(()=>{
+    for(const key of FILTER_KEYS)active[key]='all';
+    syncPills();
+    apply();
+  });
   query?.addEventListener('input', apply);
   // 事件委托：3 组共十几个按钮只挂一个监听
   bar?.addEventListener('click', (event) => {

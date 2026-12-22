@@ -1,19 +1,5 @@
 const get=id=>document.getElementById(id);
 const it=document.documentElement.lang==='it';
-const filter=get('filter');
-if(filter){
-  const cards=[...document.querySelectorAll('.tile,main>ul>li')];
-  filter.oninput=()=>{
-    let n=0;
-    for(const card of cards){
-      card.hidden=!card.textContent.toLowerCase().includes(filter.value.trim().toLowerCase());
-      if(!card.hidden)n++;
-    }
-    get('count').textContent=n+' / '+cards.length;
-  };
-  filter.value=new URLSearchParams(location.search).get('q')||'';
-  filter.oninput();
-}
 if(get('plan')){
   const data=JSON.parse(get('data').textContent);
   const first=get('first'),second=get('second'),day=get('day');

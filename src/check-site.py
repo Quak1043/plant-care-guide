@@ -193,7 +193,9 @@ for page in root.glob('*.html'):
         readers+=1
     if page.name in ('index.html','en-index.html','it-index.html'):
         assert 'assets/mobile/hero-768.webp 768w' in markup and 'href="assets/field/hero.webp"' not in markup,page
-    if re.search(r'id="(?:filter|plan|exposure)"',markup) and page.name.startswith(('en-','it-','care-')):
+    if re.search(r'id="(?:plant-query|filter)"',markup):
+        assert markup.count('js/list-filter.js')==1,page
+    if re.search(r'id="(?:plan|exposure)"',markup) and page.name.startswith(('en-','it-','care-')):
         assert 'js/editions.js' in markup,page
 assert readers==213,readers
 print(readers,'reader controls and three responsive homepages verified')
