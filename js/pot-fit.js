@@ -10,3 +10,48 @@ fit.addEventListener('submit',event=>{
  fit.querySelector('output').value=messages[lang==='it'?2:lang==='en'?1:0];
 });
 fit.addEventListener('input',()=>fit.querySelector('output').value='');
+
+const soil=document.getElementById('soil-volume');
+if(soil){
+ const dims=Array.from(soil.querySelectorAll('input[type=number]'));
+ const out=soil.querySelector('output');
+ const share=soil.querySelector('input[readonly]');
+ const panel=soil.querySelector('div');
+ const locale=document.documentElement.lang;
+ const pick=(zh,en,it)=>locale.startsWith('it')?it:locale.startsWith('en')?en:zh;
+ const clear=()=>{out.value='';panel.hidden=true;share.value=''};
+ function estimate(){
+  clear();
+  if(!soil.checkValidity())return;
+  const values=dims.map(input=>input.valueAsNumber);
+  const [top,base,h,d,depth]=values;
+  // The root ball starts at the soil line. Check both ends of its cylinder.
+  const lower=top+(base-top)*depth/h;
+  if((d===0)!==(depth===0)||depth>h||d>Math.min(top,lower)+1e-9){
+   out.value=pick('请检查根团能否放到所需深度。空盆时根团两项均填 0。','Check the root ball fits at its full depth. For an empty pot use two zeros.','Verifica che la zolla entri fino in fondo. Per un vaso vuoto inserisci due zeri.');
+   return;
+  }
+  const litres=Math.max(0,Math.PI*(h*(top*top+top*base+base*base)-3*d*d*depth)/12000);
+  const fmt=new Intl.NumberFormat(locale,{maximumFractionDigits:2,minimumFractionDigits:2});
+  out.value=pick('预计需新土约 ','Estimated new mix: ','Terriccio nuovo stimato: ')+(litres>0&&litres<0.01?'< '+fmt.format(0.01):fmt.format(litres))+' L';
+  const url=new URL(location.href);
+  url.search='';
+  url.hash='soil-volume?cm='+values.join(',');
+  share.value=url.href;
+  panel.hidden=false;
+ }
+ function restore(){
+  const match=location.hash.match(/^#soil-volume\?cm=(\d{1,3}(?:\.\d)?(?:,\d{1,3}(?:\.\d)?){4})$/);
+  if(!match)return;
+  const values=match[1].split(',').map(Number);
+  if(values.some((n,j)=>n>500||(j<3&&n===0)))return;
+  dims.forEach((input,j)=>input.value=values[j]);
+  estimate();
+  soil.scrollIntoView();
+ }
+ soil.addEventListener('submit',event=>{event.preventDefault();estimate()});
+ soil.addEventListener('input',clear);
+ share.addEventListener('click',()=>share.select());
+ window.addEventListener('hashchange',restore);
+ restore();
+}

@@ -14,6 +14,12 @@
 - English · Measure the widest part of the root ball and the inside of the pot at that height. [See the 12 cm example](https://plant-care-guide.xyz/en-repotting-guide.html#compare) · [Calculate the gap](https://plant-care-guide.xyz/en-repotting-guide.html#pot-fit)
 - Italiano · Misura la larghezza massima della zolla e il diametro interno del vaso alla stessa altezza. [Esempio con una zolla di 12 cm](https://plant-care-guide.xyz/it-repotting-guide.html#compare) · [Calcola lo spazio per lato](https://plant-care-guide.xyz/it-repotting-guide.html#pot-fit)
 
+## 用土量估算 · Potting mix calculator · Calcolo del terriccio
+
+[计算换盆用土量](https://plant-care-guide.xyz/repotting-guide.html#soil-volume) · [Estimate litres of mix](https://plant-care-guide.xyz/en-repotting-guide.html#soil-volume) · [Calcola i litri di terriccio](https://plant-care-guide.xyz/it-repotting-guide.html#soil-volume)
+
+For a round pot measuring 18 cm across at the soil line, 12 cm at the base and 15 cm deep, allow about 1.90 L of new mix around a cylindrical root ball 10 cm wide and 10 cm tall. Change the measurements to share your own example.
+
 ## Local development
 
 Edit the sources in `src/`, then regenerate and check the static pages from the repository root.

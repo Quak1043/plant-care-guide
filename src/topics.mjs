@@ -181,7 +181,18 @@ export function addTopics(html,id,i,url,name,t){
  if(id==='repotting-guide'){
   const labels=[t('根团最宽处','Root ball width','Larghezza della zolla'),t('花盆内径','Inside pot diameter','Diametro interno del vaso')];
   const calc='<form id="pot-fit" class="pot-fit"><h3>'+t('试盆间隙计算器','Pot clearance calculator','Spazio attorno alla zolla')+'</h3>'+labels.map((v,n)=>'<label>'+v+' (cm)<input type="number" name="'+(n?'pot':'ball')+'" min="0.1" step="0.1" required placeholder="'+(n?14:12)+'"></label>').join('')+'<button type="submit">'+t('计算','Calculate','Calcola')+'</button><output aria-live="polite"></output><small>'+t('按圆盆居中估算。还要试放深度，修根后请重新量。','Assumes a centred root ball in a round pot. Check depth and measure again after trimming.','Stima per una zolla centrata in un vaso tondo. Verifica la profondità e misura di nuovo dopo la potatura delle radici.')+'</small></form><script defer src="js/pot-fit.js"></script>';
-  html=html.replace(/(<h2[^>]+id="pot-size"[^>]*>[\s\S]*?<\/figure>)/,'$1'+calc);
+  const fields=[
+    t('土面处内径','Inside diameter at soil line','Diametro interno al livello del terriccio'),
+    t('盆底内径','Inside base diameter','Diametro interno alla base'),
+    t('盆底到土面高度','Base to soil line','Altezza fino al terriccio'),
+    t('根团直径','Root ball diameter','Diametro della zolla'),
+    t('根团高度','Root ball height','Altezza della zolla')
+  ];
+  const soil='<form class="pot-fit" id="soil-volume"><h3>'+t('换盆需要多少升土？','How much potting mix do I need?','Quanto terriccio serve per il rinvaso?')+'</h3><p>'+
+    t('量圆盆内部，顶部留出浇水空间。按圆台形花盆减去圆柱形根团估算。空盆时根团两项填 0。','Measure inside a round pot, leaving room for watering. The estimate subtracts a cylindrical root ball from a tapered pot. For an empty pot enter 0 for both root measurements.','Misura il vaso tondo all’interno lasciando spazio per annaffiare. Dal volume del vaso a tronco di cono si sottrae la zolla cilindrica. Per un vaso vuoto inserisci 0 in entrambi i campi della zolla.')+'</p>'+
+    fields.map((label,j)=>'<label>'+label+' (cm)<input name="dim'+j+'" type="number" step="0.1" min="'+(j<3?'0.1':'0')+'" max="500" required value="'+[18,12,15,10,10][j]+'"></label>').join('')+
+    '<button type="submit">'+t('估算用土量','Estimate litres','Calcola i litri')+'</button><output aria-live="polite"></output><small>'+t('实际用量受根团形状和土壤沉降影响。','Root shape and settling can change the amount needed.','La forma della zolla e l’assestamento del terriccio incidono sul risultato.')+'</small><div hidden><label>'+t('复制含尺寸的链接','Copy the link with these measurements','Copia il link con queste misure')+'<input type="text" readonly></label></div></form>';
+  html=html.replace(/(<h2[^>]+id="pot-size"[^>]*>[\s\S]*?<\/figure>)/,'$1'+calc+soil);
  }
  return html.replace('</main>',next+'</main>');
 }

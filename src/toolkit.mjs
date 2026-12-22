@@ -42,7 +42,7 @@ export function toolkit(html,id,i,url,t){
  const data={cases:[...cases,...extra].map(r=>[+r[0],url(r[1]),r[i+2],r[i+5]]),months:monthly.map(r=>r[i]),tips:Object.fromEntries(notes.map(r=>['plant-'+r[0],r[[2,4,5][i]]]))};
  const symptom=t('症状诊断','Symptom checker','Diagnosi'),light=t('光照匹配','Light finder','Luce'),month=t('月度养护','Monthly care','Cure mensili');
  const nav=[['diagnose',symptom],['pest-atlas',t('虫害图鉴','Pest guide','Parassiti')],['window-test',light],['season-plan',month],['compare',t('养护对比','Compare','Confronta')],['plan',t('收藏与日程','Saved plants','Piante salvate')],['mix',t('配土','Potting mix','Substrato')]];
- const menu='<nav class="topic-nav kit-links">'+nav.map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('')+'<a href="'+url('repotting-guide')+'#pot-fit">'+t('试盆','Pot fit','Rinvaso')+'</a><a href="'+url('fertilizer-guide')+'#dose">'+t('肥液换算','Fertiliser dose','Dose di concime')+'</a></nav>';
+ const menu='<nav class="topic-nav kit-links">'+nav.map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('')+'<a href="'+url('repotting-guide')+'#pot-fit">'+t('试盆','Pot fit','Rinvaso')+'</a><a href="'+url('repotting-guide')+'#soil-volume">'+t('用土量','Soil volume','Litri di terriccio')+'</a><a href="'+url('fertilizer-guide')+'#dose">'+t('肥液换算','Fertiliser dose','Dose di concime')+'</a></nav>';
  const tools=`<section class="kit" id="diagnose"><h2>${symptom}</h2><div class="kit-row">
  <label>${t('最明显的症状','Main symptom','Sintomo principale')}<select id="sign-choice">${options(signs)}</select></label>
  <label>${t('再看一处','Second clue','Secondo indizio')}<select id="detail-choice"></select></label></div>
