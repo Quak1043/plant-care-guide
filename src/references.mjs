@@ -29,7 +29,10 @@ export function profileNotes(html,plant,i){
  const sources='<section class="plant-sources"><h2>'+t('园艺参考资料','Horticultural sources','Fonti di orticoltura')+'</h2><p>'+scope+'</p>'+links.join('')+'</section>';
  if(!i)return html.replace('<h2>安排下一次检查</h2>',sources+'<h2>安排下一次检查</h2>');
  const [title,observe,act]=sections.map(row=>row[i-1]);
- const field='<section class="field-case"><h2>'+title+'</h2><p>'+observe+'</p><h3>'+t('','What to check next','Come proseguire')+'</h3><p>'+act+'</p></section>';
+ const pothosNote = plant.id==='plant-pothos' && i===2
+   ? '<h3>Accorciare il tralcio o riempire il vaso?</h3><p>Immagina un tralcio con cinque foglie in punta e una lunga parte spoglia alla base. Se vuoi solo ridurne la lunghezza, prima scegli il nodo che resterà sulla pianta madre. Se vuoi coprire il bordo del vaso, controlla anche la parte da staccare: deve avere un nodo proprio.</p><p>Prima di tagliare, appoggia il tralcio sul bordo e indica con due dita i due nodi. Il taglio va tra le dita. Metti in acqua solo il nodo della talea, lasciando la foglia fuori. Quando le radici si sono sviluppate, puoi ripiantare la talea accanto alla base spoglia.</p><p><a href="it-propagation-guide.html">Come seguire la radicazione della talea →</a></p>'
+   : '';
+ const field='<section class="field-case"><h2>'+title+'</h2><p>'+observe+'</p><h3>'+t('','What to check next','Come proseguire')+'</h3><p>'+act+'</p>'+pothosNote+'</section>';
  const place='<p class="plant-position"><strong>'+t('','Where to grow it','Dove coltivarla')+'</strong> '+setting[i-1]+'</p>';
  return html.replace('</picture>','</picture>'+place).replace('</aside>','</aside>'+field).replace('<nav class="topic-next"',sources+'<nav class="topic-next"');
 }

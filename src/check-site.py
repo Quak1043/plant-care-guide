@@ -38,6 +38,7 @@ assert len(set(urls))==len(urls)
 titles=set()
 bad=set()
 pages={urlsplit(u).path:(root/(urlsplit(u).path.strip('/') or 'index.html')).read_text('utf8') for u in urls}
+
 for u in urls:
     s=pages[urlsplit(u).path]
     assert 'rel="canonical" href="'+u+'"' in s,u
@@ -140,7 +141,8 @@ print(len(profiles)*3,'plant profiles checked for matching illustrations and cap
 graph={}
 for path,source in pages.items():
     assert not re.search(r'<meta[^>]+name="(?:robots|googlebot)"[^>]+noindex',source,re.I),path
-    targets={urlsplit(urljoin(path,link)).path for link in re.findall(r'<a\b[^>]* href="([^"]+)"',source)}
+    targets = {target.path for link in re.findall(r'<a\b[^>]* href="([^"]+)"', source)
+               if (target := urlsplit(urljoin(urljoin(urls[0], path), link))).netloc == urlsplit(urls[0]).netloc}
     graph[path]={('/' if target=='/index.html' else target) for target in targets} & pages.keys()
 distance={'/':0}
 for depth in range(len(pages)):
@@ -148,7 +150,7 @@ for depth in range(len(pages)):
     if not layer: break
     distance.update(dict.fromkeys(layer,depth+1))
 assert not pages.keys()-distance.keys(),pages.keys()-distance.keys()
-print('All pages reachable, maximum link depth',max(distance.values()))
+print('All pages reachable, maximum link depth',max(distance.values()), 'counts by depth', [list(distance.values()).count(n) for n in range(max(distance.values())+1)])
 for prefix in ('','en-','it-'):
     hub=pages['/'+prefix+'articles.html']
     assert hub.count('class="topic-card"')==6

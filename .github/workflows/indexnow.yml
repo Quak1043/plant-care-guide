@@ -2,7 +2,7 @@ name: Notify IndexNow
 on:
   push:
     branches: [master]
-    paths: ['*.html', 'sitemap.txt', 'js/*.js']
+    paths: ['*.html', 'sitemap*.xml', 'pages.xml', 'robots.txt', 'sitemap.txt', 'js/*.js']
 permissions:
   contents: read
 jobs:
@@ -16,3 +16,12 @@ jobs:
       - run: python3 src/indexnow.py "$BEFORE" --send
         env:
           BEFORE: ${{ github.event.before }}
+      - name: Compare live sitemap routes with the published URL set
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          for delay in 0 15 30 60 90; do
+            sleep "$delay"
+            if python3 src/check-live-sitemap.py; then exit 0; fi
+          done
+          exit 1
