@@ -29,7 +29,8 @@
    merge(raw,known){
      const parsed=typeof raw==='string'?JSON.parse(raw):raw;
      if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('Invalid backup');
-     const latest=read();
+     let latest={};
+     try{latest=read();}catch{}
      let imported=0,skipped=0;
      for(const [id,date] of Object.entries(parsed)){
        if(known(id)&&isDate(date)){latest[id]=date;imported++;}

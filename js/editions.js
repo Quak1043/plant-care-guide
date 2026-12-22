@@ -9,6 +9,8 @@ if(get('plan')){
   second.selectedIndex=first.selectedIndex===0?1:0;
   if(Object.hasOwn(data,params.get('other')))second.value=params.get('other');
   let saved={},writable=true;
+  const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
+  const syncDay=()=>{const existing=saved[first.value]||'';day.value=existing&&(!day.min||existing>=day.min)?existing:'';};
   const fail=()=>get('status').textContent=it?'Salvataggio non disponibile':'Storage unavailable';
   function load(){
     try{saved=store.load(id=>Object.hasOwn(data,id));writable=true;}
@@ -18,7 +20,7 @@ if(get('plan')){
   store.watch(()=>{
     const previous=saved[first.value];
     load();render();
-    if(previous!==saved[first.value])day.value=saved[first.value]||'';
+    if(previous!==saved[first.value])syncDay();
     if(writable)get('status').textContent=it?'Giardino aggiornato':'Garden updated';
   });
   const known=id=>Object.hasOwn(data,id);
@@ -54,7 +56,7 @@ if(get('plan')){
     try{
       const {imported,skipped}=store.merge(await file.text(),known);
       load();render();
-      day.value=saved[first.value]||'';
+      syncDay();
       get('status').textContent=(it?'Importate ':'Imported ')+imported+(skipped?(it?' · ignorate ':' · skipped ')+skipped:'');
     }catch{
       get('status').textContent=it?'File di backup non valido. Dati invariati.':'Invalid backup file. Existing plants unchanged.';
@@ -80,7 +82,8 @@ if(get('plan')){
       remove.textContent=it?'Rimuovi':'Remove';
       remove.setAttribute('aria-label',remove.textContent+' '+data[id].name);
       remove.onclick=()=>{delete saved[id];save(id);if(first.value===id)day.value='';};
-      item.append(link,' '+date+' ',change,remove);
+      const dateLabel=date?(date<today()?(it?'Scaduto ':'Overdue '):'')+date:'';
+      item.append(link,' '+dateLabel+' ',change,remove);
       if(date){
        const done=document.createElement('button');
        done.type='button';
@@ -99,7 +102,7 @@ if(get('plan')){
   }
   first.onchange=()=>{
     get('firstInfo').innerHTML=data[first.value].html;
-    day.value=saved[first.value]||'';
+    syncDay();
     for(const link of document.querySelectorAll('.editions a')){
       const url=new URL(link.href);
       url.searchParams.set('plant',first.value);

@@ -51,6 +51,15 @@ const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('nod
   });
   await zh.waitForFunction(()=>document.getElementById('saved').textContent.includes('无效'));
   assert.deepEqual(await state(),{'plant-pothos':'','plant-snake':'2033-05-05'});
+  await en.evaluate(()=>localStorage.setItem('garden:v1','{corrupted'));
+  await en.locator('#garden-import-file').setInputFiles({
+    name:'recover.json',
+    mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({'plant-pothos':'2020-01-01'}))
+  });
+  await en.waitForFunction(()=>document.querySelector('#saved li')?.textContent.includes('Overdue 2020-01-01'));
+  await en.locator('#first').selectOption('plant-pothos');
+  assert.equal(await en.locator('#day').evaluate(d=>d.checkValidity()),true);
   await en.evaluate(()=>localStorage.removeItem('garden:v1'));
   await it.waitForFunction(()=>!document.querySelectorAll('#saved li').length);
   assert.equal(await it.locator('#garden-export').isDisabled(),true);

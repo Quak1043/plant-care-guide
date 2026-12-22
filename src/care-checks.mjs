@@ -159,9 +159,9 @@ const specs = {
       ],
       [
         ['立刻撤离潮湿环境', 'Dry out the root zone', 'Asciuga subito la zona radicale'],
-        '立即倒空托盘积水、撤离淋雨或闷热区域，加强空气流动。未确认扩散停止前不要再浇水或喷雾。',
-        'Empty saucers, move out of rain or humid corners and boost airflow immediately. Hold off all watering and misting until spread clearly stops.',
-        'Svuota i sottovasi, sposta la pianta al riparo dalla pioggia e migliora la ventilazione. Non annaffiare né nebulizzare finché il danno non si ferma.',
+        '立即倒空托盘积水、撤离淋雨或闷热区域，加强空气流动。在盆土干透并确认叶片稳定前不要再浇水或喷雾。',
+        'Empty saucers, move out of rain or humid corners and boost airflow immediately. Hold off all watering and misting until the mix dries and leaves stay firm.',
+        'Svuota i sottovasi, sposta la pianta al riparo dalla pioggia e migliora la ventilazione. Non annaffiare né nebulizzare finché il terriccio asciuga e le foglie restano sode.',
       ],
     ],
   },
@@ -1037,9 +1037,9 @@ const specs = {
       ],
       [
         ['避免暴晒：保留温和晨光并遮午后烈日', 'Skip harsh afternoon sun today', 'Evita il sole pomeridiano improvviso'],
-        '刚淋雨的肥厚多肉对突增光热敏感，放晴第一天先避开午后直晒、只留温和晨光，之后几天再逐步拉长光照。',
-        'Plump rain-soaked succulents burn easily on day one of bright sun. Offer gentle morning light first and increase exposure over several days.',
-        'Dopo la pioggia evita il sole forte del pomeriggio: lascia solo luce mattutina delicata e aumenta gradualmente nei giorni seguenti.',
+        '高温放晴（尤其刚淋雨后）肥厚多肉对突增光热很敏感，先避开午后直晒、只留温和晨光，之后几天再逐步拉长光照。',
+        'On hot sunny days—especially right after rain—succulents scorch easily. Offer gentle morning light first and increase exposure over several days.',
+        'Nelle giornate calde e soleggiate, specie dopo la pioggia, evita il sole forte del pomeriggio: lascia solo luce mattutina delicata e aumenta gradualmente nei giorni seguenti.',
       ],
       [
         ['拉开盆距，尽快晾干叶腋积水', 'Space fuzzy plants so crevices dry fast', 'Distanziare i vasi per asciugare le pieghe'],
@@ -2133,7 +2133,11 @@ const checkLabels = {
 
 export function checkDirectory(i, url) {
   const title = ['按问题选择养护工具', 'Choose a check by problem', 'Scegli una verifica per problema'][i];
-  const links = Object.entries(checkLabels).map(([slug, labels]) =>
-    '<li><a href="' + url(slug) + '#' + specs[slug].id + '">' + labels[i] + '</a></li>');
+  const pothos = ['绿萝黄叶今天要浇水吗', 'Should I water my potted pothos today?', 'Devo annaffiare il pothos oggi?'][i];
+  const links = [
+    '<li><a href="' + url('pothos-yellow') + '#pothos-check">' + pothos + '</a></li>',
+    ...Object.entries(checkLabels).map(([slug, labels]) =>
+      '<li><a href="' + url(slug) + '#' + specs[slug].id + '">' + labels[i] + '</a></li>'),
+  ];
   return '<details id="care-checks"><summary>' + title + ' (' + links.length + ')</summary><ul>' + links.join('') + '</ul></details>';
 }

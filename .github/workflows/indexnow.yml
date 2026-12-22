@@ -5,6 +5,9 @@ on:
     paths: ['*.html', 'sitemap*.xml', 'pages.xml', 'robots.txt', 'sitemap.txt', 'js/*.js']
 permissions:
   contents: read
+concurrency:
+  group: indexnow-notify
+  cancel-in-progress: true
 jobs:
   notify:
     runs-on: ubuntu-latest

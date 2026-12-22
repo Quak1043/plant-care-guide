@@ -95,6 +95,8 @@ class MockElement {
       if (typeof n === 'string') {
         this.textContent += n;
       } else if (n) {
+        const existing = this.children.indexOf(n);
+        if (existing >= 0) this.children.splice(existing, 1);
         n.parent = this;
         this.children.push(n);
       }
@@ -221,6 +223,7 @@ class MockElement {
       if (s === 'input[type=number]') return this.tagName === 'INPUT' && this.type === 'number';
       if (s === 'input[readonly]') return this.tagName === 'INPUT' && this.readOnly;
       if (s === '[data-decision]') return Boolean(this.dataset.decision);
+      if (s === '[aria-live]') return this.attrs.has('aria-live');
       if (s === '[aria-live] p') {
         return this.tagName === 'P' && this.parent && this.parent.attrs.has('aria-live');
       }
@@ -560,6 +563,23 @@ for (const lang of ['en', 'it']) {
   assert.throws(() => context.gardenStore.merge('{bad-json', () => true));
   assert.throws(() => context.gardenStore.merge('{"bad":"2027-99-99"}', () => false));
   assert.deepEqual(JSON.parse(store.get('garden:v1')), afterMerge);
+
+  // Corrupted storage must still allow recovery from a valid JSON backup
+  store.set('garden:v1', '{corrupted');
+  const recovered = context.gardenStore.merge(
+    JSON.stringify({ 'plant-pothos': '2033-05-05' }),
+    (id) => id === 'plant-pothos' || id === 'plant-snake'
+  );
+  assert.deepEqual({ ...recovered }, { imported: 1, skipped: 0 });
+  assert.deepEqual(JSON.parse(store.get('garden:v1')), { 'plant-pothos': '2033-05-05' });
+
+  // Past-date saved entry must not violate #day min and must label overdue in saved list
+  day.min = '2026-12-22';
+  store.set('garden:v1', JSON.stringify({ 'plant-pothos': '2026-01-01' }));
+  context.dispatchWindowEvent('storage', { key: 'garden:v1' });
+  assert.equal(day.value, '', `Past saved date must not populate #day below min (${lang})`);
+  const savedText = saved.querySelectorAll('li').map((li) => li.textContent).join(' ');
+  assert.match(savedText, lang === 'it' ? /Scaduto 2026-01-01/ : /Overdue 2026-01-01/, `Overdue badge missing (${lang}): ${savedText}`);
 }
 
 /* ---------------------------------------------- 6. Test js/water-log.js */
@@ -647,8 +667,15 @@ const decisionMatrix = {
     return env ? [primary, env + 3] : [primary];
   },
   succulent: ([leaves, stem, form]) => {
-    const primary = stem === 2 ? 3 : stem === 1 ? 2 : leaves === 0 ? 0 : 1;
-    return form ? [primary, form + 3] : [primary];
+    if (stem === 2) return form ? [3, form + 3] : [3];
+    if (stem === 1) {
+      if (form === 1) return [4, 3];
+      return form === 2 ? [2, 5] : [2];
+    }
+    const out = leaves === 0 ? [0] : leaves === 2 ? [1, 3] : [1];
+    if (form === 2) out.push(5);
+    else if (form === 1 && leaves > 0) out.push(4);
+    return out;
   },
   travel: ([days, cycle, helper]) => {
     let primary;
@@ -677,12 +704,29 @@ const decisionMatrix = {
   },
   fiddle: ([loss, soil, change]) => {
     const primary = soil === 2 ? 2 : loss === 0 ? 0 : loss === 1 ? 4 : soil === 1 ? 1 : 3;
-    return change ? [primary, 5] : [primary];
+    const out = [primary];
+    if (soil === 1 && primary !== 1) out.push(1);
+    if (change) out.push(5);
+    return out;
   },
   calathea: ([pattern, weight, water]) => {
-    const primary = pattern === 2 ? 4 : pattern === 0 ? 0 : weight === 1 ? 1 : weight === 2 ? 2 : 3;
+    if (pattern === 2) {
+      const out = [4];
+      if (weight === 2) out.push(2);
+      else if (weight === 1) out.push(1);
+      if (water === 1) out.push(5);
+      else if (water === 2) out.push(3);
+      return out;
+    }
+    if (pattern === 0) {
+      const out = weight === 2 ? [2, 0] : weight === 1 ? [1, 0] : [0];
+      if (water === 1) out.push(5);
+      else if (water === 2) out.push(3);
+      return out;
+    }
+    const primary = weight === 1 ? 1 : weight === 2 ? 2 : water === 1 ? 5 : water === 2 ? 3 : 4;
     const out = [primary];
-    if (water === 1) out.push(5);
+    if (water === 1 && primary !== 5) out.push(5);
     else if (water === 2 && primary !== 3) out.push(3);
     return out;
   },
@@ -709,8 +753,16 @@ const decisionMatrix = {
     return out;
   },
   summer: ([group, leaf, heat]) => {
+    if (leaf === 2) {
+      const out = [3];
+      if (group === 1) out.push(0);
+      else if (group === 2) out.push(2);
+      if (heat === 2) out.push(4);
+      else if (heat === 1) out.push(1);
+      return out;
+    }
     const out = [group === 0 ? 5 : group === 1 ? 0 : 2];
-    if (leaf >= 1) out.push(3);
+    if (leaf === 1) out.push(3);
     if (heat === 1) out.push(1);
     else if (heat === 2) out.push(4);
     return out;
@@ -721,9 +773,16 @@ const decisionMatrix = {
     return out;
   },
   airplant: ([mount, drying, curl]) => {
-    const out = [curl === 2 ? 5 : curl === 1 ? 4 : 0];
+    if (curl === 2) {
+      const out = [5];
+      if (mount >= 1) out.push(1);
+      if (drying === 1) out.push(3);
+      return out;
+    }
+    const out = [curl === 1 ? 4 : 0];
     if (mount >= 1) out.push(1);
-    out.push(drying === 1 ? 3 : 2);
+    if (drying === 1) out.push(3);
+    else if (drying === 2 || curl === 1) out.push(2);
     return out;
   },
   propagation: ([material, method, sign]) => {
@@ -740,17 +799,26 @@ const decisionMatrix = {
     return out;
   },
   hydroponic: ([goal, water, roots]) => {
-    const out = [water === 2 ? 2 : water === 1 ? 1 : 0];
+    if (water === 2 || roots === 2) {
+      const out = [2];
+      if (water === 1) out.push(1);
+      if (roots === 2) out.push(4);
+      return out;
+    }
+    const out = [water === 1 ? 1 : 0];
     if (goal === 0 && roots === 1) out.push(3);
     else if (goal === 2) out.push(5);
     else out.push(4);
     return out;
   },
   cactus: ([type, change, mix]) => {
-    const out = [change === 2 ? 3 : change === 1 ? 2 : 0];
-    if (mix === 1) out.push(1);
-    else if (mix === 2) out.push(4);
-    else out.push(5);
+    const primary = change === 2 ? 3 : change === 1 ? 2 : mix === 1 ? 1 : mix === 2 ? 4 : 0;
+    const out = [primary];
+    if (mix === 1 && primary !== 1) out.push(1);
+    else if (mix === 2 && primary !== 4) out.push(4);
+    if (type === 2 && primary !== 0) out.push(0);
+    else if (type === 1 && change === 1) out.push(0);
+    else if (mix === 0 && (type === 0 || change === 0)) out.push(5);
     return out;
   },
   aquatic: ([plant, depth, issue]) => {
@@ -773,6 +841,9 @@ const decisionMatrix = {
   araceae: ([plant, tie, leaf]) => {
     const out = [tie === 1 ? 1 : tie === 2 ? 2 : 0];
     if (tie === 0) out.push(3);
+    else if (tie === 1 && plant === 1) out.push(3);
+    else if (tie === 1 && plant === 2) out.push(0);
+    else if (tie === 2) out.push(plant === 0 ? 3 : 0);
     if (leaf === 1) out.push(4);
     else if (leaf === 2) out.push(5);
     return out;
@@ -813,6 +884,7 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
     form.dispatchEvent(new MockEvent('submit'));
     assert.ok(tips.every((p) => p.hidden), `Empty submit must stay hidden (${rule}/${lang})`);
 
+    const matrixOutputs = new Map();
     for (let i = 0; i < 27; i++) {
       const choices = [i % 3, Math.floor(i / 3) % 3, Math.floor(i / 9)];
       selects.forEach((s, j) => { s.value = String(choices[j]); });
@@ -820,10 +892,60 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
       assert.ok(tips.every((p) => p.hidden), `Stale output must hide on change (${rule}/${lang})`);
 
       form.dispatchEvent(new MockEvent('submit'));
-      const visible = tips.map((p, idx) => (!p.hidden ? idx : -1)).filter((idx) => idx >= 0);
-      assert.deepEqual(visible, [...expectedFn(choices)].sort((a, b) => a - b), `Decision mismatch (${rule}/${lang}) for ${choices}`);
+      const visibleInOrder = live.children.filter((p) => !p.hidden).map((p) => tips.indexOf(p));
+      assert.deepEqual(visibleInOrder, expectedFn(choices), `Decision order/result mismatch (${rule}/${lang}) for ${choices}`);
+      matrixOutputs.set(choices.join(','), visibleInOrder.join(','));
+    }
+
+    if (lang === 'zh-CN') {
+      // Every dropdown field must affect output in at least one combination (no dead inputs)
+      for (let f = 0; f < 3; f++) {
+        let affects = false;
+        for (let a = 0; a < 3; a++) {
+          for (let b = 0; b < 3; b++) {
+            const seen = new Set();
+            for (let v = 0; v < 3; v++) {
+              const c = f === 0 ? [v, a, b] : f === 1 ? [a, v, b] : [a, b, v];
+              seen.add(matrixOutputs.get(c.join(',')));
+            }
+            if (seen.size > 1) affects = true;
+          }
+        }
+        assert.ok(affects, `Dead dropdown field ${f} in care-check rule "${rule}"`);
+      }
     }
   }
+}
+
+// Semantic safety invariants independent of rule formulas
+{
+  const evalRule = (rule, choices) => {
+    const root = new MockElement('main');
+    const box = new MockElement('section', { id: `${rule}-check`, dataset: { decision: rule } });
+    const form = new MockElement('form', { hidden: true });
+    const selects = choices.map((v) => new MockElement('select', { value: String(v) }));
+    form.append(...selects);
+    const live = new MockElement('div', { attrs: { 'aria-live': 'polite' } });
+    const tips = [0, 1, 2, 3, 4, 5].map((i) => new MockElement('p', { textContent: 'tip-' + i }));
+    live.append(...tips);
+    box.append(form, live);
+    root.append(box);
+    const { context } = makeSandbox('en', root);
+    runScript('js/care-check.js', context);
+    form.dispatchEvent(new MockEvent('submit'));
+    return live.children.filter((p) => !p.hidden).map((p) => tips.indexOf(p));
+  };
+  assert.ok(!evalRule('succulent', [1, 1, 1]).includes(2), 'Lithops must never be told to behead');
+  assert.equal(evalRule('succulent', [1, 1, 1])[0], 4, 'Lithops soft base must prioritise non-beheading tip');
+  assert.equal(evalRule('hydroponic', [2, 0, 2])[0], 2, 'Hydroponic rotting roots must prioritise rot trim');
+  assert.ok(!evalRule('hydroponic', [0, 2, 1]).includes(3), 'Cloudy/sour jar must not suggest potting into soil simultaneously');
+  assert.equal(evalRule('calathea', [0, 2, 0])[0], 2, 'Calathea standing water must prioritise drainage even with normal dusk lifting');
+  assert.ok(!evalRule('calathea', [1, 0, 0]).includes(3), 'Calathea with no draught must not output draught warning');
+  assert.equal(evalRule('summer', [0, 2, 0])[0], 3, 'Summer succulent rot must prioritise isolation');
+  assert.ok(!evalRule('summer', [0, 2, 0]).includes(5), 'Summer succulent rot must not tell reader to wait to water');
+  assert.equal(evalRule('airplant', [0, 0, 2])[0], 5, 'Air plant base rot must prioritise stop soaking & isolate');
+  assert.ok(!evalRule('airplant', [0, 0, 2]).includes(2), 'Air plant base rot must not output post-watering invert tip');
+  assert.ok(evalRule('fiddle', [0, 1, 0]).includes(1), 'Fiddle-leaf fig dry nursery core must not be silently ignored');
 }
 
 console.log(

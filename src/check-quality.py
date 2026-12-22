@@ -285,6 +285,14 @@ def main() -> int:
                 fail("twitter-meta", f"{fname}: missing {tname}")
 
         # JSON-LD validation
+        featured_guides = {
+            "fertilizer-guide",
+            "watering-guide",
+            "pothos-yellow",
+            "pothos-rescue",
+            "pest-article",
+            "repotting-guide",
+        }
         article_schema_found = False
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S):
             try:
@@ -301,6 +309,8 @@ def main() -> int:
                     article_schema_found = True
                     if not node.get("headline") or not node.get("description"):
                         fail("json-ld-article", f"{fname}: Article missing headline/description")
+                    if slug in featured_guides and (node.get("headline") != title or node.get("description") != desc):
+                        fail("json-ld-sync", f"{fname}: Article JSON-LD headline/description out of sync with <title>/<meta>")
                     expected_mod = content_dates.get(fname)
                     if expected_mod and node.get("dateModified") != expected_mod:
                         fail("json-ld-date", f"{fname}: Article dateModified {node.get('dateModified')!r} != {expected_mod!r}")
@@ -415,6 +425,19 @@ def main() -> int:
                 fail("garden-link", f"Missing or duplicate link or label for {href}")
             else:
                 check_labels.add((prefix, labels[0].strip()))
+
+    for prefix in ("", "en-", "it-"):
+        garden = (ROOT / f"{prefix}garden.html").read_text("utf8")
+        pothos_href = f"{prefix}pothos-yellow.html#pothos-check"
+        if f'href="{pothos_href}"' not in garden:
+            fail("garden-link", f"{prefix}garden.html: missing #{pothos_href} in care-checks directory")
+        privacy = (ROOT / f"{prefix}privacy.html").read_text("utf8")
+        if not re.search(r'<a href="' + re.escape(f"{prefix}garden.html") + r'">[^<]+</a>[^<]{0,220}JSON', privacy):
+            fail("privacy-backup", f"{prefix}privacy.html: garden section does not disclose JSON backup export/import")
+
+    indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
+    if "'garden-store'" not in indexnow_src:
+        fail("indexnow-tools", "src/indexnow.py missing 'garden-store' in tracked tool scripts")
 
     if failures:
         grouped = defaultdict(list)

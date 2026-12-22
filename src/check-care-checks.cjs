@@ -5,28 +5,28 @@ const { chromium } = require('playwright-core');
 
 const tools = [
   ['snake-soft', 'snake-check', ([a, b, c]) => { const p = a === 2 ? 3 : a === 0 ? 0 : b === 1 ? 3 : b === 2 ? 2 : 1; return c ? [p, c + 3] : [p]; }],
-  ['succulent-collapse', 'succulent-check', ([a, b, c]) => { const p = b === 2 ? 3 : b === 1 ? 2 : a === 0 ? 0 : 1; return c ? [p, c + 3] : [p]; }],
+  ['succulent-collapse', 'succulent-check', ([a, b, c]) => { if (b === 2) return c ? [3, c + 3] : [3]; if (b === 1) return c === 1 ? [4, 3] : c === 2 ? [2, 5] : [2]; const out = a === 0 ? [0] : a === 2 ? [1, 3] : [1]; if (c === 2) out.push(5); else if (c === 1 && a > 0) out.push(4); return out; }],
   ['travel-water', 'travel-check', ([a, b, c]) => { const p = b === 0 ? 0 : (a === 0 || (b === 2 && a === 1)) ? 1 : c === 0 ? 2 : c === 1 ? 3 : 4; return (b !== 0 && a >= 1) ? [p, 5] : [p]; }],
   ['water-cloudy', 'water-cloudy-check', ([a, b, c]) => { const p = (b === 2 || a === 2) ? 3 : b === 1 ? 2 : a === 0 ? 0 : 1; return c ? [p, c + 3] : [p]; }],
   ['orchid-buds', 'orchid-buds-check', ([a, b, c]) => { const p = a === 2 ? 3 : a === 0 ? 0 : b > 0 ? 1 : c === 2 ? 4 : 2; return a === 1 ? [p, 5] : [p]; }],
   ['soil-crust', 'soil-crust-check', ([a, b, c]) => { const p = (a === 2 || b === 2) ? 3 : b === 0 ? 0 : a === 1 ? 1 : 2; return c ? [p, c + 3] : [p]; }],
   ['bathroom-light', 'bathroom-check', ([a, b, c]) => { const p = a === 0 ? 0 : a === 2 ? 3 : b === 0 ? 1 : 2; return c ? [p, c + 3] : [p]; }],
-  ['fiddle-leaf-fig-care', 'fiddle-check', ([a, b, c]) => { const p = b === 2 ? 2 : a === 0 ? 0 : a === 1 ? 4 : b === 1 ? 1 : 3; return c ? [p, 5] : [p]; }],
-  ['calathea-care', 'calathea-check', ([a, b, c]) => { const p = a === 2 ? 4 : a === 0 ? 0 : b === 1 ? 1 : b === 2 ? 2 : 3; const out = [p]; if (c === 1) out.push(5); else if (c === 2 && p !== 3) out.push(3); return out; }],
+  ['fiddle-leaf-fig-care', 'fiddle-check', ([a, b, c]) => { const p = b === 2 ? 2 : a === 0 ? 0 : a === 1 ? 4 : b === 1 ? 1 : 3; const out = [p]; if (b === 1 && p !== 1) out.push(1); if (c) out.push(5); return out; }],
+  ['calathea-care', 'calathea-check', ([a, b, c]) => { if (a === 2) { const out = [4]; if (b === 2) out.push(2); else if (b === 1) out.push(1); if (c === 1) out.push(5); else if (c === 2) out.push(3); return out; } if (a === 0) { const out = b === 2 ? [2, 0] : b === 1 ? [1, 0] : [0]; if (c === 1) out.push(5); else if (c === 2) out.push(3); return out; } const p = b === 1 ? 1 : b === 2 ? 2 : c === 1 ? 5 : c === 2 ? 3 : 4; const out = [p]; if (c === 1 && p !== 5) out.push(5); else if (c === 2 && p !== 3) out.push(3); return out; }],
   ['monstera-support', 'monstera-check', ([a, b, c]) => { const p = a === 2 ? 2 : (a === 1 || b === 1) ? 1 : 0; const out = [p]; if (c === 1) out.push(3); else if (c === 2) out.push(5); if (b === 2) out.push(4); return out; }],
   ['leaf-specks', 'specks-check', ([a, b, c]) => { const p = b === 2 ? 3 : (b === 1 || c === 1) ? 2 : a === 0 ? 0 : a === 2 ? 1 : 4; const out = [p]; if (b === 1 || b === 2 || c === 1) out.push(5); else if (p === 1) out.push(4); return out; }],
   ['phalaenopsis-care', 'phalaenopsis-check', ([a, b, c]) => { const out = [a]; if (b === 1) out.push(3); else if (b === 2) out.push(4); if (c > 0) out.push(5); return out; }],
-  ['succulent-summer', 'summer-check', ([a, b, c]) => { const out = [a === 0 ? 5 : a === 1 ? 0 : 2]; if (b >= 1) out.push(3); if (c === 1) out.push(1); else if (c === 2) out.push(4); return out; }],
+  ['succulent-summer', 'summer-check', ([a, b, c]) => { if (b === 2) { const out = [3]; if (a === 1) out.push(0); else if (a === 2) out.push(2); if (c === 2) out.push(4); else if (c === 1) out.push(1); return out; } const out = [a === 0 ? 5 : a === 1 ? 0 : 2]; if (b === 1) out.push(3); if (c === 1) out.push(1); else if (c === 2) out.push(4); return out; }],
   ['fern-care-guide', 'fern-check', ([a, b, c]) => { const out = [c === 2 ? 2 : c === 1 ? 1 : b === 0 ? 0 : 5]; out.push(a === 0 ? 4 : 3); return out; }],
-  ['air-plant-guide', 'airplant-check', ([a, b, c]) => { const out = [c === 2 ? 5 : c === 1 ? 4 : 0]; if (a >= 1) out.push(1); out.push(b === 1 ? 3 : 2); return out; }],
+  ['air-plant-guide', 'airplant-check', ([a, b, c]) => { if (c === 2) { const out = [5]; if (a >= 1) out.push(1); if (b === 1) out.push(3); return out; } const out = [c === 1 ? 4 : 0]; if (a >= 1) out.push(1); if (b === 1) out.push(3); else if (b === 2 || c === 1) out.push(2); return out; }],
   ['propagation-guide', 'propagation-check', ([a, b, c]) => { const out = [a === 1 ? 0 : (a === 2 || b === 2) ? 3 : b === 1 ? 2 : 1]; if (c === 1) out.push(4); else if (c === 2) out.push(5); return out; }],
   ['lighting-guide', 'lighting-check', ([a, b, c]) => { const out = [a === 0 ? 0 : a === 1 ? 1 : 2]; if (b === 2) out.push(3); if (c === 1) out.push(4); else if (c === 2) out.push(5); return out; }],
-  ['hydroponic-guide', 'hydroponic-check', ([a, b, c]) => { const out = [b === 2 ? 2 : b === 1 ? 1 : 0]; if (a === 0 && c === 1) out.push(3); else if (a === 2) out.push(5); else out.push(4); return out; }],
-  ['cactus-guide', 'cactus-check', ([a, b, c]) => { const out = [b === 2 ? 3 : b === 1 ? 2 : 0]; if (c === 1) out.push(1); else if (c === 2) out.push(4); else out.push(5); return out; }],
+  ['hydroponic-guide', 'hydroponic-check', ([a, b, c]) => { if (b === 2 || c === 2) { const out = [2]; if (b === 1) out.push(1); if (c === 2) out.push(4); return out; } const out = [b === 1 ? 1 : 0]; if (a === 0 && c === 1) out.push(3); else if (a === 2) out.push(5); else out.push(4); return out; }],
+  ['cactus-guide', 'cactus-check', ([a, b, c]) => { const p = b === 2 ? 3 : b === 1 ? 2 : c === 1 ? 1 : c === 2 ? 4 : 0; const out = [p]; if (c === 1 && p !== 1) out.push(1); else if (c === 2 && p !== 4) out.push(4); if (a === 2 && p !== 0) out.push(0); else if (a === 1 && b === 1) out.push(0); else if (c === 0 && (a === 0 || b === 0)) out.push(5); return out; }],
   ['aquatic-plant-guide', 'aquatic-check', ([a, b, c]) => { const out = [a === 2 ? 2 : a === 1 ? 1 : b === 1 ? 3 : 0]; if (c === 1) out.push(4); else if (c === 2 || b === 2) out.push(5); return out; }],
   ['top10-plants', 'top10-check', ([a, b, c]) => { const out = [b === 2 ? 3 : a === 2 ? 2 : a === 1 ? 1 : 0]; if (c === 1) out.push(4); else if (c === 2) out.push(5); return out; }],
   ['article-detail', 'starter-check', ([a, b, c]) => { const out = [a === 0 ? 0 : b === 2 ? 3 : a === 2 ? 4 : (c === 1 || b === 0) ? 1 : 2]; if (c === 2) out.push(5); return out; }],
-  ['araceae-guide', 'araceae-check', ([a, b, c]) => { const out = [b === 1 ? 1 : b === 2 ? 2 : 0]; if (b === 0) out.push(3); if (c === 1) out.push(4); else if (c === 2) out.push(5); return out; }],
+  ['araceae-guide', 'araceae-check', ([a, b, c]) => { const out = [b === 1 ? 1 : b === 2 ? 2 : 0]; if (b === 0) out.push(3); else if (b === 1 && a === 1) out.push(3); else if (b === 1 && a === 2) out.push(0); else if (b === 2) out.push(a === 0 ? 3 : 0); if (c === 1) out.push(4); else if (c === 2) out.push(5); return out; }],
   ['bulb-flower-guide', 'bulb-check', ([a, b, c]) => { const out = [a === 0 ? 0 : 1, b === 2 ? 3 : 2]; if (c === 1) out.push(4); else if (c === 2) out.push(5); return out; }],
   ['large-plant-guide', 'large-check', ([a, b, c]) => { const out = [a === 2 ? 1 : 0]; if (b === 1) out.push(2); else if (b === 2) out.push(3); if (c === 1) out.push(4); else if (c === 2) out.push(5); return out; }],
 ];
@@ -77,8 +77,8 @@ const tools = [
             inputs[0].dispatchEvent(new Event('change', { bubbles: true }));
             if (results.some((el) => el.offsetWidth)) throw Error('stale output ' + anchorId);
             box.querySelector('button').click();
-            const visible = results.map((el, j) => (el.offsetWidth ? j : -1)).filter((j) => j >= 0);
-            const expected = [...fn(choices)].sort((a, b) => a - b);
+            const visible = [...box.querySelectorAll('[aria-live] p')].filter((el) => el.offsetWidth).map((el) => results.indexOf(el));
+            const expected = [...fn(choices)];
             if (visible.join(',') !== expected.join(',')) throw Error(anchorId + ' ' + choices + ' got ' + visible + ' want ' + expected);
             if (document.documentElement.scrollWidth > 320) throw Error('overflow after submit ' + anchorId);
           }
