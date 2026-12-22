@@ -247,3 +247,10 @@ main .topic-next p{margin:0 0 1rem;line-height:1.7}
 #pothos-check select,#pothos-check button{font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
 #pothos-check button{background:var(--ink);color:var(--paper);cursor:pointer}
 #pothos-check [hidden]{display:none}
+.log-tools{display:flex;align-items:end;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.log-tools label:not([hidden]){display:grid;min-width:0;gap:.4rem;flex:1 1 12rem}
+.log-tools :is(select,button){padding:.75rem;min-height:44px;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.log-tools button:disabled,#waterEntries button:disabled{opacity:.55;cursor:default}
+#waterEntries li{overflow-wrap:anywhere}
+#waterEntries button{margin-inline-start:.5rem;min-height:44px}
+#waterLog[hidden]{display:none}
