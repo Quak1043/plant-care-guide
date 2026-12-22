@@ -35,9 +35,26 @@ const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('nod
   await en.locator('#saved li').filter({hasText:'2031-03-01'}).getByText('Remove').click();
   await zh.waitForFunction(()=>document.querySelectorAll('#tasks li').length===1);
   assert.deepEqual(await state(),{'plant-pothos':''});
+  assert.equal(await en.locator('#garden-export').isDisabled(),false);
+  await en.locator('#garden-import-file').setInputFiles({
+    name:'garden-backup.json',
+    mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({'plant-snake':'2033-05-05','invalid-id':'2033-01-01'}))
+  });
+  await zh.waitForFunction(()=>document.querySelectorAll('#tasks li').length===2);
+  await it.waitForFunction(()=>document.querySelectorAll('#saved li').length===2);
+  assert.deepEqual(await state(),{'plant-pothos':'','plant-snake':'2033-05-05'});
+  await zh.locator('#garden-import-file').setInputFiles({
+    name:'broken.json',
+    mimeType:'application/json',
+    buffer:Buffer.from('{not valid json')
+  });
+  await zh.waitForFunction(()=>document.getElementById('saved').textContent.includes('无效'));
+  assert.deepEqual(await state(),{'plant-pothos':'','plant-snake':'2033-05-05'});
   await en.evaluate(()=>localStorage.removeItem('garden:v1'));
-  await it.waitForFunction(()=>!document.querySelector('#saved li'));
+  await it.waitForFunction(()=>!document.querySelectorAll('#saved li').length);
+  assert.equal(await it.locator('#garden-export').isDisabled(),true);
   assert.deepEqual(errors,[]);
-  console.log('Three-tab save, sync, reschedule, completion, focus, remove and clear passed');
+  console.log('Three-tab save, sync, backup export/import, reschedule, completion, focus, remove and clear passed');
  }finally{await b.close()}
 })();

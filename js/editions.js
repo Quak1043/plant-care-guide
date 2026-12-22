@@ -21,9 +21,51 @@ if(get('plan')){
     if(previous!==saved[first.value])day.value=saved[first.value]||'';
     if(writable)get('status').textContent=it?'Giardino aggiornato':'Garden updated';
   });
+  const known=id=>Object.hasOwn(data,id);
+  const backupBar=document.createElement('div');
+  backupBar.className='log-tools';
+  const exportBtn=document.createElement('button');
+  exportBtn.type='button';
+  exportBtn.id='garden-export';
+  exportBtn.textContent=it?'Scarica backup (JSON)':'Download backup (JSON)';
+  exportBtn.onclick=()=>{
+    try{
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([store.exportText(known)],{type:'application/json'}));
+      a.download='plant-care-garden.json';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    }catch{get('status').textContent=it?'Download non riuscito':'Download failed';}
+  };
+  const importInput=document.createElement('input');
+  importInput.type='file';
+  importInput.id='garden-import-file';
+  importInput.accept='application/json,.json';
+  importInput.hidden=true;
+  const importBtn=document.createElement('button');
+  importBtn.type='button';
+  importBtn.id='garden-import';
+  importBtn.textContent=it?'Importa backup (JSON)':'Import backup (JSON)';
+  importBtn.onclick=()=>importInput.click();
+  importInput.onchange=async()=>{
+    const file=importInput.files?.[0];
+    importInput.value='';
+    if(!file)return;
+    try{
+      const {imported,skipped}=store.merge(await file.text(),known);
+      load();render();
+      day.value=saved[first.value]||'';
+      get('status').textContent=(it?'Importate ':'Imported ')+imported+(skipped?(it?' · ignorate ':' · skipped ')+skipped:'');
+    }catch{
+      get('status').textContent=it?'File di backup non valido. Dati invariati.':'Invalid backup file. Existing plants unchanged.';
+    }
+  };
+  backupBar.append(exportBtn,importBtn,importInput);
+  get('saved').after(backupBar);
   function render(){
     const restoreFocus=store.rememberFocus(get('saved'),first);
     get('saved').replaceChildren();
+    exportBtn.disabled=!Object.keys(saved).length;
     for(const [id,date] of Object.entries(saved)){
       if(!Object.hasOwn(data,id))continue;
       const item=document.createElement('li'),link=document.createElement('a'),remove=document.createElement('button');

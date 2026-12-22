@@ -69,10 +69,38 @@ function start(plants) {
     $('when').min=localDate();
     $('when').value=existing>=localDate()?existing:'';
   }
+  const known=id=>byId.has(id);
+  const backupBar=el('div','',{className:'log-tools'});
+  const exportBtn=button('导出备份（JSON）',()=>{
+    try {
+      const href=URL.createObjectURL(new Blob([store.exportText(known)],{type:'application/json;charset=utf-8'}));
+      el('a','',{href,download:'plant-care-garden.json'}).click();
+      setTimeout(()=>URL.revokeObjectURL(href),30000);
+    } catch { $('saved').textContent='导出失败，请检查浏览器权限。'; }
+  });
+  exportBtn.id='garden-export';
+  const importInput=el('input','',{type:'file',id:'garden-import-file',accept:'application/json,.json',hidden:true});
+  const importBtn=button('导入备份（JSON）',()=>importInput.click());
+  importBtn.id='garden-import';
+  importInput.onchange=async()=>{
+    const file=importInput.files?.[0];
+    importInput.value='';
+    if(!file)return;
+    try {
+      const {imported,skipped}=store.merge(await file.text(),known);
+      load();render();recommend();dateForTarget();
+      $('saved').textContent='已导入 '+imported+' 种植物'+(skipped?'（已跳过 '+skipped+' 条无效项）':'')+' · 共收藏 '+Object.keys(entries).length+' 种植物';
+    } catch {
+      $('saved').textContent='备份文件无效，未修改现有记录。';
+    }
+  };
+  backupBar.append(exportBtn,importBtn,importInput);
+  $('tasks').after(backupBar);
   function render() {
     const restoreFocus=store.rememberFocus($('tasks'),$('target'));
     $('tasks').replaceChildren();
     const sorted=Object.entries(entries).sort((a,b)=>(a[1]||'z').localeCompare(b[1]||'z'));
+    exportBtn.disabled=!sorted.length;
     $('saved').textContent=(writable?'':'存储不可用，修改仅在本页有效。')+'已收藏 '+sorted.length+' 种植物';
     for (const [id,date] of sorted) {
       const p=byId.get(id);

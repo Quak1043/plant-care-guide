@@ -23,6 +23,22 @@
      else throw Error('Invalid date');
      localStorage.setItem(key,JSON.stringify(latest));
    },
+   exportText(known){
+     return JSON.stringify(this.load(known),null,2);
+   },
+   merge(raw,known){
+     const parsed=typeof raw==='string'?JSON.parse(raw):raw;
+     if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('Invalid backup');
+     const latest=read();
+     let imported=0,skipped=0;
+     for(const [id,date] of Object.entries(parsed)){
+       if(known(id)&&isDate(date)){latest[id]=date;imported++;}
+       else skipped++;
+     }
+     if(!imported&&skipped)throw Error('No valid entries');
+     localStorage.setItem(key,JSON.stringify(latest));
+     return {imported,skipped};
+   },
    rememberFocus(list,fallback){
      const active=document.activeElement;
      if(!list.contains(active))return ()=>{};
