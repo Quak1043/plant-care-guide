@@ -5,8 +5,8 @@
 <!-- 主题在首次绘制前应用：v7 把这段逻辑放在 body 末尾的 main.js 里，深色模式用户每次都会先闪一帧白底 -->
 <script>!function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>根钻出盆底要换盆吗？量根团算新盆尺寸</title>
-<meta name="description" content="一条根伸出排水孔，先看土团外侧有没有密集绕根。用 12 厘米根团对比两种花盆，再输入自己的尺寸计算单侧余量。">
+<title>根从盆底长出来要换盆吗？花盆尺寸和用土量计算</title>
+<meta name="description" content="一条根伸出排水孔不一定要换盆。先看根团是否密集绕根，再用 12 厘米根团对比 14 和 18 厘米盆，计算两侧空隙和换盆用土量。">
 <meta name="theme-color" content="#2d6a4f">
 <link rel="canonical" href="https://plant-care-guide.xyz/repotting-guide.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -120,8 +120,8 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-repotting-guide.html">
 <link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-repotting-guide.html">
 <link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/repotting-guide.html">
-<link rel="stylesheet" href="css/folio.css"><meta property="og:title" content="根钻出盆底要换盆吗？量根团算新盆尺寸">
-<meta property="og:description" content="一条根伸出排水孔，先看土团外侧有没有密集绕根。用 12 厘米根团对比两种花盆，再输入自己的尺寸计算单侧余量。">
+<link rel="stylesheet" href="css/folio.css"><meta property="og:title" content="根从盆底长出来要换盆吗？花盆尺寸和用土量计算">
+<meta property="og:description" content="一条根伸出排水孔不一定要换盆。先看根团是否密集绕根，再用 12 厘米根团对比 14 和 18 厘米盆，计算两侧空隙和换盆用土量。">
 <meta property="og:url" content="https://plant-care-guide.xyz/repotting-guide.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://plant-care-guide.xyz/assets/field/repotting-guide.webp">
@@ -129,8 +129,8 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <meta property="og:image:width" content="502">
 <meta property="og:image:height" content="331">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="根钻出盆底要换盆吗？量根团算新盆尺寸">
-<meta name="twitter:description" content="一条根伸出排水孔，先看土团外侧有没有密集绕根。用 12 厘米根团对比两种花盆，再输入自己的尺寸计算单侧余量。">
+<meta name="twitter:title" content="根从盆底长出来要换盆吗？花盆尺寸和用土量计算">
+<meta name="twitter:description" content="一条根伸出排水孔不一定要换盆。先看根团是否密集绕根，再用 12 厘米根团对比 14 和 18 厘米盆，计算两侧空隙和换盆用土量。">
 <meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/repotting-guide.webp">
 <meta name="twitter:image:alt" content="托住土团，看根是否沿盆壁密集绕圈。">
 <script defer src="js/reader.js"></script></head>
@@ -216,7 +216,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <dl class="decisions"><div><dt>水很快流走，中心却干硬</dt><dd>先分次润湿，检查水有没有绕过根团。</dd></div><div><dt>根盘满了，浇透也很快干</dt><dd>拿根团试空盆，检查两侧和盆底的空间。</dd></div><div><dt>盆土好几天还湿重、有异味</dt><dd>先查根，暂时别换大盆。</dd></div></dl><figure class="field"><img src="assets/field/repotting-guide.webp" width="502" height="331" fetchpriority="high" alt="托住土团，看根是否沿盆壁密集绕圈。"><figcaption><small>AI 示意图</small> 托住土团，看根是否沿盆壁密集绕圈。</figcaption></figure>
 <figure><svg role="img" aria-label="根团与花盆俯视图" viewBox="0 0 200 94"><circle cx="92" cy="46" r="42" fill="#d79c73"/><circle cx="92" cy="46" r="36" fill="#70513e"/><path d="M56 46H128" stroke="white"/><text x="70" y="41" fill="white">12 cm</text><path d="M131 46h24" stroke="#7b5136"/><text x="144" y="39">1 cm</text></svg><figcaption>俯视示例：12 厘米根团放进内径 14 厘米的盆，每边留 1 厘米。</figcaption></figure>
 <details><summary>直接查找具体问题</summary><div><ul><li><a href="#aftercare">换盆后叶子蔫了，要马上浇水吗？</a></li><li><a href="#pot-size">换盆要换大多少？用空盆试一下</a></li><li><a href="#old-soil">换盆时旧土要全部洗掉吗？</a></li></ul></div></details>
-    <section class="care-check" id="next-check"><h2>动手前先确认</h2><p>试放根团后看原土面和盆沿的高度差。若几乎齐平，先减少底部垫土，留出浇水空间。</p><a class="next-check" href="soil-crust.html">花盆边一圈白，怎么分清盐霜、霉层和珍珠岩？ →</a></section><section class="care-check" id="compare"><h2>根团宽 12 厘米，选 14 还是 18 厘米的盆？</h2><p>按根团最宽处所在高度量盆内径。把根团居中，14 厘米的盆每边留 1 厘米，18 厘米的盆每边留 3 厘米。盆口外径不能代替这个数。</p><p>如果只露出一条根，土团侧面仍有不少松土，可以先用原盆。若根已密集绕圈、浇透后又很快干，先试放较小的候选盆，确认根不用折弯。</p><a href="#pot-fit">用自己的尺寸计算 →</a></section><h2 id="part-1">同一株绿萝，换什么盆？</h2>
+    <section class="care-check" id="next-check"><h2>动手前先确认</h2><p>试放根团后看原土面和盆沿的高度差。若几乎齐平，先减少底部垫土，留出浇水空间。</p><a class="next-check" href="soil-crust.html">花盆边一圈白，怎么分清盐霜、霉层和珍珠岩？ →</a></section><section class="care-check" id="compare"><h2>根团宽 12 厘米，选 14 还是 18 厘米的盆？</h2><p>按根团最宽处所在高度量盆内径。把根团居中，14 厘米的盆每边留 1 厘米，18 厘米的盆每边留 3 厘米。盆口外径不能代替这个数。</p><p>如果只露出一条根，土团侧面仍有不少松土，可以先用原盆。若根已密集绕圈、浇透后又很快干，先试放较小的候选盆，确认根不用折弯。</p><a href="#pot-fit">用自己的尺寸计算 →</a><p><a href="#soil-volume">估算换盆用土量 →</a></p></section><h2 id="part-1">同一株绿萝，换什么盆？</h2>
     <p>先比较盆底与盆口的内径。若新盆上宽下窄，先确认最宽的一圈根能放进盆底附近，再看盆口大小。喜欢大陶缸的外观，可以把它当外套盆，浇完能提出来倒水。</p>
     <p>未上釉陶盆侧壁也会失水，适合需要加快干燥的环境。塑料盆轻便、保水更久。对常常忘记检查的养蕨人来说，透水越快未必越好。</p>
     <h2 id="part-2">选土先做一次小杯试验</h2>

@@ -40,13 +40,13 @@ const comparisons={
       "If the white spots wipe off, can I rule out pests?",
       "Leave one spot untouched for comparison. A ring that follows a dried droplet and wipes away to reveal green tissue suggests residue. If a cottony tuft comes off, look for more where the leaf meets the stem.",
       "Pale pinpricks that stay put may be damaged tissue. Tap that leaf over white paper and use a magnifier to check for moving specks. Old marks alone cannot tell you whether mites are still present.",
-      "Compare pest signs"
+      "Compare mite webs and scale insects"
     ],
     [
       "Se le macchie vanno via, posso escludere i parassiti?",
       "Lascia intatta una macchia per confronto. Se un alone a forma di goccia si stacca e sotto la foglia è verde, potrebbe essere un deposito minerale. Se si stacca un ciuffetto cotonoso, cercane altri alle ascelle delle foglie.",
       "I puntini chiari che restano possono indicare danni al tessuto. Scuoti la stessa foglia su carta bianca e cerca con una lente eventuali puntini in movimento. I vecchi segni da soli non confermano la presenza di acari vivi.",
-      "Confronta i segni dei parassiti"
+      "Confronta le tracce di acari e cocciniglie"
     ]
   ],
   "repotting-guide": [
@@ -81,7 +81,9 @@ export function compareGuide(html,id,i){
  if(Object.hasOwn(comparisons,id)){
    const [heading,first,second,action]=comparisons[id][i];
    const target=id==='pest-article'?'pest-atlas':'pot-fit';
-   const block='<section class="care-check" id="compare"><h2>'+heading+'</h2><p>'+first+'</p><p>'+second+'</p><a href="#'+target+'">'+action+' →</a></section>';
+   const soil=['估算换盆用土量','Estimate potting mix volume','Stima i litri di terriccio'][i];
+   const extra=id==='repotting-guide'?'<p><a href="#soil-volume">'+soil+' →</a></p>':'';
+   const block='<section class="care-check" id="compare"><h2>'+heading+'</h2><p>'+first+'</p><p>'+second+'</p><a href="#'+target+'">'+action+' →</a>'+extra+'</section>';
    html=html.replace(/<section class="care-check" id="next-check"[\s\S]*?<\/section>/,match=>match+block);
  }
  return html;

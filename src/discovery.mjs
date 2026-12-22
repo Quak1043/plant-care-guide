@@ -52,30 +52,30 @@ const featured={
  ],
  'pest-article':[
   [
-    "叶片白点能擦掉吗？水渍、红蜘蛛和介壳虫对照",
-    "先拍照，再用湿棉签轻擦一处白点。对照残留水印、叶背细网和叶柄硬壳，看看白纸上有没有移动的小点。"
+    "植物叶片有白点是虫害吗？水渍、红蜘蛛和介壳虫图解",
+    "白点能擦掉，也不能排除虫害。用湿棉签和白纸做两步检查，再对照图鉴辨认水印、叶背细网和叶柄上的小硬壳。"
   ],
   [
     "White spots on leaves: water marks, spider mites or scale?",
-    "Try a damp swab on one spot. Compare dried droplet rings, fine webbing and raised bumps, then tap a leaf over white paper to check for moving specks."
+    "A spot that wipes off can still be a pest. Compare dried droplet rings, fine webbing and raised bumps, then tap a leaf over white paper to check for moving specks."
   ],
   [
     "Macchie bianche sulle foglie: calcare, acari o cocciniglia?",
-    "Passa un bastoncino umido su una macchia. Confronta aloni, ragnatele sottili e scudetti. Scuoti la foglia su carta bianca e cerca puntini in movimento."
+    "Una macchia che si stacca non esclude i parassiti. Confronta aloni, ragnatele sottili e scudetti. Scuoti la foglia su carta bianca e cerca puntini in movimento."
   ]
  ],
  'repotting-guide':[
   [
-    "根钻出盆底要换盆吗？量根团算新盆尺寸",
-    "一条根伸出排水孔，先看土团外侧有没有密集绕根。用 12 厘米根团对比两种花盆，再输入自己的尺寸计算单侧余量。"
+    "根从盆底长出来要换盆吗？花盆尺寸和用土量计算",
+    "一条根伸出排水孔不一定要换盆。先看根团是否密集绕根，再用 12 厘米根团对比 14 和 18 厘米盆，计算两侧空隙和换盆用土量。"
   ],
   [
     "Roots coming out of drainage holes? Calculate your next pot size",
-    "Check for circling roots before repotting. Compare a 12 cm root ball in two pots, then calculate the space on each side using your own measurements."
+    "Check for circling roots before repotting. Compare 14 cm and 18 cm pots for a 12 cm root ball, then estimate side clearance and potting mix volume."
   ],
   [
     "Radici dai fori di drenaggio: come scegliere il vaso per il rinvaso",
-    "Controlla se le radici girano attorno alla zolla. Confronta due vasi per una zolla di 12 cm e calcola lo spazio per lato con le tue misure."
+    "Controlla se le radici girano attorno alla zolla. Confronta vasi da 14 e 18 cm per una zolla di 12 cm e calcola lo spazio per lato e i litri di terriccio."
   ]
  ]
 };
