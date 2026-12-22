@@ -20,7 +20,7 @@ new = routes((root/'sitemap.txt').read_text('utf8'))
 changed = set(subprocess.check_output(['git','diff','--name-only',before,'HEAD'],text=True).splitlines())
 # Only notify pages that embed a changed interactive tool.
 tools = changed & {'js/'+name+'.js' for name in
-                   ('pot-fit','pothos-check','kit','dose','water-log','tools','garden','list-filter')}
+                   ('pot-fit','pothos-check','kit','dose','water-log','tools','garden','list-filter','care-check')}
 affected, assets = set(), set()
 if tools:
     for path in new:
@@ -46,15 +46,20 @@ def ready(path):
         return False
 
 pending = [keyfile.name] + sorted(assets) + paths
+# Leave room in the 12-minute job for checkout, final checks and the POST.
+deadline = time.monotonic() + 9 * 60
+revision = subprocess.check_output(['git','rev-parse','--short','HEAD'],text=True).strip()
 with concurrent.futures.ThreadPoolExecutor(6) as pool:
-    for retry in range(14):
-        release = subprocess.check_output(['git','rev-parse','--short','HEAD'],text=True).strip()+str(retry)
+    retry = 0
+    while time.monotonic() < deadline:
+        release = revision + '-' + str(retry)
+        retry += 1
         if ready(pending[0]):
             pending = [p for p, ok in zip(pending,pool.map(ready,pending)) if not ok]
         if not pending:
             break
         print('Waiting for Pages',len(pending),flush=True)
-        time.sleep(10)
+        time.sleep(max(0, min(10, deadline - time.monotonic())))
 if pending:
     sys.exit('Deployment mismatch. No URLs sent.')
 data = json.dumps(dict(host=host,key=key,urlList=urls)).encode()
