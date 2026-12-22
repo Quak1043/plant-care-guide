@@ -44,9 +44,13 @@ if(soil){
   if(!location.hash.startsWith('#soil-volume?'))return;
   clear();
   const match=location.hash.match(/^#soil-volume\?cm=(\d{1,3}(?:\.\d)?(?:,\d{1,3}(?:\.\d)?){4})$/);
-  if(!match)return;
-  const values=match[1].split(',').map(Number);
-  if(values.some((n,j)=>n>500||(j<3&&n===0)))return;
+  const values=match?.[1].split(',').map(Number);
+  if(!values||values.some((n,j)=>n>500||(j<3&&n===0))){
+   dims.forEach(input=>input.value='');
+   out.value=pick('分享链接中的尺寸无效，请重新输入。','Invalid measurements in this link. Enter your measurements again.','Le misure nel link non sono valide. Inseriscile di nuovo.');
+   soil.scrollIntoView();
+   return;
+  }
   dims.forEach((input,j)=>input.value=values[j]);
   estimate();
   soil.scrollIntoView();
