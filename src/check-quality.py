@@ -374,6 +374,7 @@ def main() -> int:
             if not (ROOT / f"{pid}.html").is_file():
                 fail("garden-json", f"missing plant page for {pid}")
 
+    check_labels = set()
     # Verify interactive decision tools are rendered on all three editions
     for slug, anchor in (
         ("snake-soft", "snake-check"),
@@ -392,6 +393,13 @@ def main() -> int:
             markup = (ROOT / fname).read_text("utf8")
             if f'id="{anchor}"' not in markup or "js/care-check.js" not in markup:
                 fail("decision-tool", f"{fname}: missing #{anchor} or js/care-check.js")
+            garden = (ROOT / f"{prefix}garden.html").read_text("utf8")
+            href = f"{fname}#{anchor}"
+            labels = re.findall(r'<a href="' + re.escape(href) + r'">([^<]+)</a>', garden)
+            if len(labels) != 1 or not labels[0].strip() or (prefix, labels[0].strip()) in check_labels:
+                fail("garden-link", f"Missing or duplicate link or label for {href}")
+            else:
+                check_labels.add((prefix, labels[0].strip()))
 
     if failures:
         grouped = defaultdict(list)

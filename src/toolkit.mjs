@@ -1,3 +1,4 @@
+import {checkDirectory} from './care-checks.mjs';
 import {readFileSync} from 'node:fs';
 const rows=file=>readFileSync(new URL('./data/'+file+'.txt',import.meta.url),'utf8').trim().split(/\r?\n/).map(x=>x.split('|'));
 const cases=rows('visual-check');
@@ -46,7 +47,7 @@ export function toolkit(html,id,i,url,t){
  const tools=`<section class="kit" id="diagnose"><h2>${symptom}</h2><div class="kit-row">
  <label>${t('最明显的症状','Main symptom','Sintomo principale')}<select id="sign-choice">${options(signs)}</select></label>
  <label>${t('再看一处','Second clue','Secondo indizio')}<select id="detail-choice"></select></label></div>
- <div class="kit-answer" aria-live="polite"><strong id="clue"></strong><p id="advice"></p><a id="follow" href="${url(cases[0][1])}">${t('查看详细排查步骤','See the full guide','Leggi la guida')} →</a></div></section>
+ <div class="kit-answer" aria-live="polite"><strong id="clue"></strong><p id="advice"></p><a id="follow" href="${url(cases[0][1])}">${t('查看详细排查步骤','See the full guide','Leggi la guida')} →</a></div>${checkDirectory(i,url)}</section>
  <section class="kit" id="window-test"><h2>${light}</h2><label>${t('白天关灯，在叶片高度看白纸上的手影','With lights off, check your hand shadow on paper at leaf height','A luci spente osserva l’ombra della mano su carta all’altezza delle foglie')}
  <select id="shadow">${options([['有窗但影子很淡','Faint shadow near a window','Ombra debole vicino alla finestra'],['光线明亮，影子边缘柔和','Bright with soft shadows','Luce diffusa e ombre morbide'],['直射光形成清晰手影','Sharp shadow in direct sun','Ombra netta al sole'],['无窗且没有补光','No window or grow light','Senza finestra né lampada per piante']])}</select></label>
  <p>${t('早、中、晚各看一次。强光植物也要逐渐适应直射光。','Check morning, noon and afternoon. Introduce direct sun gradually.','Ripeti mattina, mezzogiorno e pomeriggio. Abitua le piante al sole gradualmente.')}</p>

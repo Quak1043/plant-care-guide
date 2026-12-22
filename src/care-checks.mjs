@@ -872,3 +872,23 @@ export function careCheck(id, i) {
     '</a></small></section><script defer src="js/care-check.js"></script>'
   );
 }
+
+const checkLabels = {
+  'snake-soft': ['虎皮兰叶片发软', 'Soft snake plant leaves', 'Sansevieria con foglie molli'],
+  'succulent-collapse': ['多肉基部变软倒伏', 'Succulent collapsing at the base', 'Pianta grassa molle e afflosciata'],
+  'orchid-buds': ['兰花花苞未开就掉', 'Orchid buds dropping before opening', 'Orchidea che perde i boccioli'],
+  'fiddle-leaf-fig-care': ['琴叶榕掉叶', 'Fiddle leaf fig dropping leaves', 'Ficus lyrata che perde le foglie'],
+  'calathea-care': ['竹芋卷叶', 'Calathea leaves curling inward', 'Calathea con foglie arrotolate'],
+  'soil-crust': ['盆土表面有白色结晶', 'White crust on potting soil', 'Crosta bianca sul terriccio'],
+  'water-cloudy': ['水培水变浑浊', 'Cloudy water around roots', 'Acqua torbida intorno alle radici'],
+  'bathroom-light': ['浴室光照够不够', 'Is the bathroom bright enough?', 'C’è abbastanza luce in bagno?'],
+  'monstera-support': ['龟背竹倾斜怎么支撑', 'Supporting a leaning monstera', 'Come sostenere una Monstera inclinata'],
+  'travel-water': ['出门前怎么安排浇水', 'Watering houseplants during vacations', 'Come annaffiare le piante in vacanza'],
+};
+
+export function checkDirectory(i, url) {
+  const title = ['按问题选择养护工具', 'Choose a check by problem', 'Scegli una verifica per problema'][i];
+  const links = Object.entries(checkLabels).map(([slug, labels]) =>
+    '<li><a href="' + url(slug) + '#' + specs[slug].id + '">' + labels[i] + '</a></li>');
+  return '<details id="care-checks"><summary>' + title + ' (' + links.length + ')</summary><ul>' + links.join('') + '</ul></details>';
+}
