@@ -4,6 +4,37 @@ const home=[
  ['Piante da interno | Foglie gialle, marciume radicale e rinvaso','Consulta le schede di 40 piante da appartamento. Parti dai sintomi sulle foglie, controlla le radici e valuta quando annaffiare o cambiare vaso.']
 ];
 const featured={
+
+  "pothos-yellow": [
+    [
+      "绿萝叶子发黄怎么办？先看盆土和黄叶位置",
+      "绿萝黄叶是浇多了还是缺水？结合盆土深处的湿度、光照和根系状态判断下一步，再对照水培绿萝和自然老叶的变化。"
+    ],
+    [
+      "Why are my pothos leaves turning yellow? Wet vs dry soil",
+      "Check the moisture below the surface, window light and root texture before watering. Compare one older yellow leaf with several leaves changing together."
+    ],
+    [
+      "Pothos con foglie gialle: cosa fare prima di annaffiare",
+      "Controlla se il terriccio è umido in profondità. Confronta luce, consistenza delle radici e posizione delle foglie gialle prima di bagnare il pothos."
+    ]
+  ],
+  "pothos-rescue": [
+    [
+      "绿萝烂根怎么救？判断根系软硬和茎节能否扦插",
+      "褐根不一定烂了。先检查根皮是否松脱、茎节是否坚实，再决定保留健康根还是剪取带节的枝条重新生根。"
+    ],
+    [
+      "How to save a pothos with root rot: keep roots or take a cutting?",
+      "Check whether roots feel firm or slip out of their outer layer. Find a healthy node for a backup cutting and learn what recovery looks like."
+    ],
+    [
+      "Pothos con radici marce: come salvarlo e quando fare una talea",
+      "Verifica se le radici sono sode o si sfaldano. Individua un nodo sano e valuta se conservare le radici rimaste o ripartire da una talea."
+    ]
+  ]
+,
+
  articles:[
   ['室内植物养护指南｜黄叶、烂根、虫害与换盆排查','从叶片白点、根系变软或盆土久湿开始，在 31 篇图解指南中查找处理步骤。用白纸检查叶背，或根据根团宽度计算换盆余量。'],
   ['Houseplant problems | Yellow leaves, root rot, pests and repotting','Find the right check in 31 illustrated guides. Test white specks for mites, distinguish soft roots from stained ones and measure the gap around a root ball.'],
