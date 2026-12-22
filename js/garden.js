@@ -33,20 +33,25 @@ function calendar(p, date) {
 }
 
 function start(plants) {
-  const key='garden:v1';
+  const store=window.gardenStore;
   const byId = new Map(plants.map(p=>[p.id,p]));
   const params=new URLSearchParams(location.search);
   let entries={}, writable=true;
-  try {
-    const data=JSON.parse(localStorage.getItem(key)||'{}');
-    entries=Object.fromEntries(Object.entries(data).filter(([id,date])=>byId.has(id)&&
-      typeof date==='string' && (!date||/^\d{4}-\d{2}-\d{2}$/.test(date))));
-  } catch {writable=false;}
-  function save() {
-    try { if(writable) localStorage.setItem(key,JSON.stringify(entries)); }
+  function load(){
+    try {entries=store.load(id=>byId.has(id));writable=true;}
+    catch {writable=false;}
+  }
+  load();
+  function save(id) {
+    try { store.set(id,entries[id]);load(); }
     catch {writable=false;}
     render(); recommend();
   }
+  store.watch(()=>{
+    const id=$('target').value, previous=entries[id];
+    load();render();recommend();
+    if(previous!==entries[id])dateForTarget();
+  });
   function focusPlant(p) {
     $('target').value=p.id;
     dateForTarget();
@@ -59,6 +64,7 @@ function start(plants) {
     $('when').value=existing>=localDate()?existing:'';
   }
   function render() {
+    const restoreFocus=store.rememberFocus($('tasks'),$('target'));
     $('tasks').replaceChildren();
     const sorted=Object.entries(entries).sort((a,b)=>(a[1]||'z').localeCompare(b[1]||'z'));
     $('saved').textContent=(writable?'':'存储不可用，修改仅在本页有效。')+'已收藏 '+sorted.length+' 种植物';
@@ -67,10 +73,11 @@ function start(plants) {
       const li=el('li','');
       li.append(link(p),' · '+(date?(date<localDate()?'已过期 ':date===localDate()?'今天 ':'')+date:'未安排日期'),
         button('改期',()=>focusPlant(p)));
-      if(date) li.append(button('导出日历',()=>calendar(p,date)),button('完成检查',()=>{entries[id]='';save();}));
-      li.append(button('移除',()=>{delete entries[id];save();dateForTarget();}));
+      if(date) li.append(button('导出日历',()=>calendar(p,date)),button('完成检查',()=>{entries[id]='';save(id);if($('target').value===id)dateForTarget();}));
+      li.append(button('移除',()=>{delete entries[id];save(id);if($('target').value===id)dateForTarget();}));
       $('tasks').append(li);
     }
+    restoreFocus();
   }
   function recommend() {
     const habit=$('habit').selectedIndex;
@@ -83,7 +90,7 @@ function start(plants) {
       const card=el('div','');
       card.append(link(p),el('p',p.care.浇水),button(p.id in entries?'已收藏 · 安排检查':'收藏',()=>{
         if(p.id in entries) focusPlant(p);
-        else {entries[p.id]='';save();}
+        else {entries[p.id]='';save(p.id);}
       }),button('加入对比',()=>{$('left').value=p.id;compare();location.hash='compare';}));
       return card;
     }));
@@ -113,7 +120,7 @@ function start(plants) {
   $('schedule').onsubmit=e=>{
     e.preventDefault();
     entries[$('target').value]=$('when').value;
-    save();
+    save($('target').value);
   };
   $('loading').hidden=true;
   dateForTarget(); render(); recommend(); compare();

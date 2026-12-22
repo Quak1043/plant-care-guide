@@ -22,6 +22,7 @@ function previews(html,id){
 }
 
 export function mobile(html,id,reading,t){
+  if(id==='garden')html=html.replace(/<script [^>]*src="js\/(?:garden|editions)\.js"/,'<script defer src="js/garden-store.js"></script>$&');
   if(reading||id==='index')html=previews(html,id);
   if(!/id="(?:filter|plan|exposure)"/.test(html)){
     html=html.replace('<script defer src="js/editions.js"></script>','');

@@ -1,0 +1,43 @@
+const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('node:assert/strict');
+(async()=>{
+ const b=await chromium.launch({channel:'chrome'});
+ try{
+  const c=await b.newContext({viewport:{width:360,height:800}});
+  const errors=[];
+  await c.route('**/*',r=>{
+   const u=new URL(r.request().url()),path=u.pathname.slice(1);
+   return u.hostname==='localhost'&&fs.existsSync(path)?r.fulfill({path}):r.abort();
+  });
+  const tabs=await Promise.all(['','en-','it-'].map(async l=>{
+   const p=await c.newPage();
+   p.setDefaultTimeout(4000);
+   p.on('pageerror',e=>errors.push(e.message));
+   await p.goto('http://localhost/'+l+'garden.html');
+   await p.locator(l?'#first option':'#target option').first().waitFor({state:'attached'});
+   return p;
+  }));
+  const [zh,en,it]=tabs;
+  async function save(p,id,date){
+   await p.locator(p===zh?'#target':'#first').selectOption(id);
+   await p.locator(p===zh?'#when':'#day').fill(date);
+   await p.locator(p===zh?'#schedule':'#plan').evaluate(f=>f.requestSubmit());
+  }
+  const state=()=>zh.evaluate(()=>JSON.parse(localStorage.getItem('garden:v1')));
+  await save(zh,'plant-pothos','2031-02-01');
+  await en.locator('#saved li').waitFor();
+  await save(en,'plant-aloe','2031-03-01');
+  await it.locator('#saved li').nth(1).waitFor();
+  assert.deepEqual(await state(),{'plant-pothos':'2031-02-01','plant-aloe':'2031-03-01'});
+  await save(it,'plant-pothos','2032-02-29');
+  const item=zh.locator('#tasks li').filter({hasText:'2032-02-29'});
+  await item.locator('button').filter({hasText:'完成检查'}).press('Enter');
+  assert.equal(await zh.evaluate(()=>document.activeElement.textContent),'改期');
+  await en.locator('#saved li').filter({hasText:'2031-03-01'}).getByText('Remove').click();
+  await zh.waitForFunction(()=>document.querySelectorAll('#tasks li').length===1);
+  assert.deepEqual(await state(),{'plant-pothos':''});
+  await en.evaluate(()=>localStorage.removeItem('garden:v1'));
+  await it.waitForFunction(()=>!document.querySelector('#saved li'));
+  assert.deepEqual(errors,[]);
+  console.log('Three-tab save, sync, reschedule, completion, focus, remove and clear passed');
+ }finally{await b.close()}
+})();

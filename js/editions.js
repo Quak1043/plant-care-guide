@@ -17,18 +17,26 @@ if(filter){
 if(get('plan')){
   const data=JSON.parse(get('data').textContent);
   const first=get('first'),second=get('second'),day=get('day');
-  const key='garden:v1';
+  const store=window.gardenStore;
   const params=new URLSearchParams(location.search);
   first.value=Object.hasOwn(data,params.get('plant'))?params.get('plant'):first.value;
   second.selectedIndex=first.selectedIndex===0?1:0;
   if(Object.hasOwn(data,params.get('other')))second.value=params.get('other');
   let saved={},writable=true;
   const fail=()=>get('status').textContent=it?'Salvataggio non disponibile':'Storage unavailable';
-  try{
-    saved=JSON.parse(localStorage.getItem(key)||'{}');
-    if(!saved||typeof saved!=='object'||Array.isArray(saved))throw Error();
-  }catch{saved={};writable=false;fail();}
+  function load(){
+    try{saved=store.load(id=>Object.hasOwn(data,id));writable=true;}
+    catch{writable=false;fail();}
+  }
+  load();
+  store.watch(()=>{
+    const previous=saved[first.value];
+    load();render();
+    if(previous!==saved[first.value])day.value=saved[first.value]||'';
+    if(writable)get('status').textContent=it?'Giardino aggiornato':'Garden updated';
+  });
   function render(){
+    const restoreFocus=store.rememberFocus(get('saved'),first);
     get('saved').replaceChildren();
     for(const [id,date] of Object.entries(saved)){
       if(!Object.hasOwn(data,id))continue;
@@ -39,21 +47,21 @@ if(get('plan')){
       link.href=data[id].url;
       link.textContent=data[id].name;
       remove.textContent=it?'Rimuovi':'Remove';
-      remove.onclick=()=>{delete saved[id];save();if(first.value===id)day.value='';};
+      remove.onclick=()=>{delete saved[id];save(id);if(first.value===id)day.value='';};
       item.append(link,' '+date+' ',change,remove);
       if(date){
        const done=document.createElement('button');
        done.textContent=it?'Fatto':'Done';
-       done.onclick=()=>{saved[id]='';save();if(first.value===id)day.value='';};
+       done.onclick=()=>{saved[id]='';save(id);if(first.value===id)day.value='';};
        item.append(done);
       }
       get('saved').append(item);
     }
+    restoreFocus();
   }
-  function save(){
-    if(!writable)return fail();
-    try{localStorage.setItem(key,JSON.stringify(saved));render();}
-    catch{writable=false;fail();}
+  function save(id){
+    try{store.set(id,saved[id]);load();render();}
+    catch{load();render();writable=false;fail();}
   }
   first.onchange=()=>{
     get('firstInfo').innerHTML=data[first.value].html;
@@ -66,12 +74,12 @@ if(get('plan')){
   };
   second.onchange=()=>get('secondInfo').innerHTML=data[second.value].html;
   first.onchange();second.onchange();render();
-  get('plan').onsubmit=e=>{e.preventDefault();saved[first.value]=day.value;save();if(writable)get('status').textContent=(it?'Salvata · ':'Saved · ')+data[first.value].name;};
+  get('plan').onsubmit=e=>{e.preventDefault();saved[first.value]=day.value;save(first.value);if(writable)get('status').textContent=(it?'Salvata · ':'Saved · ')+data[first.value].name;};
   get('calendar').onclick=()=>{
     if(!day.checkValidity()){day.reportValidity();return;}
     if(!day.value){day.required=true;day.reportValidity();day.required=false;return;}
     const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plant Care Guide//Garden//EN','BEGIN:VEVENT',
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plant Care Guide//Garden//'+(it?'IT':'EN'),'BEGIN:VEVENT',
       'UID:'+first.value+'-'+day.value+'@plant-care-guide.xyz','DTSTAMP:'+stamp,
       'DTSTART:'+day.value.replaceAll('-','')+'T090000','DURATION:PT15M',
       'SUMMARY:'+(it?'Controlla ':'Check ')+data[first.value].name,'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+(it?'Controlla ':'Check ')+data[first.value].name,'END:VALARM','END:VEVENT','END:VCALENDAR',''];
