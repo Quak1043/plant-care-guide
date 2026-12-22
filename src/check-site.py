@@ -299,3 +299,15 @@ for prefix in ('','en-','it-'):
     for slug in ('pest-article','repotting-guide'):
         assert 'id="compare"' in pages['/'+prefix+slug+'.html']
 print('README destinations and six comparison sections verified')
+previews=0
+for path,source in pages.items():
+    for tag in re.findall(r'<img\b[^>]+>',source):
+        if 'assets/sprig.svg' not in tag:
+            assert re.search(r' alt="[^"]+"',tag),path
+    if 'class="read-options"' in source or path in ('/','/en-index.html','/it-index.html'):
+        previews+=1
+        images=re.findall(r'property="og:image" content="https://plant-care-guide.xyz/([^"]+)"',source)
+        assert len(images)==1 and (root/images[0]).is_file() and 'src="'+images[0]+'"' in source,path
+        assert 'property="og:image:alt" content="' in source,path
+assert previews==216 and 'msvalidate.01' in pages['/']
+print('Verified',previews,'social images and all content alt attributes')

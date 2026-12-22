@@ -1,3 +1,35 @@
+const topicImages={
+  "pest-article": [
+    "叶腋里的白色团块",
+    "White clusters in a leaf axil",
+    "Ciuffi bianchi all’ascella della foglia"
+  ],
+  "pothos-yellow": [
+    "绿萝藤上的一片黄叶",
+    "A yellow leaf on a pothos vine",
+    "Una foglia gialla sul tralcio di pothos"
+  ],
+  "pothos-rescue": [
+    "深浅不同的绿萝根系",
+    "Pale and dark pothos roots",
+    "Radici chiare e scure di pothos"
+  ],
+  "repotting-guide": [
+    "沿土团外侧盘绕的根",
+    "Roots circling the root ball",
+    "Radici avvolte attorno alla zolla"
+  ],
+  "watering-guide": [
+    "手指检查盆土湿度",
+    "A fingertip checking the potting mix",
+    "Controllo del terriccio con un dito"
+  ],
+  "orchid-buds": [
+    "尚未开放的兰花花苞",
+    "Unopened orchid buds",
+    "Boccioli di orchidea ancora chiusi"
+  ]
+};
 import {cues} from './discovery.mjs';
 const routes={
  "pest-article": [
@@ -165,7 +197,7 @@ export function addTopics(html,id,i,url,name,t){
    const anchor={yellow:'#wet-or-dry',roots:'#brown-roots',repot:'#aftercare'}[key];
    const tool=key==='pests'?link('garden',t('病虫害图鉴','Pest guide','Guida ai parassiti'),'#pest-atlas'):key==='repot'?link('repotting-guide',t('计算试盆间隙','Check pot clearance','Calcola lo spazio nel vaso'),'#pot-fit'):
     ['winter','water'].includes(key)?link('garden',t('月度养护','Monthly care','Cure mensili'),'#season-plan'):link('garden',t('症状诊断','Symptom checker','Diagnosi'),'#diagnose');
-   return '<section class="topic-card" id="topic-'+key+'"><img loading="lazy" width="100" height="80" src="assets/field/'+guides[0]+'.webp" alt=""><small>'+label[i]+'</small><h3>'+question[i]+'</h3><p>'+tip[i]+'</p>'+guides.slice(0,2).map((k,n)=>link(k,name(k),n?'':anchor)).join('')+'<div>'+species.slice(0,2).map(s=>link('plant-'+s,name('plant-'+s))).join(' · ')+'</div>'+tool+'</section>';
+   return '<section class="topic-card" id="topic-'+key+'"><img loading="lazy" width="100" height="80" src="assets/field/'+guides[0]+'.webp" alt="'+topicImages[guides[0]][i]+'"><small>'+label[i]+'</small><h3>'+question[i]+'</h3><p>'+tip[i]+'</p>'+guides.slice(0,2).map((k,n)=>link(k,name(k),n?'':anchor)).join('')+'<div>'+species.slice(0,2).map(s=>link('plant-'+s,name('plant-'+s))).join(' · ')+'</div>'+tool+'</section>';
   }).join('');
   const panel='<div class="topics"><h2>'+heading+'</h2><nav class="topic-nav">'+topics.map(topicLink).join('')+'</nav><div class="topic-grid">'+cards+'</div></div>';
   return html.replace(i?/<section><h2>[\s\S]*?<\/section>(?=<label>)/:/<section class="section">\s*<div class="container prose-intro">[\s\S]*?<\/div>\s*<\/section>/,panel);

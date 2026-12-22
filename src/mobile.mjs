@@ -1,4 +1,28 @@
+function previews(html,id){
+
+  if(id==='index'&&html.includes('rel="canonical" href="https://plant-care-guide.xyz/"'))html=html.replace('</head>','<meta name="msvalidate.01" content="F601300BF8ECAAE37373F1C8C6FFAB21" />\n</head>');
+  const image=html.split('<main').pop().match(/<img\b[^>]*\bsrc="(assets\/field\/[\w-]+\.webp)"[^>]*>/);
+  if(!image)throw Error('Missing cover '+id);
+  const attr=name=>image[0].match(new RegExp(' '+name+'="([^"]+)"'))[1];
+  const canonical=html.match(/rel="canonical" href="([^"]+)"/)[1];
+  const title=html.match(/<title>(.*?)<\/title>/)[1].replaceAll('"','&quot;');
+  const description=html.match(/name="description" content="([^"]+)"/)[1];
+  const cover=new URL(image[1],canonical).href;
+  const tags={
+    'og:title':title,'og:description':description,'og:url':canonical,
+    'og:type':id==='index'?'website':'article','og:image':cover,
+    'og:image:alt':attr('alt'),'og:image:width':attr('width'),'og:image:height':attr('height'),
+    'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,
+    'twitter:image':cover,'twitter:image:alt':attr('alt')
+  };
+  if(!html.includes('name="robots"'))tags.robots='max-image-preview:large';
+  html=html.replace(/<meta (?:name|property)="([^"]+)"[^>]*>/g,(tag,k)=>Object.hasOwn(tags,k)?'':tag);
+  const meta=Object.entries(tags).map(([k,v])=>'<meta '+(k.startsWith('og:')?'property':'name')+'="'+k+'" content="'+v+'">').join('\n');
+  return html.replace('</head>',()=>meta+'\n</head>');
+}
+
 export function mobile(html,id,reading,t){
+  if(reading||id==='index')html=previews(html,id);
   if(!/id="(?:filter|plan|dose|exposure)"/.test(html)){
     html=html.replace('<script defer src="js/editions.js"></script>','');
   }
