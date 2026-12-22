@@ -41,6 +41,8 @@ if(soil){
   panel.hidden=false;
  }
  function restore(){
+  if(!location.hash.startsWith('#soil-volume?'))return;
+  clear();
   const match=location.hash.match(/^#soil-volume\?cm=(\d{1,3}(?:\.\d)?(?:,\d{1,3}(?:\.\d)?){4})$/);
   if(!match)return;
   const values=match[1].split(',').map(Number);
