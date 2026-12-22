@@ -28,16 +28,22 @@ if(get('plan')){
       if(!Object.hasOwn(data,id))continue;
       const item=document.createElement('li'),link=document.createElement('a'),remove=document.createElement('button');
       const change=document.createElement('button');
+      change.type='button';
       change.textContent=it?'Modifica':'Edit';
+      change.setAttribute('aria-label',change.textContent+' '+data[id].name);
       change.onclick=()=>{first.value=id;first.dispatchEvent(new Event('change'));day.focus();};
       link.href=data[id].url;
       link.textContent=data[id].name;
+      remove.type='button';
       remove.textContent=it?'Rimuovi':'Remove';
+      remove.setAttribute('aria-label',remove.textContent+' '+data[id].name);
       remove.onclick=()=>{delete saved[id];save(id);if(first.value===id)day.value='';};
       item.append(link,' '+date+' ',change,remove);
       if(date){
        const done=document.createElement('button');
+       done.type='button';
        done.textContent=it?'Fatto':'Done';
+       done.setAttribute('aria-label',done.textContent+' '+data[id].name);
        done.onclick=()=>{saved[id]='';save(id);if(first.value===id)day.value='';};
        item.append(done);
       }
@@ -76,9 +82,11 @@ if(get('plan')){
   get('mix').oninput=()=>get('mix').querySelector('output').value='';
   get('mix').onsubmit=e=>{
     e.preventDefault();
+    const out=e.target.querySelector('output');
     const [litres,...parts]=Array.from(e.target.querySelectorAll('input'),x=>x.valueAsNumber);
+    if(!Number.isFinite(litres)||litres<=0||parts.some(n=>!Number.isFinite(n)||n<0)){out.value='';return;}
     const total=parts.reduce((a,b)=>a+b,0);
-    e.target.querySelector('output').value=total?parts.map((n,i)=>(it?['Terriccio','Materiale drenante','Corteccia']:['Base mix','Aeration material','Bark'])[i]+' '+(litres*n/total).toLocaleString(it?'it':'en')+' L').join(' · '):(it?'Inserisci almeno una parte':'Enter at least one part');
+    out.value=total?parts.map((n,i)=>(it?['Terriccio','Materiale drenante','Corteccia']:['Base mix','Aeration material','Bark'])[i]+' '+(litres*n/total).toLocaleString(it?'it':'en')+' L').join(' · '):(it?'Inserisci almeno una parte':'Enter at least one part');
   };
 }
 if(get('exposure')){

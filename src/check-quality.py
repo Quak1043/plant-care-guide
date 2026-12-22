@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""Whole-site quality, accessibility, SEO, i18n, CSS, and data gate.
+
+Complements src/check-site.py without duplicating its site-specific assertions:
+  - Inventory: root HTML files match sitemap.txt (0 orphans, 0 missing)
+  - HTML & A11y: 0 duplicate IDs, 1 <main>, skip-to-content link, labeled <nav>,
+    valid heading hierarchy, img alt, labeled inputs, named buttons, non-empty hrefs,
+    noopener on target=_blank, no template leftovers or double-escaped entities
+  - SEO & Social: OG + Twitter Card metadata on all 318 pages with verified on-disk
+    og:image, Article JSON-LD on all 93 guides, valid BreadcrumbList / FAQPage schemas,
+    unique titles and meta descriptions
+  - i18n: 0 CJK leaks on EN/IT pages (text, attributes, JSON-LD) and 0 cross-language
+    internal link leaks
+  - Assets & Data: CSS url() files exist on disk; search-index.json & garden.json valid
+"""
+
+from collections import Counter, defaultdict
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+import json
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PageInspector(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = Counter()
+        self.headings = []
+        self._heading_level = None
+        self._heading_buf = []
+        self.imgs_missing_alt = []
+        self.inputs = []
+        self.labels_for = set()
+        self._in_label = 0
+        self.buttons = []
+        self._button = None
+        self._button_buf = []
+        self.links = []
+        self._link = None
+        self._link_buf = []
+        self.mains = 0
+        self.navs_total = 0
+        self.navs_unlabeled = []
+        self.metas = []
+        self.in_script = False
+        self.in_style = False
+        self.text_chunks = []
+        self.cjk_attrs = []
+        self.blank_no_noopener = []
+        self.template_leftovers = []
+        self.has_skip_link = False
+
+    def handle_starttag(self, tag, attrs):
+        d = dict(attrs)
+        if d.get("id"):
+            self.ids[d["id"]] += 1
+        if tag == "main":
+            self.mains += 1
+        elif tag == "nav":
+            self.navs_total += 1
+            if not d.get("aria-label") and not d.get("aria-labelledby"):
+                self.navs_unlabeled.append(d.get("class", "<no-class>"))
+        elif tag == "label":
+            self._in_label += 1
+            if d.get("for"):
+                self.labels_for.add(d["for"])
+        elif tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self._heading_level = int(tag[1])
+            self._heading_buf = []
+        elif tag == "img":
+            if "alt" not in d:
+                self.imgs_missing_alt.append(d.get("src", ""))
+        elif tag in ("input", "select", "textarea"):
+            itype = d.get("type", "text").lower()
+            if itype not in ("hidden", "submit", "button", "reset"):
+                self.inputs.append(
+                    {
+                        "tag": tag,
+                        "id": d.get("id", ""),
+                        "name": d.get("name", ""),
+                        "aria-label": d.get("aria-label", ""),
+                        "aria-labelledby": d.get("aria-labelledby", ""),
+                        "title": d.get("title", ""),
+                        "in_label": self._in_label > 0,
+                    }
+                )
+        elif tag == "button":
+            self._button = {
+                "aria-label": d.get("aria-label", ""),
+                "title": d.get("title", ""),
+            }
+            self._button_buf = []
+        elif tag == "a":
+            href = d.get("href")
+            cls = d.get("class", "")
+            if "skip-link" in cls.split():
+                self.has_skip_link = True
+            self._link = {
+                "href": href,
+                "hreflang": d.get("hreflang", ""),
+                "lang": d.get("lang", ""),
+                "target": d.get("target", ""),
+                "rel": d.get("rel", ""),
+            }
+            self._link_buf = []
+            if d.get("target") == "_blank" and "noopener" not in d.get("rel", "").lower():
+                self.blank_no_noopener.append(href or "")
+        elif tag == "meta":
+            self.metas.append(d)
+        elif tag == "script":
+            self.in_script = True
+        elif tag == "style":
+            self.in_style = True
+
+        for k in ("alt", "title", "aria-label", "placeholder", "content"):
+            v = d.get(k, "")
+            if v and re.search(r"[\u4e00-\u9fff]", v):
+                if not (tag == "a" and (d.get("hreflang") == "zh-CN" or d.get("lang") == "zh-CN")):
+                    self.cjk_attrs.append((tag, k, v[:80]))
+
+    def handle_endtag(self, tag):
+        if tag == "label" and self._in_label > 0:
+            self._in_label -= 1
+        elif tag in ("h1", "h2", "h3", "h4", "h5", "h6") and self._heading_level is not None:
+            self.headings.append((self._heading_level, "".join(self._heading_buf).strip()))
+            self._heading_level = None
+        elif tag == "button" and self._button is not None:
+            self._button["text"] = "".join(self._button_buf).strip()
+            self.buttons.append(self._button)
+            self._button = None
+        elif tag == "a" and self._link is not None:
+            self._link["text"] = "".join(self._link_buf).strip()
+            self.links.append(self._link)
+            self._link = None
+        elif tag == "script":
+            self.in_script = False
+        elif tag == "style":
+            self.in_style = False
+
+    def handle_data(self, data):
+        if self._heading_level is not None:
+            self._heading_buf.append(data)
+        if self._button is not None:
+            self._button_buf.append(data)
+        if self._link is not None:
+            self._link_buf.append(data)
+        if not self.in_script and not self.in_style:
+            if "{{" in data and "}}" in data:
+                self.template_leftovers.append(data.strip()[:80])
+            self.text_chunks.append(data)
+
+
+def main() -> int:
+    failures = []
+
+    def fail(category: str, detail: str):
+        failures.append((category, detail))
+
+    sitemap_urls = (ROOT / "sitemap.txt").read_text("utf8").splitlines()
+    sitemap_files = {urlsplit(u).path.lstrip("/") or "index.html" for u in sitemap_urls}
+    html_files = sorted(p.name for p in ROOT.glob("*.html"))
+
+    orphans = sorted(set(html_files) - sitemap_files)
+    missing = sorted(sitemap_files - set(html_files))
+    if orphans:
+        fail("inventory", f"Orphan HTML files not in sitemap: {orphans[:10]}")
+    if missing:
+        fail("inventory", f"Sitemap HTML files missing on disk: {missing[:10]}")
+
+    pages_meta = json.loads((ROOT / "src/data/pages.json").read_text("utf8"))
+    article_slugs = {p["id"] for p in pages_meta if p.get("kind") == "article"}
+    content_dates = json.loads((ROOT / "src/data/content-dates.json").read_text("utf8"))
+
+    seen_titles = {}
+    seen_descs = {}
+    expected_locales = {"zh": "zh_CN", "en": "en_US", "it": "it_IT"}
+
+    for fname in html_files:
+        raw = (ROOT / fname).read_text("utf8")
+        p = PageInspector()
+        p.feed(raw)
+
+        lang = (
+            "en"
+            if (fname.startswith("en-") or fname == "care-en.html")
+            else ("it" if (fname.startswith("it-") or fname == "care-it.html") else "zh")
+        )
+        slug = re.sub(r"^(?:en|it)-", "", fname[:-5])
+        is_article = slug in article_slugs
+
+        dups = {k: v for k, v in p.ids.items() if v > 1}
+        if dups:
+            fail("duplicate-id", f"{fname}: {dups}")
+        if p.mains != 1:
+            fail("landmark-main", f"{fname}: expected 1 <main>, found {p.mains}")
+        if not p.has_skip_link:
+            fail("skip-link", f"{fname}: missing skip-to-content link (.skip-link)")
+        if p.navs_unlabeled:
+            fail("nav-label", f"{fname}: unlabeled <nav> ({p.navs_unlabeled})")
+
+        prev = 0
+        for lvl, txt in p.headings:
+            if not txt:
+                fail("empty-heading", f"{fname}: empty <h{lvl}>")
+            if prev and lvl > prev + 1:
+                fail("heading-skip", f"{fname}: h{prev}->h{lvl} ({txt[:40]})")
+            prev = lvl
+
+        if p.imgs_missing_alt:
+            fail("img-alt", f"{fname}: missing alt on {p.imgs_missing_alt[:3]}")
+
+        for inp in p.inputs:
+            labeled = (
+                inp["in_label"]
+                or (inp["id"] and inp["id"] in p.labels_for)
+                or inp["aria-label"]
+                or inp["aria-labelledby"]
+                or inp["title"]
+            )
+            if not labeled:
+                fail("input-label", f"{fname}: unlabeled {inp['tag']} (id={inp['id']!r}, name={inp['name']!r})")
+
+        for btn in p.buttons:
+            if not btn["text"] and not btn["aria-label"] and not btn["title"]:
+                fail("button-name", f"{fname}: button without accessible name")
+
+        for lnk in p.links:
+            if lnk["href"] is None or lnk["href"].strip() in ("", "#"):
+                fail("empty-href", f"{fname}: <a> with missing/empty href ({lnk['text'][:30]!r})")
+
+        if p.blank_no_noopener:
+            fail("noopener", f"{fname}: target=_blank without rel=noopener ({p.blank_no_noopener[:3]})")
+        if p.template_leftovers:
+            fail("template", f"{fname}: unresolved template marker ({p.template_leftovers[:3]})")
+        if re.search(r"&amp;(?:amp|lt|gt|quot|#\d+);", raw):
+            fail("double-escape", f"{fname}: double-escaped HTML entity")
+
+        # Title & Meta & Open Graph / Twitter Card checks
+        title_m = re.search(r"<title>(.*?)</title>", raw, re.S)
+        title = title_m.group(1).strip() if title_m else ""
+        if not title:
+            fail("title", f"{fname}: missing <title>")
+        elif title in seen_titles:
+            fail("duplicate-title", f"{fname} duplicates {seen_titles[title]}: {title[:60]}")
+        else:
+            seen_titles[title] = fname
+
+        meta_name = {}
+        meta_prop = {}
+        for m in p.metas:
+            if m.get("name"):
+                meta_name[m["name"].lower()] = m.get("content", "")
+            if m.get("property"):
+                meta_prop[m["property"].lower()] = m.get("content", "")
+
+        desc = meta_name.get("description", "").strip()
+        if not desc:
+            fail("meta-desc", f"{fname}: missing meta description")
+        elif desc in seen_descs:
+            fail("duplicate-desc", f"{fname} duplicates {seen_descs[desc]}: {desc[:60]}")
+        else:
+            seen_descs[desc] = fname
+
+        vp = meta_name.get("viewport", "")
+        if "user-scalable=no" in vp or "maximum-scale=1" in vp:
+            fail("viewport", f"{fname}: viewport disables zoom ({vp})")
+
+        for prop in ("og:type", "og:site_name", "og:locale", "og:title", "og:description", "og:url", "og:image"):
+            if not meta_prop.get(prop):
+                fail("og-meta", f"{fname}: missing {prop}")
+        if meta_prop.get("og:locale") and meta_prop["og:locale"] != expected_locales[lang]:
+            fail("og-locale", f"{fname}: expected {expected_locales[lang]}, got {meta_prop['og:locale']}")
+        og_img = meta_prop.get("og:image", "")
+        if og_img:
+            og_path = urlsplit(og_img).path.lstrip("/")
+            if not (ROOT / og_path).is_file():
+                fail("og-image-file", f"{fname}: og:image missing on disk ({og_img})")
+
+        for tname in ("twitter:card", "twitter:title", "twitter:description", "twitter:image"):
+            if not meta_name.get(tname):
+                fail("twitter-meta", f"{fname}: missing {tname}")
+
+        # JSON-LD validation
+        article_schema_found = False
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S):
+            try:
+                obj = json.loads(block)
+            except Exception as exc:
+                fail("json-ld", f"{fname}: invalid JSON-LD ({exc})")
+                continue
+            nodes = obj if isinstance(obj, list) else (obj.get("@graph", [obj]) if isinstance(obj, dict) else [])
+            for node in nodes:
+                if not isinstance(node, dict):
+                    continue
+                ntype = node.get("@type")
+                if ntype == "Article":
+                    article_schema_found = True
+                    if not node.get("headline") or not node.get("description"):
+                        fail("json-ld-article", f"{fname}: Article missing headline/description")
+                    expected_mod = content_dates.get(fname)
+                    if expected_mod and node.get("dateModified") != expected_mod:
+                        fail("json-ld-date", f"{fname}: Article dateModified {node.get('dateModified')!r} != {expected_mod!r}")
+                elif ntype == "BreadcrumbList":
+                    els = node.get("itemListElement", [])
+                    if [e.get("position") for e in els] != list(range(1, len(els) + 1)):
+                        fail("json-ld-breadcrumb", f"{fname}: non-sequential BreadcrumbList positions")
+                elif ntype == "FAQPage":
+                    for q in node.get("mainEntity", []):
+                        if not q.get("name") or not q.get("acceptedAnswer", {}).get("text"):
+                            fail("json-ld-faq", f"{fname}: empty FAQPage Q/A")
+                if lang in ("en", "it"):
+                    dumped = json.dumps(node, ensure_ascii=False)
+                    if re.search(r"[\u4e00-\u9fff]", dumped):
+                        fail("i18n-jsonld", f"{fname}: CJK leaked into JSON-LD ({ntype})")
+
+        if is_article and not article_schema_found:
+            fail("json-ld-article", f"{fname}: guide page missing Article JSON-LD")
+
+        # i18n checks on EN / IT pages
+        if lang in ("en", "it"):
+            visible = re.sub(r"中文", "", " ".join(p.text_chunks))
+            if re.search(r"[\u4e00-\u9fff]", visible):
+                sample = re.findall(r"[\u4e00-\u9fff][^<\n]{0,20}", visible)[:3]
+                fail("i18n-cjk", f"{fname}: CJK text leaked ({sample})")
+            for tag, attr, val in p.cjk_attrs:
+                if re.search(r"[\u4e00-\u9fff]", val.replace("中文", "")):
+                    fail("i18n-attr", f"{fname}: CJK in {tag}[{attr}]={val!r}")
+            for lnk in p.links:
+                href = lnk["href"] or ""
+                if not href or href.startswith(("#", "http://", "https://", "mailto:", "tel:")):
+                    continue
+                if lnk["hreflang"] or lnk["lang"] in ("zh-CN", "en", "it"):
+                    continue
+                target = urlsplit(href).path.lstrip("/")
+                if not target.endswith(".html"):
+                    continue
+                valid_same = (
+                    (lang == "en" and (target.startswith("en-") or target == "care-en.html"))
+                    or (lang == "it" and (target.startswith("it-") or target == "care-it.html"))
+                )
+                if not valid_same and lnk["text"].strip() not in ("中文", "English", "Italiano"):
+                    fail("i18n-link", f"{fname}: cross-language link {href!r} ({lnk['text'][:24]!r})")
+
+    # CSS url() asset verification
+    for css in sorted((ROOT / "css").glob("*.css")):
+        for _, u in re.findall(r'url\((["\']?)([^)"\']+)\1\)', css.read_text("utf8")):
+            if u.startswith(("data:", "http://", "https://")):
+                continue
+            target = (css.parent / u.split("?")[0].split("#")[0]).resolve()
+            if not target.is_file():
+                fail("css-asset", f"{css.name}: missing asset {u}")
+
+    # Data JSON verification
+    search_index = json.loads((ROOT / "js/search-index.json").read_text("utf8"))
+    if not isinstance(search_index, list) or len(search_index) < 40:
+        fail("search-index", "js/search-index.json malformed or too small")
+    else:
+        for entry in search_index:
+            u = entry.get("url", "")
+            target = urlsplit(u).path.lstrip("/")
+            if not target or not (ROOT / target).is_file():
+                fail("search-index", f"broken search-index url: {u!r}")
+
+    garden_data = json.loads((ROOT / "js/garden.json").read_text("utf8"))
+    if not isinstance(garden_data, list) or len(garden_data) != 40:
+        fail("garden-json", f"expected 40 plants in js/garden.json, found {len(garden_data) if isinstance(garden_data, list) else type(garden_data).__name__}")
+    else:
+        for entry in garden_data:
+            pid = entry.get("id", "")
+            if not (ROOT / f"{pid}.html").is_file():
+                fail("garden-json", f"missing plant page for {pid}")
+
+    # Verify interactive decision tools are rendered on all three editions
+    for slug, anchor in (
+        ("snake-soft", "snake-check"),
+        ("succulent-collapse", "succulent-check"),
+        ("travel-water", "travel-check"),
+        ("water-cloudy", "water-cloudy-check"),
+        ("orchid-buds", "orchid-buds-check"),
+        ("soil-crust", "soil-crust-check"),
+    ):
+        for prefix in ("", "en-", "it-"):
+            fname = f"{prefix}{slug}.html"
+            markup = (ROOT / fname).read_text("utf8")
+            if f'id="{anchor}"' not in markup or "js/care-check.js" not in markup:
+                fail("decision-tool", f"{fname}: missing #{anchor} or js/care-check.js")
+
+    if failures:
+        grouped = defaultdict(list)
+        for cat, detail in failures:
+            grouped[cat].append(detail)
+        print(f"Quality gate FAILED with {len(failures)} issue(s) across {len(grouped)} category(ies):")
+        for cat, items in sorted(grouped.items()):
+            print(f"  [{cat}] ({len(items)})")
+            for item in items[:5]:
+                print(f"    - {item}")
+            if len(items) > 5:
+                print(f"    ... and {len(items) - 5} more")
+        return 1
+
+    print(
+        f"Quality gate passed: {len(html_files)} pages verified "
+        "(a11y landmarks/skip-links/headings/forms, OG+Twitter+Article JSON-LD, "
+        "i18n isolation, CSS assets, search & garden data)"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

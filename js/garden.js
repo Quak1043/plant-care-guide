@@ -2,7 +2,11 @@ const $ = id => document.getElementById(id);
 function el(tag, text, props = {}) {
   return Object.assign(document.createElement(tag), {textContent:text}, props);
 }
-const button = (text, onclick) => el('button', text, {type:'button', onclick});
+const button = (text, onclick, label) => {
+  const b = el('button', text, {type:'button', onclick});
+  if (label) b.setAttribute('aria-label', label);
+  return b;
+};
 const link = p => el('a', p.nameZh, {href:p.id+'.html'});
 const localDate = () => {
   const d = new Date();
@@ -12,9 +16,11 @@ const localDate = () => {
 $('recipe').oninput = () => $('recipe').querySelector('output').value = '';
 $('recipe').onsubmit = e => {
   e.preventDefault();
+  const out = e.target.querySelector('output');
   const [total,...parts] = [...e.target.querySelectorAll('input')].map(x=>x.valueAsNumber);
+  if (!Number.isFinite(total) || total <= 0 || parts.some(n=>!Number.isFinite(n) || n < 0)) { out.value = ''; return; }
   const sum = parts.reduce((a,b)=>a+b);
-  e.target.querySelector('output').value = sum ? parts.map((n,i)=>
+  out.value = sum ? parts.map((n,i)=>
     ['基础土','透气颗粒','树皮'][i]+' '+Number((total*n/sum).toFixed(3))+' 升'
   ).join(' · ') : '至少一项份数应大于 0。';
 };
@@ -72,9 +78,9 @@ function start(plants) {
       const p=byId.get(id);
       const li=el('li','');
       li.append(link(p),' · '+(date?(date<localDate()?'已过期 ':date===localDate()?'今天 ':'')+date:'未安排日期'),
-        button('改期',()=>focusPlant(p)));
-      if(date) li.append(button('导出日历',()=>calendar(p,date)),button('完成检查',()=>{entries[id]='';save(id);if($('target').value===id)dateForTarget();}));
-      li.append(button('移除',()=>{delete entries[id];save(id);if($('target').value===id)dateForTarget();}));
+        button('改期',()=>focusPlant(p),'改期 '+p.nameZh));
+      if(date) li.append(button('导出日历',()=>calendar(p,date),'导出日历 '+p.nameZh),button('完成检查',()=>{entries[id]='';save(id);if($('target').value===id)dateForTarget();},'完成检查 '+p.nameZh));
+      li.append(button('移除',()=>{delete entries[id];save(id);if($('target').value===id)dateForTarget();},'移除 '+p.nameZh));
       $('tasks').append(li);
     }
     restoreFocus();

@@ -1,0 +1,53 @@
+(() => {
+  const rules = {
+    snake: ([spot, soil, env]) => {
+      const primary = spot === 2 ? 3 : spot === 0 ? 0 : soil === 1 ? 3 : soil === 2 ? 2 : 1;
+      return env ? [primary, env + 3] : [primary];
+    },
+    succulent: ([leaves, stem, form]) => {
+      const primary = stem === 2 ? 3 : stem === 1 ? 2 : leaves === 0 ? 0 : 1;
+      return form ? [primary, form + 3] : [primary];
+    },
+    travel: ([days, cycle, helper]) => {
+      let primary;
+      if (cycle === 0) primary = 0;
+      else if (days === 0 || (cycle === 2 && days === 1)) primary = 1;
+      else if (helper === 0) primary = 2;
+      else if (helper === 1) primary = 3;
+      else primary = 4;
+      return cycle !== 0 && days >= 1 ? [primary, 5] : [primary];
+    },
+    cloudy: ([sample, tissue, env]) => {
+      const primary = tissue === 2 || sample === 2 ? 3 : tissue === 1 ? 2 : sample === 0 ? 0 : 1;
+      return env ? [primary, env + 3] : [primary];
+    },
+    orchid: ([drop, air, pot]) => {
+      const primary = drop === 2 ? 3 : drop === 0 ? 0 : air > 0 ? 1 : pot === 2 ? 4 : 2;
+      return drop === 1 ? [primary, 5] : [primary];
+    },
+    crust: ([where, test, habit]) => {
+      const primary = where === 2 || test === 2 ? 3 : test === 0 ? 0 : where === 1 ? 1 : 2;
+      return habit ? [primary, habit + 3] : [primary];
+    },
+  };
+
+  for (const box of document.querySelectorAll('[data-decision]')) {
+    const pick = rules[box.dataset.decision];
+    const form = box.querySelector('form');
+    const tips = box.querySelectorAll('[aria-live] p');
+    if (!pick || !form || !tips.length) continue;
+    const reset = () => tips.forEach((p) => { p.hidden = true; });
+    reset();
+    form.hidden = false;
+    form.addEventListener('change', reset);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const values = Array.from(form.querySelectorAll('select'), (s) => (s.value === '' ? NaN : Number(s.value)));
+      if (values.some((n) => !Number.isInteger(n) || n < 0)) return;
+      reset();
+      for (const index of pick(values)) {
+        if (tips[index]) tips[index].hidden = false;
+      }
+    });
+  }
+})();

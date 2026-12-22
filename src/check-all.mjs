@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+/**
+ * Unified regression gate for plant-care-guide.
+ * Runs Codex's site verifier, the whole-site quality/a11y/SEO/i18n gate,
+ * zero-dependency JS & tool logic tests, and optional Playwright browser checks.
+ */
+
+import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+
+function runStep(label, cmd, args) {
+  console.log(`\n==> ${label}`);
+  const res = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit' });
+  if (res.error) {
+    console.error(`Failed to launch ${cmd}: ${res.error.message}`);
+    process.exit(1);
+  }
+  if (res.status !== 0) {
+    console.error(`Step failed (${res.status}): ${label}`);
+    process.exit(res.status ?? 1);
+  }
+}
+
+runStep('Site structure, links & content gate (src/check-site.py)', 'python', ['-X', 'utf8', 'src/check-site.py']);
+runStep('Quality, a11y, SEO, OG & i18n gate (src/check-quality.py)', 'python', ['-X', 'utf8', 'src/check-quality.py']);
+runStep('JS syntax & interactive widget logic tests (src/check-tools.mjs)', process.execPath, ['src/check-tools.mjs']);
+
+let hasPlaywright = false;
+try {
+  require.resolve('playwright-core');
+  hasPlaywright = true;
+} catch {
+  hasPlaywright = false;
+}
+
+const browserSpecs = [
+  ['Browser check: tapered pot soil volume (src/check-soil.cjs)', 'src/check-soil.cjs'],
+  ['Browser check: pothos watering guide (src/check-pothos.cjs)', 'src/check-pothos.cjs'],
+  ['Browser check: watering log & backups (src/check-water.cjs)', 'src/check-water.cjs'],
+  ['Browser check: fertilizer dose calculator (src/check-dose.cjs)', 'src/check-dose.cjs'],
+  ['Browser check: cross-language garden sync (src/check-garden-sync.cjs)', 'src/check-garden-sync.cjs'],
+  ['Browser check: localized list filter & reset (src/check-search.cjs)', 'src/check-search.cjs'],
+  ['Browser check: garden midnight & year refresh (src/check-calendar.cjs)', 'src/check-calendar.cjs'],
+];
+
+if (hasPlaywright) {
+  for (const [label, spec] of browserSpecs) {
+    if (existsSync(join(ROOT, spec))) {
+      runStep(label, process.execPath, [spec]);
+    }
+  }
+} else {
+  console.log(
+    '\n==> Optional Playwright browser checks skipped (playwright-core not installed; logic already verified by src/check-tools.mjs).'
+  );
+}
+
+console.log('\nAll quality gates passed.');

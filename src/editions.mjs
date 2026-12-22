@@ -166,14 +166,33 @@ export async function editions(root,site,plants,pages,categories,built){
    else if(info[id]) body='<p>'+info[id]+'</p>'+a('contact');
    else throw Error(id);
    const title=(cat?t('Collection · ','Raccolta · '):'')+name(id)+(id==='index'?'':' · '+brand);
+   const metaDesc=(desc||info[id]?.split('<')[0]||title).split(/(?<=[.!?]) /).reduce((a,b)=>a.length>=100?a:(a+' '+b).trim(),'');
+   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+   const ogImagePath=p?p.image+'-640.jpg':article?'assets/'+article.image+(article.image.startsWith('card-')?'-800.jpg':'-640.jpg'):cat?plants.find(q=>q.categories.includes(cat.id)).image+'-640.jpg':'assets/hero-960.jpg';
+   const ogImage=site.url+'/'+ogImagePath;
+   const canonical=absolute(id,l);
+   const ogTags=`<meta property="og:type" content="${article?'article':'website'}">
+<meta property="og:site_name" content="${esc(brand)}">
+<meta property="og:locale" content="${i?'it_IT':'en_US'}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(metaDesc)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${ogImage}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(metaDesc)}">
+<meta name="twitter:image" content="${ogImage}">`;
+   const articleSchema=article?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:title,description:metaDesc,inLanguage:l,dateModified:article.updated||article.date||'',author:{'@type':'Organization',name:brand},publisher:{'@type':'Organization',name:brand,url:site.url},mainEntityOfPage:canonical,image:ogImage}).replace(/</g,'\\u003c')}</script>`:'';
    const html=`<!doctype html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><meta name="description" content="${(desc||info[id]?.split('<')[0]||title).split(/(?<=[.!?]) /).reduce((a,b)=>a.length>=100?a:(a+' '+b).trim(),'')}">
-<link rel="canonical" href="${absolute(id,l)}">
+<title>${title}</title><meta name="description" content="${esc(metaDesc)}">
+<link rel="canonical" href="${canonical}">
+${ogTags}
 ${alts(id)}
+${articleSchema}
 ${id==='index'?'<link rel="stylesheet" href="css/triage.css">':''}<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/editions.css"><script defer src="js/editions.js"></script></head>
-<body><header>${switcher(id)}<nav>${['index','encyclopedia','articles','garden'].map(x=>a(x)).join(' ')}</nav></header>
-<main><h1>${name(id)}</h1>${body}</main>
+<body><a class="skip-link" href="#content">${t('Skip to main content','Vai al contenuto principale')}</a><header>${switcher(id)}<nav>${['index','encyclopedia','articles','garden'].map(x=>a(x)).join(' ')}</nav></header>
+<div id="content" tabindex="-1"></div><main><h1>${name(id)}</h1>${body}</main>
 <footer>${['about','privacy','credits','contact'].map(x=>a(x)).join(' · ')}</footer></body></html>\n`;
    if(/undefined|[一-鿿]/.test(html.replace('中文','')))throw Error(id+' '+html.replace('中文','').match(/.{0,30}(?:undefined|[一-鿿]).{0,30}/));
    await writeFile(join(root,file(id,l)),html);

@@ -241,12 +241,12 @@ body.large-text .care-check a{font-size:1.2rem}
 .guide-choices a::after{content:"→";color:var(--quiet)}
 main .topic-next .guide-question{color:inherit;font-size:1.25rem;line-height:1.35;margin:1rem 0 .4rem}
 main .topic-next p{margin:0 0 1rem;line-height:1.7}
-#pothos-check{scroll-margin-top:6rem}
-#pothos-check form:not([hidden]){display:grid;gap:.8rem}
-#pothos-check label{display:grid;gap:.3rem;min-width:0}
-#pothos-check select,#pothos-check button{font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
-#pothos-check button{background:var(--ink);color:var(--paper);cursor:pointer}
-#pothos-check [hidden]{display:none}
+#pothos-check,.care-decision{scroll-margin-top:6rem}
+#pothos-check form:not([hidden]),.care-decision form:not([hidden]){display:grid;gap:.8rem}
+#pothos-check label,.care-decision label{display:grid;gap:.3rem;min-width:0}
+#pothos-check select,#pothos-check button,.care-decision select,.care-decision button{font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
+#pothos-check button,.care-decision button{background:var(--ink);color:var(--paper);cursor:pointer}
+#pothos-check [hidden],.care-decision [hidden]{display:none}
 .log-tools{display:flex;align-items:end;gap:1rem;flex-wrap:wrap;margin:1rem 0}
 .log-tools label:not([hidden]){display:grid;min-width:0;gap:.4rem;flex:1 1 12rem}
 .log-tools :is(select,button){padding:.75rem;min-height:44px;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}

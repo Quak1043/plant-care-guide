@@ -35,3 +35,5 @@ button{color:white;background:#235c43;margin:.3rem}
 
 picture{display:block}
 header nav:not(.editions) a:first-child{background:url(../assets/favicon.svg) no-repeat left center;background-size:1.6rem;padding-left:2rem;color:#22593f}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;padding:.6rem 1rem;background:#184936;color:#fff;border-radius:0 0 .6rem .6rem;text-decoration:none}
+.skip-link:focus{left:1rem}

@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "check": "node src/check-all.mjs",
+    "test": "node src/check-all.mjs",
     "assets": "python _build/optimize_images.py && python _build/fetch_fonts.py",
     "plants": "python _build/extract_plants.py",
     "dev": "node --watch build.mjs"

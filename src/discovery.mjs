@@ -89,6 +89,19 @@ export function discover(html,id,i){
  html=html.replace(/<title>.*?<\/title>/,()=>'<title>'+title+'</title>')
    .replace(/(<meta (?:name="twitter:title"|property="og:title") content=")[^"]+"/g,(_,start)=>start+title+'"');
  if(desc)html=html.replace(/(<meta (?:name="(?:twitter:)?description"|property="og:description") content=")[^"]+"/g,(_,start)=>start+desc+'"');
+ if(i){
+   html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(full,raw)=>{
+     try{
+       const obj=JSON.parse(raw);
+       if(obj['@type']==='Article'){
+         obj.headline=title;
+         if(desc)obj.description=desc;
+         return '<script type="application/ld+json">'+JSON.stringify(obj).replace(/</g,'\\u003c')+'</script>';
+       }
+     }catch{}
+     return full;
+   });
+ }
  return html;
 }
 

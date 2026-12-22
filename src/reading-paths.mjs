@@ -1,4 +1,5 @@
 import {pothosCheck} from './pothos-check.mjs';
+import {careCheck} from './care-checks.mjs';
 // A guide can be reached from its topic and from an adjacent decision.
 const paths=[
  ['pest-article leaf-specks soil-crust fertilizer-guide',
@@ -72,6 +73,10 @@ const comparisons={
 export function compareGuide(html,id,i){
  if(id==='pothos-yellow'||id==='pothos-rescue'){
    html=html.replace(/<section class="care-check" id="next-check"[\s\S]*?<\/section>/,match=>match+pothosCheck(i));
+ }
+ const decisionTool=careCheck(id,i);
+ if(decisionTool){
+   html=html.replace(/<section class="care-check" id="next-check"[\s\S]*?<\/section>/,match=>match+decisionTool);
  }
  if(Object.hasOwn(comparisons,id)){
    const [heading,first,second,action]=comparisons[id][i];

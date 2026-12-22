@@ -1,0 +1,695 @@
+#!/usr/bin/env node
+/**
+ * Zero-dependency JS syntax & interactive tool behavioral regression suite.
+ * Runs with Node.js >= 18 (no Playwright required).
+ */
+
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+/* ---------------------------------------------------------- 1. Syntax check */
+
+function checkSyntax(dir, ext) {
+  const files = readdirSync(join(ROOT, dir)).filter((f) => f.endsWith(ext)).sort();
+  for (const file of files) {
+    const res = spawnSync(process.execPath, ['--check', join(ROOT, dir, file)], {
+      encoding: 'utf8',
+    });
+    if (res.status !== 0) {
+      throw new Error(`Syntax check failed for ${dir}/${file}:\n${res.stderr}`);
+    }
+  }
+  return files.length;
+}
+
+const jsCount = checkSyntax('js', '.js');
+const mjsCount = checkSyntax('src', '.mjs');
+
+/* --------------------------------------------------------- Minimal DOM mock */
+
+class MockEvent {
+  constructor(type, opts = {}) {
+    this.type = type;
+    this.bubbles = Boolean(opts.bubbles);
+    this.defaultPrevented = false;
+  }
+  preventDefault() {
+    this.defaultPrevented = true;
+  }
+}
+
+class MockElement {
+  constructor(tag, props = {}) {
+    this.tagName = tag.toUpperCase();
+    this.id = props.id || '';
+    this.name = props.name || '';
+    this.type = props.type || '';
+    this.className = props.className || '';
+    this.attrs = new Map(Object.entries(props.attrs || {}));
+    this.dataset = Object.assign({}, props.dataset || {});
+    this.children = [];
+    this.parent = null;
+    this.listeners = new Map();
+    this.hidden = Boolean(props.hidden);
+    this.disabled = false;
+    this.checked = Boolean(props.checked);
+    this.required = Boolean(props.required);
+    this.readOnly = Boolean(props.readOnly);
+    this.href = props.href || '';
+    this.placeholder = props.placeholder || '';
+    this.value = props.value !== undefined ? String(props.value) : '';
+    this.textContent = props.textContent || '';
+    this.innerHTML = '';
+    this.options = [];
+    this.selectedIndex = 0;
+    this.focused = false;
+    this.selected = false;
+    this.scrolled = false;
+    this.open = false;
+    this.validityOk = true;
+  }
+  get valueAsNumber() {
+    return this.value === '' ? NaN : Number(this.value);
+  }
+  get childElementCount() {
+    return this.children.length;
+  }
+  get lastElementChild() {
+    return this.children[this.children.length - 1] || null;
+  }
+  get elements() {
+    const list = this.querySelectorAll('input,select,textarea,button');
+    for (const el of list) {
+      if (el.name) list[el.name] = el;
+    }
+    return list;
+  }
+  append(...nodes) {
+    for (const n of nodes) {
+      if (typeof n === 'string') {
+        this.textContent += n;
+      } else if (n) {
+        n.parent = this;
+        this.children.push(n);
+      }
+    }
+  }
+  before(...nodes) {
+    if (!this.parent) return;
+    const idx = this.parent.children.indexOf(this);
+    if (idx < 0) return;
+    for (const n of nodes) {
+      if (n && typeof n !== 'string') n.parent = this.parent;
+    }
+    this.parent.children.splice(idx, 0, ...nodes.filter((n) => n && typeof n !== 'string'));
+  }
+  after(...nodes) {
+    if (!this.parent) return;
+    const idx = this.parent.children.indexOf(this);
+    if (idx < 0) return;
+    for (const n of nodes) {
+      if (n && typeof n !== 'string') n.parent = this.parent;
+    }
+    this.parent.children.splice(idx + 1, 0, ...nodes.filter((n) => n && typeof n !== 'string'));
+  }
+  contains(node) {
+    let cur = node;
+    while (cur) {
+      if (cur === this) return true;
+      cur = cur.parent;
+    }
+    return false;
+  }
+  closest(selector) {
+    let cur = this;
+    while (cur) {
+      if (cur.matches(selector)) return cur;
+      cur = cur.parent;
+    }
+    return null;
+  }
+  add(opt) {
+    this.options.push(opt);
+    if (this.options.length === 1) {
+      this.selectedIndex = 0;
+      this.value = String(opt.value);
+    }
+  }
+  replaceChildren(...nodes) {
+    this.children = [];
+    this.options = [];
+    this.textContent = '';
+    for (const n of nodes) {
+      if (typeof n === 'string') {
+        this.textContent += n;
+      } else if (n && n.tagName === 'OPTION') {
+        this.options.push(n);
+      } else if (n) {
+        n.parent = this;
+        this.children.push(n);
+      }
+    }
+    if (this.options.length > 0) {
+      this.selectedIndex = 0;
+      this.value = String(this.options[0].value);
+    }
+  }
+  setAttribute(k, v) {
+    this.attrs.set(k, String(v));
+  }
+  getAttribute(k) {
+    return this.attrs.has(k) ? this.attrs.get(k) : null;
+  }
+  addEventListener(type, fn) {
+    if (!this.listeners.has(type)) this.listeners.set(type, []);
+    this.listeners.get(type).push(fn);
+  }
+  dispatchEvent(event) {
+    event.target = this;
+    const direct = this['on' + event.type];
+    if (typeof direct === 'function') direct.call(this, event);
+    for (const fn of this.listeners.get(event.type) || []) {
+      fn.call(this, event);
+    }
+    if (event.bubbles && this.parent) this.parent.dispatchEvent(event);
+    return !event.defaultPrevented;
+  }
+  click() {
+    if (typeof this.onclick === 'function') this.onclick(new MockEvent('click'));
+    for (const fn of this.listeners.get('click') || []) fn.call(this, new MockEvent('click'));
+  }
+  focus() {
+    this.focused = true;
+  }
+  select() {
+    this.selected = true;
+  }
+  scrollIntoView() {
+    this.scrolled = true;
+  }
+  checkValidity() {
+    if (!this.validityOk) return false;
+    if (this.tagName === 'FORM') {
+      return this.querySelectorAll('input').every((inp) => {
+        if (inp.type !== 'number') return true;
+        const n = inp.valueAsNumber;
+        if (!Number.isFinite(n)) return false;
+        const min = inp.getAttribute('min');
+        const max = inp.getAttribute('max');
+        if (min !== null && n < Number(min)) return false;
+        if (max !== null && n > Number(max)) return false;
+        return true;
+      });
+    }
+    return true;
+  }
+  reportValidity() {
+    return this.checkValidity();
+  }
+  matches(selector) {
+    return selector.split(',').some((part) => {
+      const s = part.trim();
+      if (!s) return false;
+      if (s.startsWith('#')) return this.id === s.slice(1);
+      if (s.startsWith('.')) return this.className.split(/\s+/).includes(s.slice(1));
+      if (s === 'input[type=number]') return this.tagName === 'INPUT' && this.type === 'number';
+      if (s === 'input[readonly]') return this.tagName === 'INPUT' && this.readOnly;
+      if (s === '[data-decision]') return Boolean(this.dataset.decision);
+      if (s === '[aria-live] p') {
+        return this.tagName === 'P' && this.parent && this.parent.attrs.has('aria-live');
+      }
+      return this.tagName === s.toUpperCase();
+    });
+  }
+  querySelectorAll(selector) {
+    const out = [];
+    const walk = (node) => {
+      for (const child of node.children) {
+        if (child.matches(selector)) out.push(child);
+        walk(child);
+      }
+    };
+    walk(this);
+    return out;
+  }
+  querySelector(selector) {
+    return this.querySelectorAll(selector)[0] || null;
+  }
+}
+
+function makeSandbox(lang, rootNode, { url = 'https://plant-care-guide.xyz/repotting-guide.html', storage = {} } = {}) {
+  const store = new Map(Object.entries(storage));
+  const loc = new URL(url);
+  const winListeners = new Map();
+  const doc = {
+    documentElement: { lang },
+    activeElement: null,
+    getElementById(id) {
+      return rootNode.id === id ? rootNode : rootNode.querySelector('#' + id);
+    },
+    querySelector(sel) {
+      return rootNode.matches(sel) ? rootNode : rootNode.querySelector(sel);
+    },
+    querySelectorAll(sel) {
+      return rootNode.querySelectorAll(sel);
+    },
+    createElement(tag) {
+      return new MockElement(tag);
+    },
+  };
+  const win = {
+    document: doc,
+    location: loc,
+    Event: MockEvent,
+    Option: function Option(text, value) {
+      const o = new MockElement('option', { value: value ?? text, textContent: text });
+      o.text = text;
+      return o;
+    },
+    FormData: class FormData {
+      constructor(form) {
+        this._entries = form
+          .querySelectorAll('input,select,textarea')
+          .filter((el) => el.name)
+          .map((el) => [el.name, el.value]);
+      }
+      [Symbol.iterator]() {
+        return this._entries[Symbol.iterator]();
+      }
+    },
+    localStorage: {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+    },
+    URL,
+    URLSearchParams,
+    Blob,
+    Intl,
+    Date,
+    Number,
+    Math,
+    JSON,
+    Array,
+    Object,
+    Set,
+    Map,
+    Error,
+    console,
+    setTimeout,
+    MutationObserver: class {
+      observe() {}
+      disconnect() {}
+    },
+    addEventListener(type, fn) {
+      if (!winListeners.has(type)) winListeners.set(type, []);
+      winListeners.get(type).push(fn);
+    },
+    history: {
+      state: null,
+      replaceState(_s, _t, u) {
+        loc.href = String(u);
+      },
+    },
+    dispatchWindowEvent(type, extra = {}) {
+      const ev = Object.assign(new MockEvent(type), extra);
+      for (const fn of winListeners.get(type) || []) fn(ev);
+    },
+  };
+  win.window = win;
+  return { context: vm.createContext(win), win, store };
+}
+
+function runScript(relPath, context) {
+  const code = readFileSync(join(ROOT, relPath), 'utf8');
+  vm.runInContext(code, context, { filename: relPath });
+}
+
+/* ------------------------------------------------- 2. Test js/pot-fit.js */
+
+for (const lang of ['zh-CN', 'en', 'it']) {
+  const root = new MockElement('main');
+  const fit = new MockElement('form', { id: 'pot-fit' });
+  const ball = new MockElement('input', { name: 'ball', type: 'number', value: '12', attrs: { min: '0.1' } });
+  const pot = new MockElement('input', { name: 'pot', type: 'number', value: '14', attrs: { min: '0.1' } });
+  const fitOut = new MockElement('output');
+  fit.append(ball, pot, fitOut);
+
+  const soil = new MockElement('form', { id: 'soil-volume' });
+  const defaults = [18, 12, 15, 10, 10];
+  const dims = defaults.map((v, j) =>
+    new MockElement('input', {
+      name: 'dim' + j,
+      type: 'number',
+      value: String(v),
+      attrs: { min: j < 3 ? '0.1' : '0', max: '500' },
+    })
+  );
+  const soilOut = new MockElement('output');
+  const panel = new MockElement('div', { hidden: true });
+  const share = new MockElement('input', { readOnly: true });
+  panel.append(share);
+  soil.append(...dims, soilOut, panel);
+  root.append(fit, soil);
+
+  const { context, win } = makeSandbox(lang, root, {
+    url: `https://plant-care-guide.xyz/${lang === 'zh-CN' ? '' : lang + '-'}repotting-guide.html`,
+  });
+  runScript('js/pot-fit.js', context);
+
+  // Clearance: positive, zero, negative, invalid/NaN
+  fit.dispatchEvent(new MockEvent('submit'));
+  assert.match(fitOut.value, /1/);
+  pot.value = '12';
+  fit.dispatchEvent(new MockEvent('submit'));
+  assert.ok(fitOut.value.length > 0 && !/NaN/.test(fitOut.value));
+  pot.value = '10';
+  fit.dispatchEvent(new MockEvent('submit'));
+  assert.ok(fitOut.value.length > 0 && !/NaN/.test(fitOut.value));
+  pot.value = '';
+  fit.dispatchEvent(new MockEvent('submit'));
+  assert.equal(fitOut.value, '', `NaN guard failed for pot-fit (${lang})`);
+
+  // Soil volume: default 1.90 L, oversized ball error, empty pot 2.69 L + share URL restore
+  soil.dispatchEvent(new MockEvent('submit'));
+  assert.match(soilOut.value, /1[.,]90 L/, `Default soil volume failed (${lang}): ${soilOut.value}`);
+  assert.equal(panel.hidden, false);
+  assert.match(share.value, /#soil-volume\?cm=18,12,15,10,10$/);
+
+  dims[3].value = '16';
+  soil.dispatchEvent(new MockEvent('input'));
+  assert.equal(panel.hidden, true);
+  soil.dispatchEvent(new MockEvent('submit'));
+  assert.ok(!/ L$/.test(soilOut.value), `Oversized root ball should reject (${lang})`);
+
+  dims[3].value = '0';
+  dims[4].value = '0';
+  soil.dispatchEvent(new MockEvent('submit'));
+  assert.match(soilOut.value, /2[.,]69 L/, `Empty pot volume failed (${lang}): ${soilOut.value}`);
+  const savedHash = new URL(share.value).hash;
+
+  // Restore valid hash via hashchange
+  dims[0].value = '10';
+  win.location.hash = savedHash;
+  win.dispatchWindowEvent('hashchange');
+  assert.match(soilOut.value, /2[.,]69 L/, `Hash restore failed (${lang})`);
+
+  // Malformed shared measurements must clear stale inputs & show localized error
+  for (const badHash of ['#soil-volume?cm=18,12,0,0,0', '#soil-volume?cm=999,12,15,0,0', '#soil-volume?cm=bad']) {
+    win.location.hash = badHash;
+    win.dispatchWindowEvent('hashchange');
+    assert.equal(panel.hidden, true, `Share panel must stay hidden on malformed hash (${lang})`);
+    assert.equal(share.value, '', `Share URL must stay empty on malformed hash (${lang})`);
+    assert.ok(dims.every((d) => d.value === ''), `Stale inputs must be cleared on malformed hash (${lang})`);
+    assert.ok(soilOut.value.length > 0 && !/ L$/.test(soilOut.value), `Error message expected for malformed hash (${lang})`);
+  }
+}
+
+/* --------------------------------------------- 3. Test js/pothos-check.js */
+
+for (const lang of ['zh-CN', 'en', 'it']) {
+  const root = new MockElement('main');
+  const box = new MockElement('section', { id: 'pothos-check' });
+  const form = new MockElement('form', { hidden: true });
+  const selects = [0, 1, 2].map(() => new MockElement('select', { value: '0' }));
+  form.append(...selects);
+  const live = new MockElement('div', { attrs: { 'aria-live': 'polite' } });
+  const tips = [0, 1, 2, 3, 4, 5].map((i) => new MockElement('p', { textContent: 'tip-' + i }));
+  live.append(...tips);
+  box.append(form, live);
+  root.append(box);
+
+  const { context } = makeSandbox(lang, root);
+  runScript('js/pothos-check.js', context);
+  assert.equal(form.hidden, false);
+
+  for (let i = 0; i < 27; i++) {
+    const [soil, light, roots] = [i % 3, Math.floor(i / 3) % 3, Math.floor(i / 9)];
+    selects[0].value = String(soil);
+    selects[1].value = String(light);
+    selects[2].value = String(roots);
+    form.dispatchEvent(new MockEvent('change'));
+    assert.ok(tips.every((p) => p.hidden), 'Stale pothos guidance must hide on change');
+
+    form.dispatchEvent(new MockEvent('submit'));
+    const visible = tips.map((p, idx) => (!p.hidden ? idx : -1)).filter((idx) => idx >= 0);
+    const expected = light ? [roots === 2 ? 3 : soil, light + 3] : [roots === 2 ? 3 : soil];
+    assert.deepEqual(visible, expected, `Pothos matrix mismatch (${lang}) for ${[soil, light, roots]}`);
+  }
+}
+
+/* -------------------------------------------------- 4. Test js/dose.js */
+
+for (const lang of ['zh-CN', 'en', 'it']) {
+  const root = new MockElement('main');
+  const form = new MockElement('form', { id: 'dose', hidden: true });
+  const concentrate = new MockElement('input', { name: 'concentrate', type: 'number', value: '5' });
+  const baseWater = new MockElement('input', { name: 'baseWater', type: 'number', value: '1' });
+  const water = new MockElement('input', { name: 'water', type: 'number', value: '500' });
+  const unit = new MockElement('select', { name: 'unit', value: 'ml' });
+  const out = new MockElement('output');
+  form.append(concentrate, baseWater, water, unit, out);
+  root.append(form);
+
+  const { context } = makeSandbox(lang, root);
+  runScript('js/dose.js', context);
+  assert.equal(form.hidden, false);
+
+  // ml mode: 5 ml/L * 500 ml = 2.5 ml
+  form.dispatchEvent(new MockEvent('submit'));
+  assert.match(out.value, /2[.,]5/, `Dose ml calculation failed (${lang}): ${out.value}`);
+
+  // Unit change must clear water input to prevent litre/ml confusion
+  unit.value = 'L';
+  unit.dispatchEvent(new MockEvent('change'));
+  assert.equal(water.value, '', `Unit change must clear previous water input (${lang})`);
+  assert.equal(out.value, '', `Unit change must clear previous output (${lang})`);
+
+  // L mode: 5 ml/L * 1.5 L = 7.5 ml
+  water.value = '1.5';
+  form.dispatchEvent(new MockEvent('submit'));
+  assert.match(out.value, /7[.,]5/, `Dose L calculation failed (${lang}): ${out.value}`);
+
+  // Tiny amount (< 0.01 ml) warning
+  unit.value = 'ml';
+  water.value = '1';
+  form.dispatchEvent(new MockEvent('submit'));
+  assert.match(out.value, /0[.,]01/, `Tiny dose guard failed (${lang}): ${out.value}`);
+
+  // Zero / NaN guard
+  baseWater.value = '0';
+  form.dispatchEvent(new MockEvent('submit'));
+  assert.ok(out.value.length > 0 && !/NaN|Infinity/.test(out.value), `Invalid dose guard failed (${lang})`);
+}
+
+/* ---------------------------------- 5. Test js/garden-store.js + editions.js */
+
+for (const lang of ['en', 'it']) {
+  const root = new MockElement('main');
+  const plan = new MockElement('form', { id: 'plan' });
+  const data = new MockElement('script', {
+    id: 'data',
+    textContent: JSON.stringify({
+      'plant-pothos': { name: 'Pothos', url: `${lang}-plant-pothos.html`, html: '<p>ok</p>', light: 'Indirect', easy: true },
+      'plant-snake': { name: 'Snake plant', url: `${lang}-plant-snake.html`, html: '<p>ok</p>', light: 'Low', easy: true },
+    }),
+  });
+  const first = new MockElement('select', { id: 'first', value: 'plant-pothos' });
+  const second = new MockElement('select', { id: 'second', value: 'plant-snake' });
+  const day = new MockElement('input', { id: 'day', type: 'date', value: '2026-12-25' });
+  const firstInfo = new MockElement('div', { id: 'firstInfo' });
+  const secondInfo = new MockElement('div', { id: 'secondInfo' });
+  const saved = new MockElement('ul', { id: 'saved' });
+  const status = new MockElement('p', { id: 'status' });
+  const cal = new MockElement('button', { id: 'calendar' });
+  const mix = new MockElement('form', { id: 'mix' });
+  const mInputs = [5, 2, 1, 1].map((v) => new MockElement('input', { type: 'number', value: String(v) }));
+  const mOut = new MockElement('output');
+  mix.append(...mInputs, mOut);
+  plan.append(day);
+  root.append(data, first, second, firstInfo, secondInfo, plan, saved, status, cal, mix);
+
+  const { context, store } = makeSandbox(lang, root, {
+    url: `https://plant-care-guide.xyz/${lang}-garden.html`,
+    storage: { 'garden:v1': JSON.stringify({ 'plant-pothos': '2026-12-25' }) },
+  });
+  runScript('js/garden-store.js', context);
+  runScript('js/editions.js', context);
+
+  // Mix calculator normal + NaN guard
+  mix.dispatchEvent(new MockEvent('submit'));
+  assert.match(mOut.value, /L/);
+  mInputs[0].value = '';
+  mix.dispatchEvent(new MockEvent('submit'));
+  assert.ok(!/NaN/.test(mOut.value), `editions.js #mix produced NaN (${lang})`);
+
+  // Saved plant action buttons must have type="button" and contextual aria-label
+  const btns = saved.querySelectorAll('button');
+  assert.equal(btns.length, 3);
+  for (const b of btns) {
+    assert.equal(b.type, 'button', `editions.js action button missing type="button" (${lang})`);
+    assert.match(b.getAttribute('aria-label') || '', /Pothos/, `editions.js button missing contextual aria-label (${lang})`);
+  }
+
+  // Per-plant synchronized write preserves other plants saved in storage
+  store.set('garden:v1', JSON.stringify({ 'plant-pothos': '2026-12-25', 'plant-snake': '2026-12-28' }));
+  day.value = '2026-12-30';
+  plan.dispatchEvent(new MockEvent('submit'));
+  const merged = JSON.parse(store.get('garden:v1'));
+  assert.equal(merged['plant-pothos'], '2026-12-30');
+  assert.equal(merged['plant-snake'], '2026-12-28');
+}
+
+/* ---------------------------------------------- 6. Test js/water-log.js */
+
+for (const lang of ['zh-CN', 'en', 'it']) {
+  const root = new MockElement('main');
+  const form = new MockElement('form', { id: 'waterLog', hidden: true });
+  const pot = new MockElement('input', { name: 'pot', value: 'Window Pothos' });
+  const day = new MockElement('input', { name: 'day', type: 'date', value: '' });
+  const soil = new MockElement('input', { name: 'soil', value: 'Dry 3cm' });
+  const action = new MockElement('input', { name: 'action', value: 'Watered' });
+  const memo = new MockElement('input', { name: 'memo', value: 'Drained well' });
+  form.append(pot, day, soil, action, memo);
+  const list = new MockElement('ul', { id: 'waterEntries' });
+  const status = new MockElement('p', { id: 'logStatus' });
+  const pots = new MockElement('datalist', { id: 'pots' });
+  root.append(form, list, status, pots);
+
+  const { context } = makeSandbox(lang, root);
+  runScript('js/water-log.js', context);
+  assert.equal(form.hidden, false);
+  assert.match(day.value, /^\d{4}-\d{2}-\d{2}$/);
+
+  // Reject future dates
+  const today = day.value;
+  day.value = '2099-01-01';
+  form.dispatchEvent(new MockEvent('submit'));
+  assert.equal(list.children.length, 0, `Future date must be rejected (${lang})`);
+
+  // Valid submission
+  day.value = today;
+  form.dispatchEvent(new MockEvent('submit'));
+  assert.equal(list.children.length, 1);
+  assert.equal(memo.value, '');
+
+  const rmBtn = list.querySelector('button');
+  assert.equal(rmBtn.type, 'button');
+  assert.match(rmBtn.getAttribute('aria-label') || '', /Window Pothos/);
+  rmBtn.click();
+  assert.equal(list.children.length, 0);
+
+  // Corrupted storage resilience
+  const { context: badCtx } = makeSandbox(lang, root, {
+    storage: { 'plant-care.water.v1': '{broken' },
+  });
+  runScript('js/water-log.js', badCtx);
+  assert.ok(status.textContent.length > 0);
+}
+
+/* ----------------------------------------------- 7. Test js/list-filter.js */
+
+for (const lang of ['en', 'it']) {
+  const root = new MockElement('main');
+  const filter = new MockElement('input', { id: 'filter', type: 'search' });
+  const count = new MockElement('output', { id: 'count' });
+  const tile1 = new MockElement('a', { className: 'tile', textContent: 'Phalaenopsis orchidea umidità radici' });
+  const tile2 = new MockElement('a', { className: 'tile', textContent: 'Monstera deliciosa foglia' });
+  root.append(filter, count, tile1, tile2);
+
+  const { context, win } = makeSandbox(lang, root, {
+    url: `https://plant-care-guide.xyz/care-${lang}.html?q=umidita+radici`,
+  });
+  runScript('js/list-filter.js', context);
+
+  // Accent-insensitive multi-word match from ?q=
+  assert.equal(tile1.hidden, false, `Accent/multi-word match failed (${lang})`);
+  assert.equal(tile2.hidden, true, `Non-matching card should hide (${lang})`);
+  const resetBtn = root.querySelector('.clear-query');
+  assert.ok(resetBtn && !resetBtn.hidden, `Reset button must show when filtered (${lang})`);
+
+  // Click reset clears query, URL param, and restores all tiles
+  resetBtn.click();
+  assert.equal(filter.value, '');
+  assert.equal(tile1.hidden, false);
+  assert.equal(tile2.hidden, false);
+  assert.equal(resetBtn.hidden, true);
+  assert.equal(new URL(win.location.href).searchParams.has('q'), false);
+}
+
+/* ----------------------------------------------- 8. Test js/care-check.js */
+
+const decisionMatrix = {
+  snake: ([spot, soil, env]) => {
+    const primary = spot === 2 ? 3 : spot === 0 ? 0 : soil === 1 ? 3 : soil === 2 ? 2 : 1;
+    return env ? [primary, env + 3] : [primary];
+  },
+  succulent: ([leaves, stem, form]) => {
+    const primary = stem === 2 ? 3 : stem === 1 ? 2 : leaves === 0 ? 0 : 1;
+    return form ? [primary, form + 3] : [primary];
+  },
+  travel: ([days, cycle, helper]) => {
+    let primary;
+    if (cycle === 0) primary = 0;
+    else if (days === 0 || (cycle === 2 && days === 1)) primary = 1;
+    else if (helper === 0) primary = 2;
+    else if (helper === 1) primary = 3;
+    else primary = 4;
+    return cycle !== 0 && days >= 1 ? [primary, 5] : [primary];
+  },
+  cloudy: ([sample, tissue, env]) => {
+    const primary = tissue === 2 || sample === 2 ? 3 : tissue === 1 ? 2 : sample === 0 ? 0 : 1;
+    return env ? [primary, env + 3] : [primary];
+  },
+  orchid: ([drop, air, pot]) => {
+    const primary = drop === 2 ? 3 : drop === 0 ? 0 : air > 0 ? 1 : pot === 2 ? 4 : 2;
+    return drop === 1 ? [primary, 5] : [primary];
+  },
+  crust: ([where, test, habit]) => {
+    const primary = where === 2 || test === 2 ? 3 : test === 0 ? 0 : where === 1 ? 1 : 2;
+    return habit ? [primary, habit + 3] : [primary];
+  },
+};
+
+for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
+  for (const lang of ['zh-CN', 'en', 'it']) {
+    const root = new MockElement('main');
+    const box = new MockElement('section', { id: `${rule}-check`, dataset: { decision: rule } });
+    const form = new MockElement('form', { hidden: true });
+    const selects = [0, 1, 2].map(() => new MockElement('select', { value: '' }));
+    form.append(...selects);
+    const live = new MockElement('div', { attrs: { 'aria-live': 'polite' } });
+    const tips = [0, 1, 2, 3, 4, 5].map((i) => new MockElement('p', { textContent: 'tip-' + i }));
+    live.append(...tips);
+    box.append(form, live);
+    root.append(box);
+
+    const { context } = makeSandbox(lang, root);
+    runScript('js/care-check.js', context);
+    assert.equal(form.hidden, false);
+
+    form.dispatchEvent(new MockEvent('submit'));
+    assert.ok(tips.every((p) => p.hidden), `Empty submit must stay hidden (${rule}/${lang})`);
+
+    for (let i = 0; i < 27; i++) {
+      const choices = [i % 3, Math.floor(i / 3) % 3, Math.floor(i / 9)];
+      selects.forEach((s, j) => { s.value = String(choices[j]); });
+      form.dispatchEvent(new MockEvent('change'));
+      assert.ok(tips.every((p) => p.hidden), `Stale output must hide on change (${rule}/${lang})`);
+
+      form.dispatchEvent(new MockEvent('submit'));
+      const visible = tips.map((p, idx) => (!p.hidden ? idx : -1)).filter((idx) => idx >= 0);
+      assert.deepEqual(visible, expectedFn(choices), `Decision mismatch (${rule}/${lang}) for ${choices}`);
+    }
+  }
+}
+
+console.log(
+  `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules syntax-checked; ` +
+    'pot-fit, pothos-check (27x3), care-check (6 tools x 27x3), dose (3-lang), garden-store + editions, water-log, and list-filter verified.'
+);

@@ -41,7 +41,7 @@ export async function publishLayout(root,built,plants,pages){
   const language=html.match(/<nav class="editions".*?<\/nav>/)[0].replace('lang="'+(i?lang:'zh-CN')+'"','aria-current="page" lang="'+(i?lang:'zh-CN')+'"');
   const logo=`<a class="wordmark" href="${url('index')}"><img src="assets/sprig.svg" width="38" height="42" alt="">${brand}</a>`;
   const theme=i?'':html.match(/<button type="button" class="theme-toggle"[\s\S]*?<\/button>/)[0];
-  const header=`<header class="mast"><div>${logo}<nav class="routes">${[['encyclopedia',library],['articles',guide],['garden',garden]].map(([k,v])=>`<a href="${url(k)}"${id===k?' aria-current="page"':''}>${v}</a>`).join('')}<a href="${url('index')}#visual-check">${t('症状自查','Leaf check','Diagnosi')}</a></nav>${language}${theme}</div></header>`;
+  const header=`<header class="mast"><div>${logo}<nav class="routes" aria-label="${t('主导航','Main navigation','Navigazione principale')}">${[['encyclopedia',library],['articles',guide],['garden',garden]].map(([k,v])=>`<a href="${url(k)}"${id===k?' aria-current="page"':''}>${v}</a>`).join('')}<a href="${url('index')}#visual-check">${t('症状自查','Leaf check','Diagnosi')}</a></nav>${language}${theme}</div></header>`;
   html=html.replace(/<div style="padding:\.6rem 5%;text-align:right;font-size:\.95rem">.*?<\/div>/,'')
    .replace(i?/<header>.*?<\/header>/:/<header class="navbar">[\s\S]*?<\/header>/,header)
    .replaceAll('assets/favicon.svg','assets/sprig.svg')

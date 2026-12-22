@@ -199,7 +199,7 @@ export function addTopics(html,id,i,url,name,t){
     ['winter','water'].includes(key)?link('garden',t('月度养护','Monthly care','Cure mensili'),'#season-plan'):link('garden',t('症状诊断','Symptom checker','Diagnosi'),'#diagnose');
    return '<section class="topic-card" id="topic-'+key+'"><img loading="lazy" width="100" height="80" src="assets/field/'+guides[0]+'.webp" alt="'+topicImages[guides[0]][i]+'"><small>'+label[i]+'</small><h3>'+question[i]+'</h3><p>'+tip[i]+'</p>'+guides.slice(0,2).map((k,n)=>link(k,name(k),n?'':anchor)).join('')+'<div>'+species.slice(0,2).map(s=>link('plant-'+s,name('plant-'+s))).join(' · ')+'</div>'+tool+'</section>';
   }).join('');
-  const panel='<div class="topics"><h2>'+heading+'</h2><nav class="topic-nav">'+topics.map(topicLink).join('')+'</nav><div class="topic-grid">'+cards+'</div></div>';
+  const panel='<div class="topics"><h2>'+heading+'</h2><nav class="topic-nav" aria-label="'+heading+'">'+topics.map(topicLink).join('')+'</nav><div class="topic-grid">'+cards+'</div></div>';
   return html.replace(i?/<section><h2>[\s\S]*?<\/section>(?=<label>)/:/<section class="section">\s*<div class="container prose-intro">[\s\S]*?<\/div>\s*<\/section>/,panel);
  }
  const topic=topics.find(row=>row[4].includes(id)||row[5].includes(id.replace(/^plant-/,'')));
