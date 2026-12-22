@@ -14,6 +14,11 @@ const tools = [
   ['fiddle-leaf-fig-care', 'fiddle-check', ([a, b, c]) => { const p = b === 2 ? 2 : a === 0 ? 0 : a === 1 ? 4 : b === 1 ? 1 : 3; return c ? [p, 5] : [p]; }],
   ['calathea-care', 'calathea-check', ([a, b, c]) => { const p = a === 2 ? 4 : a === 0 ? 0 : b === 1 ? 1 : b === 2 ? 2 : 3; const out = [p]; if (c === 1) out.push(5); else if (c === 2 && p !== 3) out.push(3); return out; }],
   ['monstera-support', 'monstera-check', ([a, b, c]) => { const p = a === 2 ? 2 : (a === 1 || b === 1) ? 1 : 0; const out = [p]; if (c === 1) out.push(3); else if (c === 2) out.push(5); if (b === 2) out.push(4); return out; }],
+  ['leaf-specks', 'specks-check', ([a, b, c]) => { const p = b === 2 ? 3 : (b === 1 || c === 1) ? 2 : a === 0 ? 0 : a === 2 ? 1 : 4; const out = [p]; if (b === 1 || b === 2 || c === 1) out.push(5); else if (p === 1) out.push(4); return out; }],
+  ['phalaenopsis-care', 'phalaenopsis-check', ([a, b, c]) => { const out = [a]; if (b === 1) out.push(3); else if (b === 2) out.push(4); if (c > 0) out.push(5); return out; }],
+  ['succulent-summer', 'summer-check', ([a, b, c]) => { const out = [a === 0 ? 5 : a === 1 ? 0 : 2]; if (b >= 1) out.push(3); if (c === 1) out.push(1); else if (c === 2) out.push(4); return out; }],
+  ['fern-care-guide', 'fern-check', ([a, b, c]) => { const out = [c === 2 ? 2 : c === 1 ? 1 : b === 0 ? 0 : 5]; out.push(a === 0 ? 4 : 3); return out; }],
+  ['air-plant-guide', 'airplant-check', ([a, b, c]) => { const out = [c === 2 ? 5 : c === 1 ? 4 : 0]; if (a >= 1) out.push(1); out.push(b === 1 ? 3 : 2); return out; }],
 ];
 
 (async () => {

@@ -821,6 +821,416 @@ const specs = {
       ],
     ],
   },
+
+  'leaf-specks': {
+    id: 'specks-check',
+    rule: 'specks',
+    title: [
+      '叶片密密麻麻的小白点：水渍、叶螨还是蓟马？',
+      'Tiny white specks on leaves: residue, mites or thrips?',
+      'Puntini bianchi fitti sulle foglie: calcare, acari o tripidi?',
+    ],
+    intro: [
+      '选受损老叶、新叶和健康邻叶各一片，先隔离移动花盆，再用湿软布轻擦与白纸轻拍分辨。',
+      'Pick one old leaf, one new leaf and a healthy neighbour, move the pot aside, then test with a damp cloth and white paper.',
+      'Scegli una foglia vecchia, una nuova e una sana vicina, isola il vaso e confronta panno umido e carta bianca.',
+    ],
+    link: {
+      slug: 'pest-article',
+      hash: '#pest-atlas',
+      label: ['打开病虫害图鉴对照', 'Compare pest atlas', 'Confronta la guida ai parassiti'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/insects-on-indoor-plants',
+      label: 'University of Minnesota Extension · Indoor plant insects',
+    },
+    fields: [
+      [
+        ['湿软布轻擦平滑叶面（干后观察）', 'Damp-cloth wipe test (once dry)', 'Prova con panno umido (a foglia asciutta)'],
+        ['白点擦掉了，底下叶色完整', 'Wiped away cleanly, green leaf beneath', 'Scomparsi, tessuto verde integro sotto'],
+        ['浅色点留在叶肉里或有银白条纹', 'Marks stay inside leaf or look silvery', 'Segni dentro la foglia o strie argentate'],
+        ['带绒毛或天然粉层的叶（跳过擦拭）', 'Fuzzy or waxy leaf (skip wiping)', 'Foglia vellutata o pruinosa (non strofinare)'],
+      ],
+      [
+        ['垫白纸轻拍叶柄与花朵', 'Tap over clean white paper', 'Scuoti su carta bianca pulita'],
+        ['纸上没有移动的小点', 'Nothing moving on the paper', 'Nessun movimento sulla carta'],
+        ['出现微小缓慢移动的圆点', 'Tiny moving dots appear', 'Compaiono puntini mobili'],
+        ['出现狭长快动小虫与黑色小点', 'Slender fast bugs plus dark flecks', 'Insetti sottili veloci e puntini neri'],
+      ],
+      [
+        ['叶背主脉与叶柄交界处', 'Leaf undersides & vein junctions', 'Retro delle foglie e nervature'],
+        ['没有看到丝网', 'No webbing visible', 'Nessuna ragnatela visibile'],
+        ['有很细密紧贴的丝网', 'Fine tight webbing near veins', 'Ragnatele sottili e fitte vicino alle nervature'],
+        ['仅见一根跨度很大的普通蛛丝', 'Just one wide single spider thread', 'Solo un singolo filo lungo da ragno'],
+      ],
+    ],
+    tips: [
+      [
+        ['多为水渍或矿物质残留', 'Likely dried water or mineral residue', 'Probabili residui di acqua o calcare'],
+        '沿滴水轮廓分布且擦干后叶色完整的白点多为水渍。继续观察新叶，不必急着用药。',
+        'Spots following dried droplets that wipe clean to green tissue are usually residue. Watch new leaves rather than treating blindly.',
+        'I segni a forma di goccia che vanno via lasciando verde integro sono spesso calcare: osserva le foglie nuove prima di trattare.',
+      ],
+      [
+        ['带绒毛或粉层叶片请跳过擦拭', 'Skip wiping fuzzy or powdery leaves', 'Non strofinare foglie vellutate o pruinose'],
+        '不要擦掉天然保护粉层，改用白纸轻拍和放大镜在叶背主脉分叉处核查活动虫体。',
+        'Leave natural coatings intact—rely on tapping over white paper and magnifying vein forks instead.',
+        'Non rimuovere la pruina naturale: usa solo la prova su carta bianca e una lente sul retro delle foglie.',
+      ],
+      [
+        ['高度疑似叶螨（红蜘蛛）', 'Suspected spider mites', 'Sospetto ragnetto rosso'],
+        '失绿针点、移动小点或叶柄细网提示叶螨。早期可能尚无明显丝网，只凭一根宽蛛丝则证据不足。',
+        'Stippling paired with moving specks or fine tight webbing points to spider mites. Early cases may lack webs; a single wide thread alone is not proof.',
+        'Puntinatura chiara con puntini mobili o ragnatele fitte indica acari. All’inizio le ragnatele possono mancare; un solo filo lungo non basta.',
+      ],
+      [
+        ['高度疑似蓟马', 'Suspected thrips', 'Sospetti tripidi'],
+        '银白擦痕加黑点与狭长移动小虫符合蓟马特征。它们常藏在折叠嫩叶和花朵里，需换部位多拍几次。',
+        'Silver streaks, dark flecks and slender moving insects suggest thrips. Check folded new growth and flowers on fresh sheets of paper.',
+        'Strie argentate, puntini neri e insetti sottili mobili indicano tripidi. Controlla foglie nuove piegate e fiori su carta pulita.',
+      ],
+      [
+        ['暂未发现活虫：留档隔离复查', 'No live pests seen: photograph & recheck', 'Nessun insetto vivo: fotografa e ricontrolla'],
+        '以叶脉分叉为定位点在同样光线下拍正反面，几天后比对斑点是否越过原边界，并一并检查同窗台相邻两盆。',
+        'Photograph front and back using vein forks as landmarks in steady light, compare after a few days and inspect two neighbouring pots.',
+        'Fotografa fronte e retro usando le nervature come riferimento, confronta dopo qualche giorno e controlla due vasi vicini.',
+      ],
+      [
+        ['确认活虫：保持隔离并清洁叶背', 'Live pests found: isolate & rinse hardy leaves', 'Insetti confermati: isola e risciacqua'],
+        '继续隔离患株；对耐冲洗叶片用温和水流清洗叶背并沥干，后续按新叶损伤和活虫数评估效果，旧斑点会留在原处。',
+        'Keep the pot isolated, gently rinse hardy leaf undersides and let excess drain. Judge progress by new leaves and live counts—old marks remain.',
+        'Mantieni la pianta isolata, risciacqua con delicatezza il retro delle foglie resistenti e lascia scolare. Valuta il recupero dalle foglie nuove.',
+      ],
+    ],
+  },
+
+  'phalaenopsis-care': {
+    id: 'phalaenopsis-check',
+    rule: 'phalaenopsis',
+    title: [
+      '蝴蝶兰花谢后，留花梗还是先养根？',
+      'After orchid blooms fade: keep the spike or focus on roots?',
+      'Orchidea sfiorita: tenere lo stelo o curare prima le radici?',
+    ],
+    intro: [
+      '取出透明内盆环看一圈，按花梗、中心植料和根系状态决定修剪与复花策略。',
+      'Lift the clear inner pot and check spike colour, inner moss/bark moisture and roots before cutting.',
+      'Solleva il vaso trasparente e valuta colore dello stelo, umidità centrale e radici prima di tagliare.',
+    ],
+    link: {
+      slug: 'lighting-guide',
+      hash: '',
+      label: ['核对蝴蝶兰窗边光线', 'Check orchid window light', 'Controlla la luce alla finestra'],
+    },
+    ref: {
+      url: 'https://www.aos.org/orchid-care/care-sheets/phalaenopsis-culture-sheet',
+      label: 'American Orchid Society · Phalaenopsis culture',
+    },
+    fields: [
+      [
+        ['花梗与植株状态', 'Spike & plant condition', 'Stelo e stato della pianta'],
+        ['整支花梗已经干黄', 'Whole spike is dry and yellow', 'Intero stelo secco e giallo'],
+        ['上段枯黄，下段绿且根叶健壮', 'Upper tip dry, lower green, healthy plant', 'Punta secca, base verde, pianta sana'],
+        ['花梗仍绿但叶软或根损伤多', 'Green spike but soft leaves / weak roots', 'Stelo verde ma foglie molli o poche radici'],
+      ],
+      [
+        ['透明盆中心植料', 'Inner pot medium', 'Substrato interno'],
+        ['树皮透气、盆轻接近干', 'Airy bark, light and nearly dry', 'Corteccia ariosa, vaso leggero'],
+        ['外圈银根但中间水苔仍沉凉湿', 'Outer roots silvery, inner moss heavy/damp', 'Radici esterne chiare ma centro umido e pesante'],
+        ['植料粉化有酸味或根空瘪滑脱', 'Degraded sour mix or hollow/mushy roots', 'Substrato acido o radici vuote/molli'],
+      ],
+      [
+        ['花后新生长迹象', 'New growth signs', 'Nuova crescita'],
+        ['叶片稳定休整中', 'Steady leaves, resting', 'Foglie stabili in riposo'],
+        ['基部刚冒新凸起（分不清根或梗）', 'New bump emerging (root or spike?)', 'Nuovo germoglio (radice o stelo?)'],
+        ['成熟株长期只长叶不开花', 'Mature plant makes leaves only', 'Pianta matura che fa solo foglie'],
+      ],
+    ],
+    tips: [
+      [
+        ['整支干黄：基部上方留小截剪除', 'Dry spike: trim just above the base', 'Stelo secco: taglia vicino alla base'],
+        '用清洁剪刀在花梗基部上方留一小截剪掉，注意别误剪旁边圆润发亮的新根。',
+        'Use clean scissors to cut just above the base, taking care not to nick plump new roots nearby.',
+        'Usa forbici pulite lasciando un breve tratto alla base e fai attenzione a non tagliare le nuove radici.',
+      ],
+      [
+        ['上黄下绿：剪干枯段，保留绿节观察', 'Partly green: trim only the dry top', 'In parte verde: elimina solo il tratto secco'],
+        '仅剪掉枯黄上段即可。健壮植株的绿色节位可能抽侧枝，也可能静待基部再抽新梗。',
+        'Trim back to just above a healthy green node. A strong plant may branch later or grow a fresh spike from the base.',
+        'Taglia solo la parte gialla: da un nodo verde una pianta vigorosa può ramificare o emettere uno stelo nuovo.',
+      ],
+      [
+        ['叶软根弱：优先剪梗保根恢复', 'Weak roots: cut green spike to recover', 'Radici deboli: taglia lo stelo per recuperare'],
+        '植株偏弱时可剪去绿色花梗集中养根，后续以新根伸长和下一片叶恢复挺实作为好转信号。',
+        'Remove the green spike so energy goes into root and leaf recovery. Watch for new root tips and firmer leaves.',
+        'Taglia lo stelo verde per favorire il recupero. Segui la comparsa di nuove punte radicali e foglie più sode.',
+      ],
+      [
+        ['外银内湿：先别急着浸盆', 'Silvery outside, wet core: hold watering', 'Fuori chiare, dentro umido: aspetta'],
+        '大块树皮与水苔保水性差异大，务必掂盆并摸靠内侧植料。需要浇水时浇匀沥干，叶心溅水用纸轻吸，别剪硬气生根。',
+        'Bark and moss dry at very different speeds. Check weight and inner moisture first, drain well, blot water from the crown and keep firm aerial roots.',
+        'Corteccia e sfagno trattengono acqua diversamente. Controlla peso e interno, scola bene, asciuga il colletto e conserva le radici aeree sode.',
+      ],
+      [
+        ['植料酸败或盘根严重：按余根量换透气盆', 'Repot carefully to match remaining firm roots', 'Rinvasa in base alle radici sode rimaste'],
+        '保留偏黄但仍结实的根，仅用清洁工具剪除空瘪滑脱坏根。选与余根匹配的小号透气盆，基部与叶心留在植料上方。',
+        'Keep firm roots even if pale or yellow; trim only hollow or slipping ones. Repot into an airy pot sized to remaining roots with the crown above the mix.',
+        'Conserva le radici sode anche se gialline, taglia solo quelle vuote o molli e scegli un vaso arioso adeguato lasciando il colletto fuori.',
+      ],
+      [
+        ['辨认新芽并检查光照与秋夜温差', 'Tell roots from spikes & review light/nights', 'Distingui radici e steli, rivedi luce e notte'],
+        '新根尖圆润发亮，花梗尖端偏扁像小手套、伸长见节，分不清就隔几天拍照。长期只长叶先查光照和秋季夜间是否过暖，切忌冷风直吹催花。',
+        'Root tips stay round and glossy; spike tips look flat like a mitten and develop nodes. For leaf-only plants, check light and slightly cooler autumn nights—never cold draughts.',
+        'Le radici hanno punta tonda e lucida; gli steli sono più appiattiti con nodi. Se fa solo foglie verifica luce e notti autunnali leggermente fresche, evitando spifferi freddi.',
+      ],
+    ],
+  },
+
+  'succulent-summer': {
+    id: 'summer-check',
+    rule: 'summer',
+    title: [
+      '多肉连雨后放晴，今天先处理哪一盆？',
+      'First sunny day after rain: how should I sort succulents?',
+      'Primo giorno di sole dopo la pioggia: come gestire le succulente?',
+    ],
+    intro: [
+      '把淋过雨和始终避雨的盆分开排队，再按叶片状态与阳台热量安排遮阴和通风。',
+      'Separate rain-soaked pots from sheltered ones, then match leaf signs and heat build-up below.',
+      'Separa i vasi bagnati dalla pioggia da quelli riparati, poi confronta foglie e calore vicino al vetro.',
+    ],
+    link: {
+      slug: 'cactus-guide',
+      hash: '',
+      label: ['比较不同仙人掌需光差异', 'Compare cactus light needs', 'Confronta la luce per i cactus'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/cacti-and-succulents',
+      label: 'University of Minnesota Extension · Cacti and succulents',
+    },
+    fields: [
+      [
+        ['淋雨与盆距分组', 'Rain & spacing group', 'Gruppo pioggia e spazio'],
+        ['始终避雨，正在观察何时复水', 'Sheltered and dry, timing next water', 'Riparata e asciutta, in attesa di bagnare'],
+        ['刚淋透仍在滴水', 'Rain-soaked and still dripping', 'Bagnata dalla pioggia e gocciolante'],
+        ['绒毛叶或密集托盘夹缝挂水', 'Fuzzy leaves or crowded trays holding water', 'Foglie pelose o vasi fitti con gocce'],
+      ],
+      [
+        ['叶片与茎基检查', 'Leaf & stem check', 'Foglie e base del fusto'],
+        ['中心紧实，仅底层老叶缓慢变薄', 'Firm centre, lower leaves thinning slowly', 'Centro sodo, foglie basse sottili'],
+        ['向阳面出现边界清楚的浅色晒斑', 'Sharp pale sunburn patch on sun side', 'Macchia chiara netta sul lato soleggiato'],
+        ['靠茎处突然半透明并接连掉落', 'Translucent soft base dropping leaves', 'Base traslucida molle con caduta'],
+      ],
+      [
+        ['放晴后的热与光', 'Sun & trapped heat', 'Sole e calore accumulato'],
+        ['温和晨光且侧面通风良好', 'Gentle morning sun & good airflow', 'Sole leggero del mattino e buona aria'],
+        ['午后强直晒或遮阳网紧贴闷热', 'Harsh afternoon sun / low shade cloth', 'Sole pomeridiano forte o rete bassa'],
+        ['窗玻璃角闷热（如玉露透明叶尖）', 'Hot glass corner (e.g. Haworthia tips)', 'Angolo caldo vicino al vetro (es. Haworthia)'],
+      ],
+    ],
+    tips: [
+      [
+        ['先移通风有顶处并标记分组', 'Move to airy cover & label soaked pots', 'Sposta al coperto arioso e segna il gruppo'],
+        '把仍在滴水的盆移到有顶、侧面通风的位置，倒掉托盘积水并确认排水孔没被堵住。与避雨盆分开标记，避免次日重复浇水。',
+        'Move dripping pots under airy cover, empty saucers and verify drain holes are clear. Label them apart from sheltered pots so you do not water twice.',
+        'Sposta i vasi gocciolanti in una zona coperta e ventilata, svuota i sottovasi e separa il gruppo bagnato da quello asciutto.',
+      ],
+      [
+        ['避免暴晒：保留温和晨光并遮午后烈日', 'Skip harsh afternoon sun today', 'Evita il sole pomeridiano improvviso'],
+        '刚淋雨的肥厚多肉对突增光热敏感，放晴第一天先避开午后直晒、只留温和晨光，之后几天再逐步拉长光照。',
+        'Plump rain-soaked succulents burn easily on day one of bright sun. Offer gentle morning light first and increase exposure over several days.',
+        'Dopo la pioggia evita il sole forte del pomeriggio: lascia solo luce mattutina delicata e aumenta gradualmente nei giorni seguenti.',
+      ],
+      [
+        ['拉开盆距，尽快晾干叶腋积水', 'Space fuzzy plants so crevices dry fast', 'Distanziare i vasi per asciugare le pieghe'],
+        '熊童子等绒毛叶枝条交叉处易藏水。拉开盆距增加空气流通，让叶腋和枝缝尽快恢复干爽。',
+        'Fuzzy stems and crowded rosettes trap droplets. Space pots apart for airflow so water evaporates quickly from leaf joints.',
+        'Le foglie vellutate e vicine trattengono umidità. Distanzia i vasi perché aria e vento asciughino subito le ascelle.',
+      ],
+      [
+        ['按位置区分老叶、晒伤与化水', 'Separate normal thinning, burn & rot', 'Distingui ricambio, scottatura e marciume'],
+        '晒斑需移出强光并拍照跟踪边界（不会复原）；若靠茎突然半透明并掉叶，立刻隔离、停水检查茎基和根团，切勿共用浸盆水。',
+        'Shade sunburn and photograph borders (scars remain). For translucent dropping leaves, isolate immediately, stop water and check stem/roots without shared soaking trays.',
+        'Metti all’ombra le scottature e fotografale. In caso di foglie traslucide alla base, isola subito, sospendi l’acqua e controlla fusto e radici.',
+      ],
+      [
+        ['撑高遮阳物，移离闷热玻璃角', 'Raise shade cloth & leave hot glass', 'Solleva la rete ombreggiante e lascia il vetro caldo'],
+        '紧贴叶面的遮阳网反而闷热，把它撑高留出热空气出口。玉露等透明叶尖品种先移到明亮散射光处避开闷热玻璃。',
+        'Raise shade cloth so warm air escapes above the leaves. Move glass-adjacent Haworthia to bright indirect light away from heat buildup.',
+        'Tieni alta la rete perché l’aria calda possa uscire e sposta le Haworthia dal vetro caldo verso luce diffusa.',
+      ],
+      [
+        ['等干透并看新叶与夜温再复水', 'Wait for dry mix, active growth & cool nights', 'Attendi che asciughi bene prima di bagnare'],
+        '恢复浇水前同时核对盆土干透、中心是否仍在长新叶及夜间散热情况。给需水盆留足沥水时间，若再来阴雨单独标出已浇盆。',
+        'Wait until mix dries, check active centre growth and cooler night temperatures before watering. Drain thoroughly and tag freshly watered pots ahead of the next rain.',
+        'Prima di annaffiare verifica substrato asciutto, nuova crescita centrale e raffreddamento notturno; segna i vasi bagnati prima della prossima pioggia.',
+      ],
+    ],
+  },
+
+  'fern-care-guide': {
+    id: 'fern-check',
+    rule: 'fern',
+    title: [
+      '室内养蕨出现焦边或下垂，先查哪里？',
+      'Fern fronds crisping or drooping: where to check first?',
+      'Felce con bordi secchi o fronde cadenti: cosa controllare?',
+    ],
+    intro: [
+      '保留吊盆原来的朝向再取下检查，区分品种特性、风口烤干、外干内潮与根部积水。',
+      'Keep the basket orientation while lowering it, then separate species habits, draughts, uneven drying and soggy roots.',
+      'Abbassa il vaso mantenendo l’orientamento, poi distingui specie, correnti, asciugatura irregolare e ristagni.',
+    ],
+    link: {
+      slug: 'watering-guide',
+      hash: '#waterLog',
+      label: ['记录吊篮干湿差异', 'Log basket drying cycle', 'Annota l’asciugatura del vaso'],
+    },
+    ref: {
+      url: 'https://extension.psu.edu/ferns-as-houseplants',
+      label: 'Penn State Extension · Ferns as houseplants',
+    },
+    fields: [
+      [
+        ['你养的是哪一类蕨', 'Which type of fern', 'Tipo di felce'],
+        ['波士顿蕨（吊高长叶）', 'Boston fern (hanging basket)', 'Nephrolepis (cesto appeso)'],
+        ['铁线蕨（细茎薄小叶）', 'Maidenhair fern (delicate fronds)', 'Capelvenere (fronde sottili)'],
+        ['鸟巢蕨（宽叶中央莲座）', 'Bird’s-nest fern (central rosette)', 'Asplenium nidus (rosetta centrale)'],
+      ],
+      [
+        ['焦边与下垂分布', 'Where damage appears', 'Dove si vedono i danni'],
+        ['仅朝窗或朝暖风口的一面发脆', 'Crisp only facing window or heater', 'Secca solo verso finestra o termosifone'],
+        ['整体发脆或不确定浴室光线', 'Overall crisping / unsure about light', 'Secca in generale / dubbi sulla luce'],
+        ['整盆均匀下垂无力', 'Drooping evenly across the pot', 'Afflosciata in modo uniforme'],
+      ],
+      [
+        ['外圈与中心基质手感', 'Outer rim vs centre mix', 'Bordo esterno vs centro'],
+        ['内外湿润均匀且透气', 'Evenly damp and airy', 'Umida e ariosa in modo uniforme'],
+        ['外圈干缩，中间仍潮', 'Dry outer rim, damp core', 'Bordo secco, centro ancora umido'],
+        ['盆很沉或套盆底有积水异味', 'Heavy soggy pot or standing water', 'Vaso pesante con ristagno o odore'],
+      ],
+    ],
+    tips: [
+      [
+        ['单面热风烤干：先移出风口，勿多浇', 'One-sided scorch: move from draught, skip extra water', 'Solo un lato secco: sposta dagli spifferi'],
+        '受损边界若正好在窗框投影或暖风路径上且根团仍湿，用薄纸条测风向后移开风口，保持相近光线并暂缓加水量。',
+        'If crisping lines up with a sunny window edge or heater path while roots stay damp, test airflow with tissue and move out of draughts without adding water.',
+        'Se il secco coincide con il vetro o l’aria calda mentre il substrato è umido, sposta la felce fuori dal flusso d’aria senza aumentare l’acqua.',
+      ],
+      [
+        ['外干内潮：分次慢润外圈后沥干挂回', 'Dry rim, damp core: rehydrate edges slowly', 'Bordo secco e centro umido: bagna lentamente'],
+        '取下内盆，若水总沿盆壁缝隙直下，分几次缓慢润湿外圈并确认土团中心吸湿，完全沥干后再挂回。',
+        'Lower the inner pot. If runoff rushes down the sides, water slowly in passes so the whole ball absorbs moisture, then drain fully before re-hanging.',
+        'Abbassa il vaso interno: se l’acqua scivola lungo i bordi, reidrata in più riprese finché il terriccio assorbe bene, poi scola prima di appendere.',
+      ],
+      [
+        ['沉盆积水：立刻倒水查根，喷雾无解', 'Soggy pot: drain & inspect roots (misting will not help)', 'Ristagno: svuota e controlla radici'],
+        '分离内外盆倒空积水并疏通排水孔。若有异味或叶柄基部发黑变软先查根系，单纯喷雾无法缓解长期烂根。',
+        'Empty the outer pot and clear drainage holes. Inspect roots if odour or dark soft stems appear—leaf misting cannot fix waterlogged soil.',
+        'Svuota il coprivaso e controlla i fori. Se senti odori o vedi piccioli scuri e molli verifica le radici: nebulizzare non risolve il ristagno.',
+      ],
+      [
+        ['按品种习惯调整高度与浇水落点', 'Match pot height & watering spot to species', 'Adatta posizione e modo di bagnare'],
+        '铁线蕨薄叶经不起反复干透，放每日目视高度；鸟巢蕨沿盆面绕圈给水，避免中央新叶心长期积水。',
+        'Keep maidenhair ferns at eye level so they never dry out fully. For bird’s-nest ferns, water around the rim and keep the central rosette dry.',
+        'Tieni il capelvenere ad altezza occhi per non farlo asciugare del tutto. Per l’Asplenium bagna intorno al bordo evitando acqua nel centro.',
+      ],
+      [
+        ['高处温度更高干得更快', 'High hanging spots run warmer & drier', 'In alto l’aria è più calda e secca'],
+        '波士顿蕨吊高后，盆口温度常高于站立高度。把手伸到吊钩附近感受热风与干湿，适当调整挂高或检查周期。',
+        'Air near the ceiling is warmer and drier. Feel the temperature and airflow at hook height and adjust checks accordingly.',
+        'Vicino al soffitto l’aria è più calda e asciutta. Valuta il calore all’altezza del gancio e controlla il vaso più spesso se serve.',
+      ],
+      [
+        ['对照自然光并拍一片新叶跟进一周', 'Bright living room beats dark steam; track new frond', 'Meglio una stanza luminosa che un bagno buio'],
+        '白天关灯看叶片位置自然光；若浴室又暗又闷，明亮无风的客厅更适合。选一片舒展中的新叶同角度拍照，一周后复查焦边是否停止扩大。',
+        'A bright, draught-free living room often suits ferns better than a dim steamy bath. Photograph one unfurling frond and compare after a week—old brown edges stay brown.',
+        'Spesso un soggiorno luminoso senza correnti funziona meglio di un bagno buio. Fotografa una nuova fronda e confronta dopo una settimana.',
+      ],
+    ],
+  },
+
+  'air-plant-guide': {
+    id: 'airplant-check',
+    rule: 'airplant',
+    title: [
+      '空气凤梨补水后，先晾哪里、要泡吗？',
+      'Air plant care: how to water, dry and spot trouble?',
+      'Tillandsia: come bagnare, asciugare e riconoscere problemi?',
+    ],
+    intro: [
+      '补水后别马上放回玻璃球或木板，先按摆放方式、基部干爽速度和叶片弧度排查。',
+      'Keep air plants out of globes or mounts until fully dry; match holder, drying speed and curl signs below.',
+      'Non rimettere subito la tillandsia nella sfera o sul supporto: valuta contenitore, asciugatura e base.',
+    ],
+    link: {
+      slug: 'lighting-guide',
+      hash: '',
+      label: ['比较挂架和窗台光线', 'Compare rack and window light', 'Confronta la luce dei supporti'],
+    },
+    ref: {
+      url: 'https://extension.psu.edu/tillandsias-as-houseplants',
+      label: 'Penn State Extension · Tillandsias as houseplants',
+    },
+    fields: [
+      [
+        ['当前摆放容器', 'Display holder', 'Supporto o contenitore'],
+        ['开放透气架，避开午后烈日', 'Open airy rack in bright shade', 'Supporto aperto e arioso'],
+        ['开口玻璃球或软木板固定', 'Glass globe or cork mount', 'Sfera di vetro o supporto in sughero'],
+        ['朝窗金属挂架（午后晒）', 'Metal rack facing afternoon sun', 'Griglia metallica al sole pomeridiano'],
+      ],
+      [
+        ['晾干速度与品种特征', 'Drying & plant form', 'Asciugatura e forma'],
+        ['几小时内整株自然干爽', 'Dries thoroughly within hours', 'Asciuga bene in poche ore'],
+        ['数小时后叶丛内部或背面仍潮', 'Still damp inside crown / back later', 'Ancora umida all’interno dopo ore'],
+        ['基部膨大或正在开花', 'Bulbous base or blooming spike', 'Base rigonfia o spiga in fiore'],
+      ],
+      [
+        ['叶片卷曲与基部手感', 'Leaf curl & base firmness', 'Arricciamento e base'],
+        ['银白绒层均匀、形态如常', 'Even silvery fuzz, normal shape', 'Pruina argentata uniforme, forma normale'],
+        ['比原照片更向内卷，基部仍硬实', 'Curled tighter than photo, firm base', 'Più arricciata della foto, base soda'],
+        ['基部褐黑松软、异味或中心叶脱落', 'Dark soft base, odour or loose centre', 'Base scura/molle, odore o centro staccato'],
+      ],
+    ],
+    tips: [
+      [
+        ['均匀银白绒层是正常吸水鳞片', 'Even silvery trichomes are normal', 'La pruina argentata è normale'],
+        '银白鳞片湿时隐退、干后显现，不需要擦掉。若白团只挤在几个叶腋并伴黏液或小虫，才需单独查虫。',
+        'Silvery scales absorb water and naturally look clearer when dry—do not wipe them off. Only check clustered cottony clumps with stickiness or bugs.',
+        'Le squame argentate assorbono l’acqua e tornano visibili da asciutte: non rimuoverle. Controlla solo eventuali ciuffi localizzati con appiccicoso o insetti.',
+      ],
+      [
+        ['核对容器死角，未全干不放回', 'Check holder traps & never return wet', 'Controlla i punti nascosti del supporto'],
+        '玻璃球倾斜利于排水且湿时不放回；软木板固定点尽量可拆卸留缝；窗边金属架午后需查热量，必要时拉薄帘遮晒。',
+        'Tilt globes to drain and keep wet plants out; leave breathing gaps on cork mounts; check afternoon heat on metal racks by the glass.',
+        'Inclina le sfere e non inserire piante umide; lascia spazio sui supporti in sughero; controlla il calore pomeridiano sulle griglie metalliche.',
+      ],
+      [
+        ['倒转沥干通风；花序与膨大基部勿长泡', 'Invert in breezy shade; protect spikes & bulbous bases', 'Asciuga a testa in giù; non immergere fiori e basi gonfie'],
+        '补水后轻轻倒转甩出叶腋积水，置于避烈日的通风架上。花序尽量干爽，基部易藏水的膨大品种避免整株长时间浸泡。',
+        'Gently shake and invert plants on an airy shaded rack after watering. Keep flower spikes dry and avoid prolonged soaking for bulbous-based species.',
+        'Scuoti leggermente e lascia asciugare a testa in giù all’ombra ventilata. Mantieni asciutti i fiori e non lasciare in ammollo prolungato le specie a base rigonfia.',
+      ],
+      [
+        ['数小时后仍潮：先移到开放通风处', 'Still damp later: improve airflow before watering again', 'Ancora umida: migliora l’aria prima di bagnare'],
+        '若叶丛内部或接触面几小时后仍湿，先换到空气更流通的开放位置并延后下次补水，等植株与容器均干爽再归位。',
+        'If moisture lingers inside the crown or against the mount, move to a more open breezy spot and hold off the next watering until everything feels dry.',
+        'Se il centro o il retro restano umidi, sposta la pianta in un punto più arioso e rimanda la prossima bagnatura finché tutto è asciutto.',
+      ],
+      [
+        ['对照原照：基部硬实可适当提前检查', 'Tighter curl with firm base: check sooner next time', 'Base soda ma foglie più curve: controlla prima'],
+        '很多品种天生卷曲，要和同株补水前后照片比较。若更卷但基部坚实且补水后舒展，下次可缩短检查间隔。',
+        'Compare with earlier photos of the same plant. If leaves curl tighter with a firm base and relax after watering, check slightly sooner next cycle.',
+        'Confronta con foto precedenti della stessa pianta. Se si curva di più ma la base è soda e poi si distende, anticipa leggermente il controllo.',
+      ],
+      [
+        ['基部褐黑松软或心叶脱落：立即停水隔离', 'Dark soft base or loose centre: stop soaking & isolate', 'Base scura/molle: interrompi l’acqua e isola'],
+        '基部发黑软烂、有异味或中心叶自行脱落提示腐烂风险。立刻停水隔离检查，继续浸泡会迅速加重损伤。',
+        'A dark, mushy or smelly base—or centre leaves sliding free—signals rot risk. Stop watering and isolate immediately; more soaking accelerates collapse.',
+        'Base nera, molle o maleodorante, o foglie centrali staccate, indicano rischio marciume: ferma subito l’acqua e isola la pianta.',
+      ],
+    ],
+  },
 };
 
 export function careCheck(id, i) {
@@ -884,6 +1294,11 @@ const checkLabels = {
   'bathroom-light': ['浴室光照够不够', 'Is the bathroom bright enough?', 'C’è abbastanza luce in bagno?'],
   'monstera-support': ['龟背竹倾斜怎么支撑', 'Supporting a leaning monstera', 'Come sostenere una Monstera inclinata'],
   'travel-water': ['出门前怎么安排浇水', 'Watering houseplants during vacations', 'Come annaffiare le piante in vacanza'],
+  'leaf-specks': ['叶片小白点查叶螨还是蓟马', 'Tiny white leaf specks: mites or thrips?', 'Puntini bianchi: acari o tripidi?'],
+  'phalaenopsis-care': ['蝴蝶兰花谢后留梗还是养根', 'Orchid care after blooms fade', 'Orchidea sfiorita: stelo o radici?'],
+  'succulent-summer': ['多肉连雨放晴怎么度夏', 'Succulents after rain and sudden sun', 'Succulente dopo pioggia e sole'],
+  'fern-care-guide': ['室内蕨类焦边或下垂排查', 'Fern fronds crisping or drooping', 'Felce con bordi secchi o fronde cadenti'],
+  'air-plant-guide': ['空气凤梨怎么补水和晾干', 'Air plant watering and drying', 'Come bagnare e asciugare la tillandsia'],
 };
 
 export function checkDirectory(i, url) {

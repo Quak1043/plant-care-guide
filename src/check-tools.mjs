@@ -677,6 +677,38 @@ const decisionMatrix = {
     if (light === 2) out.push(4);
     return out;
   },
+  specks: ([wipe, paper, webs]) => {
+    const primary = paper === 2 ? 3 : (paper === 1 || webs === 1) ? 2 : wipe === 0 ? 0 : wipe === 2 ? 1 : 4;
+    const out = [primary];
+    if (paper === 1 || paper === 2 || webs === 1) out.push(5);
+    else if (primary === 1) out.push(4);
+    return out;
+  },
+  phalaenopsis: ([spike, core, growth]) => {
+    const out = [spike];
+    if (core === 1) out.push(3);
+    else if (core === 2) out.push(4);
+    if (growth > 0) out.push(5);
+    return out;
+  },
+  summer: ([group, leaf, heat]) => {
+    const out = [group === 0 ? 5 : group === 1 ? 0 : 2];
+    if (leaf >= 1) out.push(3);
+    if (heat === 1) out.push(1);
+    else if (heat === 2) out.push(4);
+    return out;
+  },
+  fern: ([kind, edge, pot]) => {
+    const out = [pot === 2 ? 2 : pot === 1 ? 1 : edge === 0 ? 0 : 5];
+    out.push(kind === 0 ? 4 : 3);
+    return out;
+  },
+  airplant: ([mount, drying, curl]) => {
+    const out = [curl === 2 ? 5 : curl === 1 ? 4 : 0];
+    if (mount >= 1) out.push(1);
+    out.push(drying === 1 ? 3 : 2);
+    return out;
+  },
 };
 
 for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
@@ -714,5 +746,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (10 tools x 27x3), dose (3-lang), garden-store + editions, water-log, and list-filter verified.'
+    'pot-fit, pothos-check (27x3), care-check (15 tools x 27x3), dose (3-lang), garden-store + editions, water-log, and list-filter verified.'
 );

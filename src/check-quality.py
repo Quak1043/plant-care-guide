@@ -387,6 +387,11 @@ def main() -> int:
         ("fiddle-leaf-fig-care", "fiddle-check"),
         ("calathea-care", "calathea-check"),
         ("monstera-support", "monstera-check"),
+        ("leaf-specks", "specks-check"),
+        ("phalaenopsis-care", "phalaenopsis-check"),
+        ("succulent-summer", "summer-check"),
+        ("fern-care-guide", "fern-check"),
+        ("air-plant-guide", "airplant-check"),
     ):
         for prefix in ("", "en-", "it-"):
             fname = f"{prefix}{slug}.html"
