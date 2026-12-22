@@ -45,9 +45,14 @@ with concurrent.futures.ThreadPoolExecutor(6) as pool:
         time.sleep(10)
 if pending:
     sys.exit('Deployment mismatch. No URLs sent.')
-data = json.dumps(dict(host=host,key=key,keyLocation=base+keyfile.name,urlList=urls)).encode()
-request = http.Request('https://api.indexnow.org/indexnow', data, {'Content-Type':'application/json; charset=utf-8'})
-with http.urlopen(request,timeout=30) as r:
+data = json.dumps(dict(host=host,key=key,urlList=urls)).encode()
+request = http.Request('https://www.bing.com/indexnow', data, {'Content-Type':'application/json; charset=utf-8'})
+try:
+    response = http.urlopen(request,timeout=30)
+except http.HTTPError as error:
+    print(error.code,error.read(300))
+    raise
+with response as r:
     print('IndexNow HTTP',r.status,len(urls),'URLs')
     if r.status not in (200,202):
         sys.exit(1)

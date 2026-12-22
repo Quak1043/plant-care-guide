@@ -1,6 +1,6 @@
 function previews(html,id){
 
-  if(id==='index'&&html.includes('rel="canonical" href="https://plant-care-guide.xyz/"'))html=html.replace('</head>','<meta name="msvalidate.01" content="F601300BF8ECAAE37373F1C8C6FFAB21" />\n</head>');
+  if(id==='index'&&html.includes('rel="canonical" href="https://plant-care-guide.xyz/"'))html=html.replace('<head>','<head>\n<meta name="msvalidate.01" content="F601300BF8ECAAE37373F1C8C6FFAB21" />');
   const image=html.split('<main').pop().match(/<img\b[^>]*\bsrc="(assets\/field\/[\w-]+\.webp)"[^>]*>/);
   if(!image)throw Error('Missing cover '+id);
   const attr=name=>image[0].match(new RegExp(' '+name+'="([^"]+)"'))[1];
