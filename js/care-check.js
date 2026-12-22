@@ -118,6 +118,38 @@
       else if (issue === 2 || depth === 2) out.push(5);
       return out;
     },
+    top10: ([space, routine, trap]) => {
+      const out = [routine === 2 ? 3 : space === 2 ? 2 : space === 1 ? 1 : 0];
+      if (trap === 1) out.push(4);
+      else if (trap === 2) out.push(5);
+      return out;
+    },
+    starter: ([light, space, care]) => {
+      const out = [light === 0 ? 0 : space === 2 ? 3 : light === 2 ? 4 : care === 1 || space === 0 ? 1 : 2];
+      if (care === 2) out.push(5);
+      return out;
+    },
+    araceae: ([plant, tie, leaf]) => {
+      const out = [tie === 1 ? 1 : tie === 2 ? 2 : 0];
+      if (tie === 0) out.push(3);
+      if (leaf === 1) out.push(4);
+      else if (leaf === 2) out.push(5);
+      return out;
+    },
+    bulb: ([cold, medium, progress]) => {
+      const out = [cold === 0 ? 0 : 1, medium === 2 ? 3 : 2];
+      if (progress === 1) out.push(4);
+      else if (progress === 2) out.push(5);
+      return out;
+    },
+    large: ([fit, height, care]) => {
+      const out = [fit === 2 ? 1 : 0];
+      if (height === 1) out.push(2);
+      else if (height === 2) out.push(3);
+      if (care === 1) out.push(4);
+      else if (care === 2) out.push(5);
+      return out;
+    },
   };
 
   for (const box of document.querySelectorAll('[data-decision]')) {

@@ -397,6 +397,11 @@ def main() -> int:
         ("hydroponic-guide", "hydroponic-check"),
         ("cactus-guide", "cactus-check"),
         ("aquatic-plant-guide", "aquatic-check"),
+        ("top10-plants", "top10-check"),
+        ("article-detail", "starter-check"),
+        ("araceae-guide", "araceae-check"),
+        ("bulb-flower-guide", "bulb-check"),
+        ("large-plant-guide", "large-check"),
     ):
         for prefix in ("", "en-", "it-"):
             fname = f"{prefix}{slug}.html"

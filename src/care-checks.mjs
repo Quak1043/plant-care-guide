@@ -1641,6 +1641,416 @@ const specs = {
       ],
     ],
   },
+
+  'top10-plants': {
+    id: 'top10-check',
+    rule: 'top10',
+    title: [
+      '十种常见绿植，哪一类更适合你家固定条件？',
+      'Which of the 10 common houseplants fits your real room?',
+      'Quale delle 10 piante comuni si adatta davvero a casa tua?',
+    ],
+    intro: [
+      '先锁定家里最难改变的空间与照料条件，再在剩下的品种里挑喜欢的叶形。',
+      'Lock in the room constraints you cannot change first, then choose from the plants that truly fit.',
+      'Parti dai vincoli fissi della stanza, poi scegli tra le piante che possono crescerci bene.',
+    ],
+    link: {
+      slug: 'lighting-guide',
+      hash: '#lighting-check',
+      label: ['先在家画一张光照地图', 'Map your window light first', 'Mappa prima la luce in casa'],
+    },
+    ref: {
+      url: 'https://site.extension.uga.edu/lincoln/caring-for-houseplants/',
+      label: 'UGA Extension · Caring for houseplants',
+    },
+    fields: [
+      [
+        ['准备摆放的空间类型', 'Available spot', 'Spazio disponibile'],
+        ['明亮书架外沿或开放式高架', 'Bright shelf edge or open high rack', 'Bordo di libreria luminosa o ripiano alto'],
+        ['有光的窄角落或靠墙地面', 'Lit narrow corner or wall-side floor', 'Angolo luminoso o pavimento vicino al muro'],
+        ['光照充足的窗台或宽窗前', 'Sunny windowsill or wide bright window', 'Davanzale soleggiato o ampia finestra'],
+      ],
+      [
+        ['平时照料节奏', 'Care routine', 'Ritmo di cura'],
+        ['每周能检查表层土和盆重', 'Can check mix & pot weight weekly', 'Controllo settimanale di terra e peso'],
+        ['常出差或更适合偏干节奏', 'Often away / prefer drier intervals', 'Spesso fuori casa / intervalli più asciutti'],
+        ['只放得下一个水培玻璃瓶', 'Space for one water vase only', 'Spazio solo per un vaso in acqua'],
+      ],
+      [
+        ['最常纠结的对比项', 'Common decision', 'Dubbio principale'],
+        ['垂吊纠结绿萝还是常春藤', 'Trailing: pothos vs English ivy', 'Ricadenti: pothos o edera'],
+        ['大叶纠结龟背竹还是天堂鸟', 'Large leaves: monstera vs bird of paradise', 'Foglie grandi: monstera o strelitzia'],
+        ['刚买回家第一周怎么稳住', 'First-week arrival checklist', 'Controlli della prima settimana'],
+      ],
+    ],
+    tips: [
+      [
+        ['明亮架位：绿萝省心，常春藤更挑凉爽通风', 'Shelf edge: pothos beats ivy above warm heaters', 'Mensola: pothos più semplice dell’edera'],
+        '普通较温暖客厅优先选绿萝（留意垂藤别挡柜门）或开放高架上的吊兰；常春藤需明亮凉爽窗边并定期翻看叶背查螨，切勿挂在冬季暖气上方。',
+        'In warm living rooms, pothos (watching cabinet doors) or spider plant on an open top shelf are easier. Choose English ivy only for cool bright windows with regular mite checks.',
+        'In salotti caldi scegli pothos o clorofito su ripiani aperti; scegli l’edera solo per finestre fresche e luminose con controlli regolari contro gli acari.',
+      ],
+      [
+        ['窄角地面：虎皮兰或龙血树，留意深盆干得慢', 'Narrow floor: snake plant or dracaena (watch deep pots)', 'Angolo stretto: sansevieria o dracena'],
+        '有光的窄角可优先考虑虎皮兰（深层干透再浇，防高套盆藏水）或巴西铁树（大盆干得慢）。先量好内盆提离套盆与倒水的高度。',
+        'Try a snake plant (let mix dry deeply and empty tall cachepots) or dracaena (large pots dry slowly). Confirm vertical clearance to lift inner pots and tip a watering can.',
+        'Prova sansevieria (lascia asciugare a fondo svuotando il coprivaso) o dracena. Verifica lo spazio sopra il vaso per sollevare e annaffiare comodamente.',
+      ],
+      [
+        ['宽亮窗前：逐步适应光照，预留大叶展幅', 'Bright window: acclimate sun & measure leaf span', 'Finestra luminosa: abitua al sole e misura l’ingombro'],
+        '强光窗台可试桃蛋等多肉（注意雨季避雨通风）；宽亮窗前可考虑琴叶榕（位置需稳定）或天堂鸟（确认长叶不挡走道）。',
+        'Sunny sills suit succulents like Pachyphytum (with rain cover). Wide bright windows suit steady fiddle-leaf figs or bird of paradise if paths stay clear.',
+        'I davanzali assolati vanno bene per le succulente al riparo dalla pioggia; davanti a grandi finestre scegli ficus lyrata stabile o strelitzia se il passaggio resta libero.',
+      ],
+      [
+        ['水培瓶位：选已生根富贵竹与宽口易刷瓶', 'Vase spot: rooted lucky bamboo in a washable jar', 'Solo vaso in acqua: dracaena in contenitore lavabile'],
+        '避开烈日直晒，选方便伸入瓶刷的宽口瓶而非细颈瓶，根露出水面或水变浑时及时处理。',
+        'Place out of harsh direct sun in a wide-mouth bottle a brush can clean—avoid narrow necks, and refresh whenever water clouds or roots sit exposed.',
+        'Evita il sole diretto e scegli un vaso a bocca larga facile da pulire, controllando livello dell’acqua e limpidezza.',
+      ],
+      [
+        ['大叶对比：地上贴胶带试走道再二选一', 'Monstera vs bird of paradise: tape the walkway first', 'Monstera vs strelitzia: segna il passaggio a terra'],
+        '天堂鸟长叶柄会把叶片送到盆外很远；龟背竹可沿支架向上但仍需横向光面。两边都放不下时，可用小盆绿萝沿窄架向上牵引。',
+        'Tape walkway boundaries on the floor. Bird of paradise pushes leaves far past the pot rim; monstera climbs a pole yet still needs spread. If neither fits, train pothos on a slim rack.',
+        'Segna il passaggio con del nastro: la strelitzia si allarga molto, la monstera sale sul tutore ma richiede spazio. Se nessuna entra, guida un pothos su un supporto stretto.',
+      ],
+      [
+        ['到家第一周：拆装饰膜、拍照隔离、先留原盆', 'Week 1: unwrap film, photograph, isolate & keep pot', 'Prima settimana: togli involucri, fotografa e osserva'],
+        '先拆掉不透水装饰膜，拍下整株、盆底和已有斑点并与旧株分放；对比盆重和朝窗叶，只要叶片稳定、干湿正常就先留原盆。',
+        'Remove waterproof wraps, photograph the plant, base and existing marks, isolate from older plants and keep the original pot while weight cycles normally.',
+        'Togli eventuali pellicole impermeabili, fotografa pianta e segni esistenti, isola dai vasi vecchi e mantieni il vaso originale se asciuga bene.',
+      ],
+    ],
+  },
+
+  'article-detail': {
+    id: 'starter-check',
+    rule: 'starter',
+    title: [
+      '选第一盆室内植物：你家这个位置该买哪一种？',
+      'Buying your first houseplant: which starter fits your spot?',
+      'Prima pianta da interno: quale scegliere per il tuo spazio?',
+    ],
+    intro: [
+      '别只看“新手友好”标签，先站到预定摆放点核对自然光、空间和每周照料习惯。',
+      'Look past “beginner-friendly” tags—match your real window light, space and weekly routine first.',
+      'Oltre all’etichetta “facile”, verifica prima luce reale, spazio disponibile e tempo per le cure.',
+    ],
+    link: {
+      slug: 'top10-plants',
+      hash: '#top10-check',
+      label: ['对照十种常见绿植维护表', 'Compare 10 starter houseplants', 'Confronta 10 piante facili'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/lighting-for-indoor-plants',
+      label: 'University of Minnesota Extension · Indoor plant light',
+    },
+    fields: [
+      [
+        ['白天不开灯时的光线', 'Daylight with lamps off', 'Luce diurna a lampade spente'],
+        ['不开灯很难看清纸上的字', 'Hard to read text without lamps', 'Difficile leggere senza accendere la luce'],
+        ['靠窗明亮，下午无烈日直晒', 'Bright near window, no harsh afternoon sun', 'Luminoso vicino alla finestra, senza sole forte'],
+        ['阳台或窗台有长时间直射光', 'Balcony or sill with long direct sun', 'Balcone o davanzale con molte ore di sole'],
+      ],
+      [
+        ['可放花盆的空间', 'Spot size', 'Spazio per il vaso'],
+        ['地面窄角，可向上生长', 'Narrow floor spot with upward height', 'Angolo stretto con spazio in altezza'],
+        ['靠窗书架边缘或开放式架顶', 'Window shelf edge or open shelf top', 'Bordo di scaffale o ripiano aperto'],
+        ['只放得下一个水培玻璃瓶', 'Only room for a glass vase', 'Spazio solo per un vaso in vetro'],
+      ],
+      [
+        ['日常习惯与当前阶段', 'Routine or stage', 'Abitudini o fase'],
+        ['常在家，方便取盆倒余水', 'Home often, easy to lift and drain', 'Spesso a casa, facile spostare e scolare'],
+        ['经常出门一周左右', 'Away for about a week at a time', 'Spesso fuori casa per una settimana'],
+        ['准备到花店做最终挑选', 'Ready to inspect plants at the shop', 'Pronto a scegliere la pianta in vivaio'],
+      ],
+    ],
+    tips: [
+      [
+        ['自然光过暗：先挪近窗边或计划补光，再买花', 'Too dim: move nearer a window or add a grow light first', 'Troppo buio: sposta vicino alla finestra o aggiungi luce'],
+        '白天不开灯看不清字的位置，连耐阴植物也难以长期维持。先调近窗口或备好定时植物灯，比反复换品种更省心。',
+        'If you cannot read comfortably by daylight alone, even tolerant plants decline. Shift closer to a window or plan a grow light before buying.',
+        'Se di giorno fatichi a leggere senza luce artificiale, anche le piante resistenti soffrono. Avvicinati alla finestra o prevedi una lampada prima dell’acquisto.',
+      ],
+      [
+        ['明亮又常出差：优先试虎皮兰（选易单手提的内盆）', 'Bright & busy: start with a snake plant in a liftable pot', 'Luminoso e spesso fuori: inizia con una sansevieria'],
+        '选带排水孔、能单手从深套盆里提出的内盆方便倒余水；出差回来先摸土，别把离家天数直接换算成浇水量。',
+        'Pick a snake plant in a drained inner pot you can lift easily out of its cachepot. Check soil on return rather than watering by calendar days.',
+        'Scegli una sansevieria con vaso interno drenante facile da sollevare; al rientro controlla sempre la terra prima di bagnare.',
+      ],
+      [
+        ['靠窗书架柔光：绿萝（防挡抽屉）或开放架顶吊兰', 'Bright shelf: pothos or open-top spider plant', 'Mensola luminosa: pothos o clorofito su ripiano aperto'],
+        '用绳子模拟绿萝垂藤避免挡住抽屉；吊兰叶向四周伸展，别塞进窄格子，放在便于取下检查的开放架顶。',
+        'Test pothos vine length with string so drawers stay clear, or place a spider plant on an open top shelf where tips will not get pinched.',
+        'Controlla che i tralci del pothos non blocchino cassetti o metti un clorofito su un ripiano aperto per non schiacciare le punte.',
+      ],
+      [
+        ['玻璃瓶位：已生根水培富贵竹（能接受定期洗瓶再选）', 'Glass vase: rooted lucky bamboo if you will clean it', 'Vaso in vetro: dracaena in acqua se puoi lavare il vaso'],
+        '选透明、伸得进瓶刷的容器。水培不是“免打理”，定期观察水质和清洗瓶壁才能长期稳定。',
+        'Choose a clear container a bottle brush reaches easily. Water culture still needs regular glass cleaning and water checks.',
+        'Scegli un contenitore trasparente facile da lavare: l’idrocoltura richiede comunque pulizie periodiche del vetro e controlli dell’acqua.',
+      ],
+      [
+        ['长时段直射光：可试金琥，避开衣袖擦碰处', 'Long direct sun: golden barrel cactus away from paths', 'Molto sole diretto: cactus sferico lontano dai passaggi'],
+        '从遮阴花店买回后先用温和晨光逐步适应，确认位置不会被衣袖扫到；若是背阴书桌请直接划掉。',
+        'Place away from brushing sleeves and acclimate shop-shaded plants via morning sun first. Skip cacti for shady desks.',
+        'Mettilo dove non urti vestiti o passaggi e abitualo prima alla luce del mattino; evitalo su scrivanie in ombra.',
+      ],
+      [
+        ['到店三步筛查 + 第一周写两条干湿记录', 'In-store 3-point check + two week-1 moisture notes', 'Controllo in vivaio in 3 passi + diario prima settimana'],
+        '翻看两三片叶背/叶柄查虫与黏液、看排水孔有无积水异味、拍品种标签量盆径；回家隔离并在第一周记下盆变轻的天数。',
+        'Inspect 2–3 leaf undersides for pests or sap, check drain holes for soggy smell, photograph the label and log two moisture checks during week one.',
+        'Controlla il retro di 2–3 foglie per parassiti, verifica assenza di ristagni maleodoranti sul fondo, fotografa il cartellino e annota due controlli nella prima settimana.',
+      ],
+    ],
+  },
+
+  'araceae-guide': {
+    id: 'araceae-check',
+    rule: 'araceae',
+    title: [
+      '绿萝、龟背竹和蔓绿绒上架牵引，绑哪里不伤新叶？',
+      'Staking pothos, monstera or philodendron: where to tie?',
+      'Tutori per pothos, monstera o filodendro: dove legare?',
+    ],
+    intro: [
+      '从盆土向上分清主茎、节和会转动的叶柄，再按品种形态与新叶变化决定绑法。',
+      'Separate the main stem and nodes from moving petioles first, then match species habit and new leaf checks.',
+      'Distingui fusto principale e nodi dai piccioli mobili, poi scegli il supporto adatto alla specie.',
+    ],
+    link: {
+      slug: 'propagation-guide',
+      hash: '#propagation-check',
+      label: ['顺便看如何从茎节扦插', 'Check how to propagate from nodes', 'Verifica come propagare dai nodi'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/propagating-monstera-deliciosa',
+      label: 'University of Minnesota Extension · Monstera & aroids',
+    },
+    fields: [
+      [
+        ['观察对象', 'Plant type', 'Pianta'],
+        ['绿萝（多条垂藤）', 'Pothos (multiple vines)', 'Pothos (più tralci)'],
+        ['龟背竹（粗主茎带气生根）', 'Monstera (thick stem & aerial roots)', 'Monstera (fusto robusto con radici aeree)'],
+        ['蔓绿绒（攀缘型或直立丛生型）', 'Philodendron (climbing or upright)', 'Filodendro (rampicante o eretto)'],
+      ],
+      [
+        ['支架与绑带现状', 'Stake & tie setup', 'Tutore e legature'],
+        ['准备首次加支架绑枝', 'Adding a stake for the first time', 'Prima installazione del tutore'],
+        ['绑带往上只连着一片叶，或夹住新芽', 'Tie holds only one petiole or pinches a shoot', 'Legatura su un solo picciolo o che schiaccia un germoglio'],
+        ['盆内已挤满根，或老茎已变硬弯曲', 'Pot packed with roots or stiff bent old stem', 'Vaso pieno di radici o fusto vecchio rigido'],
+      ],
+      [
+        ['上架后的新叶表现', 'New leaves after staking', 'Nuove foglie dopo il tutore'],
+        ['新叶正常舒展', 'New leaves unfurling normally', 'Nuove foglie che si aprono bene'],
+        ['上架后新叶仍然偏小、节间拉长', 'Leaves stay small & internodes stretch', 'Foglie piccole con internodi lunghi'],
+        ['新叶卡在叶鞘里展不开', 'New leaf stuck unfurling in sheath', 'Nuova foglia bloccata nella guaina'],
+      ],
+    ],
+    tips: [
+      [
+        ['按三种株型分别引导，别强拉丛生品种', 'Match staking style to species habit', 'Adatta il supporto alla forma della pianta'],
+        '绿萝可挑几条柔软新藤引上架、其余自然垂下；龟背竹支架放气生根一侧；蔓绿绒先分清有明显节间的攀缘型还是无需立柱的直立丛生型。',
+        'Guide a few soft pothos vines while others trail; stake monstera behind aerial roots; check whether a philodendron climbs (distinct nodes) or grows upright without a pole.',
+        'Guida pochi tralci giovani di pothos; metti il tutore dietro le radici aeree della monstera; verifica se il filodendro è rampicante o a portamento eretto.',
+      ],
+      [
+        ['立刻解开绑在叶柄上的绳子，改用宽软带八字绑主茎', 'Untie petioles—loop soft figure-8 ties on the stem only', 'Slega i piccioli e fissa solo il fusto principale'],
+        '顺绑带往上若只连着一片叶就绑错了。用宽软带绕过两节之间的主茎与立柱交叉成松松的八字，留出芽点与会转向光的叶柄。',
+        'If tracing upward from a tie leads to only one leaf, untie it. Use a soft wide strap in a loose figure-8 around the stem internode and pole, keeping petioles and buds free.',
+        'Se sopra la legatura c’è una sola foglia, scioglila subito. Lega con una fascetta morbida a otto solo il fusto principale, lasciando liberi piccioli e gemme.',
+      ],
+      [
+        ['勿硬扳弯曲老茎；根满先用盆外支撑', 'Do not force bent stems; use exterior support if pot is full', 'Non forzare fusti vecchi; usa supporto esterno se il vaso è pieno'],
+        '从柔软新生段逐步引导，老茎已硬弯切忌一次扳直；盆内挤满根先用盆外支撑，换盆时再安稳固立柱，硬气生根不要强弯。',
+        'Guide flexible new growth rather than bending woody old stems. If roots crowd the pot, brace from outside until repotting, and never snap stiff aerial roots.',
+        'Guida solo i nuovi tratti morbidi senza piegare a forza i fusti rigidi. Se il vaso è pieno di radici usa un sostegno esterno fino al rinvaso.',
+      ],
+      [
+        ['轻推盆边验稳固，茎变粗及时松绑', 'Test stability & loosen straps as stems thicken', 'Verifica la stabilità e allenta le fascette'],
+        '绑完轻推盆边确认支架不会带着根团晃动；新叶展开后复查绑带是否压住芽点，主茎变粗后及时放松。',
+        'Nudge the pot rim to make sure the stake does not rock the roots, check buds once new leaves open and loosen ties as stems thicken.',
+        'Muovi leggermente il vaso per verificare che il tutore sia fermo e allenta le legature man mano che il fusto si ingrossa.',
+      ],
+      [
+        ['旧叶不会变大：标记当天新叶，优先排查光照', 'Old leaves stay the same—track new ones & check light', 'Le vecchie foglie non cambiano: verifica la luce'],
+        '标记上架当天最年轻成熟叶作基准。后续若新叶变小、节间拉长先查光照；尺寸稳定而暂未开孔则继续观察成熟度。',
+        'Mark the youngest mature leaf on staking day. Shrinking new leaves with stretched nodes point to low light; steady size means it simply needs time to mature.',
+        'Segna la foglia matura più giovane come riferimento. Se le nuove restano piccole con internodi lunghi controlla la luce prima di altro.',
+      ],
+      [
+        ['切勿手撕卷叶：查叶鞘、盆土干湿与叶背虫害', 'Never tear stuck leaves—check sheath, mix & pests', 'Non aprire a mano le foglie bloccate'],
+        '新叶展不开时先检查叶鞘、基质是否过干/过湿以及叶背有无虫害，强行撕开极易拉裂嫩叶。',
+        'Inspect the sheath, soil moisture and leaf undersides for pests when a leaf stalls—peeling a rolled leaf by hand usually tears delicate tissue.',
+        'Controlla guaina, umidità del terriccio e retro delle foglie per eventuali parassiti: aprire a mano una foglia arrotolata la danneggia facilmente.',
+      ],
+    ],
+  },
+
+  'bulb-flower-guide': {
+    id: 'bulb-check',
+    rule: 'bulb',
+    title: [
+      '室内球根怎么倒排花期、上盆和处理短芽？',
+      'Indoor flower bulbs: timing, potting or short shoots?',
+      'Bulbi in casa: tempi di fioritura, vaso o germogli corti?',
+    ],
+    intro: [
+      '先核对包装上的低温处理说明，再按容器类型与当前出芽进度安排时间。',
+      'Check the chilling line on the bulb label first, then match vessel type and current shoot progress.',
+      'Verifica sull’etichetta se il bulbo è già raffreddato, poi abbina contenitore e stato del germoglio.',
+    ],
+    link: {
+      slug: 'hydroponic-guide',
+      hash: '#hydroponic-check',
+      label: ['查看水培标水线与洗瓶方法', 'Check water-line & jar care', 'Come segnare il livello in acqua'],
+    },
+    ref: {
+      url: 'https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-bulbs-indoors',
+      label: 'University of Minnesota Extension · Growing bulbs indoors',
+    },
+    fields: [
+      [
+        ['种球类型与低温状态', 'Bulb type & chilling status', 'Tipo di bulbo e freddo'],
+        ['未冷处理的耐寒春花球根（风信子/郁金香/洋水仙）', 'Unchilled hardy bulb (hyacinth/tulip/daffodil)', 'Bulbo rustico non raffreddato (giacinto/tulipano/narciso)'],
+        ['包装标注“已完成冷处理”', 'Labelled pre-chilled', 'Etichettato come già raffreddato'],
+        ['纸白水仙等无需长冷处理品种', 'Paperwhite narcissus (no long chill needed)', 'Narciso paperwhite (senza lungo freddo)'],
+      ],
+      [
+        ['栽培方式或花期目标', 'Container or bloom goal', 'Contenitore o obiettivo'],
+        ['风信子水培球根瓶', 'Hyacinth glass vase', 'Vaso in vetro per giacinto'],
+        ['有孔花盆土培促成', 'Drained pot in potting mix', 'Vaso con fori in terriccio'],
+        ['希望节日当天准确见花', 'Need blooms on an exact holiday', 'Serve la fioritura in una data precisa'],
+      ],
+      [
+        ['当前阶段', 'Current stage', 'Fase attuale'],
+        ['正准备倒排日期上盆', 'Planning planting date', 'Pianificazione della messa a dimora'],
+        ['快到日期但芽还很短', 'Target date close, shoots still short', 'Data vicina ma germoglio ancora corto'],
+        ['花刚凋谢，考虑能否留球', 'Blooms faded—can I keep the bulb?', 'Fine fioritura: conservare il bulbo?'],
+      ],
+    ],
+    tips: [
+      [
+        ['倒排公式：目标日往前数“冷凉生根周数 + 明亮催花周数”', 'Count back cool-rooting weeks + indoor forcing weeks', 'Conta a ritroso settimane di freddo + forzatura'],
+        '按包装说明把冷凉生根周数与移入亮处催花周数相加（例如 12 + 3 = 15 周）再倒推上盆日。挑手感坚实、底盘完整无软陷的种球。',
+        'Add the label’s cool rooting weeks and indoor warm forcing weeks (e.g. 12 + 3 = 15 weeks) and count back from your target date. Pick firm bulbs with intact basal plates.',
+        'Somma le settimane di radicazione al fresco e quelle alla luce (es. 12 + 3 = 15) e conta a ritroso dalla data scelta. Scegli bulbi sodi e integri alla base.',
+      ],
+      [
+        ['预冷球与纸白水仙切勿机械照搬 12 周冷藏', 'Pre-chilled & paperwhite bulbs follow different clocks', 'Bulbi pre-raffreddati e paperwhite hanno tempi diversi'],
+        '标注“已完成冷处理”的球先问清是否仍需冷凉生根，勿机械再冷藏 12 周；纸白水仙无需耐寒球那样的长冷处理，但要预留长叶支撑。',
+        'Ask whether pre-chilled bulbs still need cool rooting rather than repeating 12 cold weeks. Paperwhites skip long chilling—just plan tall-leaf support.',
+        'Chiedi se i bulbi pre-raffreddati devono ancora radicare al fresco senza ripetere 12 settimane; i paperwhite non richiedono lungo freddo ma vanno sostenuti.',
+      ],
+      [
+        ['水培水面勿泡球体，土培按室内促成深度略润不积水', 'Hover water below basal plate; keep soil lightly moist', 'Acqua appena sotto la base; terra appena umida'],
+        '球根瓶窄口托住球体，水面贴近底盘但不浸泡球体，生根后画线补水不越线；土培选有孔盆并按室内促成说明定埋深，避免积水。',
+        'In a bulb glass, keep water just under—never soaking—the bulb base and mark the waterline. In drained pots use indoor forcing depth, keeping mix lightly moist.',
+        'Nel vaso in vetro l’acqua sfiora la base senza immergere il bulbo; in terra usa un vaso drenante alla profondità da forzatura interna evitando ristagni.',
+      ],
+      [
+        ['节日精准见花：同批分两小盆错峰移入室内', 'Exact holiday blooms: stagger two small pots', 'Data esatta: dividi in due vasi sfalsati'],
+        '把同批种球分两小盆错开一周移入室内，提高命中率；只有一盆且时间紧时，直接选购已有饱满花芽的盆栽更易掌控进度。',
+        'Split bulbs into two small pots brought indoors a week apart, or buy a single potted bulb already showing tight flower buds.',
+        'Dividi i bulbi in due vasetti portati in casa a una settimana di distanza, oppure acquista un vaso già con boccioli visibili.',
+      ],
+      [
+        ['芽短别急着烤暖气：先核查根系与低温时长', 'Short shoots: check roots & chill log before warming', 'Germogli corti: controlla radici e freddo prima del caldo'],
+        '只有叶尖冒出而根系不足时，放暖气旁会适得其反。确认达到品种冷凉要求且根已长好后，再逐步移到明亮凉爽处。',
+        'Do not force short shoots beside a hot radiator if roots are sparse. Once chilling requirements and roots are ready, move gradually to a bright cool spot.',
+        'Non mettere il vaso sul termosifone se le radici sono scarse: completato il freddo, sposta gradualmente in un punto luminoso e fresco.',
+      ],
+      [
+        ['花谢剪残花留绿叶，但室内促成球次年未必复花', 'Snip spent blooms, keep green leaves (rebloom varies)', 'Taglia i fiori appassiti e lascia le foglie verdi'],
+        '剪去残花后保留绿叶继续见光直至自然枯黄，以回流养分；注意经室内促成的种球次年未必还能在室内稳定复花。',
+        'Remove faded flowers and keep green foliage in light until it yellows naturally, noting forced bulbs may not reliably rebloom indoors next year.',
+        'Elimina i fiori sfioriti lasciando le foglie alla luce finché ingialliscono; i bulbi forzati in casa non sempre rifioriscono bene l’anno seguente.',
+      ],
+    ],
+  },
+
+  'large-plant-guide': {
+    id: 'large-check',
+    rule: 'large',
+    title: [
+      '客厅买大盆绿植，放得下、受光够、浇水方便吗？',
+      'Buying a large floor plant: fit, canopy light & watering check',
+      'Pianta grande da pavimento: spazio, luce in alto e annaffiatura',
+    ],
+    intro: [
+      '付款前先用纸板和绳子模拟真实叶冠宽度，再站到叶冠高度看窗、演练一次空壶浇水。',
+      'Mock up pot base and true canopy spread before buying, check window height from crown level and rehearse watering.',
+      'Simula ingombro della chioma prima dell’acquisto, controlla la luce all’altezza delle foglie e prova il percorso con l’annaffiatoio.',
+    ],
+    link: {
+      slug: 'fiddle-leaf-fig-care',
+      hash: '#fiddle-check',
+      label: ['大盆琴叶榕搬回家掉叶排查', 'Check fiddle-leaf fig drop after moving', 'Ficus lyrata: caduta foglie dopo lo spostamento'],
+    },
+    ref: {
+      url: 'https://site.extension.uga.edu/lincoln/caring-for-houseplants/',
+      label: 'UGA Extension · Large indoor plants',
+    },
+    fields: [
+      [
+        ['叶冠展开宽度与通道余量', 'Canopy spread vs walkway gap', 'Larghezza chioma e spazio passaggio'],
+        ['通道宽敞，开门拉帘不蹭叶', 'Plenty of clearance for doors & curtains', 'Passaggio ampio senza sfregare le foglie'],
+        ['间隙偏紧（如 90 cm 间隙放 80 cm 叶冠）', 'Tight gap (e.g. 80 cm canopy in 90 cm space)', 'Spazio stretto (es. chioma 80 cm in 90 cm)'],
+        ['在花店还绑着束叶绳没量自然宽度', 'Still tied in florist sleeve—spread unmeasured', 'Ancora legata in vivaio, larghezza non misurata'],
+      ],
+      [
+        ['叶冠高度与窗框视野', 'Canopy height vs window top', 'Altezza chioma rispetto alla finestra'],
+        ['大部分叶冠都在窗框受光范围内', 'Most of the canopy sits inside window height', 'Gran parte della chioma è all’altezza del vetro'],
+        ['大半叶冠高出窗框顶部', 'Upper canopy rises above the window frame', 'Parte alta della chioma sopra il telaio'],
+        ['摆在落地窗旁墙角，上方有挑檐或侧墙', 'Corner beside a floor window with overhang/wall', 'Angolo accanto a portafinestra con tettoia/muro'],
+      ],
+      [
+        ['浇水排水与搬运阶段', 'Watering access & arrival', 'Accesso per bagnare e trasporto'],
+        ['提壶绕叶顺手，托盘方便倒余水', 'Easy watering reach & removable saucer', 'Facile da bagnare con sottovaso accessibile'],
+        ['深重套盆难以搬动排余水', 'Heavy deep cachepot—hard to drain runoff', 'Coprivaso profondo difficile da svuotare'],
+        ['刚搬进门，准备做第一天留档', 'Just brought home—doing day-1 baseline', 'Appena portata a casa (primo giorno)'],
+      ],
+    ],
+    tips: [
+      [
+        ['用纸板比盆底、用绳子比叶冠，避开每天蹭叶的窄道', 'Mock up full canopy spread—not just pot diameter', 'Simula la chioma intera, non solo il vaso'],
+        '盆径 32 cm 但叶冠 80 cm 放进 90 cm 间隙，两侧合计只剩 10 cm。试着开门、拉窗帘、过沙发边；偏窄通道优先改选更窄株形（避开横伸的天堂鸟或硬叶尖荷兰铁）。',
+        'A 32 cm pot can carry an 80 cm canopy—leaving barely 5 cm per side in a 90 cm gap. Test doors and curtains with string, and choose upright growers for tight spaces.',
+        'Un vaso da 32 cm può avere una chioma di 80 cm: prova porte e tende con uno spago e scegli forme slanciate nei passaggi stretti.',
+      ],
+      [
+        ['付款前请店员松开束叶绳实测，并量电梯门与家门最窄处', 'Unwrap sleeve in-store & check doors/elevators first', 'Fai sciogliere la pianta e misura porte e ascensore'],
+        '花店高挑屋顶容易让人低估尺寸。松开包装量自然展开宽度和盆底到最高叶尖高度，同时核对电梯门、转角和入户门宽度。',
+        'High shop ceilings make big trees look compact. Unwrap to measure true width and height, and check lift doors, tight hallway turns and entry doors.',
+        'I soffitti alti dei vivai ingannano: misura larghezza naturale e altezza dopo aver tolto l’involucro e controlla porte e scale di casa.',
+      ],
+      [
+        ['叶冠高出窗框：换矮一档植株或降低盆架更有效', 'Canopy above window top: lower the stand or choose shorter', 'Chioma sopra la finestra: abbassa il supporto'],
+        '高出窗框顶部的叶片往往晒不到有效天空光。降低盆架或选矮一点的规格，通常比继续往玻璃边挪更有用。',
+        'Foliage rising above the window header receives far less sky light. Lowering the stand or picking a shorter specimen helps more than nudging closer to the glass.',
+        'Le foglie sopra il telaio ricevono molta meno luce: abbassare il supporto o scegliere un esemplare più basso aiuta più che avvicinarlo al vetro.',
+      ],
+      [
+        ['把手机举到叶冠高度看窗，排查挑檐和侧墙阴影', 'Check sky view from canopy height for hidden shadows', 'Verifica la vista del cielo dall’altezza della chioma'],
+        '落地窗旁的墙角未必明亮。站到叶冠高度朝窗外看，确认上方挑檐与侧墙不会把大部分天空遮掉。',
+        'Corners next to floor-to-ceiling glass can still sit in deep shadow. Hold a phone at crown level facing the window to see how much open sky is visible.',
+        'Gli angoli vicino a una portafinestra possono essere in ombra: guarda verso l’esterno dall’altezza della chioma per valutare balconi o muri.',
+      ],
+      [
+        ['付款前空壶演练浇水，确保能抽盘或吸出套盆余水', 'Rehearse watering & plan how runoff will be emptied', 'Prova il percorso con l’annaffiatoio e gestisci lo scolo'],
+        '大盆浇透极难搬动。拿空壶走一遍确认壶嘴能绕过叶丛，并预留可抽出的接水盘或从外盆底部吸出积水的空间（尤其发财树等深套盆）。',
+        'Heavy wet pots are hard to move. Walk the route with an empty can so the spout clears foliage, and use a slide-out saucer or room to siphon standing water from deep cachepots.',
+        'I vasi grandi bagnati pesano molto: assicurati di arrivare facilmente al terriccio e di poter svuotare il sottovaso o aspirare i ristagni dal coprivaso.',
+      ],
+      [
+        ['进门当天拍下已有裂叶与土面高度作对照', 'Photograph arrival splits & soil level on day one', 'Fotografa tagli e livello del terriccio il primo giorno'],
+        '搬运极易留下细微裂痕。进门当天拍下现有破损、叶背和土面高度，之后就能分清运输旧伤与家庭环境新问题。',
+        'Photograph existing leaf tears, spots and soil level on delivery day so transit scuffs are never confused with new care issues later.',
+        'Fotografa subito eventuali strappi, macchie e altezza del terriccio per distinguere i danni da trasporto da nuovi problemi.',
+      ],
+    ],
+  },
 };
 
 export function careCheck(id, i) {
@@ -1714,6 +2124,11 @@ const checkLabels = {
   'hydroponic-guide': ['水培瓶补水洗瓶还是转土', 'Managing a hydroponic jar or transition', 'Gestire una pianta in idrocoltura'],
   'cactus-guide': ['仙人掌徒长底褐与养护区分', 'Cactus stretching, browning & types', 'Cactus allungati, base scura e cure'],
   'aquatic-plant-guide': ['小水缸睡莲水深与上盆', 'Bowl water lily depth & potting', 'Profondità e rinvaso della ninfea'],
+  'top10-plants': ['十种常见绿植怎么按空间选', 'Choosing among 10 common houseplants', 'Scegliere tra 10 piante comuni'],
+  'article-detail': ['新手选第一盆室内植物', 'Picking your very first houseplant', 'Scegliere la prima pianta in casa'],
+  'araceae-guide': ['绿萝龟背竹蔓绿绒怎么绑架', 'Staking pothos, monstera & philodendron', 'Tutori per pothos, monstera e filodendro'],
+  'bulb-flower-guide': ['室内球根倒排花期与上盆', 'Forcing indoor bulbs & timing blooms', 'Forzatura dei bulbi e tempi di fioritura'],
+  'large-plant-guide': ['客厅大盆绿植空间与受光试摆', 'Test-fitting a large floor plant', 'Posizionare una pianta grande in casa'],
 };
 
 export function checkDirectory(i, url) {
