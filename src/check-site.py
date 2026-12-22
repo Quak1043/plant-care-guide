@@ -311,3 +311,12 @@ for path,source in pages.items():
         assert 'property="og:image:alt" content="' in source,path
 assert previews==216 and 'msvalidate.01' in pages['/']
 print('Verified',previews,'social images and all content alt attributes')
+for path,source in pages.items():
+    chinese=bool(re.search(r'<html[^>]+lang="zh',source))
+    for script in ('adsbygoogle.js','googletagmanager.com/gtag/js','fundingchoicesmessages.google.com'):
+        assert (script in source)==chinese,(path,script)
+for prefix in ('','en-','it-'):
+    notice=pages['/'+prefix+'privacy.html']
+    assert prefix+'watering-guide.html#waterLog' in notice
+    assert 'id="waterLog"' in pages['/'+prefix+'watering-guide.html']
+print('Verified script scope and local storage links across all languages')

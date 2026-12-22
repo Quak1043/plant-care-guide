@@ -106,7 +106,7 @@ export async function editions(root,site,plants,pages,categories,built){
    about:t('Plant Care Guide helps home growers make decisions from light, soil moisture and new growth. Plant profiles distinguish observations from suggested follow-up checks. Links identify the horticultural institution and the plant or topic covered. We use AI to assist writing and create illustrations. For corrections, send the page title, plant label and growing conditions through the contact page.','La guida aiuta chi coltiva in casa a valutare luce, umidità della terra e nuovi germogli. Le schede distinguono le osservazioni dai controlli successivi. Le fonti indicano l’istituzione e la specie o il tema trattato. Usiamo l’IA come supporto alla scrittura e per creare illustrazioni. Per correzioni indica nella pagina dei contatti il titolo, il nome sul cartellino e le condizioni di coltivazione.'),
    contact:t('For corrections or image enquiries, include the page address and the plant name.','Per correzioni o domande sulle immagini indica la pagina e il nome della pianta.')+` <a href="mailto:${site.email}">${site.email}</a>`,
    credits:t('Plant and care images are AI-generated illustrations. Contact us about reuse or to report a rights issue. The full inventory is available in Chinese.','Le immagini di piante e cure sono generate con IA. Contattaci per il riutilizzo o per segnalare problemi di diritti. Inventario completo in cinese.'),
-   privacy:t('These localised pages use no advertising or analytics scripts. Saved plants and dates are stored in this browser and shared with the Chinese garden. Remove entries in My garden or clear site data. Email opens your mail application. Chinese pages have separate analytics and advertising controls.','Queste pagine localizzate non caricano script pubblicitari o di analisi. Piante e date sono salvate nel browser e condivise con il giardino cinese. Rimuovi le voci dal giardino o cancella i dati del sito. L’email apre il programma di posta. Le pagine cinesi hanno controlli separati per analisi e pubblicità.')
+   privacy:t('English and Italian pages do not load advertising or analytics scripts. Chinese pages load Google advertising and analytics scripts and have separate privacy controls.','Le pagine in italiano e inglese non caricano script pubblicitari o di analisi. Le pagine in cinese caricano gli script pubblicitari e di analisi di Google e offrono controlli separati.'),
   };
   for(const id of ids){
    const p=plants.find(x=>x.id===id),cat=cats.find(x=>'category-'+x.slug===id),article=articles.find(x=>x.id===id);
@@ -150,6 +150,14 @@ export async function editions(root,site,plants,pages,categories,built){
     body='<details><summary>'+t('Browse by group','Esplora per gruppo')+'</summary>'+links(cats.map(c=>({id:'category-'+c.slug})))+'</details>'+filter+grid(plants);
    }else if(id==='articles') body=questionLinks(id,l)+filter+links(articles);
    else if(id==='garden') body=garden;
+   else if(id==='privacy'){
+    body='<p>'+info.privacy+'</p><h2>'+t('What stays in this browser','Dati salvati nel browser')+'</h2><p>'+
+     t('All three languages share your garden, watering log and large text preference in this browser profile. Clearing site data removes them all.','Le tre lingue condividono il giardino, il diario delle annaffiature e la preferenza per il testo grande nello stesso profilo del browser. Cancellando i dati del sito li rimuovi tutti.')+'</p><ul><li>'+
+     a('garden')+' — '+t('Manage saved plants and check dates here. Calendar events you import must be removed separately in your calendar.','Qui puoi gestire le piante salvate e le date dei controlli. Elimina separatamente dal calendario gli eventi che hai importato.')+'</li><li>'+
+     a('watering-guide',t('Watering log','Diario delle annaffiature'),'#waterLog')+' — '+t('Pot names, dates, moisture checks, actions and notes stay in local storage. You can delete one entry at a time.','Nomi dei vasi, date, umidità, interventi e note restano nella memoria locale. Puoi eliminare una voce alla volta.')+'</li></ul><h2>'+
+     t('What you share','Dati che condividi')+'</h2><p>'+a('repotting-guide',t('Potting mix calculator','Calcolatore del terriccio'),'#soil-volume')+' — '+
+     t('Anyone with your result link can see the five measurements. Email links open your mail app.','Chi riceve il link al risultato può vedere le cinque misure. I link email aprono il programma di posta.')+'</p>'+a('contact');
+   }
    else if(info[id]) body='<p>'+info[id]+'</p>'+a('contact');
    else throw Error(id);
    const title=(cat?t('Collection · ','Raccolta · '):'')+name(id)+(id==='index'?'':' · '+brand);

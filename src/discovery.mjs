@@ -4,6 +4,11 @@ const home=[
  ['Piante da interno | Foglie gialle, marciume radicale e rinvaso','Consulta le schede di 40 piante da appartamento. Parti dai sintomi sulle foglie, controlla le radici e valuta quando annaffiare o cambiare vaso.']
 ];
 const featured={
+ 'watering-guide':[
+  ['室内植物多久浇一次水？掂盆重、查干湿，记录浇水时机','盆土表面干了，里面还湿怎么办？比较浇透沥干和接近需水时的盆重，检查根团深处，再用浇水记录本记下每次判断。'],
+  ['How often should I water houseplants? Check pot weight and soil','Dry on top but damp below? Compare the weight of the same pot after draining and before watering. Keep a watering log for each plant in your browser.'],
+  ['Ogni quanto annaffiare le piante in casa? Controlla vaso e terra','Il terriccio è asciutto in superficie ma umido sotto? Confronta il peso del vaso dopo lo sgrondo e prima di annaffiare. Annota i controlli nel diario.']
+ ],
 
   "pothos-yellow": [
     [
