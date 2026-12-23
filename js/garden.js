@@ -94,10 +94,50 @@ function start(plants) {
       $('saved').textContent='备份文件无效，未修改现有记录。';
     }
   };
-  const printBtn=button('打印照料清单',()=>window.print());
+  const printBtn=button('打印托养手册',()=>window.print());
   printBtn.id='garden-print';
   backupBar.append(exportBtn,importBtn,printBtn,importInput);
-  $('tasks').after(backupBar);
+  const sitterSheet=el('section','',{id:'sitter-sheet',className:'sitter-sheet'});
+  $('tasks').after(backupBar,sitterSheet);
+  const petText = p => ({
+    safe: '对猫狗无毒（ASPCA）',
+    caution: '视具体品种或带刺需隔离',
+    toxic: '对猫狗有毒，请放高处',
+  })[p.traits?.pet || 'caution'];
+  function renderSitter(sorted) {
+    sitterSheet.replaceChildren();
+    sitterSheet.append(
+      el('h2', sorted.length ? '我的花园托养照料手册（共 '+sorted.length+' 盆）' : '室内植物托养照料卡（空白模板）'),
+      el('p', '每次补水前请先摸土或掂盆重，浇透后及时倒空托盘积水，切勿按固定天数机械浇水。')
+    );
+    const grid=el('div','',{className:'sitter-grid'});
+    if (!sorted.length) {
+      for (let n=1;n<=3;n++) {
+        const card=el('article','',{className:'sitter-card'});
+        card.append(
+          el('h3', '植物 '+n+'：______________________'),
+          el('p', '摆放位置与光照：______________________'),
+          el('p', '浇水判断：____________________________'),
+          el('div','□ 日期 ______ 盆土状态 ______ 处理 ______',{className:'sitter-checkline'})
+        );
+        grid.append(card);
+      }
+    } else {
+      for (const [id,date] of sorted) {
+        const p=byId.get(id);
+        const card=el('article','',{className:'sitter-card'});
+        card.append(
+          el('h3', p.nameZh + (date ? ' · 下次检查：'+date : ' · 按盆土状态检查')),
+          el('p', '光照：'+p.light+' · 宠物安全：'+petText(p)),
+          el('p', '浇水要点：'+(p.care?.浇水||'土干再浇，避免积水')),
+          el('div','□ 日期 ______ 盆土干湿 ______ 处理 ______',{className:'sitter-checkline'}),
+          el('div','□ 日期 ______ 盆土干湿 ______ 处理 ______',{className:'sitter-checkline'})
+        );
+        grid.append(card);
+      }
+    }
+    sitterSheet.append(grid);
+  }
   function render() {
     const restoreFocus=store.rememberFocus($('tasks'),$('target'));
     $('tasks').replaceChildren();
@@ -113,13 +153,9 @@ function start(plants) {
       li.append(button('移除',()=>{delete entries[id];save(id);if($('target').value===id)dateForTarget();},'移除 '+p.nameZh));
       $('tasks').append(li);
     }
+    renderSitter(sorted);
     restoreFocus();
   }
-  const petText = p => ({
-    safe: '对猫狗无毒（ASPCA）',
-    caution: '视具体品种或带刺需隔离',
-    toxic: '对猫狗有毒，请放高处',
-  })[p.traits?.pet || 'caution'];
   function recommend() {
     const habit=$('habit').selectedIndex;
     const petOnly=$('pet-filter')?.value==='safe';

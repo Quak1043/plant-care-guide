@@ -76,10 +76,18 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.locator('.read-options').isVisible(), false, `${lang}: read-options must hide in print media`);
       await page.emulateMedia({ media: 'screen' });
 
-      // Garden print button
+      // Garden print button & dynamic printable sitter handbook
       await page.goto(`http://localhost/${lang}-garden.html`);
+      await page.locator('#first').selectOption(`${lang === 'it' ? 'plant-pothos' : 'plant-pothos'}`);
+      await page.locator('#plan button[type="submit"], #plan button:not([type="button"])').first().click();
+      await page.locator('#sitter-sheet .sitter-card').first().waitFor({ state: 'attached', timeout: 3000 });
+      assert.equal(await page.locator('#sitter-sheet').isVisible(), false, `${lang}: sitter sheet must hide on screen`);
       await page.locator('#garden-print').click();
       assert.equal(await page.evaluate(() => window.__printed), 1, `${lang}: garden print button did not call window.print()`);
+      await page.emulateMedia({ media: 'print' });
+      assert.equal(await page.locator('#sitter-sheet').isVisible(), true, `${lang}: sitter sheet must show in print media`);
+      assert.equal(await page.locator('#sitter-sheet .sitter-card').count(), 1, `${lang}: sitter sheet should contain 1 saved card`);
+      await page.emulateMedia({ media: 'screen' });
 
       assert.deepEqual(errors, [], `${lang} page errors: ${errors.join('; ')}`);
       console.log(`${lang} edition search, print card & PWA verified`);
@@ -115,12 +123,37 @@ const { chromium } = require('playwright-core');
     assert.equal(await zh.locator('.mast').isVisible(), false);
     await zh.emulateMedia({ media: 'screen' });
 
+    // Chinese homepage multi-word tool search (#globalSearch)
+    await zh.goto('http://localhost/index.html');
+    const zhInput = zh.locator('#globalSearch');
+    await zhInput.fill('球根 计算器');
+    await zh.waitForFunction(
+      () => [...document.querySelectorAll('#searchResults a.result-item')].some((a) => a.getAttribute('href') === 'bulb-flower-guide.html#bulb-planner'),
+      null,
+      { timeout: 3000 }
+    );
+    await zhInput.fill('大盆 空间');
+    await zh.waitForFunction(
+      () => [...document.querySelectorAll('#searchResults a.result-item')].some((a) => a.getAttribute('href') === 'large-plant-guide.html#space-fit'),
+      null,
+      { timeout: 3000 }
+    );
+    assert.ok(await zh.evaluate(() => document.documentElement.scrollWidth <= 320));
+
     await zh.goto('http://localhost/garden.html');
     await zh.locator('#loading').waitFor({ state: 'hidden' });
+    await zh.locator('#when').fill('2027-03-10');
+    await zh.locator('#schedule button').click();
+    await zh.locator('#sitter-sheet .sitter-card').first().waitFor({ state: 'attached', timeout: 3000 });
+    assert.equal(await zh.locator('#sitter-sheet').isVisible(), false);
     await zh.locator('#garden-print').click();
     assert.equal(await zh.evaluate(() => window.__printed), 1);
+    await zh.emulateMedia({ media: 'print' });
+    assert.equal(await zh.locator('#sitter-sheet').isVisible(), true);
+    assert.equal(await zh.locator('#sitter-sheet .sitter-card').count(), 1);
+    await zh.emulateMedia({ media: 'screen' });
     assert.deepEqual(zhErrors, [], `zh page errors: ${zhErrors.join('; ')}`);
-    console.log('zh print care card & garden print verified');
+    console.log('zh search tools, print care card & garden sitter handbook verified');
   } finally {
     await browser.close();
   }

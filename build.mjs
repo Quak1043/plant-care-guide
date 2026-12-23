@@ -847,6 +847,7 @@ function renderFooterColumns(site) {
 /* ---------------------------------------------------------------------- 主流程 */
 
 import { profiles } from './src/profiles.mjs';
+import { checkEntries } from './src/care-checks.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
   const pages = await readJSON(join(SRC, 'data', 'pages.json'));
@@ -1159,6 +1160,63 @@ async function main() {
       url: `category-${cat.slug}.html`,
       icon: cat.icon || 'leaf',
       keywords: cat.name,
+    });
+  }
+
+  // 互动计算器与诊断工具加入中文搜索索引（与 EN/IT 全站搜索对齐）
+  const zhCalculators = [
+    {
+      title: '换盆试盆间隙计算器',
+      sub: '工具 · 换盆选盆',
+      url: 'repotting-guide.html#pot-fit',
+      icon: 'pot',
+      keywords: '试盆 间隙 花盆 直径 根团 换盆 计算器',
+    },
+    {
+      title: '换盆用土量估算器（升）',
+      sub: '工具 · 配土换盆',
+      url: 'repotting-guide.html#soil-volume',
+      icon: 'pot',
+      keywords: '用土量 几升土 配土 换盆 体积 计算器 分享',
+    },
+    {
+      title: '液肥稀释用量换算器',
+      sub: '工具 · 施肥换算',
+      url: 'fertilizer-guide.html#dose',
+      icon: 'flask',
+      keywords: '液肥 施肥 稀释 毫升 换算 计算器 肥料',
+    },
+    {
+      title: '浇水记录本（按盆追踪与 JSON 导出）',
+      sub: '工具 · 浇水日志',
+      url: 'watering-guide.html#waterLog',
+      icon: 'water',
+      keywords: '浇水 记录本 日志 盆重 湿度 备份 导出 JSON',
+    },
+    {
+      title: '球根花期倒推计算器',
+      sub: '工具 · 春化与花期排程',
+      url: 'bulb-flower-guide.html#bulb-planner',
+      icon: 'flower',
+      keywords: '球根 风信子 郁金香 水仙 五度球 春化 花期 倒推 日程 计算器',
+    },
+    {
+      title: '大盆绿植空间与过道适配计算器',
+      sub: '工具 · 客厅摆位测算',
+      url: 'large-plant-guide.html#space-fit',
+      icon: 'tree',
+      keywords: '大型绿植 大盆 客厅 空间 过道 冠幅 高度 适配 计算器',
+    },
+  ];
+  for (const calc of zhCalculators) index.push(calc);
+
+  for (const item of checkEntries(0, (slug) => `${slug}.html`)) {
+    index.push({
+      title: item.title,
+      sub: '工具 · 症状诊断自查',
+      url: item.url,
+      icon: 'eye',
+      keywords: `诊断 自查 排查 工具 ${item.title} ${item.slug.replaceAll('-', ' ')}`,
     });
   }
 

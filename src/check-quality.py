@@ -369,14 +369,30 @@ def main() -> int:
 
     # Data JSON verification
     search_index = json.loads((ROOT / "js/search-index.json").read_text("utf8"))
-    if not isinstance(search_index, list) or len(search_index) < 40:
-        fail("search-index", "js/search-index.json malformed or too small")
+    if not isinstance(search_index, list) or len(search_index) < 130:
+        fail("search-index", f"js/search-index.json malformed or missing tools ({len(search_index) if isinstance(search_index, list) else type(search_index).__name__})")
     else:
+        zh_urls = set()
         for entry in search_index:
             u = entry.get("url", "")
-            target = urlsplit(u).path.lstrip("/")
+            parts = urlsplit(u)
+            target = parts.path.lstrip("/")
             if not target or not (ROOT / target).is_file():
                 fail("search-index", f"broken search-index url: {u!r}")
+            elif parts.fragment and f'id="{parts.fragment}"' not in (ROOT / target).read_text("utf8"):
+                fail("search-index", f"broken search-index anchor #{parts.fragment} in {target}")
+            zh_urls.add(u)
+        for req_url in (
+            "repotting-guide.html#soil-volume",
+            "fertilizer-guide.html#dose",
+            "watering-guide.html#waterLog",
+            "bulb-flower-guide.html#bulb-planner",
+            "large-plant-guide.html#space-fit",
+            "pothos-yellow.html#pothos-check",
+            "snake-soft.html#snake-check",
+        ):
+            if req_url not in zh_urls:
+                fail("search-index", f"js/search-index.json missing tool entry {req_url}")
 
     garden_data = json.loads((ROOT / "js/garden.json").read_text("utf8"))
     if not isinstance(garden_data, list) or len(garden_data) != 40:

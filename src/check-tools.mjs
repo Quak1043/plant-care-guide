@@ -611,6 +611,8 @@ for (const lang of ['en', 'it']) {
   assert.equal(day.value, '', `Past saved date must not populate #day below min (${lang})`);
   const savedText = saved.querySelectorAll('li').map((li) => li.textContent).join(' ');
   assert.match(savedText, lang === 'it' ? /Scaduto 2026-01-01/ : /Overdue 2026-01-01/, `Overdue badge missing (${lang}): ${savedText}`);
+  const sitterSheet = root.querySelector('#sitter-sheet');
+  assert.ok(sitterSheet && sitterSheet.querySelectorAll('.sitter-card').length === 1, `Sitter handbook must render 1 saved card (${lang})`);
 }
 
 /* ---------------------------------------------- 6. Test js/water-log.js */

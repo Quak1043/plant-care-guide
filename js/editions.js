@@ -65,16 +65,69 @@ if(get('plan')){
   const printBtn=document.createElement('button');
   printBtn.type='button';
   printBtn.id='garden-print';
-  printBtn.textContent=it?'Stampa lista':'Print list';
+  printBtn.textContent=it?'Stampa manuale':'Print sitter handbook';
   printBtn.onclick=()=>window.print();
   backupBar.append(exportBtn,importBtn,printBtn,importInput);
-  get('saved').after(backupBar);
+  const sitterSheet=document.createElement('section');
+  sitterSheet.id='sitter-sheet';
+  sitterSheet.className='sitter-sheet';
+  get('saved').after(backupBar,sitterSheet);
+  function renderSitter(list){
+    sitterSheet.replaceChildren();
+    const h2=document.createElement('h2');
+    h2.textContent=list.length
+      ?(it?'Manuale di cura delle piante ('+list.length+' piante)':'My Garden Sitter Care Handbook ('+list.length+' plants)')
+      :(it?'Scheda di cura per chi segue le piante':'Plant Sitter Care Sheet (Blank Template)');
+    const intro=document.createElement('p');
+    intro.textContent=it
+      ?'Controlla sempre l’umidità del terriccio e il peso del vaso prima di bagnare. Svuota i sottovasi dopo aver annaffiato.'
+      :'Always check soil moisture and pot weight before watering, and empty saucers after draining.';
+    const grid=document.createElement('div');
+    grid.className='sitter-grid';
+    if(!list.length){
+      for(let n=1;n<=3;n++){
+        const card=document.createElement('article');
+        card.className='sitter-card';
+        const h3=document.createElement('h3');
+        h3.textContent=(it?'Pianta ':'Plant ')+n+': ______________________';
+        const p1=document.createElement('p');
+        p1.textContent=it?'Posizione e luce: ______________________':'Spot & light: ______________________';
+        const line=document.createElement('div');
+        line.className='sitter-checkline';
+        line.textContent=it?'☐ Data ______ Terreno ______ Intervento ______':'☐ Date ______ Soil ______ Action ______';
+        card.append(h3,p1,line);
+        grid.append(card);
+      }
+    }else{
+      for(const [id,date] of list){
+        const entry=data[id];
+        const card=document.createElement('article');
+        card.className='sitter-card';
+        const h3=document.createElement('h3');
+        h3.textContent=entry.name+(date?(it?' · Prossimo controllo: ':' · Next check: ')+date:'');
+        const meta=document.createElement('p');
+        const petTxt=entry.petLabel||(entry.pet==='safe'?(it?'Sicura per animali':'Pet-safe'):entry.pet==='toxic'?(it?'Tossica per animali':'Toxic to pets'):(it?'Verifica specie o spine':'Check species / spines'));
+        meta.textContent=(entry.light||'')+' · '+petTxt;
+        const note=document.createElement('p');
+        note.textContent=entry.waterNote||(it?'Controlla il terriccio prima di bagnare.':'Check soil moisture before watering.');
+        const line1=document.createElement('div');
+        line1.className='sitter-checkline';
+        line1.textContent=it?'☐ Data ______ Terreno ______ Intervento ______':'☐ Date ______ Soil ______ Action ______';
+        const line2=document.createElement('div');
+        line2.className='sitter-checkline';
+        line2.textContent=line1.textContent;
+        card.append(h3,meta,note,line1,line2);
+        grid.append(card);
+      }
+    }
+    sitterSheet.append(h2,intro,grid);
+  }
   function render(){
     const restoreFocus=store.rememberFocus(get('saved'),first);
     get('saved').replaceChildren();
-    exportBtn.disabled=!Object.keys(saved).length;
-    for(const [id,date] of Object.entries(saved)){
-      if(!Object.hasOwn(data,id))continue;
+    const list=Object.entries(saved).filter(([id])=>Object.hasOwn(data,id));
+    exportBtn.disabled=!list.length;
+    for(const [id,date] of list){
       const item=document.createElement('li'),link=document.createElement('a'),remove=document.createElement('button');
       const change=document.createElement('button');
       change.type='button';
@@ -99,6 +152,7 @@ if(get('plan')){
       }
       get('saved').append(item);
     }
+    renderSitter(list);
     restoreFocus();
   }
   function save(id){

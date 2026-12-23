@@ -726,5 +726,229 @@
     "url": "category-moss-mini.html",
     "icon": "clover",
     "keywords": "苔藓与微景观"
+  },
+  {
+    "title": "换盆试盆间隙计算器",
+    "sub": "工具 · 换盆选盆",
+    "url": "repotting-guide.html#pot-fit",
+    "icon": "pot",
+    "keywords": "试盆 间隙 花盆 直径 根团 换盆 计算器"
+  },
+  {
+    "title": "换盆用土量估算器（升）",
+    "sub": "工具 · 配土换盆",
+    "url": "repotting-guide.html#soil-volume",
+    "icon": "pot",
+    "keywords": "用土量 几升土 配土 换盆 体积 计算器 分享"
+  },
+  {
+    "title": "液肥稀释用量换算器",
+    "sub": "工具 · 施肥换算",
+    "url": "fertilizer-guide.html#dose",
+    "icon": "flask",
+    "keywords": "液肥 施肥 稀释 毫升 换算 计算器 肥料"
+  },
+  {
+    "title": "浇水记录本（按盆追踪与 JSON 导出）",
+    "sub": "工具 · 浇水日志",
+    "url": "watering-guide.html#waterLog",
+    "icon": "water",
+    "keywords": "浇水 记录本 日志 盆重 湿度 备份 导出 JSON"
+  },
+  {
+    "title": "球根花期倒推计算器",
+    "sub": "工具 · 春化与花期排程",
+    "url": "bulb-flower-guide.html#bulb-planner",
+    "icon": "flower",
+    "keywords": "球根 风信子 郁金香 水仙 五度球 春化 花期 倒推 日程 计算器"
+  },
+  {
+    "title": "大盆绿植空间与过道适配计算器",
+    "sub": "工具 · 客厅摆位测算",
+    "url": "large-plant-guide.html#space-fit",
+    "icon": "tree",
+    "keywords": "大型绿植 大盆 客厅 空间 过道 冠幅 高度 适配 计算器"
+  },
+  {
+    "title": "绿萝黄叶今天要浇水吗",
+    "sub": "工具 · 症状诊断自查",
+    "url": "pothos-yellow.html#pothos-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 绿萝黄叶今天要浇水吗 pothos yellow"
+  },
+  {
+    "title": "虎皮兰叶片发软",
+    "sub": "工具 · 症状诊断自查",
+    "url": "snake-soft.html#snake-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 虎皮兰叶片发软 snake soft"
+  },
+  {
+    "title": "多肉基部变软倒伏",
+    "sub": "工具 · 症状诊断自查",
+    "url": "succulent-collapse.html#succulent-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 多肉基部变软倒伏 succulent collapse"
+  },
+  {
+    "title": "兰花花苞未开就掉",
+    "sub": "工具 · 症状诊断自查",
+    "url": "orchid-buds.html#orchid-buds-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 兰花花苞未开就掉 orchid buds"
+  },
+  {
+    "title": "琴叶榕掉叶",
+    "sub": "工具 · 症状诊断自查",
+    "url": "fiddle-leaf-fig-care.html#fiddle-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 琴叶榕掉叶 fiddle leaf fig care"
+  },
+  {
+    "title": "竹芋卷叶",
+    "sub": "工具 · 症状诊断自查",
+    "url": "calathea-care.html#calathea-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 竹芋卷叶 calathea care"
+  },
+  {
+    "title": "盆土表面有白色结晶",
+    "sub": "工具 · 症状诊断自查",
+    "url": "soil-crust.html#soil-crust-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 盆土表面有白色结晶 soil crust"
+  },
+  {
+    "title": "水培水变浑浊",
+    "sub": "工具 · 症状诊断自查",
+    "url": "water-cloudy.html#water-cloudy-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 水培水变浑浊 water cloudy"
+  },
+  {
+    "title": "浴室光照够不够",
+    "sub": "工具 · 症状诊断自查",
+    "url": "bathroom-light.html#bathroom-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 浴室光照够不够 bathroom light"
+  },
+  {
+    "title": "龟背竹倾斜怎么支撑",
+    "sub": "工具 · 症状诊断自查",
+    "url": "monstera-support.html#monstera-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 龟背竹倾斜怎么支撑 monstera support"
+  },
+  {
+    "title": "出门前怎么安排浇水",
+    "sub": "工具 · 症状诊断自查",
+    "url": "travel-water.html#travel-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 出门前怎么安排浇水 travel water"
+  },
+  {
+    "title": "叶片小白点查叶螨还是蓟马",
+    "sub": "工具 · 症状诊断自查",
+    "url": "leaf-specks.html#specks-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 叶片小白点查叶螨还是蓟马 leaf specks"
+  },
+  {
+    "title": "蝴蝶兰花谢后留梗还是养根",
+    "sub": "工具 · 症状诊断自查",
+    "url": "phalaenopsis-care.html#phalaenopsis-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 蝴蝶兰花谢后留梗还是养根 phalaenopsis care"
+  },
+  {
+    "title": "多肉连雨放晴怎么度夏",
+    "sub": "工具 · 症状诊断自查",
+    "url": "succulent-summer.html#summer-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 多肉连雨放晴怎么度夏 succulent summer"
+  },
+  {
+    "title": "室内蕨类焦边或下垂排查",
+    "sub": "工具 · 症状诊断自查",
+    "url": "fern-care-guide.html#fern-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 室内蕨类焦边或下垂排查 fern care guide"
+  },
+  {
+    "title": "空气凤梨怎么补水和晾干",
+    "sub": "工具 · 症状诊断自查",
+    "url": "air-plant-guide.html#airplant-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 空气凤梨怎么补水和晾干 air plant guide"
+  },
+  {
+    "title": "扦插还是分株繁殖判断",
+    "sub": "工具 · 症状诊断自查",
+    "url": "propagation-guide.html#propagation-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 扦插还是分株繁殖判断 propagation guide"
+  },
+  {
+    "title": "室内窗边光照与补光评估",
+    "sub": "工具 · 症状诊断自查",
+    "url": "lighting-guide.html#lighting-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 室内窗边光照与补光评估 lighting guide"
+  },
+  {
+    "title": "水培瓶补水洗瓶还是转土",
+    "sub": "工具 · 症状诊断自查",
+    "url": "hydroponic-guide.html#hydroponic-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 水培瓶补水洗瓶还是转土 hydroponic guide"
+  },
+  {
+    "title": "仙人掌徒长底褐与养护区分",
+    "sub": "工具 · 症状诊断自查",
+    "url": "cactus-guide.html#cactus-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 仙人掌徒长底褐与养护区分 cactus guide"
+  },
+  {
+    "title": "小水缸睡莲水深与上盆",
+    "sub": "工具 · 症状诊断自查",
+    "url": "aquatic-plant-guide.html#aquatic-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 小水缸睡莲水深与上盆 aquatic plant guide"
+  },
+  {
+    "title": "十种常见绿植怎么按空间选",
+    "sub": "工具 · 症状诊断自查",
+    "url": "top10-plants.html#top10-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 十种常见绿植怎么按空间选 top10 plants"
+  },
+  {
+    "title": "新手选第一盆室内植物",
+    "sub": "工具 · 症状诊断自查",
+    "url": "article-detail.html#starter-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 新手选第一盆室内植物 article detail"
+  },
+  {
+    "title": "绿萝龟背竹蔓绿绒怎么绑架",
+    "sub": "工具 · 症状诊断自查",
+    "url": "araceae-guide.html#araceae-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 绿萝龟背竹蔓绿绒怎么绑架 araceae guide"
+  },
+  {
+    "title": "室内球根倒排花期与上盆",
+    "sub": "工具 · 症状诊断自查",
+    "url": "bulb-flower-guide.html#bulb-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 室内球根倒排花期与上盆 bulb flower guide"
+  },
+  {
+    "title": "客厅大盆绿植空间与受光试摆",
+    "sub": "工具 · 症状诊断自查",
+    "url": "large-plant-guide.html#large-check",
+    "icon": "eye",
+    "keywords": "诊断 自查 排查 工具 客厅大盆绿植空间与受光试摆 large plant guide"
   }
 ]

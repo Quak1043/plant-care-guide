@@ -64,16 +64,27 @@ export function initSearch() {
   };
 
   const search = (query) => {
-    const needle = query.trim().toLowerCase();
-    if (!needle) {
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) {
       clear(results);
       close();
       return;
     }
 
-    const hits = (index || []).filter((item) =>
-      `${item.title} ${item.sub} ${item.keywords || ''}`.toLowerCase().includes(needle)
-    );
+    const scored = [];
+    for (const item of index || []) {
+      const titleLow = String(item.title || '').toLowerCase();
+      const hay = `${titleLow} ${String(item.sub || '').toLowerCase()} ${String(item.keywords || '').toLowerCase()}`;
+      if (!words.every((w) => hay.includes(w))) continue;
+      let score = 0;
+      if (words.every((w) => titleLow.includes(w))) score += 20;
+      if (titleLow.startsWith(words[0])) score += 10;
+      if (String(item.sub || '').startsWith('植物')) score += 3;
+      else if (String(item.sub || '').startsWith('工具')) score += 2;
+      scored.push({ item, score });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    const hits = scored.map((entry) => entry.item);
 
     clear(results);
     activeIndex = -1;
