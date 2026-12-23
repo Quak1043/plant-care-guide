@@ -484,6 +484,16 @@ def main() -> int:
         if re.match(r"^(?:en-|it-)?plant-", fname):
             if 'class="print-card"' not in raw or 'class="sitter-card-note"' not in raw:
                 fail("print-card", f"{fname}: missing print care card button or sitter check-off section")
+            if 'class="save-garden"' not in raw or 'src="js/garden-quick.js"' not in raw:
+                fail("garden-quick", f"{fname}: missing one-click save-to-garden button or script")
+
+    for prefix in ("", "en-", "it-"):
+        bulb_html = (ROOT / f"{prefix}bulb-flower-guide.html").read_text("utf8")
+        if 'id="bulb-planner"' not in bulb_html or 'src="js/calculators.js"' not in bulb_html:
+            fail("calculators", f"{prefix}bulb-flower-guide.html missing #bulb-planner or js/calculators.js")
+        large_html = (ROOT / f"{prefix}large-plant-guide.html").read_text("utf8")
+        if 'id="space-fit"' not in large_html or 'id="space-fit-data"' not in large_html or 'src="js/calculators.js"' not in large_html:
+            fail("calculators", f"{prefix}large-plant-guide.html missing #space-fit or js/calculators.js")
 
     check_labels = set()
     # Verify interactive decision tools are rendered on all three editions

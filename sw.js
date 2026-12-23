@@ -16,6 +16,8 @@ const CORE_SHELL = [
   'css/editions.css',
   'css/triage.css',
   'js/garden-store.js',
+  'js/garden-quick.js',
+  'js/calculators.js',
   'js/garden.json',
   'js/search-index.json',
   'js/search-index-en.json',

@@ -50,10 +50,13 @@ export function mobile(html,id,reading,t){
   if(!reading)return html;
   const label=t('大字阅读','Large text','Testo grande');
   const isPlant=id.startsWith('plant-');
+  const saveBtn=isPlant?'<button type="button" class="save-garden" data-plant="'+id+'" aria-pressed="false" hidden>'+t('加入我的花园','Save to garden','Salva in giardino')+'</button>':'';
   const printBtn=isPlant?'<button type="button" class="print-card" hidden>'+t('打印养护卡','Print care card','Stampa scheda')+'</button>':'';
+  const saveStatus=isPlant?'<span class="save-garden-status" role="status" aria-live="polite"></span>':'';
   const sitterBox=isPlant?'<section class="sitter-card-note" aria-hidden="true"><h2>'+t('托养与浇水记录卡','Plant sitter check-off card','Scheda per chi cura la pianta')+'</h2><p>'+t('打印后贴在花盆旁或交给代养人：每次补水前先摸土掂重，记录日期与状态。','Leave beside the pot for a plant sitter: check soil and pot weight before watering and note each visit.','Lascia accanto al vaso: controlla terriccio e peso prima di bagnare e annota ogni controllo.')+'</p><div class="sitter-lines"><span>'+t('日期 / 盆土干湿 / 处理','Date / Soil check / Action','Data / Terreno / Intervento')+'</span><span></span><span></span></div></section>':'';
-  let out=html.replace('</head>','<script defer src="js/reader.js"></script></head>')
-    .replace('</h1>','</h1><div class="read-options"><button type="button" aria-pressed="false" hidden><span aria-hidden="true">Aa</span> '+label+'</button>'+printBtn+'</div>')
+  const headScripts='<script defer src="js/reader.js"></script>'+(isPlant?'<script defer src="js/garden-store.js"></script><script defer src="js/garden-quick.js"></script>':'');
+  let out=html.replace('</head>',headScripts+'</head>')
+    .replace('</h1>','</h1><div class="read-options"><button type="button" aria-pressed="false" hidden><span aria-hidden="true">Aa</span> '+label+'</button>'+saveBtn+printBtn+saveStatus+'</div>')
     .replace(/<img [^>]*src="assets\/field\/[^>]*>/,tag=>tag.replace('loading="lazy"','fetchpriority="high"'));
   if(sitterBox)out=out.replace('</main>',sitterBox+'</main>');
   return out;

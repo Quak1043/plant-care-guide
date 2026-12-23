@@ -9,6 +9,7 @@ import {mobile} from './mobile.mjs';
 import {profileNotes} from './references.mjs';
 import {toolkit} from './toolkit.mjs';
 import {addTopics} from './topics.mjs';
+import {addCalculators} from './calculators.mjs';
 import {illustrate} from './illustrations.mjs';
 import {writeEditionSearchIndexes} from './edition-search.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -109,7 +110,7 @@ export async function publishLayout(root,built,plants,pages){
   if(id==='index')html=html.replace('</main>',directory({articles,plants,groups,url,name,t})+'</main>');
   html=html.replace('<div class="endmark">'+logo,'<div class="endmark">'+logo+'<a class="directory-link" href="'+url('index')+'#directory">'+t('养护速查目录','Care directory','Indice di consultazione')+'</a>')
     .replaceAll('href="index.html','href="./');
-  const rendered=toolkit(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,t);
+  const rendered=toolkit(addCalculators(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,name,t),id,i,url,t);
   const page=readingPaths(discover(plant?profileNotes(rendered,plant,i):rendered,id,i),id,i,url,name,t);
   const linked=caseLinks(checkRoutes(page,id,i,url,t),id,i,name,url,t,topics[i]);
   await writeFile(path,mobile(compareGuide(checkpoint(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),{id,i,t,rows,url,name,plants,questions}),id,i),id,plant||current,t));

@@ -236,6 +236,12 @@ class MockElement {
       if (s === '.read-options .print-card') {
         return this.className.split(/\s+/).includes('print-card') && this.parent && this.parent.className.split(/\s+/).includes('read-options');
       }
+      if (s === '.read-options .save-garden') {
+        return this.className.split(/\s+/).includes('save-garden') && this.parent && this.parent.className.split(/\s+/).includes('read-options');
+      }
+      if (s === '.read-options .save-garden-status') {
+        return this.className.split(/\s+/).includes('save-garden-status') && this.parent && this.parent.className.split(/\s+/).includes('read-options');
+      }
       if (s.startsWith('#')) return this.id === s.slice(1);
       if (s.startsWith('.')) return this.className.split(/\s+/).includes(s.slice(1));
       if (s === 'input[type=number]') return this.tagName === 'INPUT' && this.type === 'number';
@@ -790,6 +796,111 @@ for (const lang of ['en', 'it']) {
   assert.equal(printed, 1, 'Print care card button must invoke window.print()');
 }
 
+/* -------------------------------- 9. Test js/garden-quick.js & calculators.js */
+
+for (const lang of ['zh-CN', 'en', 'it']) {
+  const root = new MockElement('main');
+  const opts = new MockElement('div', { className: 'read-options' });
+  const saveBtn = new MockElement('button', {
+    className: 'save-garden',
+    hidden: true,
+    dataset: { plant: 'plant-monstera' },
+    attrs: { 'aria-pressed': 'false' },
+  });
+  const status = new MockElement('span', { className: 'save-garden-status' });
+  opts.append(saveBtn, status);
+  root.append(opts);
+
+  const { context, store } = makeSandbox(lang, root, {
+    storage: { 'garden:v1': JSON.stringify({ 'plant-pothos': '2027-01-01' }) },
+  });
+  runScript('js/garden-store.js', context);
+  runScript('js/garden-quick.js', context);
+  assert.equal(saveBtn.hidden, false);
+  assert.equal(saveBtn.getAttribute('aria-pressed'), 'false');
+
+  // Click saves plant without clobbering other plants
+  saveBtn.click();
+  assert.equal(saveBtn.getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(JSON.parse(store.get('garden:v1')), {
+    'plant-pothos': '2027-01-01',
+    'plant-monstera': '',
+  });
+
+  // Cross-tab storage sync removes plant and updates button
+  store.set('garden:v1', JSON.stringify({ 'plant-pothos': '2027-01-01' }));
+  context.dispatchWindowEvent('storage', { key: 'garden:v1' });
+  assert.equal(saveBtn.getAttribute('aria-pressed'), 'false');
+
+  // Bulb bloom backwards planner (unchilled vs prechilled vs paperwhite + invalid hash)
+  const bRoot = new MockElement('main');
+  const bForm = new MockElement('form', { id: 'bulb-planner' });
+  const bBulb = new MockElement('select', { name: 'bulb', value: 'hyacinth' });
+  const bChill = new MockElement('select', { name: 'chilled', value: 'unchilled' });
+  const bDate = new MockElement('input', { name: 'bloom', type: 'date', value: '2027-02-14' });
+  const bOut = new MockElement('output');
+  const bShareDiv = new MockElement('div', { className: 'calc-share', hidden: true });
+  const bShare = new MockElement('input', { readOnly: true });
+  bShareDiv.append(bShare);
+  bForm.append(bBulb, bChill, bDate, bOut, bShareDiv);
+  bRoot.append(bForm);
+
+  const { context: bCtx } = makeSandbox(lang, bRoot, {
+    url: 'https://plant-care-guide.xyz/bulb-flower-guide.html',
+  });
+  runScript('js/calculators.js', bCtx);
+  bForm.dispatchEvent(new MockEvent('submit'));
+  assert.match(bOut.value, /2026-11-01/, `Hyacinth 15w backwards from 2027-02-14 should start 2026-11-01 (${lang})`);
+  assert.match(bOut.value, /2027-01-24/, `Hyacinth forcing move date should be 2027-01-24 (${lang})`);
+  assert.equal(bShareDiv.hidden, false);
+  assert.match(bShare.value, /#bulb-planner\?b=hyacinth,unchilled,2027-02-14$/);
+
+  bBulb.value = 'paperwhite';
+  bForm.dispatchEvent(new MockEvent('submit'));
+  assert.match(bOut.value, /2027-01-10/, `Paperwhite 5w backwards from 2027-02-14 should start 2027-01-10 (${lang})`);
+
+  // Invalid hash restore guard
+  const { context: badBulbCtx } = makeSandbox(lang, bRoot, {
+    url: 'https://plant-care-guide.xyz/bulb-flower-guide.html#bulb-planner?b=unknown,bad,2027-99-99',
+  });
+  runScript('js/calculators.js', badBulbCtx);
+  assert.ok(bOut.value.length > 0 && bShareDiv.hidden === true, `Invalid bulb hash must warn & hide share (${lang})`);
+
+  // Large floor plant space-fit calculator
+  const sRoot = new MockElement('main');
+  const sForm = new MockElement('form', { id: 'space-fit' });
+  const sW = new MockElement('input', { name: 'width', type: 'number', value: '120' });
+  const sC = new MockElement('input', { name: 'walkway', type: 'number', value: '40' });
+  const sH = new MockElement('input', { name: 'height', type: 'number', value: '240' });
+  const sP = new MockElement('input', { name: 'pot', type: 'number', value: '32' });
+  const sOut = new MockElement('output');
+  const sList = new MockElement('ul', { className: 'calc-results' });
+  const sShareDiv = new MockElement('div', { className: 'calc-share', hidden: true });
+  const sShare = new MockElement('input', { readOnly: true });
+  const sData = new MockElement('script', {
+    id: 'space-fit-data',
+    textContent: JSON.stringify([
+      { id: 'plant-fortune', name: 'Money tree', url: 'en-plant-fortune.html', spread: 65, height: 150, pet: 'safe' },
+      { id: 'plant-bird-of-paradise', name: 'Bird of paradise', url: 'en-plant-bird-of-paradise.html', spread: 110, height: 200, pet: 'toxic' },
+    ]),
+  });
+  sShareDiv.append(sShare);
+  sForm.append(sW, sC, sH, sP, sOut, sList, sShareDiv, sData);
+  sRoot.append(sForm);
+
+  const { context: sCtx } = makeSandbox(lang, sRoot, {
+    url: 'https://plant-care-guide.xyz/large-plant-guide.html',
+  });
+  runScript('js/calculators.js', sCtx);
+  sForm.dispatchEvent(new MockEvent('submit'));
+  assert.equal(sList.children.length, 1, `80cm usable spread should fit Money tree (65) but not Bird of paradise (110) (${lang})`);
+  assert.match(sShare.value, /#space-fit\?cm=120,40,240,32$/);
+
+  sC.value = '100';
+  sForm.dispatchEvent(new MockEvent('submit'));
+  assert.equal(sList.children.length, 0, `20cm usable spread < 32cm pot must warn and list 0 plants (${lang})`);
+}
+
 /* ----------------------------------------------- 8. Test js/care-check.js */
 
 const decisionMatrix = {
@@ -1081,5 +1192,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions, water-log, list-filter, edition-search & reader verified.'
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader & calculators verified.'
 );

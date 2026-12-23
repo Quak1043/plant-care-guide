@@ -120,6 +120,18 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
         url: url('watering-guide') + '#waterLog',
         keywords: t('watering log journal moisture weight pot check backup', 'diario annaffiature umidita peso vaso controlli backup'),
       },
+      {
+        title: t('Bulb bloom backwards planner', 'Calcolatore fioritura dei bulbi'),
+        sub: t('Tool · Chilling & forcing dates', 'Strumento · Date di freddo e forzatura'),
+        url: url('bulb-flower-guide') + '#bulb-planner',
+        keywords: t('bulb forcing chilling hyacinth tulip daffodil paperwhite bloom date planner calculator', 'bulbi forzatura freddo giacinto tulipano narciso paperwhite data fioritura calcolatore'),
+      },
+      {
+        title: t('Large floor plant space calculator', 'Calcolatore spazio grandi piante'),
+        sub: t('Tool · Walkway & canopy clearance', 'Strumento · Passaggio e larghezza chioma'),
+        url: url('large-plant-guide') + '#space-fit',
+        keywords: t('large floor plant clearance walkway width height pot diameter space fit calculator', 'grande pianta pavimento passaggio larghezza altezza vaso spazio calcolatore'),
+      },
     ];
     for (const tool of coreTools) {
       entries.push({ kind: 'tool', ...tool });

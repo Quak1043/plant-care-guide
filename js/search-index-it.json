@@ -526,6 +526,20 @@
   },
   {
     "kind": "tool",
+    "title": "Calcolatore fioritura dei bulbi",
+    "sub": "Strumento · Date di freddo e forzatura",
+    "url": "it-bulb-flower-guide.html#bulb-planner",
+    "keywords": "bulbi forzatura freddo giacinto tulipano narciso paperwhite data fioritura calcolatore"
+  },
+  {
+    "kind": "tool",
+    "title": "Calcolatore spazio grandi piante",
+    "sub": "Strumento · Passaggio e larghezza chioma",
+    "url": "it-large-plant-guide.html#space-fit",
+    "keywords": "grande pianta pavimento passaggio larghezza altezza vaso spazio calcolatore"
+  },
+  {
+    "kind": "tool",
     "title": "Devo annaffiare il pothos oggi?",
     "sub": "Verifica guidata interattiva",
     "url": "it-pothos-yellow.html#pothos-check",
