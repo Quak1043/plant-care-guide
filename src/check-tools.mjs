@@ -977,6 +977,66 @@ for (const lang of ['zh-CN', 'en', 'it']) {
   assert.equal(cPalm.hidden, false);
   assert.equal(new URL(pWin.location.href).searchParams.get('status'), 'safe');
   assert.equal(new URL(pWin.location.href).searchParams.get('light'), 'low');
+
+  // Window-light matcher (hemisphere flip, dark room, pet-safe combo, URL sync + invalid param guard)
+  const wRoot = new MockElement('main');
+  const wForm = new MockElement('form', { id: 'wl-form' });
+  const wHem = new MockElement('select', { id: 'wl-hemisphere', value: 'north' });
+  const wDir = new MockElement('select', { id: 'wl-dir', value: 'south' });
+  const wDist = new MockElement('select', { id: 'wl-dist', value: 'near' });
+  const wObs = new MockElement('select', { id: 'wl-obs', value: 'clear' });
+  const wPet = new MockElement('select', { id: 'wl-pet', value: 'all' });
+  const wWater = new MockElement('select', { id: 'wl-water', value: 'all' });
+  const wCount = new MockElement('output', { id: 'wl-count' });
+  const wCopy = new MockElement('button', { id: 'wl-copy' });
+  const wReset = new MockElement('button', { id: 'wl-reset', hidden: true });
+  const wCopyStatus = new MockElement('span', { id: 'wl-copy-status' });
+  wForm.append(wHem, wDir, wDist, wObs, wPet, wWater, wCount, wCopy, wReset, wCopyStatus);
+  const wBand = new MockElement('section', { id: 'wl-band' });
+  const wResults = new MockElement('div', { id: 'wl-results' });
+  const wData = new MockElement('script', {
+    id: 'window-light-data',
+    textContent: JSON.stringify([
+      { id: 'plant-aloe', name: 'Aloe vera', latin: 'Aloe vera', light: 'bright', lightLabel: 'Bright', pet: 'toxic', petLabel: 'Toxic', drought: 'high', droughtLabel: 'Drought', easy: true, url: 'en-plant-aloe.html', tip: 'Sun' },
+      { id: 'plant-lithops', name: 'Living stones', latin: 'Lithops', light: 'bright', lightLabel: 'Bright', pet: 'safe', petLabel: 'Safe', drought: 'high', droughtLabel: 'Drought', easy: false, url: 'en-plant-lithops.html', tip: 'Sun' },
+      { id: 'plant-parlor-palm', name: 'Parlour palm', latin: 'Chamaedorea elegans', light: 'low', lightLabel: 'Low', pet: 'safe', petLabel: 'Safe', drought: 'medium', droughtLabel: 'Moderate', easy: true, url: 'en-plant-parlor-palm.html', tip: 'Shade' },
+      { id: 'plant-snake', name: 'Snake plant', latin: 'Sansevieria trifasciata', light: 'low', lightLabel: 'Low', pet: 'toxic', petLabel: 'Toxic', drought: 'high', droughtLabel: 'Drought', easy: true, url: 'en-plant-snake.html', tip: 'Shade' },
+    ]),
+  });
+  wRoot.append(wForm, wBand, wResults, wData);
+
+  const { context: wCtx, win: wWin } = makeSandbox(lang, wRoot, {
+    url: 'https://plant-care-guide.xyz/en-window-light.html?dir=bogus&dist=sill&hem=south',
+  });
+  runScript('js/window-light.js', wCtx);
+  // South-facing window in Southern Hemisphere = pole-facing indirect light!
+  assert.equal(wBand.dataset.band, 'indirect', `South sill in Southern Hemisphere must flip to indirect (${lang})`);
+
+  // Flip to North sill in Southern Hemisphere = bright direct sun!
+  wDir.value = 'north';
+  wDir.dispatchEvent(new MockEvent('change'));
+  assert.equal(wBand.dataset.band, 'bright', `North sill in Southern Hemisphere must be bright (${lang})`);
+  assert.equal(wResults.children.length, 2);
+
+  // Filter pet-safe only -> only Lithops remains in bright
+  wPet.value = 'safe';
+  wPet.dispatchEvent(new MockEvent('change'));
+  assert.equal(wResults.children.length, 1);
+  assert.equal(wResults.children[0].href, 'en-plant-lithops.html');
+  assert.equal(new URL(wWin.location.href).searchParams.get('pet'), 'safe');
+
+  // Windowless room -> growlight band
+  wDir.value = 'none';
+  wDir.dispatchEvent(new MockEvent('change'));
+  assert.equal(wBand.dataset.band, 'growlight', `Windowless room must recommend grow light (${lang})`);
+  assert.equal(wResults.children.length, 1);
+  assert.equal(wResults.children[0].href, 'en-plant-parlor-palm.html');
+
+  // Reset restores defaults and clears URL params
+  wReset.click();
+  assert.equal(wHem.value, 'north');
+  assert.equal(wDir.value, 'south');
+  assert.equal(new URL(wWin.location.href).search, '');
 }
 
 /* ----------------------------------------------- 8. Test js/care-check.js */
@@ -1270,5 +1330,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators & pet-safety verified.'
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety & window-light verified.'
 );

@@ -505,6 +505,13 @@
   },
   {
     "kind": "tool",
+    "title": "Abbinamento luce finestra e piante",
+    "sub": "Strumento · Abbina piante per esposizione e distanza",
+    "url": "it-window-light.html",
+    "keywords": "finestra luce nord sud est ovest distanza ombra stanza buia lampada abbinamento"
+  },
+  {
+    "kind": "tool",
     "title": "Verifica piante sicure per cani e gatti",
     "sub": "Strumento · Sicurezza ASPCA e alternative",
     "url": "it-pet-safety.html",

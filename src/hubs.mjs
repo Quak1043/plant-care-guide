@@ -193,6 +193,16 @@ export function renderToolsHub(i, url, t) {
 
   const planners = [
     {
+      href: url('window-light'),
+      badge: t('窗向测光', 'Window matcher', 'Luce finestra'),
+      title: t('窗向光照与房间选植匹配器', 'Window-light & room plant matcher', 'Abbinamento luce finestra e piante'),
+      desc: t(
+        '选择南北半球、窗向、离窗距离与遮挡物，实时计算房间真实光照等级并匹配 40 种适合的植物（支持筛选猫狗安全）。',
+        'Pick hemisphere, window direction, distance from glass, and obstructions to compute your real light band and match 40 houseplants.',
+        'Scegli emisfero, esposizione della finestra, distanza dal vetro e ostacoli per stimare la luce reale e abbinare 40 piante.'
+      ),
+    },
+    {
       href: url('pet-safety'),
       badge: t('ASPCA 核查', 'ASPCA audit', 'Verifica ASPCA'),
       title: t('猫狗宠物安全植物自查与安全替代', 'Cat & dog pet-safety plant checker', 'Verifica piante sicure per cani e gatti'),
@@ -267,7 +277,7 @@ export function renderToolsHub(i, url, t) {
   )}</p>
 <div class="hub-stats" aria-label="${esc(t('工具数量概览', 'Tool overview', 'Panoramica strumenti'))}">
   <div><strong>6</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
-  <div><strong>5</strong><span>${esc(t('套筛选与记录工具', 'Finders, logs & printables', 'Filtri, diari e stampe'))}</span></div>
+  <div><strong>6</strong><span>${esc(t('套筛选与记录工具', 'Matchers, logs & printables', 'Filtri, diari e stampe'))}</span></div>
   <div><strong>${checks.length}</strong><span>${esc(t('项症状诊断自查', 'Symptom decision checks', 'Verifiche guidate'))}</span></div>
 </div>
 <section class="hub-section" id="calculators">
@@ -275,7 +285,7 @@ export function renderToolsHub(i, url, t) {
   ${renderCards(calculators)}
 </section>
 <section class="hub-section" id="planners">
-  <h2>${esc(t('选植、宠物安全与日常记录（5 套）', 'Planners, finders & printables (5)', 'Strumenti di scelta, sicurezza e diario (5)'))}</h2>
+  <h2>${esc(t('窗向测光、宠物安全与日常记录（6 套）', 'Matchers, pet safety & printables (6)', 'Luce, sicurezza animali e diario (6)'))}</h2>
   ${renderCards(planners)}
 </section>
 <section class="hub-section" id="symptom-checks">
@@ -463,4 +473,219 @@ ${faqs}
 </section>
 <script type="application/json" id="pet-safety-data">${JSON.stringify(dataset).replace(/</g, '\\u003c')}</script>
 <script defer src="js/pet-safety.js"></script>`;
+}
+
+export function windowLightFaqs(i) {
+  const rows = [
+    [
+      '北向窗户真的什么植物都养不活吗？',
+      '不是。无遮挡的北向窗台（北半球）全年拥有柔和均匀的天空散射光，对袖珍椰子、绿萝、虎皮兰、金钱树和巴西铁树都很友好；真正容易出问题的是把花盆摆在离北窗超过 2 米的墙角，那里光强已跌到窗边的零头。',
+      'Can houseplants actually grow in a north-facing window?',
+      'Yes. In the Northern Hemisphere, an unobstructed north windowsill offers steady, cool indirect daylight that suits parlour palm, pothos, snake plant, ZZ plant, and corn plant. Plants usually struggle only when set more than 1.5–2 m back from a north window.',
+      'Le piante da interno riescono davvero a crescere davanti a una finestra a nord?',
+      'Sì. Nell’emisfero nord un davanzale esposto a nord senza ostacoli riceve luce diffusa costante adatta a palma della fortuna, pothos, sansevieria, zamioculcas e tronchetto. I problemi iniziano soprattutto oltre 1,5–2 metri dal vetro.'
+    ],
+    [
+      '为什么花盆离窗户多搬远 2 米，植物状态就差了一大截？',
+      '室内自然光随离窗距离呈平方反比快速衰减，离窗 2 米处植物能看到的“天空视角”往往只有紧贴窗台的 15%–25%。人眼会自动放大瞳孔补亮，所以人觉得很亮，植物却已经在“挨饿”。',
+      'Why does moving a plant 2 metres back from a window change its growth so much?',
+      'Usable daylight drops sharply with distance as the slice of open sky visible from the leaves shrinks—2 metres back often delivers less than a quarter of windowsill light. Human eyes adjust automatically, making dim shelves look far brighter to us than they are to leaves.',
+      'Perché spostare una pianta di 2 metri dalla finestra cambia così tanto la crescita?',
+      'La luce utile cala rapidamente con la distanza man mano che si riduce la porzione di cielo visibile dalle foglie: a 2 metri spesso arriva meno di un quarto della luce del davanzale, anche se i nostri occhi si adattano e percepiscono la stanza luminosa.'
+    ],
+    [
+      '南半球（如澳大利亚、新西兰）选窗向要怎么反过来？',
+      '在南半球太阳偏向北方天空运行，因此朝北窗户才是全年直射光最强的向阳窗，而朝南窗户相当于北半球的阴面柔和散射光位；本工具切换“南半球”后会自动对调南北光位计算。',
+      'How do window directions flip in the Southern Hemisphere?',
+      'In the Southern Hemisphere (Australia, New Zealand, South Africa, South America), the sun arcs across the northern sky—so north-facing windows receive the strongest direct sun and south-facing windows provide cool indirect light. Selecting Southern Hemisphere above flips the calculation automatically.',
+      'Come cambiano le esposizioni nell’emisfero sud?',
+      'Nell’emisfero sud il sole passa nel cielo settentrionale: le finestre a nord ricevono quindi il sole diretto più forte e quelle a sud offrono luce diffusa fresca. Selezionando Emisfero sud lo strumento inverte automaticamente il calcolo.'
+    ],
+    [
+      '无窗房间如果加装植物补光灯，应该离叶片多远、开几小时？',
+      '多数家用全光谱 LED 植物灯放在叶片上方 20–40 cm 处、每天配合定时插座开启 8–10 小时即可满足绿萝、袖珍椰子等观叶植物需求（多肉需要更近的 15–25 cm 与 10–12 小时）；切忌 24 小时常亮，植物夜间也需要暗期呼吸。',
+      'How close and how long should I run a grow light in a windowless room?',
+      'Place most household full-spectrum LED grow lights 20–40 cm above foliage on an 8–10 hour daily timer for tropical foliage plants (15–25 cm for 10–12 hours for sun-loving succulents). Always give plants a dark night period—never run grow lights 24 hours a day.',
+      'A quale distanza e per quante ore tenere accesa una lampada per piante?',
+      'Posiziona la maggior parte delle lampade LED a spettro completo a 20–40 cm sopra le foglie per 8–10 ore al giorno con timer per le piante tropicali (15–25 cm per 10–12 ore per le succulente). Lascia sempre una fase di buio notturno.'
+    ]
+  ];
+  return rows.map((r) => ({ q: r[i * 2], a: r[i * 2 + 1] }));
+}
+
+export function windowLightFaqJsonLd(i, canonical) {
+  const items = windowLightFaqs(i);
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
+}
+
+export function renderWindowLightHub(i, url, t, plants, name, lightText) {
+  const lightKey = (light) => ['low', 'indirect', 'bright'][['耐阴', '散射光', '强光'].indexOf(light)] || 'indirect';
+  const petLabel = (pet) =>
+    ({
+      safe: t('猫狗安全', 'Pet-safe', 'Sicura'),
+      caution: t('需核对/防刺', 'Caution', 'Cautela'),
+      toxic: t('对猫狗有毒', 'Toxic', 'Tossica'),
+    })[pet || 'caution'];
+  const droughtLabel = (drought) =>
+    ({
+      high: t('耐旱省心', 'Drought-tolerant', 'Tollera siccità'),
+      medium: t('中等浇水', 'Moderate water', 'Acqua moderata'),
+      low: t('喜湿/水养', 'Keep moist', 'Ama umidità'),
+    })[drought || 'medium'];
+
+  const dataset = plants.map((p) => {
+    const lk = lightKey(p.light);
+    const pet = p.traits?.pet || 'caution';
+    const tip =
+      lk === 'bright'
+        ? t('喜充足明亮光照或柔和直射光，生长期干透再浇或按需补水。', 'Thrives with bright sun; acclimatise gradually after cloudy spells.', 'Ama molta luce o sole diretto; abituare gradualmente dopo periodi nuvolosi.')
+        : lk === 'indirect'
+          ? t('最适合明亮散射光窗边，避开午后烈日直烤。', 'Happiest in bright indirect light clear of harsh afternoon glare.', 'Ideale in luce diffusa intensa al riparo dal sole pomeridiano forte.')
+          : t('能耐受偏暗窗位，弱光下务必拉长浇水间隔防烂根。', 'Handles softer daylight well—stretch watering intervals in dimmer spots.', 'Tollera poca luce: in angoli poco luminosi dirada sempre le annaffiature.');
+    return {
+      id: p.id,
+      name: name(p.id),
+      latin: p.nameLa,
+      light: lk,
+      lightLabel: lightText(p),
+      pet,
+      petLabel: petLabel(pet),
+      drought: p.traits?.drought || 'medium',
+      droughtLabel: droughtLabel(p.traits?.drought),
+      easy: p.difficulty === '新手',
+      url: url(p.id),
+      tip,
+    };
+  });
+
+  const sampleList = (lk) =>
+    dataset
+      .filter((p) => p.light === lk)
+      .slice(0, 4)
+      .map((p) => `<a href="${p.url}">${esc(p.name)}</a>`)
+      .join(' · ');
+
+  const faqs = windowLightFaqs(i)
+    .map(
+      (item) =>
+        `<details class="faq"><summary class="faq__q">${esc(item.q)}</summary><div class="faq__a"><p>${esc(
+          item.a
+        )}</p></div></details>`
+    )
+    .join('\n');
+
+  return `<p class="hub-lead">${esc(
+    t(
+      '同一个客厅，紧贴窗台与退后两米的光照强度可能相差四倍以上。选择你家所在的半球、窗户朝向、离窗距离与遮挡情况，立即算出真实光位并筛选最适配的室内植物。',
+      'Light on a windowsill can be four times stronger than two metres inside the same room. Choose your hemisphere, window direction, distance from the glass, and obstructions to calculate your real indoor light band and filter matching plants.',
+      'La luce sul davanzale può essere quattro volte più intensa rispetto a due metri dentro la stessa stanza. Scegli emisfero, esposizione della finestra, distanza dal vetro e ostacoli per stimare la luce reale e trovare le piante adatte.'
+    )
+  )}</p>
+<form id="wl-form" class="wl-controls" aria-label="${esc(t('输入窗户与房间光照条件', 'Set your window and room light conditions', 'Imposta luce della finestra e stanza'))}">
+  <div class="wl-grid-inputs">
+    <label for="wl-hemisphere">${esc(t('所在半球', 'Hemisphere', 'Emisfero'))}
+      <select id="wl-hemisphere">
+        <option value="north">${esc(t('北半球（中国 / 欧美 / 日本）', 'Northern Hemisphere (US / Europe / Asia)', 'Emisfero nord (Italia / Europa / USA)'))}</option>
+        <option value="south">${esc(t('南半球（澳新 / 南美 / 南非）', 'Southern Hemisphere (AU / NZ / South America)', 'Emisfero sud (Australia / Nuova Zelanda)'))}</option>
+      </select>
+    </label>
+    <label for="wl-dir">${esc(t('窗户朝向', 'Window direction', 'Esposizione finestra'))}
+      <select id="wl-dir">
+        <option value="south">${esc(t('朝南窗（北半球全日照最强）', 'South-facing', 'Esposta a sud'))}</option>
+        <option value="west">${esc(t('朝西窗（午后强晒升温快）', 'West-facing (afternoon sun)', 'Esposta a ovest (sole pomeridiano)'))}</option>
+        <option value="east">${esc(t('朝东窗（温和晨光最友好）', 'East-facing (gentle morning sun)', 'Esposta a est (sole del mattino)'))}</option>
+        <option value="north">${esc(t('朝北窗（北半球柔和散射光）', 'North-facing', 'Esposta a nord'))}</option>
+        <option value="none">${esc(t('无窗房间 / 暗走廊 / 卫生间', 'No window / interior hallway', 'Senza finestra / bagno cieco'))}</option>
+      </select>
+    </label>
+    <label for="wl-dist">${esc(t('花盆离玻璃距离', 'Distance from glass', 'Distanza dal vetro'))}
+      <select id="wl-dist">
+        <option value="sill">${esc(t('紧贴窗台（< 0.5 米）', 'Right on the sill (< 0.5 m)', 'Sul davanzale (< 0,5 m)'))}</option>
+        <option value="near" selected>${esc(t('窗边亮区（0.5–1.5 米）', 'Bright side of room (0.5–1.5 m)', 'Vicino alla finestra (0,5–1,5 m)'))}</option>
+        <option value="mid">${esc(t('房间中段（1.5–3 米）', 'Middle of room (1.5–3 m)', 'Centro stanza (1,5–3 m)'))}</option>
+        <option value="far">${esc(t('深室内远墙（> 3 米）', 'Far wall / deep corner (> 3 m)', 'Parete lontana (> 3 m)'))}</option>
+      </select>
+    </label>
+    <label for="wl-obs">${esc(t('窗外与窗帘遮挡', 'Curtains or outdoor shade', 'Tende o ostacoli esterni'))}
+      <select id="wl-obs">
+        <option value="clear">${esc(t('无遮挡，能见大片开阔天空', 'Clear open sky view', 'Cielo libero senza ostacoli'))}</option>
+        <option value="sheer">${esc(t('薄纱帘 / 百叶窗 / 树影半遮', 'Sheer curtain, blinds, or trees', 'Tenda leggera o chiome d’alberi'))}</option>
+        <option value="blocked">${esc(t('深阳台挑檐 / 紧邻高楼重遮挡', 'Deep overhang or close buildings', 'Balcone profondo o palazzi vicini'))}</option>
+      </select>
+    </label>
+    <label for="wl-pet">${esc(t('猫狗宠物安全', 'Pet safety (cats & dogs)', 'Sicurezza animali'))}
+      <select id="wl-pet">
+        <option value="all">${esc(t('不限（全部 40 种）', 'All 40 houseplants', 'Tutte le 40 piante'))}</option>
+        <option value="safe">${esc(t('仅看 ASPCA 猫狗无毒（15 种）', 'ASPCA cat & dog safe only (15)', 'Solo sicure per cani e gatti (15)'))}</option>
+      </select>
+    </label>
+    <label for="wl-water">${esc(t('浇水习惯偏好', 'Watering routine', 'Ritmo annaffiature'))}
+      <select id="wl-water">
+        <option value="all">${esc(t('不限浇水频率', 'Any watering routine', 'Qualsiasi ritmo'))}</option>
+        <option value="high">${esc(t('常出差 / 极耐旱少浇水', 'Drought-tolerant / travel-friendly', 'Tollera siccità / viaggi'))}</option>
+        <option value="medium">${esc(t('每周检查一次（中等）', 'Moderate weekly check', 'Controllo moderato'))}</option>
+        <option value="low">${esc(t('愿勤照料（喜湿 / 水培）', 'Evenly moist or water-grown', 'Umidità costante o acqua'))}</option>
+      </select>
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="wl-count" aria-live="polite"></output>
+    <div class="wl-action-btns">
+      <button type="button" id="wl-copy" class="pet-swap-btn">${esc(t('复制此窗位分享链接', 'Copy room link', 'Copia link stanza'))}</button>
+      <button type="button" id="wl-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>
+    </div>
+    <span id="wl-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="wl-band" class="wl-band" aria-live="polite">
+  <h2>${esc(t('明亮散射光位（室内黄金光位）', 'Bright indirect light (sweet spot)', 'Luce diffusa intensa (posizione ideale)'))}</h2>
+  <p>${esc(t('打开 JavaScript 后可按你家窗向、距离与遮挡实时测算光照等级；无脚本状态下也可直接参考下方四档光位速查表。', 'Enable JavaScript to compute your exact room light score interactively, or use the four-tier quick reference below.', 'Attiva JavaScript per calcolare il tuo livello di luce in tempo reale oppure consulta lo schema rapido qui sotto.'))}</p>
+</section>
+<section class="hub-section" id="wl-matched-section">
+  <h2>${esc(t('匹配此窗位的推荐植物', 'Matching plants for this spot', 'Piante adatte a questa posizione'))}</h2>
+  <div id="wl-results" class="wl-match-grid"></div>
+</section>
+<section class="hub-section wl-matrix" id="wl-reference">
+  <h2>${esc(t('四档室内光位速查对照表', 'Quick indoor light reference', 'Schema rapido delle 4 fasce di luce'))}</h2>
+  <div class="hub-grid">
+    <article class="hub-card">
+      <span class="hub-badge">${esc(t('强光直射', 'Bright direct', 'Sole diretto'))}</span>
+      <h3>${esc(t('向阳窗台（每天 4+ 小时直射）', 'Sunny sill (4+ hrs direct sun)', 'Davanzale al sole (4+ ore)'))}</h3>
+      <p>${sampleList('bright')}</p>
+    </article>
+    <article class="hub-card">
+      <span class="hub-badge">${esc(t('明亮散射', 'Bright indirect', 'Luce diffusa'))}</span>
+      <h3>${esc(t('亮窗 0.5–1.5 米 / 纱帘窗边', '0.5–1.5 m from bright glass', '0,5–1,5 m da finestra luminosa'))}</h3>
+      <p>${sampleList('indirect')}</p>
+    </article>
+    <article class="hub-card">
+      <span class="hub-badge">${esc(t('耐阴弱光', 'Low light', 'Poca luce'))}</span>
+      <h3>${esc(t('背阴窗边或离窗 1.5–2.5 米', 'Shaded sill or 1.5–2.5 m inside', 'Finestra a nord o 1,5–2,5 m'))}</h3>
+      <p>${sampleList('low')}</p>
+    </article>
+    <article class="hub-card">
+      <span class="hub-badge">${esc(t('需补光灯', 'Grow light', 'Lampada LED'))}</span>
+      <h3>${esc(t('无窗房间或深室内角落', 'Windowless rooms & deep corners', 'Stanze senza finestre'))}</h3>
+      <p><a href="${url('bathroom-light')}">${esc(t('无窗卫生间关灯测试 →', 'Windowless room light test →', 'Test luce stanza senza finestre →'))}</a> · <a href="${url('lighting-guide')}">${esc(t('室内光照地图指南 →', 'Room light mapping guide →', 'Guida alla mappa della luce →'))}</a></p>
+    </article>
+  </div>
+</section>
+<section class="faq-section" id="wl-faq">
+  <h2>${esc(t('窗向光照常见问题', 'Window-light FAQ', 'Domande frequenti sulla luce'))}</h2>
+  <div class="faq-list">
+${faqs}
+  </div>
+</section>
+<script type="application/json" id="window-light-data">${JSON.stringify(dataset).replace(/</g, '\\u003c')}</script>
+<script defer src="js/window-light.js"></script>`;
 }

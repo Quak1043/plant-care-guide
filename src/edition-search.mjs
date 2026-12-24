@@ -103,6 +103,12 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
         keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio'),
       },
       {
+        title: t('Window-light & room plant matcher', 'Abbinamento luce finestra e piante'),
+        sub: t('Tool · Match plants by window direction & distance', 'Strumento · Abbina piante per esposizione e distanza'),
+        url: url('window-light'),
+        keywords: t('window light north south east west facing distance shade dark room grow light matcher', 'finestra luce nord sud est ovest distanza ombra stanza buia lampada abbinamento'),
+      },
+      {
         title: t('Cat & dog pet-safety plant checker', 'Verifica piante sicure per cani e gatti'),
         sub: t('Tool · ASPCA safety lookup & safe swaps', 'Strumento · Sicurezza ASPCA e alternative'),
         url: url('pet-safety'),

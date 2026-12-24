@@ -505,6 +505,13 @@
   },
   {
     "kind": "tool",
+    "title": "Window-light & room plant matcher",
+    "sub": "Tool · Match plants by window direction & distance",
+    "url": "en-window-light.html",
+    "keywords": "window light north south east west facing distance shade dark room grow light matcher"
+  },
+  {
+    "kind": "tool",
     "title": "Cat & dog pet-safety plant checker",
     "sub": "Tool · ASPCA safety lookup & safe swaps",
     "url": "en-pet-safety.html",

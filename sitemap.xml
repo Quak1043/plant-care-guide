@@ -249,6 +249,9 @@
     <loc>https://plant-care-guide.xyz/pet-safety.html</loc>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/window-light.html</loc>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/plant-pothos.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pothos.webp</image:loc></image:image>
@@ -1165,6 +1168,9 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/watering-guide-step-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/en-window-light.html</loc>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/en-category-foliage.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
@@ -1799,6 +1805,9 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/watering-guide.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/watering-guide-step-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/watering-guide-step-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/it-window-light.html</loc>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/it-category-foliage.html</loc>

@@ -27,7 +27,7 @@ const { chromium } = require('playwright-core');
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
       assert.equal(await page.locator('#calculators .hub-card').count(), 6);
-      assert.equal(await page.locator('#planners .hub-card').count(), 5);
+      assert.equal(await page.locator('#planners .hub-card').count(), 6);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
 
       // 2. Pet-safety checker & safe-swap finder
@@ -85,6 +85,25 @@ const { chromium } = require('playwright-core');
       await page.locator('#plant-faq details.faq summary').first().click();
       assert.equal(await page.locator('#plant-faq details.faq').first().evaluate((el) => el.open), true);
       assert.ok((await page.locator('.depth-swaps a').count()) >= 3, `${prefix || 'zh'} toxic plant should show safe swap links`);
+
+      // 4. Window-light & room plant matcher at 320px: hemisphere flip, pet-safe filter & URL reload
+      await page.goto(`http://localhost/${prefix}window-light.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} window-light overflow`);
+      assert.equal(await page.locator('#wl-band').getAttribute('data-band'), 'bright');
+      await page.locator('#wl-dir').selectOption('north');
+      await page.locator('#wl-dist').selectOption('mid');
+      assert.equal(await page.locator('#wl-band').getAttribute('data-band'), 'growlight');
+      await page.locator('#wl-hemisphere').selectOption('south');
+      await page.locator('#wl-dist').selectOption('sill');
+      assert.equal(await page.locator('#wl-band').getAttribute('data-band'), 'bright');
+      await page.locator('#wl-pet').selectOption('safe');
+      const safeUrls = await page.locator('#wl-results a.wl-match-card').evaluateAll((els) => els.map((a) => a.getAttribute('href')));
+      assert.ok(safeUrls.length >= 3 && !safeUrls.includes(`${prefix}plant-aloe.html`), `${prefix || 'zh'} pet-safe filter must exclude toxic aloe`);
+      await page.reload();
+      assert.equal(await page.locator('#wl-hemisphere').inputValue(), 'south');
+      assert.equal(await page.locator('#wl-pet').inputValue(), 'safe');
+      await page.locator('#wl-reset').click();
+      assert.equal(new URL(page.url()).search, '');
 
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
       await context.close();

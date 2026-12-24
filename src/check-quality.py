@@ -385,6 +385,7 @@ def main() -> int:
         for req_url in (
             "tools.html",
             "pet-safety.html",
+            "window-light.html",
             "repotting-guide.html#soil-volume",
             "fertilizer-guide.html#dose",
             "watering-guide.html#waterLog",
@@ -526,6 +527,9 @@ def main() -> int:
         pet_cards = pet_html.count('class="pet-card"')
         if pet_cards != 40:
             fail("hubs", f"{prefix}pet-safety.html expected 40 pet cards, found {pet_cards}")
+        wl_html = (ROOT / f"{prefix}window-light.html").read_text("utf8")
+        if 'id="window-light-data"' not in wl_html or 'src="js/window-light.js"' not in wl_html or '"FAQPage"' not in wl_html:
+            fail("hubs", f"{prefix}window-light.html missing window-light-data, script or FAQPage JSON-LD")
 
     check_labels = set()
     # Verify interactive decision tools are rendered on all three editions
@@ -579,7 +583,7 @@ def main() -> int:
             fail("privacy-backup", f"{prefix}privacy.html: garden section does not disclose JSON backup export/import")
 
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    for tracked in ("'garden-store'", "'pet-safety'"):
+    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'"):
         if tracked not in indexnow_src:
             fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 

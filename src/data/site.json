@@ -28,6 +28,7 @@
         "links": [
           { "label": "首页", "href": "index.html" },
           { "label": "免费工具箱", "href": "tools.html" },
+          { "label": "窗向光照匹配", "href": "window-light.html" },
           { "label": "宠物安全自查", "href": "pet-safety.html" },
           { "label": "我的花园", "href": "garden.html" },
           { "label": "文章列表", "href": "articles.html" },
