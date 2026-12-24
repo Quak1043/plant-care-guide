@@ -20,7 +20,7 @@ function snippet(text,i){
  }
  return result;
 }
-function facetBar(i,t){
+function facetBar(i,t,url){
  const groups=[
    ['light',t('','Light','Luce'),[['all',t('','All','Tutte')],['low',t('','Low light','Poca luce')],['indirect',t('','Indirect','Luce diffusa')],['bright',t('','Bright','Luce intensa')]]],
    ['pet',t('','Pet safety','Animali'),[['all',t('','All','Tutte')],['safe',t('','Pet-safe','Sicure')],['caution',t('','Caution / spines','Attenzione / spine')],['toxic',t('','Toxic','Tossiche')]]],
@@ -30,7 +30,8 @@ function facetBar(i,t){
  const rows=groups.map(([key,label,opts])=>'<div class="facet-group" role="group" aria-label="'+label+'"><span class="facet-label" aria-hidden="true">'+label+'</span><div class="facet-pills">'+
    opts.map(([val,text])=>'<button type="button" class="facet-pill" data-facet="'+key+'" data-value="'+val+'" aria-pressed="'+(val==='all'?'true':'false')+'">'+text+'</button>').join('')+'</div></div>').join('');
  const note=t('','Pet-safety badges follow ASPCA guidance for cats and dogs; verify exact cultivars for group entries and keep spiny or toxic plants out of reach.','Le etichette per animali seguono il riferimento ASPCA per cani e gatti; per le schede multi-genere verifica la specie esatta e tieni fuori portata piante spinose o tossiche.');
- return '<section class="facet-bar" aria-label="'+t('','Filter plants','Filtra le piante')+'">'+rows+'<p class="facet-note">'+note+'</p></section>';
+ const petLink=' <a href="'+url('pet-safety')+'">'+t('','Open pet-safety checker & safe swaps →','Apri verifica animali e alternative →')+'</a>';
+ return '<section class="facet-bar" aria-label="'+t('','Filter plants','Filtra le piante')+'">'+rows+'<p class="facet-note">'+note+petLink+'</p></section>';
 }
 export function plantSearch(html,{id,plant,plants,i,t,name,url,questions}){
  const hub=id==='encyclopedia';
@@ -43,7 +44,7 @@ export function plantSearch(html,{id,plant,plants,i,t,name,url,questions}){
    html=html.replace(/<h1>.*?<\/h1>/,'<h1>'+t('40 种植物养护图鉴','40 plant care profiles','40 schede per la cura delle piante')+'</h1>')
      .replace('Search this list ',intro+' ').replace('Cerca in questo elenco ',intro+' ')
      .replace('<section class="filter-section" aria-label="植物筛选">','$&<div class="container"><label class="plant-query">'+intro+'<input id="plant-query" type="search"></label></div>');
-   if(i)html=html.replace('<output id="count" aria-live="polite"></output>',facetBar(i,t)+'$&');
+   if(i)html=html.replace('<output id="count" aria-live="polite"></output>',facetBar(i,t,url)+'$&');
    for(const p of plants){
      const question=questions.get(p.id)[i];
      if(i){

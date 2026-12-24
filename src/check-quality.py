@@ -383,6 +383,8 @@ def main() -> int:
                 fail("search-index", f"broken search-index anchor #{parts.fragment} in {target}")
             zh_urls.add(u)
         for req_url in (
+            "tools.html",
+            "pet-safety.html",
             "repotting-guide.html#soil-volume",
             "fertilizer-guide.html#dose",
             "watering-guide.html#waterLog",
@@ -510,6 +512,15 @@ def main() -> int:
         large_html = (ROOT / f"{prefix}large-plant-guide.html").read_text("utf8")
         if 'id="space-fit"' not in large_html or 'id="space-fit-data"' not in large_html or 'src="js/calculators.js"' not in large_html:
             fail("calculators", f"{prefix}large-plant-guide.html missing #space-fit or js/calculators.js")
+        tools_html = (ROOT / f"{prefix}tools.html").read_text("utf8")
+        if 'id="calculators"' not in tools_html or 'id="symptom-checks"' not in tools_html:
+            fail("hubs", f"{prefix}tools.html missing calculators or symptom-checks section")
+        pet_html = (ROOT / f"{prefix}pet-safety.html").read_text("utf8")
+        if 'id="pet-safety-data"' not in pet_html or 'src="js/pet-safety.js"' not in pet_html or '"FAQPage"' not in pet_html or "aspca.org" not in pet_html:
+            fail("hubs", f"{prefix}pet-safety.html missing pet-safety-data, script, FAQPage JSON-LD or ASPCA reference")
+        pet_cards = pet_html.count('class="pet-card"')
+        if pet_cards != 40:
+            fail("hubs", f"{prefix}pet-safety.html expected 40 pet cards, found {pet_cards}")
 
     check_labels = set()
     # Verify interactive decision tools are rendered on all three editions
@@ -563,8 +574,9 @@ def main() -> int:
             fail("privacy-backup", f"{prefix}privacy.html: garden section does not disclose JSON backup export/import")
 
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    if "'garden-store'" not in indexnow_src:
-        fail("indexnow-tools", "src/indexnow.py missing 'garden-store' in tracked tool scripts")
+    for tracked in ("'garden-store'", "'pet-safety'"):
+        if tracked not in indexnow_src:
+            fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 
     if failures:
         grouped = defaultdict(list)

@@ -498,6 +498,20 @@
   },
   {
     "kind": "tool",
+    "title": "Strumenti e calcolatori gratuiti",
+    "sub": "Raccolta strumenti · 6 calcolatori e 26 verifiche",
+    "url": "it-tools.html",
+    "keywords": "strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio"
+  },
+  {
+    "kind": "tool",
+    "title": "Verifica piante sicure per cani e gatti",
+    "sub": "Strumento · Sicurezza ASPCA e alternative",
+    "url": "it-pet-safety.html",
+    "keywords": "animali cane gatto tossica sicura non tossica aspca alternative verifica"
+  },
+  {
+    "kind": "tool",
     "title": "Il mio giardino e calendario cure",
     "sub": "Strumento · Confronta, salva ed esporta JSON",
     "url": "it-garden.html",

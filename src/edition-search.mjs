@@ -97,6 +97,18 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
 
     const coreTools = [
       {
+        title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
+        sub: t('Tool hub · 6 calculators, 26 checks & printables', 'Raccolta strumenti · 6 calcolatori e 26 verifiche'),
+        url: url('tools'),
+        keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio'),
+      },
+      {
+        title: t('Cat & dog pet-safety plant checker', 'Verifica piante sicure per cani e gatti'),
+        sub: t('Tool · ASPCA safety lookup & safe swaps', 'Strumento · Sicurezza ASPCA e alternative'),
+        url: url('pet-safety'),
+        keywords: t('pet safe cat dog toxic poisonous aspca non-toxic swap alternative checker', 'animali cane gatto tossica sicura non tossica aspca alternative verifica'),
+      },
+      {
         title: t('My garden planner & care calendar', 'Il mio giardino e calendario cure'),
         sub: t('Tool · Compare, save & export JSON', 'Strumento · Confronta, salva ed esporta JSON'),
         url: url('garden'),

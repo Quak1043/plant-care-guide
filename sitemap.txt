@@ -37,6 +37,8 @@ https://plant-care-guide.xyz/bathroom-light.html
 https://plant-care-guide.xyz/soil-crust.html
 https://plant-care-guide.xyz/leaf-specks.html
 https://plant-care-guide.xyz/water-cloudy.html
+https://plant-care-guide.xyz/tools.html
+https://plant-care-guide.xyz/pet-safety.html
 https://plant-care-guide.xyz/plant-pothos.html
 https://plant-care-guide.xyz/plant-snake.html
 https://plant-care-guide.xyz/plant-monstera.html
@@ -129,6 +131,7 @@ https://plant-care-guide.xyz/en-lighting-guide.html
 https://plant-care-guide.xyz/en-monstera-support.html
 https://plant-care-guide.xyz/en-orchid-buds.html
 https://plant-care-guide.xyz/en-pest-article.html
+https://plant-care-guide.xyz/en-pet-safety.html
 https://plant-care-guide.xyz/en-phalaenopsis-care.html
 https://plant-care-guide.xyz/en-plant-aloe.html
 https://plant-care-guide.xyz/en-plant-areca-palm.html
@@ -179,6 +182,7 @@ https://plant-care-guide.xyz/en-snake-soft.html
 https://plant-care-guide.xyz/en-soil-crust.html
 https://plant-care-guide.xyz/en-succulent-collapse.html
 https://plant-care-guide.xyz/en-succulent-summer.html
+https://plant-care-guide.xyz/en-tools.html
 https://plant-care-guide.xyz/en-top10-plants.html
 https://plant-care-guide.xyz/en-travel-water.html
 https://plant-care-guide.xyz/en-water-cloudy.html
@@ -235,6 +239,7 @@ https://plant-care-guide.xyz/it-lighting-guide.html
 https://plant-care-guide.xyz/it-monstera-support.html
 https://plant-care-guide.xyz/it-orchid-buds.html
 https://plant-care-guide.xyz/it-pest-article.html
+https://plant-care-guide.xyz/it-pet-safety.html
 https://plant-care-guide.xyz/it-phalaenopsis-care.html
 https://plant-care-guide.xyz/it-plant-aloe.html
 https://plant-care-guide.xyz/it-plant-areca-palm.html
@@ -285,6 +290,7 @@ https://plant-care-guide.xyz/it-snake-soft.html
 https://plant-care-guide.xyz/it-soil-crust.html
 https://plant-care-guide.xyz/it-succulent-collapse.html
 https://plant-care-guide.xyz/it-succulent-summer.html
+https://plant-care-guide.xyz/it-tools.html
 https://plant-care-guide.xyz/it-top10-plants.html
 https://plant-care-guide.xyz/it-travel-water.html
 https://plant-care-guide.xyz/it-water-cloudy.html

@@ -498,6 +498,20 @@
   },
   {
     "kind": "tool",
+    "title": "Free houseplant tools & calculators hub",
+    "sub": "Tool hub · 6 calculators, 26 checks & printables",
+    "url": "en-tools.html",
+    "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space"
+  },
+  {
+    "kind": "tool",
+    "title": "Cat & dog pet-safety plant checker",
+    "sub": "Tool · ASPCA safety lookup & safe swaps",
+    "url": "en-pet-safety.html",
+    "keywords": "pet safe cat dog toxic poisonous aspca non-toxic swap alternative checker"
+  },
+  {
+    "kind": "tool",
     "title": "My garden planner & care calendar",
     "sub": "Tool · Compare, save & export JSON",
     "url": "en-garden.html",

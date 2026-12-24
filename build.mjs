@@ -780,6 +780,17 @@ function renderShortcodes(html, ctx) {
     .replace(/\{\{articles\}\}/g, () => renderArticleList(pages, manifest))
     .replace(/\{\{relatedPlants:([^}]+)\}\}/g, (_, ids) => renderRelatedPlants(ids, plants, manifest))
     .replace(/\{\{faq:([a-z0-9-]+)\}\}/g, (_, id) => renderFaq(faq[id]))
+    .replace(/\{\{toolsHub\}\}/g, () => renderToolsHub(0, (k) => `${k}.html`, (zh) => zh))
+    .replace(/\{\{petSafetyHub\}\}/g, () =>
+      renderPetSafetyHub(
+        0,
+        (k) => `${k}.html`,
+        (zh) => zh,
+        plants,
+        (id) => plants.find((p) => p.id === id)?.nameZh || id,
+        (p) => p.light
+      )
+    )
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
 
   out = fill(out, {
@@ -848,6 +859,7 @@ function renderFooterColumns(site) {
 
 import { profiles } from './src/profiles.mjs';
 import { checkEntries } from './src/care-checks.mjs';
+import { renderToolsHub, renderPetSafetyHub, petSafetyFaqs } from './src/hubs.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
   const pages = await readJSON(join(SRC, 'data', 'pages.json'));
@@ -892,6 +904,7 @@ async function main() {
 
     const merged = { ...page, ...meta };
     if (faq[merged.id]) merged.faq = faq[merged.id];
+    if (merged.id === 'pet-safety') merged.faq = petSafetyFaqs(0);
 
     const canonical = merged.id === 'home' ? `${site.url}/` : `${site.url}/${merged.file}`;
     const ogImageKey = merged.image || 'hero';

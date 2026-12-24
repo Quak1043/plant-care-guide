@@ -247,6 +247,8 @@ class MockElement {
       if (s === 'input[type=number]') return this.tagName === 'INPUT' && this.type === 'number';
       if (s === 'input[readonly]') return this.tagName === 'INPUT' && this.readOnly;
       if (s === '[data-decision]') return Boolean(this.dataset.decision);
+      if (s === '[data-pet-status]') return Boolean(this.dataset.petStatus);
+      if (s === '[data-pet-light]') return Boolean(this.dataset.petLight);
       if (s === '[aria-live]') return this.attrs.has('aria-live');
       if (s === '[aria-live] p') {
         return this.tagName === 'P' && this.parent && this.parent.attrs.has('aria-live');
@@ -921,6 +923,60 @@ for (const lang of ['zh-CN', 'en', 'it']) {
   sC.value = '100';
   sForm.dispatchEvent(new MockEvent('submit'));
   assert.equal(sList.children.length, 0, `20cm usable spread < 32cm pot must warn and list 0 plants (${lang})`);
+
+  // Pet-safety checker & safe-swap finder
+  const pRoot = new MockElement('main');
+  const pQuery = new MockElement('input', { id: 'pet-query', type: 'search' });
+  const pCount = new MockElement('output', { id: 'pet-count' });
+  const pClear = new MockElement('button', { id: 'pet-clear', hidden: true });
+  const pSwap = new MockElement('section', { id: 'pet-swap-panel', hidden: true });
+  const pStatusAll = new MockElement('button', { dataset: { petStatus: 'all' } });
+  const pStatusSafe = new MockElement('button', { dataset: { petStatus: 'safe' } });
+  const pLightAll = new MockElement('button', { dataset: { petLight: 'all' } });
+  const pLightLow = new MockElement('button', { dataset: { petLight: 'low' } });
+  const pGrid = new MockElement('div', { id: 'pet-grid' });
+  const cSnake = new MockElement('article', { className: 'pet-card', dataset: { id: 'plant-snake', pet: 'toxic', light: 'low' } });
+  const bSnake = new MockElement('button', { className: 'pet-swap-btn', dataset: { swapFor: 'plant-snake' } });
+  cSnake.append(bSnake);
+  const cPalm = new MockElement('article', { className: 'pet-card', dataset: { id: 'plant-parlor-palm', pet: 'safe', light: 'low' } });
+  const cSpider = new MockElement('article', { className: 'pet-card', dataset: { id: 'plant-spider', pet: 'safe', light: 'indirect' } });
+  pGrid.append(cSnake, cPalm, cSpider);
+  const pData = new MockElement('script', {
+    id: 'pet-safety-data',
+    textContent: JSON.stringify([
+      { id: 'plant-snake', name: 'Snake plant', latin: 'Sansevieria trifasciata', search: 'Snake plant Sansevieria 虎皮兰', pet: 'toxic', petLabel: 'Toxic', light: 'low', lightLabel: 'Low light', droughtLabel: 'Drought-tolerant', note: 'Toxic to cats and dogs.', url: 'en-plant-snake.html', swaps: ['plant-parlor-palm', 'plant-spider'] },
+      { id: 'plant-parlor-palm', name: 'Parlour palm', latin: 'Chamaedorea elegans', search: 'Parlour palm Chamaedorea 袖珍椰子', pet: 'safe', petLabel: 'Pet-safe', light: 'low', lightLabel: 'Low light', droughtLabel: 'Moderate', note: 'Non-toxic to cats and dogs.', url: 'en-plant-parlor-palm.html', swaps: [] },
+      { id: 'plant-spider', name: 'Spider plant', latin: 'Chlorophytum comosum', search: 'Spider plant Chlorophytum 吊兰', pet: 'safe', petLabel: 'Pet-safe', light: 'indirect', lightLabel: 'Indirect light', droughtLabel: 'Moderate', note: 'Non-toxic to cats and dogs.', url: 'en-plant-spider.html', swaps: [] },
+    ]),
+  });
+  pRoot.append(pQuery, pCount, pClear, pSwap, pStatusAll, pStatusSafe, pLightAll, pLightLow, pGrid, pData);
+
+  const { context: pCtx, win: pWin } = makeSandbox(lang, pRoot, {
+    url: 'https://plant-care-guide.xyz/en-pet-safety.html?status=invalid&light=bad',
+  });
+  runScript('js/pet-safety.js', pCtx);
+  assert.equal(cSnake.hidden, false, `Invalid params must fall back to showing all (${lang})`);
+  assert.equal(pSwap.hidden, true);
+
+  pQuery.value = 'Sansevieria';
+  pQuery.dispatchEvent(new MockEvent('input'));
+  assert.equal(cSnake.hidden, false);
+  assert.equal(cPalm.hidden, true);
+  assert.equal(pSwap.hidden, false, `Searching toxic plant must auto-open safe-swap panel (${lang})`);
+  assert.equal(pSwap.querySelectorAll('.pet-swap-card').length, 2);
+
+  pClear.click();
+  assert.equal(cPalm.hidden, false);
+  assert.equal(pSwap.hidden, true);
+  assert.equal(new URL(pWin.location.href).search, '');
+
+  pStatusSafe.click();
+  pLightLow.click();
+  assert.equal(cSnake.hidden, true);
+  assert.equal(cSpider.hidden, true);
+  assert.equal(cPalm.hidden, false);
+  assert.equal(new URL(pWin.location.href).searchParams.get('status'), 'safe');
+  assert.equal(new URL(pWin.location.href).searchParams.get('light'), 'low');
 }
 
 /* ----------------------------------------------- 8. Test js/care-check.js */
@@ -1214,5 +1270,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader & calculators verified.'
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators & pet-safety verified.'
 );

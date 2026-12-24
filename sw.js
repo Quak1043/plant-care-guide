@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plant-care-v1';
+const CACHE_VERSION = 'plant-care-v2';
 const CORE_SHELL = [
   './',
   'en-index.html',
@@ -9,6 +9,12 @@ const CORE_SHELL = [
   'garden.html',
   'en-garden.html',
   'it-garden.html',
+  'tools.html',
+  'en-tools.html',
+  'it-tools.html',
+  'pet-safety.html',
+  'en-pet-safety.html',
+  'it-pet-safety.html',
   'manifest.webmanifest',
   'assets/sprig.svg',
   'css/style.css',
@@ -18,6 +24,7 @@ const CORE_SHELL = [
   'js/garden-store.js',
   'js/garden-quick.js',
   'js/calculators.js',
+  'js/pet-safety.js',
   'js/garden.json',
   'js/search-index.json',
   'js/search-index-en.json',

@@ -40,11 +40,11 @@ export async function publishLayout(root,built,plants,pages){
   const url=k=>!i?k+'.html':k==='encyclopedia'?'care-'+lang+'.html':lang+'-'+k+'.html';
   const name=k=>i?local.get(k)[i-1]:plants.find(p=>p.id===k)?.nameZh||articles.find(p=>p.id===k).title;
   const brand=t('绿植养护指南','Plant Care Guide','Guida alle piante');
-  const guide=t('养护指南','Guides','Guide'),library=t('植物百科','Plants','Piante'),garden=t('我的花园','My garden','Il mio giardino');
+  const guide=t('养护指南','Guides','Guide'),library=t('植物百科','Plants','Piante'),garden=t('我的花园','My garden','Il mio giardino'),toolsNav=t('工具箱','Tools','Strumenti'),petNav=t('宠物安全','Pet safety','Animali');
   const language=html.match(/<nav class="editions".*?<\/nav>/)[0].replace('lang="'+(i?lang:'zh-CN')+'"','aria-current="page" lang="'+(i?lang:'zh-CN')+'"');
   const logo=`<a class="wordmark" href="${url('index')}"><img src="assets/sprig.svg" width="38" height="42" alt="">${brand}</a>`;
   const theme=i?'':html.match(/<button type="button" class="theme-toggle"[\s\S]*?<\/button>/)[0];
-  const header=`<header class="mast"><div>${logo}<nav class="routes" aria-label="${t('主导航','Main navigation','Navigazione principale')}">${[['encyclopedia',library],['articles',guide],['garden',garden]].map(([k,v])=>`<a href="${url(k)}"${id===k?' aria-current="page"':''}>${v}</a>`).join('')}<a href="${url('index')}#visual-check">${t('症状自查','Leaf check','Diagnosi')}</a></nav>${language}${theme}</div></header>`;
+  const header=`<header class="mast"><div>${logo}<nav class="routes" aria-label="${t('主导航','Main navigation','Navigazione principale')}">${[['encyclopedia',library],['articles',guide],['tools',toolsNav],['pet-safety',petNav],['garden',garden]].map(([k,v])=>`<a href="${url(k)}"${id===k?' aria-current="page"':''}>${v}</a>`).join('')}<a href="${url('index')}#visual-check">${t('症状自查','Leaf check','Diagnosi')}</a></nav>${language}${theme}</div></header>`;
   html=html.replace(/<div style="padding:\.6rem 5%;text-align:right;font-size:\.95rem">.*?<\/div>/,'')
    .replace(i?/<header>.*?<\/header>/:/<header class="navbar">[\s\S]*?<\/header>/,header)
    .replaceAll('assets/favicon.svg','assets/sprig.svg')
@@ -71,6 +71,7 @@ export async function publishLayout(root,built,plants,pages){
    ${heading(t('认识你的植物','Meet the plants','Scopri le piante'),'encyclopedia',library)}
    ${cards(picks,'species')}<div class="type-links" id="collections">${types}</div>
    <a class="gardenband" href="${url('garden')}"><strong>${garden} ↗</strong><span>${t('查症状、认虫害、匹配光照，按月安排养护。','Check symptoms, identify pests, match light and plan monthly care.','Controlla sintomi, parassiti e luce e pianifica le cure mensili.')}</span></a>
+   <div class="hub-strip"><a href="${url('tools')}"><strong>${t('免费养护工具箱','Free plant tools hub','Strumenti gratuiti')} ↗</strong><span>${t('6 款计算器 + 26 项症状自查，无需登录','6 calculators + 26 symptom checks, no login','6 calcolatori + 26 verifiche guidate, senza login')}</span></a><a href="${url('pet-safety')}"><strong>${t('猫狗宠物安全自查','Cat & dog pet-safety checker','Piante sicure per cani e gatti')} ↗</strong><span>${t('40 种 ASPCA 毒性核查 + 同光照无毒替代','40 ASPCA toxicity checks + same-light safe swaps','40 verifiche ASPCA + alternative sicure')}</span></a></div>
    </div>${daily?'<section class="section"><div class="container">'+daily:''}${extras}`;
    html=html.replace(/(<main[^>]*>)[\s\S]*?<\/main>/,(_,start)=>start+home+'</main>');
    if(i)html=html.replace('</head>','<script defer src="js/edition-search.js"></script></head>');

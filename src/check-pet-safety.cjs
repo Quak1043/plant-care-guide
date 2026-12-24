@@ -1,0 +1,87 @@
+// Run from the repository root with Node, playwright-core and Chrome.
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright-core');
+
+(async () => {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  try {
+    await Promise.all(['', 'en-', 'it-'].map(async (prefix) => {
+      const context = await browser.newContext({
+        viewport: { width: 320, height: 844 },
+        javaScriptEnabled: true,
+        deviceScaleFactor: 2,
+        isMobile: true,
+      });
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.route('**/*', (route) => {
+        const u = new URL(route.request().url());
+        const file = u.pathname.slice(1) || 'index.html';
+        if (u.hostname !== 'localhost' || !fs.existsSync(file)) return route.abort();
+        return route.fulfill({ path: file });
+      });
+
+      // 1. Free tools hub: layout, counts, same-language links, 320px overflow
+      await page.goto(`http://localhost/${prefix}tools.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
+      assert.equal(await page.locator('#calculators .hub-card').count(), 6);
+      assert.equal(await page.locator('#planners .hub-card').count(), 5);
+      assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
+
+      // 2. Pet-safety checker & safe-swap finder
+      await page.goto(`http://localhost/${prefix}pet-safety.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} pet-safety overflow`);
+      assert.equal(await page.locator('#pet-grid .pet-card').count(), 40);
+      assert.equal(await page.locator('#pet-swap-panel').isHidden(), true);
+
+      // Search toxic snake plant -> auto-opens safe swaps including parlor palm
+      const searchTerm = prefix ? 'Sansevieria' : '虎皮兰';
+      await page.locator('#pet-query').fill(searchTerm);
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 1);
+      await page.locator('#pet-swap-panel').waitFor({ state: 'visible', timeout: 3000 });
+      const swapLinks = await page.locator('#pet-swap-panel .pet-swap-card').evaluateAll((els) => els.map((a) => a.getAttribute('href')));
+      assert.ok(swapLinks.length >= 3, `${prefix || 'zh'} expected >= 3 safe swaps for snake plant`);
+      assert.ok(swapLinks.includes(`${prefix}plant-parlor-palm.html`), `${prefix || 'zh'} snake plant swaps should include parlor palm`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} swap panel overflow`);
+
+      // Reset filters restores all 40 cards and clears URL params
+      await page.locator('#pet-clear').click();
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 40);
+      assert.equal(await page.locator('#pet-swap-panel').isHidden(), true);
+      assert.equal(new URL(page.url()).search, '');
+
+      // Click swap button on Monstera -> recommends floor-size pet-safe palms/money tree
+      await page.locator('[data-swap-for="plant-monstera"]').click();
+      await page.locator('#pet-swap-panel').waitFor({ state: 'visible', timeout: 3000 });
+      const monsteraSwaps = await page.locator('#pet-swap-panel .pet-swap-card').evaluateAll((els) => els.map((a) => a.getAttribute('href')));
+      assert.ok(monsteraSwaps.includes(`${prefix}plant-fortune.html`), `${prefix || 'zh'} monstera swaps should include money tree`);
+      assert.ok(monsteraSwaps.includes(`${prefix}plant-areca-palm.html`), `${prefix || 'zh'} monstera swaps should include areca palm`);
+
+      // Filter by status=safe and verify URL persistence across reload
+      await page.locator('[data-pet-status="safe"]').click();
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 15);
+      assert.equal(new URL(page.url()).searchParams.get('status'), 'safe');
+
+      await page.reload();
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 15);
+      assert.equal(await page.locator('[data-pet-status="safe"]').getAttribute('aria-pressed'), 'true');
+
+      // Combine with light=low -> 2 low-light pet-safe plants
+      await page.locator('[data-pet-light="low"]').click();
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 2);
+
+      // Invalid URL params gracefully fall back to all 40
+      await page.goto(`http://localhost/${prefix}pet-safety.html?status=bogus&light=nope&plant=plant-none`);
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 40);
+      assert.equal(await page.locator('#pet-swap-panel').isHidden(), true);
+
+      assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
+      await context.close();
+      console.log(`${prefix || 'zh'} tools hub & pet-safety checker passed`);
+    }));
+  } finally {
+    await browser.close();
+  }
+})();

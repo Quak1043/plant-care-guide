@@ -1,0 +1,466 @@
+import { checkEntries } from './care-checks.mjs';
+
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+export function petSafetyNote(plant, i) {
+  const status = plant.traits?.pet || 'caution';
+  if (status === 'safe') {
+    return [
+      '对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。',
+      'Non-toxic to cats and dogs (ASPCA reference; heavy chewing can still upset stomachs).',
+      'Non tossica per cani e gatti (riferimento ASPCA; un’ingestione abbondante può comunque irritare lo stomaco).',
+    ][i];
+  }
+  if (status === 'toxic') {
+    return [
+      '对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。',
+      'Toxic to cats and dogs (ASPCA reference); keep out of reach.',
+      'Tossica per cani e gatti (riferimento ASPCA); tenere fuori dalla loro portata.',
+    ][i];
+  }
+  if (['plant-golden-barrel', 'plant-dragon-bone'].includes(plant.id)) {
+    return [
+      '尖刺易造成宠物口腔或爪垫物理刺伤，请摆在猫狗接触不到的位置。',
+      'Sharp spines can injure pets; place out of reach.',
+      'Le spine rigide possono ferire gli animali; tenere fuori portata.',
+    ][i];
+  }
+  if (plant.id === 'plant-fern') {
+    return [
+      '波士顿蕨、铁线蕨等真蕨对猫狗无毒，但需核对非天门冬属（如文竹/武竹）。',
+      'True Boston and maidenhair ferns are non-toxic, but confirm it is not an asparagus fern.',
+      'Le vere felci (Nephrolepis, Adiantum) sono sicure, ma verifica che non sia un Asparagus.',
+    ][i];
+  }
+  if (['plant-orchid', 'plant-succulent'].includes(plant.id)) {
+    return [
+      '条目涵盖多个科属，请按具体品种标签核对猫狗安全性。',
+      'Group entry covering multiple genera; verify the exact species for pets.',
+      'Scheda multi-genere: verifica la specie esatta prima di esporla agli animali.',
+    ][i];
+  }
+  return [
+    '尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离。',
+    'Unlisted or mildly irritating for pets; keep out of chewing reach.',
+    'Non confermata come sicura o lievemente irritante: tieni la pianta fuori portata.',
+  ][i];
+}
+
+export function petSafetyFaqs(i) {
+  const rows = [
+    [
+      '绿萝、虎皮兰和龟背竹对猫狗有毒吗？',
+      '是的。按 ASPCA 毒理记录，绿萝和龟背竹含不溶性草酸钙结晶，啃咬易引起口腔刺痛、流口水与呕吐；虎皮兰含皂苷，易引起恶心与腹泻。家里有爱啃叶的猫狗，可改选袖珍椰子、吊兰、发财树或孔雀竹芋等无毒替代。',
+      'Are pothos, snake plants, and monstera toxic to cats and dogs?',
+      'Yes. Per ASPCA records, pothos and monstera contain insoluble calcium oxalates that irritate the mouth and throat, while snake plants contain saponins that can trigger nausea and vomiting. Safer swaps in similar light include parlour palm, spider plant, money tree, and peacock calathea.',
+      'Pothos, sansevieria e monstera sono tossiche per cani e gatti?',
+      'Sì. Secondo i dati ASPCA, pothos e monstera contengono ossalati di calcio insolubili che irritano bocca e gola, mentre la sansevieria contiene saponine che possono causare nausea e vomito. Alternative sicure con luce simile includono palma della fortuna, falangio, pachira e calatea pavone.',
+    ],
+    [
+      '低光照房间有哪些对猫狗安全的室内植物？',
+      '耐阴且对猫狗无毒的首选是袖珍椰子（Chamaedorea elegans）；如果有柔和散射光，还可考虑吊兰、孔雀竹芋、发财树，以及确认属于真蕨（波士顿蕨、铁线蕨，非文竹/武竹）的蕨类。',
+      'Which low-light houseplants are safe for cats and dogs?',
+      'Parlour palm (Chamaedorea elegans) is the easiest true low-light pick that is non-toxic to cats and dogs. Where soft indirect light reaches, spider plant, peacock calathea, money tree, and confirmed true ferns (Boston or maidenhair, never asparagus fern) also work well.',
+      'Quali piante da poca luce sono sicure per cani e gatti?',
+      'La palma della fortuna (Chamaedorea elegans) è la scelta più semplice per poca luce ed è non tossica. Con luce diffusa morbida vanno bene anche falangio, calatea pavone, pachira e vere felci (Nephrolepis o Adiantum, mai Asparagus).',
+    ],
+    [
+      '猫狗误食有毒植物后第一步该做什么？',
+      '先轻柔清理宠物口中残留叶片并用温水漱擦嘴周，拍下植物全株与受损叶片照片（如有品种标签一并保留），立即联系兽医或动物中毒咨询热线；除非兽医明确指导，否则不要自行催吐。',
+      'What should I do first if my cat or dog chews a toxic houseplant?',
+      'Gently clear remaining plant bits from the mouth, take a clear photo of the plant and any nursery tag, and call your veterinarian or an animal poison hotline (such as ASPCA Animal Poison Control at 888-426-4435 in the US). Never induce vomiting unless a vet instructs you to.',
+      'Cosa fare subito se il cane o il gatto mastica una pianta tossica?',
+      'Rimuovi delicatamente eventuali residui dalla bocca, fotografa la pianta e il cartellino se presente e chiama subito il veterinario o il centro antiveleni veterinario. Non indurre il vomito senza indicazione veterinaria.',
+    ],
+    [
+      '标注“对猫狗无毒”的植物可以让宠物随便啃吗？',
+      '不建议。ASPCA 的“无毒（Non-toxic）”指不会引发系统性器官中毒，并非宠物食品。大量吞食纤维、叶片或盆土中的肥料、珍珠岩仍可能引发呕吐或软便；若想满足猫咪啃草习惯，建议单独种猫草。',
+      'Can a non-toxic houseplant still upset my pet’s stomach?',
+      'Yes. ASPCA “non-toxic” means a species lacks known systemic toxins, not that it is pet food. Heavy chewing of fibrous leaves—or potting mix containing fertiliser—can still cause mild vomiting or loose stools.',
+      'Una pianta non tossica può comunque causare disturbi allo stomaco?',
+      'Sì. “Non tossica” secondo ASPCA significa assenza di tossine sistemiche note, non che la pianta sia commestibile. Masticare molte foglie fibrose o terriccio concimato può comunque provocare vomito o disturbi lievi.',
+    ],
+  ];
+  return rows.map((r) => ({ q: r[i * 2], a: r[i * 2 + 1] }));
+}
+
+export function petSafetyFaqJsonLd(i, canonical) {
+  const items = petSafetyFaqs(i);
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
+}
+
+export function pickSafeSwaps(target, plants, limit = 4) {
+  const lightRank = { 耐阴: 0, 散射光: 1, 强光: 2 };
+  const tLight = lightRank[target.light] ?? 1;
+  const tSize = target.traits?.size || 'medium';
+  const tDrought = target.traits?.drought || 'medium';
+  return plants
+    .filter((p) => p.id !== target.id && p.traits?.pet === 'safe')
+    .map((p) => {
+      const pLight = lightRank[p.light] ?? 1;
+      const dist = Math.abs(pLight - tLight);
+      let score = dist === 0 ? 5 : dist === 1 ? 2 : 0;
+      if ((p.traits?.size || 'medium') === tSize) score += 3;
+      if ((p.traits?.drought || 'medium') === tDrought) score += 2;
+      if (p.difficulty === '新手') score += 1;
+      if (['plant-moss', 'plant-sundew'].includes(p.id) && tDrought !== 'low') score -= 3;
+      return { plant: p, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.plant);
+}
+
+export function renderToolsHub(i, url, t) {
+  const checks = checkEntries(i, url);
+  const calculators = [
+    {
+      href: `${url('repotting-guide')}#soil-volume`,
+      badge: t('可分享链接', 'Shareable link', 'Link condivisibile'),
+      title: t('换盆用土量估算器（圆台花盆）', 'Potting mix & soil volume calculator', 'Calcolatore del terriccio per rinvaso'),
+      desc: t(
+        '输入新盆上口、盆底与高度，以及旧根团尺寸，自动估算需补加的配土升数并生成可分享结果链接。',
+        'Enter tapered pot dimensions and existing root ball size to calculate exact litres of fresh mix to buy, with a shareable URL.',
+        'Inserisci le misure del vaso svasato e della zolla attuale per stimare i litri di terriccio necessari con link condivisibile.'
+      ),
+    },
+    {
+      href: `${url('repotting-guide')}#pot-fit`,
+      badge: t('换盆尺寸', 'Pot sizing', 'Misura vaso'),
+      title: t('换盆试盆间隙计算器', 'Repotting pot-fit clearance check', 'Verifica misura vaso e radici'),
+      desc: t(
+        '对照根团与新盆直径，判断边缘间隙是否刚好（1–2.5 cm），避免一步换太大盆导致积水烂根。',
+        'Compare root-ball width against a new pot diameter to check whether side clearance sits in the safe repotting range.',
+        'Confronta il diametro della zolla con il nuovo vaso per verificare lo spazio laterale ideale ed evitare ristagni.'
+      ),
+    },
+    {
+      href: `${url('fertilizer-guide')}#dose`,
+      badge: t('精准稀释', 'Exact dilution', 'Diluizione'),
+      title: t('液肥稀释用量换算器', 'Liquid fertiliser dose calculator', 'Calcolatore dose concime liquido'),
+      desc: t(
+        '照搬瓶身“每几升加几毫升”的标签比例，换算出家里小水壶实际该加的毫升数，防止手抖烧根。',
+        'Copy the concentrate-per-litre numbers from any liquid plant food label to scale an exact dose for small watering jugs.',
+        'Copia i valori in etichetta del concime liquido per calcolare la dose esatta per la tua brocca in ml o litri.'
+      ),
+    },
+    {
+      href: `${url('garden')}#mix`,
+      badge: t('按份配土', 'Mix ratios', 'Proporzioni'),
+      title: t('配土体积份数换算器', 'Potting mix ratio by volume', 'Substrato in volume per parti'),
+      desc: t(
+        '输入总升数和基础土 / 透气颗粒 / 树皮份数，快速算出每种基质分别要量几升。',
+        'Split any total volume of potting mix across base soil, aeration grit, and bark using custom part ratios.',
+        'Calcola i litri esatti di terriccio base, materiale drenante e corteccia partendo dalle parti desiderate.'
+      ),
+    },
+    {
+      href: `${url('bulb-flower-guide')}#bulb-planner`,
+      badge: t('花期倒推', 'Bloom dates', 'Date fioritura'),
+      title: t('球根花期倒推计算器', 'Bulb bloom backwards planner', 'Calcolatore fioritura dei bulbi'),
+      desc: t(
+        '选定风信子、郁金香、水仙或纸白水仙的目标盛花日，倒推冷藏春化开始日、移入温暖室内日与出芽节点。',
+        'Pick a target bloom date for hyacinth, tulip, daffodil, or paperwhite bulbs to calculate chilling start and forcing dates.',
+        'Scegli la data di fioritura desiderata per giacinti, tulipani, narcisi o paperwhite e calcola freddo e forzatura.'
+      ),
+    },
+    {
+      href: `${url('large-plant-guide')}#space-fit`,
+      badge: t('客厅摆位', 'Room clearance', 'Spazio stanza'),
+      title: t('大盆绿植空间与过道适配计算器', 'Large floor plant space calculator', 'Calcolatore spazio grandi piante'),
+      desc: t(
+        '输入角落宽度、过道留空、层高与盆径，立即筛选放得下又不挡路、且满足宠物安全要求的客厅大型绿植。',
+        'Enter corner width, walkway clearance, ceiling height, and pot diameter to filter floor plants that fit without crowding.',
+        'Inserisci larghezza dell’angolo, spazio di passaggio, altezza del soffitto e diametro del vaso per filtrare grandi piante adatte.'
+      ),
+    },
+  ];
+
+  const planners = [
+    {
+      href: url('pet-safety'),
+      badge: t('ASPCA 核查', 'ASPCA audit', 'Verifica ASPCA'),
+      title: t('猫狗宠物安全植物自查与安全替代', 'Cat & dog pet-safety plant checker', 'Verifica piante sicure per cani e gatti'),
+      desc: t(
+        '一键搜索 40 种常见室内植物的猫狗毒性与尖刺风险，遇到有毒植物自动推荐同光照无毒替代品种。',
+        'Search all 40 houseplants by common or Latin name for cat & dog safety, with instant same-light non-toxic swaps.',
+        'Cerca 40 piante da interno per nome comune o botanico e trova subito alternative sicure con la stessa luce.'
+      ),
+    },
+    {
+      href: url('encyclopedia'),
+      badge: t('40 种图鉴', '40 species', '40 schede'),
+      title: t('多维度室内植物筛选器', 'Multi-facet houseplant finder', 'Filtro piante per luce e cura'),
+      desc: t(
+        '按光照、宠物安全、耐旱出差、成熟株型与养护难度组合筛选，筛选条件可复制链接直接发给家人朋友。',
+        'Filter 40 plants by light, pet safety, drought tolerance, and mature size with shareable URL links.',
+        'Filtra 40 piante per luce, sicurezza animali, siccità e dimensione con URL condivisibile.'
+      ),
+    },
+    {
+      href: url('garden'),
+      badge: t('本地私有', 'Private & local', 'Solo sul dispositivo'),
+      title: t('我的花园：对比、批量日历与托养手册', 'My garden: compare, batch .ics & sitter sheet', 'Il mio giardino: confronto, .ics e scheda'),
+      desc: t(
+        '收藏家里每一盆植物，导出多盆合并 .ics 日历提醒、JSON 备份，并一键打印出差代养检查手册。',
+        'Save your plants, compare two species side by side, export batch .ics calendar reminders, back up JSON, or print a plant-sitter sheet.',
+        'Salva le tue piante, confronta due specie, esporta promemoria .ics in blocco, salva JSON o stampa la scheda per chi le cura.'
+      ),
+    },
+    {
+      href: `${url('watering-guide')}#waterLog`,
+      badge: t('干湿规律', 'Drying cadence', 'Ritmo asciugatura'),
+      title: t('按盆浇水记录本与周期分析', 'Per-pot watering log & interval analytics', 'Diario delle annaffiature per vaso'),
+      desc: t(
+        '按盆名记录盆重与土表湿度，自动计算该盆实测浇水间隔天数，支持 JSON 导出与跨设备安全合并导入。',
+        'Log pot weight and moisture checks per pot, see observed watering intervals automatically, and export or merge-import JSON backups.',
+        'Registra peso del vaso e umidità per ciascun vaso, scopri l’intervallo reale medio e fai backup o importazione JSON.'
+      ),
+    },
+    {
+      href: `${url('index')}#visual-check`,
+      badge: t('看图排查', 'Visual triage', 'Diagnosi visiva'),
+      title: t('叶片症状视觉自查与单盆可打印养护卡', 'Visual leaf triage & printable care cards', 'Diagnosi visiva e schede stampabili'),
+      desc: t(
+        '按黄叶、卷边、斑点或烂根现象定位排查指南，并在任意 40 个植物详情页一键打印贴盆养护卡。',
+        'Match yellow leaves, curling edges, spots, or mushy stems to targeted guides, or print a sitter card from any of the 40 plant pages.',
+        'Collega foglie gialle, bordi arricciati o marciume alla guida giusta oppure stampa la scheda da una delle 40 pagine pianta.'
+      ),
+    },
+  ];
+
+  const renderCards = (items) =>
+    `<div class="hub-grid">${items
+      .map(
+        (item) =>
+          `<a class="hub-card" href="${item.href}"><span class="hub-badge">${esc(item.badge)}</span><h3>${esc(
+            item.title
+          )}</h3><p>${esc(item.desc)}</p></a>`
+      )
+      .join('')}</div>`;
+
+  const checkList = checks
+    .map((c) => `<li><a href="${c.url}">${esc(c.title)}</a></li>`)
+    .join('');
+
+  return `<p class="hub-lead">${esc(
+    t(
+      '全站所有室内植物计算器、宠物安全核查表、花园排程工具与症状自查均免费开放，无需注册登录；数据仅保存在你的浏览器本地，支持离线访问与结果链接分享。',
+      'Every calculator, pet-safety lookup, garden planner, and symptom check on Plant Care Guide is free, requires no account, works offline once visited, and stores your logs privately in your browser. English and Italian pages carry zero ads or tracking scripts.',
+      'Tutti i calcolatori, il controllo sicurezza animali, il diario del giardino e le verifiche sintomi sono gratuiti, senza account, consultabili offline e salvati solo nel tuo browser. Le pagine in inglese e italiano sono prive di pubblicità e tracker.'
+    )
+  )}</p>
+<div class="hub-stats" aria-label="${esc(t('工具数量概览', 'Tool overview', 'Panoramica strumenti'))}">
+  <div><strong>6</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
+  <div><strong>5</strong><span>${esc(t('套筛选与记录工具', 'Finders, logs & printables', 'Filtri, diari e stampe'))}</span></div>
+  <div><strong>${checks.length}</strong><span>${esc(t('项症状诊断自查', 'Symptom decision checks', 'Verifiche guidate'))}</span></div>
+</div>
+<section class="hub-section" id="calculators">
+  <h2>${esc(t('计算器与体积换算（6 款）', 'Shareable calculators (6)', 'Calcolatori condivisibili (6)'))}</h2>
+  ${renderCards(calculators)}
+</section>
+<section class="hub-section" id="planners">
+  <h2>${esc(t('选植、宠物安全与日常记录（5 套）', 'Planners, finders & printables (5)', 'Strumenti di scelta, sicurezza e diario (5)'))}</h2>
+  ${renderCards(planners)}
+</section>
+<section class="hub-section" id="symptom-checks">
+  <h2>${esc(t(`叶片与根系交互诊断自查（${checks.length} 项）`, `Interactive symptom & care checks (${checks.length})`, `Verifiche guidate su sintomi e cure (${checks.length})`))}</h2>
+  <p>${esc(
+    t(
+      '每一项自查都按真实可见的叶片、根系与盆土状态给出优先级排序的下一步操作，关闭 JavaScript 也可阅读完整要点。',
+      'Each check ranks your next step from observable leaf, root, and soil clues—and still displays all guidance cleanly without JavaScript.',
+      'Ogni verifica ordina il passo successivo in base a foglie, radici e terriccio osservabili, restando leggibile anche senza JavaScript.'
+    )
+  )}</p>
+  <ul class="hub-checks">${checkList}</ul>
+</section>
+<section class="hub-section hub-note" id="tools-privacy">
+  <h2>${esc(t('隐私、离线使用与转载引用', 'Privacy, offline access & sharing', 'Privacy, uso offline e condivisione'))}</h2>
+  <p>${esc(
+    t(
+      '你的“我的花园”和“浇水记录本”保存在当前浏览器本地，随时可导出 JSON 备份；所有计算器支持复制带参数链接分享给花友或园艺社团。',
+      'Your saved garden and watering log remain on your device with JSON export/import backups, and shareable calculator links encode only the numbers or dates you choose to share. Garden clubs and educators are welcome to link directly to any tool.',
+      'Il tuo giardino e il diario delle annaffiature restano sul dispositivo con backup JSON; i link condivisi dei calcolatori includono solo i numeri o le date inserite. Club di giardinaggio e lettori possono linkare liberamente qualsiasi strumento.'
+    )
+  )} <a href="${url('privacy')}">${esc(t('查看隐私说明 →', 'Read privacy details →', 'Leggi la privacy →'))}</a> · <a href="${url('contact')}">${esc(t('反馈工具建议 →', 'Suggest a tool →', 'Segnala un miglioramento →'))}</a></p>
+</section>`;
+}
+
+export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
+  const counts = {
+    all: plants.length,
+    safe: plants.filter((p) => p.traits?.pet === 'safe').length,
+    caution: plants.filter((p) => p.traits?.pet === 'caution').length,
+    toxic: plants.filter((p) => p.traits?.pet === 'toxic').length,
+  };
+  const statusLabel = (pet) =>
+    ({
+      safe: t('对猫狗安全', 'Pet-safe', 'Sicura per animali'),
+      caution: t('需核对或防刺', 'Caution / spines', 'Attenzione / spine'),
+      toxic: t('对猫狗有毒', 'Toxic to pets', 'Tossica per animali'),
+    })[pet || 'caution'];
+  const lightKey = (light) => ['low', 'indirect', 'bright'][['耐阴', '散射光', '强光'].indexOf(light)] || 'indirect';
+  const droughtLabel = (drought) =>
+    ({
+      high: t('极耐旱', 'Drought-tolerant', 'Tollera siccità'),
+      medium: t('中等耐旱', 'Moderate water', 'Acqua moderata'),
+      low: t('喜湿 / 水养', 'Keep moist', 'Ama umidità'),
+    })[drought || 'medium'];
+
+  const dataset = plants.map((p) => {
+    const pet = p.traits?.pet || 'caution';
+    const lk = lightKey(p.light);
+    const localName = name(p.id);
+    const aliases = !i && Array.isArray(p.aliases) ? p.aliases.join(' ') : '';
+    const note = petSafetyNote(p, i);
+    const swaps = pet === 'safe' ? [] : pickSafeSwaps(p, plants, 4).map((s) => s.id);
+    return {
+      id: p.id,
+      name: localName,
+      latin: p.nameLa,
+      search: [localName, p.nameLa, aliases, p.slug.replaceAll('-', ' '), lightText(p), statusLabel(pet)].filter(Boolean).join(' '),
+      pet,
+      petLabel: statusLabel(pet),
+      light: lk,
+      lightLabel: lightText(p),
+      drought: p.traits?.drought || 'medium',
+      droughtLabel: droughtLabel(p.traits?.drought),
+      easy: p.difficulty === '新手',
+      note,
+      url: url(p.id),
+      swaps,
+    };
+  });
+
+  const statusPills = [
+    ['all', t(`全部 (${counts.all})`, `All (${counts.all})`, `Tutte (${counts.all})`)],
+    ['safe', t(`对猫狗安全 (${counts.safe})`, `Pet-safe (${counts.safe})`, `Sicure (${counts.safe})`)],
+    ['caution', t(`需核对/防刺 (${counts.caution})`, `Caution / spines (${counts.caution})`, `Attenzione / spine (${counts.caution})`)],
+    ['toxic', t(`对猫狗有毒 (${counts.toxic})`, `Toxic (${counts.toxic})`, `Tossiche (${counts.toxic})`)],
+  ]
+    .map(
+      ([val, label]) =>
+        `<button type="button" class="facet-pill" data-pet-status="${val}" aria-pressed="${val === 'all' ? 'true' : 'false'}">${esc(
+          label
+        )}</button>`
+    )
+    .join('');
+
+  const lightPills = [
+    ['all', t('全部光照', 'Any light', 'Ogni luce')],
+    ['low', t('耐阴 / 低光', 'Low light', 'Poca luce')],
+    ['indirect', t('散射光', 'Indirect light', 'Luce diffusa')],
+    ['bright', t('明亮 / 强光', 'Bright light', 'Luce intensa')],
+  ]
+    .map(
+      ([val, label]) =>
+        `<button type="button" class="facet-pill" data-pet-light="${val}" aria-pressed="${val === 'all' ? 'true' : 'false'}">${esc(
+          label
+        )}</button>`
+    )
+    .join('');
+
+  const cards = dataset
+    .map((item) => {
+      const swapBtn =
+        item.pet !== 'safe'
+          ? `<button type="button" class="pet-swap-btn" data-swap-for="${item.id}">${esc(
+              t('查看同光照安全替代 →', 'See same-light safe swaps →', 'Vedi alternative sicure →')
+            )}</button>`
+          : '';
+      return `<article class="pet-card" data-id="${item.id}" data-pet="${item.pet}" data-light="${item.light}">
+  <div class="pet-card__top">
+    <span class="tile-pet tile-pet--${item.pet}">${esc(item.petLabel)}</span>
+    <span class="pet-meta">${esc(item.lightLabel)} · ${esc(item.droughtLabel)}</span>
+  </div>
+  <h3><a href="${item.url}">${esc(item.name)}</a></h3>
+  <p class="pet-latin"><i>${esc(item.latin)}</i></p>
+  <p class="pet-card__note">${esc(item.note)}</p>
+  ${swapBtn}
+</article>`;
+    })
+    .join('\n');
+
+  const faqs = petSafetyFaqs(i)
+    .map(
+      (item) =>
+        `<details class="faq"><summary class="faq__q">${esc(item.q)}</summary><div class="faq__a"><p>${esc(
+          item.a
+        )}</p></div></details>`
+    )
+    .join('\n');
+
+  return `<p class="hub-lead">${esc(
+    t(
+      '基于 ASPCA 猫狗毒理资料核对全站 40 种常见室内植物。输入植物中文名或学名立即核查安全性；查到有毒或带刺品种时，自动为你匹配同光照、好照料的无毒替代植物。',
+      'Check 40 common houseplants against ASPCA cat and dog toxicity guidance. Search by common or botanical name—whenever you look up a toxic or spiny plant, we automatically suggest non-toxic swaps suited to the same window light.',
+      'Verifica 40 piante da appartamento secondo i dati ASPCA per cani e gatti. Cerca per nome comune o botanico: per ogni pianta tossica o spinosa trovi subito alternative non tossiche adatte alla stessa luce.'
+    )
+  )}</p>
+<div class="hub-stats hub-stats--pet" aria-label="${esc(t('宠物安全分类统计', 'Pet-safety breakdown', 'Riepilogo sicurezza animali'))}">
+  <div><strong>${counts.safe}</strong><span>${esc(t('对猫狗安全', 'Non-toxic to cats & dogs', 'Non tossiche'))}</span></div>
+  <div><strong>${counts.caution}</strong><span>${esc(t('需核对品种或防刺', 'Verify species or spines', 'Verifica specie o spine'))}</span></div>
+  <div><strong>${counts.toxic}</strong><span>${esc(t('对猫狗有毒', 'Toxic to cats & dogs', 'Tossiche per animali'))}</span></div>
+</div>
+<section class="pet-controls" aria-label="${esc(t('搜索与筛选植物宠物安全性', 'Search and filter pet safety', 'Cerca e filtra sicurezza animali'))}">
+  <label class="pet-search-label" for="pet-query">${esc(
+    t('输入植物名称或学名（如：虎皮兰、绿萝、龟背竹、Sansevieria）', 'Search by common or Latin name (e.g. snake plant, Monstera, pothos)', 'Cerca per nome comune o botanico (es. sansevieria, Monstera, pothos)')
+  )}<input type="search" id="pet-query" autocomplete="off" placeholder="${esc(
+    t('试试输入“虎皮兰”或“猫安全”…', 'Try “snake plant” or “monstera”…', 'Prova “sansevieria” o “monstera”…')
+  )}"></label>
+  <div class="facet-group" role="group" aria-label="${esc(t('按安全性筛选', 'Filter by safety status', 'Filtra per sicurezza'))}">
+    <span class="facet-label" aria-hidden="true">${esc(t('宠物安全', 'Safety', 'Sicurezza'))}</span>
+    <div class="facet-pills">${statusPills}</div>
+  </div>
+  <div class="facet-group" role="group" aria-label="${esc(t('按光照筛选', 'Filter by light', 'Filtra per luce'))}">
+    <span class="facet-label" aria-hidden="true">${esc(t('房间光照', 'Light', 'Luce'))}</span>
+    <div class="facet-pills">${lightPills}</div>
+  </div>
+  <div class="pet-toolbar">
+    <output id="pet-count" aria-live="polite">${esc(
+      t(`显示 ${counts.all} / ${counts.all} 种植物`, `Showing ${counts.all} of ${counts.all} plants`, `${counts.all} di ${counts.all} piante`)
+    )}</output>
+    <button type="button" id="pet-clear" class="clear-query" hidden>${esc(t('重置筛选', 'Reset filters', 'Azzera filtri'))}</button>
+  </div>
+</section>
+<section id="pet-swap-panel" class="pet-swap-panel" aria-live="polite" hidden></section>
+<section class="hub-section" id="pet-list">
+  <h2>${esc(t('40 种常见室内植物猫狗安全清单', 'All 40 houseplants by cat & dog safety', 'Elenco di 40 piante per sicurezza animali'))}</h2>
+  <div id="pet-grid" class="pet-grid">
+${cards}
+  </div>
+</section>
+<section class="hub-section pet-emergency" id="pet-emergency">
+  <h2>${esc(t('如果猫狗已经啃咬了植物怎么办？', 'What to do if your pet chewed a plant', 'Cosa fare se il tuo animale ha masticato una pianta'))}</h2>
+  <ol>
+    <li>${esc(t('轻柔清理口腔残留叶片，用干净温水擦净嘴周，避免强行抠喉。', 'Gently remove leftover leaf pieces from the mouth and wipe the muzzle with lukewarm water.', 'Rimuovi delicatamente i residui di foglia dalla bocca e pulisci il muso con acqua tiepida.'))}</li>
+    <li>${esc(t('拍下植物整株、叶片细节以及花盆上的品种标签，方便兽医快速识别科属。', 'Photograph the whole plant, damaged leaf, and any nursery tag so a vet can confirm the exact genus.', 'Fotografa la pianta intera, la foglia masticata e l’eventuale cartellino per identificare il genere.'))}</li>
+    <li>${esc(t('尽快联系就近宠物医院或兽医毒理咨询热线（北美可参考 ASPCA 动物中毒控制中心 888-426-4435），如实说明摄入量与体重。', 'Contact your veterinarian or an animal poison helpline promptly (e.g. ASPCA Animal Poison Control at 888-426-4435 in the US) with estimated amount chewed and pet weight.', 'Contatta subito il veterinario o il servizio antiveleni veterinario indicando quantità stimata e peso dell’animale.'))}</li>
+    <li>${esc(t('除非兽医明确指导，否则不要自行催吐，也不要喂食牛奶或偏方。', 'Never induce vomiting or give home remedies unless explicitly directed by a veterinarian.', 'Non indurre il vomito né somministrare rimedi casalinghi senza indicazione del veterinario.'))}</li>
+  </ol>
+  <p class="pet-ref">${esc(t('权威参考：', 'Reference: ', 'Fonte: '))}<a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants" target="_blank" rel="noopener noreferrer">ASPCA Toxic and Non-Toxic Plants</a> · <a href="${url('tools')}">${esc(t('查看全部免费工具 →', 'Browse all free tools →', 'Vedi tutti gli strumenti →'))}</a></p>
+</section>
+<section class="faq-section" id="pet-faq">
+  <h2>${esc(t('宠物安全常见问题', 'Pet-safety FAQ', 'Domande frequenti sugli animali'))}</h2>
+  <div class="faq-list">
+${faqs}
+  </div>
+</section>
+<script type="application/json" id="pet-safety-data">${JSON.stringify(dataset).replace(/</g, '\\u003c')}</script>
+<script defer src="js/pet-safety.js"></script>`;
+}
