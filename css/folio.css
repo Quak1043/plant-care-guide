@@ -397,6 +397,11 @@ main .topic-next p{margin:0 0 1rem;line-height:1.7}
 .depth-swaps{margin:.7rem 0 0!important;padding-top:.65rem;border-top:1px solid var(--line);font-size:.92rem!important;line-height:1.6!important}
 .depth-swaps a{color:var(--ink);font-weight:600;text-underline-offset:.2em}
 .depth-faq{margin-top:1.5rem}
+main .guide-depth{width:min(92%,740px);box-sizing:border-box;margin:2rem auto;text-align:start}
+html:is([lang=en],[lang=it]) main .guide-depth{width:100%}
+.guide-depth>h2{font:600 clamp(20px,2vw,26px)/1.35 var(--display);margin:0 0 .9rem;color:var(--ink)}
+.guide-checklist{margin:0;padding-inline-start:1.25rem;display:grid;gap:.55rem;line-height:1.68;color:var(--ink);font-size:.96rem}
+.depth-card--warn{background:var(--paper)}
 .wl-controls{margin:1.25rem 0 1.5rem;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--wash);display:grid;gap:14px}
 .wl-grid-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .wl-grid-inputs label{display:grid;gap:.35rem;font-size:.9rem;font-weight:600;color:var(--ink);min-width:0}

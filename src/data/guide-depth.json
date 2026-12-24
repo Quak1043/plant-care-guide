@@ -1,0 +1,1924 @@
+{
+  "watering-guide": {
+    "checklist": [
+      [
+        "同一盆浇透沥干后立刻掂重或电子秤记数，作为“满水基准”，下一次先掂重再决定是否摸土。",
+        "Lift or weigh each pot right after draining to set its “full” baseline before judging surface colour next week.",
+        "Solleva o pesa ogni vaso subito dopo lo sgrondo per fissare il peso di riferimento prima di valutare la superficie."
+      ],
+      [
+        "沿着远离主茎的盆壁插入干木签 5–8 cm，拔出看是否沾湿土屑，避开被表土假干误导。",
+        "Push a dry wooden skewer 5–8 cm down near the rim away from thick roots; dark damp crumbs mean wait.",
+        "Infila uno stecchino asciutto per 5–8 cm vicino al bordo: briciole scure e umide indicano di aspettare ancora."
+      ],
+      [
+        "每次浇透后 20–30 分钟内倒净托盘与套盆存水，切忌把花盆长期泡在回吸的积水里。",
+        "Empty saucers and decorative cachepots within 20–30 minutes after watering so drainage holes stay open to air.",
+        "Svuota sottovasi e coprivasi entro 20–30 minuti dopo aver bagnato affinché le radici ricevano aria."
+      ]
+    ],
+    "mistakes": [
+      "最常见的浇水失误不是忘了浇，而是按“每周固定一天”给不同大小、不同窗位的盆统统来一点浅水。少量勤浇会让上层泥土长霉、下层根团长期缺水或闷腐；正确做法永远是因盆定间隔、该浇时一次慢浇润透并彻底沥干。",
+      "The biggest indoor watering mistake is running on a fixed weekly schedule or giving small sips every few days. Shallow sips leave lower roots parched while keeping the collar soggy and fungus-gnat friendly; instead, wait until each pot hits its target dryness, soak slowly until runoff clears, and drain thoroughly.",
+      "L’errore più comune è bagnare a calendario fisso o dare piccoli sorsi ogni pochi giorni. Bagnature superficiali lasciano asciutte le radici profonde e mantengono fradicio il colletto: attendi invece il grado di asciutto giusto per ogni vaso, bagna lentamente fino allo sgrondo e svuota il sottovaso."
+    ],
+    "faq": [
+      {
+        "q": [
+          "室内植物用浸盆法（底浇）和从上浇哪个更好？",
+          "Is bottom watering better than top watering for houseplants?",
+          "È meglio annaffiare dal basso o dall’alto le piante da interno?"
+        ],
+        "a": [
+          "浸盆法适合已经板结发疏水的老泥炭土、怕叶心沾水的非洲紫罗兰或细叶多肉；但长期只底浇容易让肥料盐分在表土聚集，建议每隔 3–4 次穿插一次从上慢浇淋洗，把多余盐分从盆底冲走。",
+          "Bottom watering rehydrates compacted, hydrophobic peat mix evenly and keeps sensitive crowns dry, yet over time it draws fertiliser salts up to the surface. Alternate with a thorough top watering every 3–4 cycles to flush excess salts out through the drain holes.",
+          "L’immersione dal basso reidrata bene i terricci torbosi secchi e lascia asciutto il colletto, ma concentra i sali in superficie. Alterna ogni 3–4 volte un’annaffiatura abbondante dall’alto per risciacquare i sali."
+        ]
+      },
+      {
+        "q": [
+          "浇水时水顺着盆边瞬间流出来怎么办？",
+          "What should I do when water rushes straight down the sides of a dry pot?",
+          "Cosa fare quando l’acqua scorre subito lungo i bordi del vaso?"
+        ],
+        "a": [
+          "这说明根团干得过度、土球已经缩水发疏水，水根本没进中心。把花盆放进装有 3–5 cm 室温清水的浅盆中浸泡 15–25 分钟，等土表变暗湿润再拿出彻底沥干，下次别等它干到彻底缩边。",
+          "The root ball has shrunk away from the pot wall and turned hydrophobic, letting water bypass the core. Set the pot in 3–5 cm of lukewarm water for 15–25 minutes until the top darkens, then drain thoroughly and water slightly sooner next time.",
+          "La zolla si è ritirata diventando idrofoba e l’acqua aggira le radici. Immergi il vaso in 3–5 cm d’acqua tiepida per 15–25 minuti finché la superficie si scurisce, poi scola bene e anticipa leggermente il controllo successivo."
+        ]
+      },
+      {
+        "q": [
+          "自来水需要静置一夜再浇花吗？",
+          "Does tap water need to sit overnight before watering houseplants?",
+          "L’acqua del rubinetto va lasciata decantare prima di bagnare?"
+        ],
+        "a": [
+          "敞口静置 24 小时能让水温回到室温并散掉部分游离氯，但无法去除氯胺、钙镁水垢和氟化物。对孔雀竹芋、吊兰、龙血树、捕蝇草等敏感植物，直接改用过滤水、雨水或蒸馏水效果更明显。",
+          "Resting water 24 hours brings it to room temperature and lets free chlorine dissipate, though it does not remove chloramine, fluoride, or hard minerals. For sensitive plants—calatheas, spider plants, dracaenas, or Venus flytraps—use rainwater, filtered, or distilled water instead.",
+          "Decantare 24 ore porta l’acqua a temperatura ambiente e riduce il cloro libero, ma non elimina calcare, fluoro o clorammine. Per specie sensibili come calatea, falangio, dracaena o dionea usa acqua piovana, filtrata o distillata."
+        ]
+      }
+    ]
+  },
+  "top10-plants": {
+    "checklist": [
+      [
+        "先锁定家里改不了的三个硬条件：窗向光线、是否有猫狗宠物、以及你最长会离开家几天。",
+        "Lock in your three fixed constraints first: real window light at leaf height, whether cats or dogs live with you, and how long you travel.",
+        "Definisci prima i tre vincoli fissi: luce reale all’altezza delle foglie, presenza di cani o gatti e durata delle tue assenze."
+      ],
+      [
+        "在买回前用空花盆或纸板试放，确认开窗、推门和浇水过道都不刮碰叶片。",
+        "Test the footprint with an empty pot or cardboard before buying so doors, curtains, and walkways stay clear.",
+        "Prova lo spazio con un vaso vuoto prima dell’acquisto per verificare porte, tende e passaggio."
+      ],
+      [
+        "去花市只挑底孔通畅、叶背干净无黏液且中心有健康新芽的盆栽，避开浸在套盆积水里的特价株。",
+        "At the shop, inspect drain holes, leaf undersides, and emerging centres—pass on bargains sitting in stagnant decorative cachepots.",
+        "In vivaio controlla fori di scolo, pagina inferiore delle foglie e germogli centrali, evitando piante con ristagni nei coprivasi."
+      ]
+    ],
+    "mistakes": [
+      "新手选植物最容易先看网图颜值再硬往暗角落里塞，比如把喜强光的多肉或天堂鸟放在离北窗三米的电视柜上。先按窗位光线和宠物安全做减法，哪怕只剩 3–4 个备选，成活率也会瞬间翻倍。",
+      "The classic mistake when picking among popular houseplants is choosing by photo appeal alone—like tucking sun-hungry succulents or a fiddle-leaf fig three metres from a north window. Filtering by light and pet safety first narrows your shortlist to plants that thrive naturally where you actually put them.",
+      "L’errore più diffuso è scegliere solo dall’aspetto estetico, mettendo succulente o Ficus lyrata a tre metri da una finestra a nord. Filtrare prima per luce reale e sicurezza animali restringe subito la scelta a specie che prosperano senza sforzo."
+    ],
+    "faq": [
+      {
+        "q": [
+          "新手既要耐阴、又要对猫狗无毒，首选哪几种？",
+          "Which easy houseplants are both low-light tolerant and safe for cats and dogs?",
+          "Quali piante facili tollerano poca luce e sono sicure per cani e gatti?"
+        ],
+        "a": [
+          "首选袖珍椰子（Chamaedorea elegans），在偏暗客厅也能稳健生长且经 ASPCA 确认无毒；如果窗边有柔和散射光，吊兰、发财树与西瓜皮椒草也都对猫狗安全且容易上手。",
+          "Start with parlour palm (Chamaedorea elegans), which handles lower indoor light while staying ASPCA non-toxic to cats and dogs. Where soft indirect light reaches, spider plant, money tree, and watermelon peperomia are also dependable pet-safe starters.",
+          "Parti dalla palma della fortuna (Chamaedorea elegans), non tossica secondo ASPCA e tollerante alla poca luce. Con luce diffusa morbida vanno benissimo anche falangio, pachira e peperomia anguria."
+        ]
+      },
+      {
+        "q": [
+          "经常出差 10–14 天没人照顾，哪几种植物最省心？",
+          "Which of the ten houseplants handle 10–14 day trips best?",
+          "Quali di queste dieci piante reggono meglio 10–14 giorni di assenza?"
+        ],
+        "a": [
+          "虎皮兰、金钱树、芦荟与成熟景天科多肉储水能力最强，出发前确认干湿状态、按需浇透沥干后通常能轻松撑过两周以上；但切忌为了出门提前给湿盆再灌大水。",
+          "Snake plant, ZZ plant, aloe vera, and mature succulents store plenty of water in thick leaves or rhizomes and easily bridge two weeks away—just avoid overwatering an already damp pot before you leave.",
+          "Sansevieria, zamioculcas, aloe e succulente mature immagazzinano molta acqua e superano facilmente due settimane di assenza, evitando però di bagnare in anticipo un terriccio ancora umido."
+        ]
+      },
+      {
+        "q": [
+          "十大好养植物都需要买专用营养土吗？",
+          "Do beginner houseplants each need a different special potting mix?",
+          "Le piante facili richiedono ciascuna un terriccio diverso?"
+        ],
+        "a": [
+          "不需要囤七八袋土。准备一袋优质通用泥炭营养土，再配一袋珍珠岩或浮石就足够应付大多数品种：绿萝、吊兰按 3∶1 混，虎皮兰、金钱树和芦荟按 1∶1 加大透气颗粒即可。",
+          "No—one bag of quality all-purpose potting soil plus one bag of coarse perlite or pumice covers almost everything: blend 3:1 soil-to-perlite for pothos and spider plants, and 1:1 for snake plants, ZZ plants, and aloe.",
+          "No: un buon terriccio universale e un sacco di perlite o pomice bastano quasi per tutto. Mescola 3:1 per pothos e falangio e 1:1 per sansevieria, zamioculcas e aloe."
+        ]
+      }
+    ]
+  },
+  "propagation-guide": {
+    "checklist": [
+      [
+        "下剪前先确认目标部位具备真正生根发芽点（茎节、匍匐茎小苗或带独立根的侧芽），单剪无节叶片大多白忙。",
+        "Confirm a real meristem before cutting—a stem node, runner plantlet, or rooted division—since bare leaf stalks rarely sprout new stems.",
+        "Individua sempre un vero punto di crescita (nodo, stolone o pollone radicato) prima di tagliare."
+      ],
+      [
+        "修剪工具用 75% 酒精擦净，多肉与肉质块茎切口务必晾干结痂 1–5 天后再接触微润基质。",
+        "Wipe shears with rubbing alcohol first, and let succulent or fleshy rhizome cuts callus dry for 1–5 days before touching damp mix.",
+        "Disinfetta le forbici con alcol e lascia cicatrizzare i tagli di succulente e rizomi per 1–5 giorni prima di interrarli."
+      ],
+      [
+        "水培生根每周换清水、只浸节点不泡叶，待白根长到 3–5 cm 并出现分支再转入小口径透气盆。",
+        "Change propagation water weekly with leaves kept dry above the rim, potting up into a snug airy container once white roots reach 3–5 cm and begin branching.",
+        "Cambia l’acqua ogni settimana tenendo le foglie asciutte e rinvasa in un vasetto stretto quando le radici raggiungono 3–5 cm e si ramificano."
+      ]
+    ],
+    "mistakes": [
+      "最常让扦插失败的两个操作：一是水插绿萝或龟背竹时留的根太长（拖成一大把 20 cm 水生根再转土，反而更难适应），二是把多肉新插穗放进烈日直晒或频繁喷水闷烂切口。明亮散射光、小口径花盆和干净切口才是高成活率秘诀。",
+      "Two pitfalls ruin most home cuttings: leaving water roots to grow 20 cm long before soil transfer (making transition shock worse), and setting fresh cuttings in direct sun or wet, unvented air where cuts rot. Bright indirect light, clean blades, and snug pots double success rates.",
+      "Due errori rovinano molte talee: lasciar crescere radici in acqua troppo lunghe prima del passaggio in terra ed esporre le talee fresche al sole diretto o a ristagni. Luce diffusa, lama pulita e vasetti piccoli raddoppiano il successo."
+    ],
+    "faq": [
+      {
+        "q": [
+          "室内植物一年中什么时候繁殖成活率最高？",
+          "What is the best season to propagate houseplants?",
+          "Qual è la stagione migliore per propagare le piante da interno?"
+        ],
+        "a": [
+          "春末到初秋（室温 20–28°C、自然光照变长）成活率最高，生根速度常比冬季快一倍以上。冬季除非配合加热垫和植物补光灯，否则多数热带植物扦插发根慢且易腐烂。",
+          "Late spring through early autumn (20–28°C with longer daylight) gives the fastest rooting and lowest rot risk. Winter cuttings root slowly unless you add gentle bottom heat and a grow light.",
+          "Da tarda primavera a inizio autunno (20–28°C con giornate lunghe) le radici si formano molto più velocemente e con minor rischio di marciume rispetto all’inverno."
+        ]
+      },
+      {
+        "q": [
+          "扦插时必须买生根粉吗？",
+          "Do I really need rooting hormone for houseplant cuttings?",
+          "Serve davvero l’ormone radicante per le talee in casa?"
+        ],
+        "a": [
+          "绿萝、吊兰、龟背竹、多肉等易生根品种完全不用生根粉就能顺利长根；只有木质化较强的琴叶榕、橡皮树、茉莉或栀子花枝插时，适量蘸取生根粉能提高生根齐整度并缩短耗时。",
+          "Not for easy rooters like pothos, spider plants, monstera, or succulents—they root readily on their own. Rooting hormone mainly helps semi-woody cuttings such as fiddle-leaf fig, rubber plant, jasmine, or gardenia.",
+          "Non serve per specie facili come pothos, falangio, monstera o succulente. È utile soprattutto per talee semilegnose come Ficus lyrata, Ficus elastica, gelsomino o gardenia."
+        ]
+      },
+      {
+        "q": [
+          "水培扦插和直接土插哪种更容易成功？",
+          "Is water propagation or soil propagation better?",
+          "Conviene di più la propagazione in acqua o direttamente in terra?"
+        ],
+        "a": [
+          "水插胜在直观、容易观察是否发黑或生根，新手极易掌握；直接插在微湿珍珠岩或泥炭土中能一步长出土生根、省去转土缓苗，更适合多肉、椒草、木本花卉和成熟茎段。",
+          "Water propagation lets beginners watch root progress and spot rot immediately, whereas rooting directly in damp perlite or airy mix produces sturdy soil-adapted roots from day one—ideal for succulents, peperomias, and woody stems.",
+          "L’acqua permette di controllare subito radici e possibili marciumi, mentre radicare direttamente in perlite o terriccio leggero produce radici già adatte alla terra ed è ideale per succulente, peperomie e fusti legnosi."
+        ]
+      }
+    ]
+  },
+  "article-detail": {
+    "checklist": [
+      [
+        "带回家第一周先单独摆放隔离观察，撤掉不透气的塑料礼盒包装和花盆底积水。",
+        "Keep a newly bought plant separate from existing pots for its first week, removing decorative sleeves and any standing water.",
+        "Tieni la nuova pianta separata dalle altre per la prima settimana, togliendo involucri di plastica e acqua stagnante."
+      ],
+      [
+        "给刚到家的植物拍一张正面照作基线，之后靠对比新叶大小与盆重判断它是否适应。",
+        "Take one baseline photo on day one so you can compare leaf posture and new growth accurately next week.",
+        "Scatta una foto il primo giorno come riferimento per confrontare portamento e nuove foglie dopo una settimana."
+      ],
+      [
+        "头两周先不急着换大盆、不急着施肥，只管好光线和按干湿浇水。",
+        "Skip immediate repotting and fertiliser during the first two weeks while the plant adjusts to your home light and humidity.",
+        "Evita rinvaso e concime nelle prime due settimane mentre la pianta si adatta a luce e umidità di casa."
+      ]
+    ],
+    "mistakes": [
+      "养死第一盆植物最常见的原因竟然是“太勤快”：一买回家就洗根换大陶盆、天天喷水加浓肥，结果把正在适应新环境的根系直接折腾坏。头一个月学会“少折腾、多观察、摸土再浇”，你就超过八成新手了。",
+      "Most first houseplants fail from too much love too soon—washing roots, upsizing pots on day one, misting daily, and dosing fertiliser before the plant adapts. Doing less during month one—bright fitting light, draining pots, and watering only when dry enough—beats constant fussing every time.",
+      "Molte prime piante falliscono per troppe cure premature: rinvaso immediato, concime e acqua ogni giorno prima che si ambientino. Nel primo mese luce adatta, drenaggio libero e controlli pazienti del terriccio valgono più di qualsiasi intervento."
+    ],
+    "faq": [
+      {
+        "q": [
+          "花店买回来的简易塑料盆要不要立刻换成好看的陶瓷盆？",
+          "Should I repot a new plant out of its nursery plastic pot immediately?",
+          "Devo togliere subito la nuova pianta dal vaso di plastica da vivaio?"
+        ],
+        "a": [
+          "完全不必！原塑料盆自带排水孔且轻便透气，直接把它整盆套进无孔陶瓷套盆里（套盆底垫块碎瓦片，浇完水倒干套盆余水）既美观又不伤根，等适应 1–2 个月或真正满根再换盆。",
+          "No—keeping the plant in its draining plastic nursery pot slipped inside a decorative cachepot protects roots from transplant shock and makes lifting to check weight or draining at the sink effortless.",
+          "No: lasciare la pianta nel vaso forato da vivaio dentro un portavaso decorativo evita stress alle radici e rende facilissimo controllare il peso e far scolare l’acqua nel lavello."
+        ]
+      },
+      {
+        "q": [
+          "新手第一盆植物应该买大盆还是小中盆？",
+          "Should a beginner buy a tiny desk pot, medium pot, or big floor tree first?",
+          "Per iniziare conviene una piantina minuscola, un vaso medio o una pianta grande?"
+        ],
+        "a": [
+          "12–16 cm 口径的中小盆最容易上手。极小的 6–8 cm 迷你盆一两天就干透容错低；而 30 cm 以上大落地盆土厚干得极慢、稍不留意容易底湿烂根且移动不便。",
+          "A medium 12–16 cm pot is the easiest starter size: tiny 6 cm pots dry out in a blink, while huge 30 cm floor planters stay wet deep inside for weeks and are awkward to lift and drain.",
+          "Un vaso medio da 12–16 cm è il più facile: i vasetti minuscoli asciugano troppo in fretta, mentre i grandi vasi da pavimento restano bagnati in profondità per settimane e sono pesanti da spostare."
+        ]
+      },
+      {
+        "q": [
+          "刚买回家的植物掉了一两片老叶是不是快死了？",
+          "Is it normal for a new houseplant to drop one or two lower leaves after coming home?",
+          "È normale che una pianta nuova perda una o due foglie basse appena arrivata?"
+        ],
+        "a": [
+          "很常见，通常只是从高亮高湿温室切换到居家环境的正常适应反应。只要顶芽坚挺、盆土没有积水发臭、没有虫害，稳定摆位并耐心等 2–3 周就会停落长新叶。",
+          "Very common—shifting from a humid bright greenhouse to a drier living room often causes a couple of older lower leaves to yellow. As long as the centre stays firm and soil is not soggy, hold steady and watch fresh growth.",
+          "Molto comune: il passaggio dalla serra luminosa e umida alla casa fa spesso ingiallire un paio di foglie basse. Finché il centro è sodo e il terriccio non ristagna, lascia che si ambienti senza spostarla."
+        ]
+      }
+    ]
+  },
+  "lighting-guide": {
+    "checklist": [
+      [
+        "在早、中、晚三个时段弯腰到“叶片高度”看窗外天空，而不是站在屋子中央凭人眼感觉。",
+        "Judge daylight at actual leaf height morning, noon, and late afternoon rather than trusting how bright the room feels to human eyes.",
+        "Valuta la luce all’altezza reale delle foglie al mattino, a mezzogiorno e nel pomeriggio, senza fidarti solo della percezione visiva."
+      ],
+      [
+        "把遮阳帘、树荫和阳台挑檐都算进来，并用我们的窗向光照匹配器复核不同离窗距离的光位衰减。",
+        "Factor in curtains, trees, and overhangs—and verify how distance cuts light using our Window-Light Plant Matcher.",
+        "Considera tende, alberi e balconi sovrastanti, verificando il calo con la distanza tramite il nostro strumento Luce finestra."
+      ],
+      [
+        "季节换季、树木落叶或从暗处挪往亮窗时，花 1–2 周循序加光并观察新叶大小与节间距离。",
+        "Re-check light when seasons shift or trees lose leaves, acclimatising plants over 1–2 weeks whenever increasing direct sun.",
+        "Ricontrolla la luce ai cambi di stagione e abitua gradualmente le piante in 1–2 settimane quando aumenti il sole diretto."
+      ]
+    ],
+    "mistakes": [
+      "最常见的光照误区是把“屋里白天不开灯就能看书”等同于“明亮散射光”。人眼感光范围极大，书架深处对人很舒适，对植物却可能只有窗台 5%–10% 的有效光量；另一大误区则是把耐阴植物当成“无光植物”，放进没窗的卫生间却指望它一直长新叶。",
+      "The classic light error is confusing human reading brightness with plant-usable light: our pupils widen automatically, making a shelf 2.5 m from a window look bright even when usable photons have dropped by 80–90%. The second trap is treating “low-light tolerant” as “no-light” in windowless rooms.",
+      "L’errore più frequente è confondere la luminosità comoda per leggere con la luce utile alle piante: a 2,5 metri dalla finestra l’energia luminosa cala dell’80–90%. Il secondo equivoco è considerare le piante da poca luce adatte a stanze totalmente buie."
+    ],
+    "faq": [
+      {
+        "q": [
+          "到底什么叫“明亮散射光（Bright indirect light）”？",
+          "What exactly counts as “bright indirect light” indoors?",
+          "Cosa significa esattamente “luce diffusa intensa” in casa?"
+        ],
+        "a": [
+          "指植物能看到大片明亮天空、但太阳光束不直接长时间烤在叶面上的位置——比如贴着无遮挡东窗/北窗、或距南窗/西窗 0.5–1.5 米、或拉了一层轻薄白纱帘的向阳窗边。",
+          "A spot with a wide view of bright sky where harsh midday sun beams do not bake the leaves directly—such as right beside a clear east window, 0.5–1.5 m off a south or west window, or directly behind a sheer white curtain.",
+          "Una posizione con ampia vista sul cielo luminoso dove i raggi diretti più forti non colpiscono a lungo le foglie: ad esempio accanto a una finestra a est, a 0,5–1,5 m da sud/ovest oppure dietro una tenda bianca leggera."
+        ]
+      },
+      {
+        "q": [
+          "普通家用白色 LED 灯泡能当植物补光灯用吗？",
+          "Can a regular household LED bulb work as a grow light?",
+          "Una normale lampadina LED bianca basta per far crescere le piante?"
+        ],
+        "a": [
+          "强光白光 LED（4000K–6500K、光通量高）在极近距离（20–30 cm）能辅助绿萝、袖珍椰子等耐阴植物维持生长，但普通天花板吸顶灯离植物超过 1.5 米后光强微乎其微。长期无窗养护还是选标明 PPFD 覆盖图的专用全光谱 LED 更省电稳妥。",
+          "A bright daylight-white LED bulb (4000K–6500K) mounted just 20–30 cm above tolerant foliage can help sustain pothos or parlour palms, whereas ceiling lamps 2 m away provide almost zero usable light. Dedicated full-spectrum LED grow bulbs with published PPFD specs perform far better.",
+          "Una lampadina LED bianca potente (4000K–6500K) montata a soli 20–30 cm può sostenere piante tolleranti come pothos o Chamaedorea, mentre le luci a soffitto non bastano. Le lampade LED a spettro completo con dati PPFD restano molto più efficaci."
+        ]
+      },
+      {
+        "q": [
+          "怎么看出家里的植物正在缺光？",
+          "What are the earliest signs a houseplant is not getting enough light?",
+          "Quali sono i primi segnali che una pianta riceve poca luce?"
+        ],
+        "a": [
+          "最早出现且最准的四个信号是：新叶比老叶越长越小、两片叶之间的茎节拉长（徒长）、花叶品种斑纹变绿褪色，以及盆土明明没多浇却隔了两周还干不透。",
+          "Four reliable early clues: each new leaf emerges smaller than the last, stem gaps stretch toward the window, variegated patterns fade toward solid green, and potting mix stays damp noticeably longer between waterings.",
+          "Quattro segnali chiari: nuove foglie più piccole delle precedenti, internodi allungati verso la finestra, perdita della variegatura e terriccio che impiega molto più tempo ad asciugare."
+        ]
+      }
+    ]
+  },
+  "repotting-guide": {
+    "checklist": [
+      [
+        "换盆前用试盆间隙与用土量计算器核对尺寸：新盆直径通常只比原根团大 2–4 cm（大落地盆 4–5 cm）。",
+        "Check clearances first with our pot-fit and soil-volume calculators: step up just 2–4 cm wider than the root ball (4–5 cm for floor trees).",
+        "Verifica le misure con i nostri calcolatori: scegli un vaso più largo di soli 2–4 cm rispetto alla zolla (4–5 cm per grandi piante)."
+      ],
+      [
+        "保持植株原有的埋土深度，绝不要把茎基部或叶心埋进新土下方。",
+        "Keep the plant at its exact original soil depth—never bury the stem collar or leaf crown deeper than before.",
+        "Mantieni la stessa profondità originale del colletto senza mai interrare la base dei fusti o delle foglie."
+      ],
+      [
+        "换盆后移到柔和散射光处缓苗 1–2 周并暂停施肥；多肉和仙人掌换盆后晾根 5–7 天再浇水。",
+        "Shelter newly repotted plants in bright indirect light for 1–2 weeks with no fertiliser; wait 5–7 days before watering freshly repotted cacti or succulents.",
+        "Tieni le piante appena rinvasate in luce diffusa per 1–2 settimane senza concime; per cactus e succulente attendi 5–7 giorni prima di bagnare."
+      ]
+    ],
+    "mistakes": [
+      "换盆最致命的两个错误是一次性“跳级”换进超大花盆，以及对健康根系暴力冲水洗根。多余无根湿土会长期闷住根系引发烂根，而暴力洗掉所有健康须根则会导致严重萎蔫；只有在发现大面积软腐烂根或严重根粉蚧时才需要彻底清旧土。",
+      "Two common repotting errors cause weeks of decline: jumping straight into a massive pot and aggressively washing healthy soil off intact roots. Extra unrooted compost stays wet and suffocates roots, while stripping fine root hairs causes heavy wilt; strip old soil completely only when treating rot or root pests.",
+      "Due errori classici rovinano il rinvaso: passare a un vaso troppo grande e lavare via con forza tutta la terra da radici sane. Il terriccio in eccesso resta fradicio e soffoca le radici; rimuovi tutto il vecchio substrato solo in caso di marciume o parassiti radicali."
+    ],
+    "faq": [
+      {
+        "q": [
+          "底部排水孔伸出一两根根须就必须立刻换盆吗？",
+          "Does one root poking out of the drainage hole mean I must repot right away?",
+          "Se spunta una radice dal foro di scolo devo rinvasare subito?"
+        ],
+        "a": [
+          "不一定。单根探底常只是根系追着托盘里的潮气长出来；轻捏脱盆查看，如果根团外圈仍有大量松散土、且浇完水能撑 5–7 天以上，原盆完全可以继续养，等整个根团紧密盘绕再换。",
+          "Not necessarily—one wandering root often just chases saucer moisture. Slide the root ball out to check: if plenty of loose soil remains and the pot still holds moisture normally, slip it back in until roots firmly wrap the outside.",
+          "Non sempre: spesso una singola radice cerca l’umidità del sottovaso. Sfila la zolla per controllare: se c’è ancora molto terriccio libero e la pianta non asciuga subito, puoi rimetterla nello stesso vaso."
+        ]
+      },
+      {
+        "q": [
+          "换盆后叶子蔫了是缺水吗，要不要继续浇水？",
+          "Why is my plant wilting after repotting—should I water it more?",
+          "Perché la pianta si è afflosciata dopo il rinvaso: devo bagnare ancora?"
+        ],
+        "a": [
+          "先测新土和旧根团中心湿度！轻度换盆应激（须根受损）即使土已湿润也会短暂发蔫，此时反复狂浇只会直接沤烂；只有确认旧根团发干吸不到水时，才对着中心缓慢补水。",
+          "Check both the old core and new outer ring first. Mild root disturbance causes temporary droop even in damp mix—piling on more water causes rot. Add water slowly over the centre only if the original root ball feels dry while outer mix is damp.",
+          "Controlla prima zolla centrale e anello esterno. Uno stress radicale lieve fa afflosciare le foglie anche con terra umida: aggiungere acqua provoca marciume. Bagna lentamente al centro solo se la vecchia zolla è rimasta asciutta."
+        ]
+      },
+      {
+        "q": [
+          "冬天可以给室内植物换盆吗？",
+          "Can I repot a houseplant in winter?",
+          "Posso rinvasare una pianta da appartamento in inverno?"
+        ],
+        "a": [
+          "常规升级换盆最好等到春夏生长季（新根长得快、恢复稳）；但如果冬季遇到烂根、花盆摔裂或土里长满根粉蚧，则必须立刻抢救换盆，只是换后务必控水保暖并摆到最亮窗位。",
+          "Routine upsizing is safest in spring or early summer when roots rebound fast. Emergency repotting—for root rot, a cracked pot, or root pests—can be done anytime; just keep the plant warm, bright, and slightly drier while it recovers.",
+          "I rinvasi di routine riescono meglio tra primavera e inizio estate. In caso di emergenza (marciume radicale, vaso rotto o parassiti) puoi rinvasare anche in inverno, tenendo poi la pianta al caldo, alla luce e con poca acqua."
+        ]
+      }
+    ]
+  },
+  "fertilizer-guide": {
+    "checklist": [
+      [
+        "施肥前先排查光照、浇水与虫害——生病、烂根或刚换盆未满 6–8 周的植物绝对不施肥。",
+        "Rule out light, root rot, and pests before feeding—never fertilise sick, dry, dormant, or freshly repotted plants (under 6–8 weeks).",
+        "Escludi prima luce scarsa, marciume e parassiti: non concimare mai piante sofferenti, a riposo o rinvasate da meno di 6–8 settimane."
+      ],
+      [
+        "先给干燥盆土稍微润湿再施液肥，并严格按上方液肥换算器算出小水壶的实际毫升数，宁淡勿浓。",
+        "Dampen dry soil lightly before applying liquid fertiliser, scaling exact millilitres for your jug with the calculator above.",
+        "Inumidisci leggermente il terriccio se è molto secco prima del concime liquido e calcola i millilitri esatti con lo strumento qui sopra."
+      ],
+      [
+        "核对盆里是否已有缓释肥颗粒（或袋装新土自带底肥），避免双倍叠肥烧根并记下施肥日期。",
+        "Check for existing slow-release pellets or pre-fertilised potting mix so you never double-feed, and log the date each time.",
+        "Controlla se nel vaso sono già presenti granuli a lento rilascio o terriccio preconcimato per evitare sovradosaggi."
+      ]
+    ],
+    "mistakes": [
+      "最常见的施肥事故是“看到黄叶就加倍灌肥”。黄叶九成以上源于积水烂根、缺光或老叶自然代谢，强行加肥只会把盐分浓度推高、烧毁仅剩的细根；另一常见陷阱是把花盆盖子当量勺估算，导致实际浓度高出标签 3–5 倍。",
+      "The classic fertiliser mistake is pouring extra plant food onto a yellowing plant. Most yellow leaves trace back to wet roots, dim light, or ageing—not starvation—and extra salts burn stressed roots immediately. Guessing with bottle caps instead of measuring millilitres also routinely overdoses small jugs.",
+      "L’errore più classico è concimare una pianta che ingiallisce: quasi sempre le foglie gialle dipendono da ristagni o poca luce e i sali in eccesso bruciano le radici già stressate. Anche dosare “a occhio” con il tappo porta spesso a sovradosaggi."
+    ],
+    "faq": [
+      {
+        "q": [
+          "室内观叶植物春夏到底多久施一次肥？",
+          "How often should I fertilise indoor foliage plants in spring and summer?",
+          "Ogni quanto concimare le piante da foglia in primavera ed estate?"
+        ],
+        "a": [
+          "处于明亮光照下、正在持续抽新叶的观叶植物，春夏每 3–4 周施一次半浓度到标准浓度的均衡液肥即可；生长缓慢的虎皮兰、金钱树、袖珍椰子每 6–8 周极淡施一次就绰绰有余，秋冬一律停肥。",
+          "Active foliage plants in bright light do well on balanced liquid feed every 3–4 weeks through spring and summer (half to full label rate). Slow growers like snake plants, ZZ plants, and parlour palms need only light feeding every 6–8 weeks—and pause all feeding in autumn and winter.",
+          "Le piante da foglia in crescita attiva e buona luce gradiscono un concime bilanciato ogni 3–4 settimane in primavera-estate. Specie lente come sansevieria, zamioculcas e Chamaedorea richiedono dosi leggere ogni 6–8 settimane, sospendendo tutto in inverno."
+        ]
+      },
+      {
+        "q": [
+          "液肥和缓释肥哪个更适合室内新手？",
+          "Is liquid fertiliser or slow-release granule fertiliser better for beginners?",
+          "Per chi inizia è meglio il concime liquido o quello a lento rilascio?"
+        ],
+        "a": [
+          "缓释肥在春季撒一次即可稳定释放 3–6 个月，极不容易手抖烧根，最适合怕忘或图省心的新手；液肥则更容易随季节停肥、控制浓度，适合爱观察长势的玩家——二者选其一即可，切勿同时满量叠加。",
+          "Slow-release pellets applied once in spring feed gently for 3–6 months with very low burn risk, making them effortless for beginners. Liquid fertiliser gives tighter seasonal control so you can stop immediately in winter—pick one rather than stacking both at full dose.",
+          "I granuli a lento rilascio applicati in primavera nutrono per 3–6 mesi con pochissimo rischio di bruciature. Il concime liquido offre un controllo più preciso stagione per stagione: scegli uno dei due senza sovrapporli."
+        ]
+      },
+      {
+        "q": [
+          "不小心施肥过浓把叶尖烧焦了怎么补救？",
+          "How do I rescue a houseplant after accidentally over-fertilising?",
+          "Come rimediare se ho esagerato con il concime?"
+        ],
+        "a": [
+          "趁盆底排水孔通畅，把整盆搬到水槽用大量室温清水缓慢淋洗 3–4 遍（水量约为盆容积的 3 倍），冲走多余可溶盐并彻底沥干；若土表已结厚盐壳，轻刮掉表层 1–2 cm 旧土换新土，随后至少停肥 2 个月。",
+          "Carry the pot to the sink and flush slowly with room-temperature plain water equal to 3–4 times the pot volume, letting runoff drain completely. Scrape off any white surface crust, replace the top 1–2 cm of mix, and skip all fertiliser for at least two months.",
+          "Porta il vaso al lavandino e risciacqua lentamente con acqua pulita pari a 3–4 volte il volume del vaso lasciando scolare bene. Rimuovi eventuali croste superficiali e sospendi il concime per almeno due mesi."
+        ]
+      }
+    ]
+  },
+  "pest-article": {
+    "checklist": [
+      [
+        "一旦发现可疑斑点、细网、白絮或黏腻蜜露，立刻把这盆搬离其他植物并单独放在易擦拭的托盘上。",
+        "Isolate any suspect pot onto its own tray immediately so crawling or flying pests cannot cross onto neighbouring foliage.",
+        "Isola subito il vaso sospetto su un vassoio separato per impedire ai parassiti di passare alle piante vicine."
+      ],
+      [
+        "在清理或用药前先做白纸拍打并用手机微距拍照，分清红蜘蛛、介壳虫、粉蚧、蓟马还是小黑飞再对症处理。",
+        "Tap leaves over white paper and zoom in with your phone camera to separate spider mites, scale, mealybugs, thrips, and fungus gnats before choosing a treatment.",
+        "Scuoti le foglie su carta bianca e ingrandisci con il telefono per distinguere ragnetto rosso, cocciniglia, tripidi e sciaridi prima di trattare."
+      ],
+      [
+        "所有虫害都需要连续 3–4 轮、每隔 5–7 天复查补治，打断虫卵孵化的下一代周期，确认三周无新增活虫再归位。",
+        "Repeat cleaning or label-approved treatment every 5–7 days for 3–4 rounds to break the egg-hatch cycle before returning the pot to your shelf.",
+        "Ripeti pulizia o trattamento ogni 5–7 giorni per 3–4 cicli per interrompere la schiusa delle uova prima di rimettere la pianta con le altre."
+      ]
+    ],
+    "mistakes": [
+      "治虫复发率高的头号原因是“只清理一次就以为好了”。绝大多数杀虫皂或清水冲洗只能清除成虫，无法消灭藏在叶腋或土里的虫卵，一周后新虫孵化便卷土重来；另一个常见踩坑是在强光直射下喷洒印楝油或肥皂水，直接把叶片晒黑灼伤。",
+      "The main reason indoor pests bounce back is treating just once: sprays and wipes knock down adults while eggs hatch a week later. The second common mistake is spraying insecticidal soap or horticultural oil in direct sun or high heat, which scorches delicate leaves overnight.",
+      "La causa principale delle recidive è fare un solo intervento: si eliminano gli adulti ma le uova schiudono una settimana dopo. Evita inoltre di spruzzare saponi o oli al sole diretto o con forte caldo per non bruciare le foglie."
+    ],
+    "faq": [
+      {
+        "q": [
+          "室内发现红蜘蛛或粉蚧，必须喷强效化学农药吗？",
+          "Do I need harsh chemical pesticides to clear spider mites or mealybugs indoors?",
+          "Servono pesticidi chimici forti per eliminare ragnetto rosso o cocciniglia in casa?"
+        ],
+        "a": [
+          "轻中度感染通常不需要。强力温水冲洗叶背、75% 酒精棉签点杀粉蚧/介壳虫，配合合规园艺杀虫皂每 5–7 天连续处理 3–4 轮，在室内既安全（对人和宠物风险低得多）又非常有效。",
+          "Usually not for mild-to-moderate outbreaks. Thorough lukewarm leaf-underside showers, rubbing-alcohol swabs on mealybugs/scale, and label-rate insecticidal soap repeated every 5–7 days for 3–4 weeks clear most home infestations safely.",
+          "Di solito no nei casi lievi o medi. Risciacqui mirati sotto le foglie, tamponamenti con alcol su cocciniglie e sapone molle ogni 5–7 giorni per 3–4 settimane risolvono gran parte dei problemi in sicurezza."
+        ]
+      },
+      {
+        "q": [
+          "土里飞出的黑色小蚊子（小黑飞 / 蕈蚊）会咬死植物吗？",
+          "Will fungus gnats flying out of potting soil kill my houseplants?",
+          "Gli sciaridi (moscerini del terriccio) uccidono le piante da appartamento?"
+        ],
+        "a": [
+          "成虫只是烦人并不直接吃叶，但大量幼虫在长期潮湿腐殖土里会啃食幼苗细根。最管用的组合拳是让表土彻底收干 3–5 cm、铺黄色粘虫板抓成虫，并用对宠物安全的苏云金杆菌（BTI）水浇灌清除土中幼虫。",
+          "Adult fungus gnats are mostly a nuisance, though heavy larval populations nibble fine roots on seedlings. Let the upper 3–5 cm dry between waterings, catch adults on yellow sticky cards, and drench damp soil with pet-safe BTI (Bacillus thuringiensis israelensis) to stop larvae.",
+          "Gli adulti danno soprattutto fastidio, ma molte larve nel terriccio fradicio danneggiano le radici giovani. Fai asciugare bene i primi 3–5 cm, usa trappole cromotropiche gialle e irriga con BTI biologico per eliminare le larve."
+        ]
+      },
+      {
+        "q": [
+          "买回来的新植物怎么预防把虫带进家？",
+          "How do I quarantine a new houseplant so pests do not spread?",
+          "Come fare la quarantena a una nuova pianta per evitare parassiti?"
+        ],
+        "a": [
+          "新植物到家后先单独放在另一房间或至少隔开 1–2 米的窗边观察 14 天，买回当天顺手用温水轻冲叶面叶背、检查叶腋和盆底排水孔，确认两周无虫斑无黏液再并入主力植物群。",
+          "Keep newcomers in a separate room or at least 1–2 metres away for 14 days, checking leaf undersides, stem joints, and drainage holes on day one and again on day seven before joining your main collection.",
+          "Tieni le nuove arrivate separate per 14 giorni controllando pagina inferiore, nodi e fori di scolo al giorno 1 e al giorno 7 prima di affiancarle alle altre piante."
+        ]
+      }
+    ]
+  },
+  "araceae-guide": {
+    "checklist": [
+      [
+        "先分清主茎与叶柄：绑带只轻绕在两个茎节之间的主茎上，绝对不要把会追光转动的叶柄绑死。",
+        "Tell main stem from leaf stalk before tying: loop soft ties only around the internode on the stem, leaving petioles free to turn toward light.",
+        "Distingui sempre fusto e picciolo: lega solo il fusto tra due nodi lasciando liberi i piccioli di orientarsi verso la luce."
+      ],
+      [
+        "把支架插在气生根冒出的“背面”，叶片自然朝向主窗光源，不要来回频繁旋转爬架后的龟背竹。",
+        "Anchor the pole behind the aerial-root side (the back of the stem) while keeping leaf faces pointed consistently toward the window.",
+        "Posiziona il tutore dietro il lato delle radici aeree mantenendo le foglie rivolte stabilmente verso la finestra."
+      ],
+      [
+        "随着主茎增粗每 2–3 个月检查一次绑带松紧，并确认新叶鞘抽出时没有被绳子卡住撕裂。",
+        "Check ties every 2–3 months as stems thicken and ensure emerging leaf sheaths clear every loop cleanly.",
+        "Controlla i legacci ogni 2–3 mesi mentre il fusto si ingrossa e verifica che le nuove guaine fogliari restino libere."
+      ]
+    ],
+    "mistakes": [
+      "绑扎天南星科植物时最容易踩的两个坑：一是用细铁丝或紧扎带把叶柄一起绑在柱子上，导致叶片憋断发黄；二是为了“对称好看”每周 180° 旋转已经上柱的龟背竹，结果叶柄反复拧麻花、越长越乱。让它稳定面向窗户，新叶自然排列得整整齐齐。",
+      "Two common staking errors deform climbing aroids: strapping leaf stalks tightly to the pole (snapping or yellowing leaves) and spinning a staked monstera 180° every week, which twists petioles into a tangle. Let staked climbers face one steady window light source for clean, layered foliage.",
+      "Due errori frequenti con i tutori sono legare stretti i piccioli (che ingialliscono o si spezzano) e ruotare ogni settimana una monstera già tutorata, attorcigliando le foglie. Lascia le foglie orientate stabilmente verso la stessa finestra."
+    ],
+    "faq": [
+      {
+        "q": [
+          "苔藓柱、椰棕柱和普通木棍，天南星科选哪种支架最好？",
+          "Which support is best for climbing aroids: a moss pole, coco coir pole, or wooden plank?",
+          "Qual è il miglior tutore per aracee: muschio, fibra di cocco o asse di legno?"
+        ],
+        "a": [
+          "湿润苔藓柱能让气生根真正扎进去吸收水分、叶片长大最快，但需要每周补湿否则干硬；椰棕柱和粗木板维护省心、只提供稳固机械支撑，也很适合室内干燥环境下的龟背竹与蔓绿绒。",
+          "Damp sphagnum moss poles let aerial roots root inside for fastest leaf sizing, though they need regular rewetting. Coco coir poles and untreated cedar planks require zero upkeep and still provide solid structural support that triggers larger leaves.",
+          "I tutori in sfagno umido permettono alle radici aeree di penetrare e ingrandire velocemente le foglie, ma vanno inumiditi spesso. I tutori in fibra di cocco o legno grezzo non richiedono manutenzione e sostengono comunque benissimo il fusto."
+        ]
+      },
+      {
+        "q": [
+          "绿萝向上攀爬真的会让叶子变大甚至开裂吗？",
+          "Does letting golden pothos climb actually make its leaves bigger?",
+          "Far arrampicare il pothos fa davvero crescere foglie molto più grandi?"
+        ],
+        "a": [
+          "是的！天南星科藤本天生向上攀树生长，只要向上固定在支架上并给足明亮散射光，绿萝的成熟叶片可长到巴掌大甚至出现羽状裂口；而垂吊生长的绿萝叶片通常会越往下越小。",
+          "Yes—climbing mimics how Epipremnum grows up tropical tree trunks. Given bright indirect light and an upward support, pothos transitions toward hand-sized leaves and can even fenestrate, whereas trailing vines gradually size down.",
+          "Sì: arrampicarsi riproduce la crescita naturale sugli alberi. Con buona luce diffusa e un tutore verticale il pothos produce foglie molto più larghe, mentre i tralci ricadenti tendono a rimpicciolirsi."
+        ]
+      },
+      {
+        "q": [
+          "一盆龟背竹或蔓绿绒里种了三四棵朝向各异的苗怎么办？",
+          "What if my nursery pot contains multiple aroid stems facing opposite directions?",
+          "Cosa fare se un vaso di monstera contiene più fusti orientati in direzioni opposte?"
+        ],
+        "a": [
+          "商品盆栽常把 2–4 棵插穗合栽显饱满。可以在春季换盆时顺根团把它们拆开分盆，或者把每棵的背面都转向中央同一根支架再重新摆正，免得叶片互相打架遮光。",
+          "Nurseries frequently plant 2–4 cuttings in one pot for instant fullness. At your next spring repot, gently divide them into separate pots or re-orient each stem so every aerial-root back faces a shared central pole.",
+          "I vivai spesso inseriscono 2–4 talee nello stesso vaso. Al prossimo rinvaso primaverile puoi separarle oppure ruotarle in modo che il retro di ogni fusto guardi verso lo stesso tutore centrale."
+        ]
+      }
+    ]
+  },
+  "calathea-care": {
+    "checklist": [
+      [
+        "对比早晚叶片角度区分正常“祈祷睡眠运动”与全天不展的失水卷叶，先摸根团再查风口。",
+        "Compare morning and evening leaf angles to separate normal nightly “prayer” folding from midday stress curling before adding water.",
+        "Confronta le foglie al mattino e alla sera per distinguere il normale movimento notturno dall’arrotolamento da stress."
+      ],
+      [
+        "自来水偏硬或含氟氯地区直接改用雨水、过滤水或蒸馏水，并确保盆土均匀微润从不积水。",
+        "Use rainwater, filtered, or distilled water where tap water is hard or fluoridated, keeping mix evenly lightly moist without soggy saucers.",
+        "Usa acqua piovana, filtrata o distillata se l’acqua di rubinetto è dura o clorata, mantenendo il substrato appena umido senza ristagni."
+      ],
+      [
+        "每月用微湿软布轻擦叶面叶背一次，顺手排查竹芋最易招惹的叶背红蜘蛛。",
+        "Wipe both sides of patterned blades monthly with a soft damp cloth—cleaning dust while catching spider mites early.",
+        "Pulisci delicatamente entrambe le pagine fogliari ogni mese con un panno umido per rimuovere polvere e intercettare subito il ragnetto rosso."
+      ]
+    ],
+    "mistakes": [
+      "把竹芋养出满盆焦边最常见的原因不是忘了浇水，而是“暖气房低湿 + 自来水盐分 + 过量追肥”三重叠加。一旦发现新叶持续焦尖，先停肥两个月、改用过滤水、移离空调和暖气出风口，并把空气湿度稳在 50%–60%，往往比狂喷叶面水有效得多。",
+      "Crispy calathea margins usually stem from a triple punch of dry heated air, hard fluoridated tap water, and excess fertiliser—not forgetting to water. Pausing fertiliser, switching to filtered water, stepping away from HVAC vents, and keeping room humidity near 55% beats occasional misting every time.",
+      "I bordi secchi della calatea nascono spesso dall’unione di aria secca, acqua di rubinetto ricca di sali e troppo concime. Sospendere il concime, usare acqua filtrata, allontanarsi dai termosifoni e tenere l’umidità intorno al 55% è molto più efficace delle nebulizzazioni saltuarie."
+    ],
+    "faq": [
+      {
+        "q": [
+          "竹芋焦枯发褐的叶边可以修剪掉吗？",
+          "Can I trim crispy brown edges off my calathea leaves?",
+          "Posso tagliare i bordi marroni secchi delle foglie di calatea?"
+        ],
+        "a": [
+          "可以。用干净小剪刀顺着叶片自然弧度修去干脆褐色边缘，并留出大约 1 mm 的极窄干边，避免剪到健康绿肉引起新的切口氧化发褐。",
+          "Yes—use clean sharp scissors to follow the leaf’s natural curve while leaving a 1 mm sliver of dry brown margin so you do not cut into living green tissue and trigger fresh browning.",
+          "Sì: usa forbici pulite seguendo il profilo naturale della foglia e lasciando un bordino secco di circa 1 mm per non ferire il tessuto verde vivo."
+        ]
+      },
+      {
+        "q": [
+          "竹芋晚上不再竖起叶子了是生病吗？",
+          "Why did my calathea stop folding its leaves up at night?",
+          "Perché la mia calatea non solleva più le foglie la sera?"
+        ],
+        "a": [
+          "原因通常是光线太暗（缺乏明暗节律）、盆土过干或过湿导致膨压不足、环境偏冷低于 16°C，或叶片刚受红蜘蛛侵扰。先检查温湿度与根团干湿，环境恢复稳定后睡眠运动通常会回来。",
+          "Slowed prayer movement usually signals dim light with weak day-night contrast, soil too dry or waterlogged, chilly rooms under 16°C, or early spider mites. Once moisture, warmth, and light stabilise, nightly lifting usually resumes.",
+          "Dipende spesso da luce troppo fioca, terriccio troppo secco o troppo bagnato, freddo sotto i 16°C o presenza di ragnetto rosso. Ristabilendo luce, calore e umidità il movimento di solito riprende."
+        ]
+      },
+      {
+        "q": [
+          "所有竹芋都对猫狗无毒吗？",
+          "Are all Calathea and Maranta prayer plants safe for cats and dogs?",
+          "Tutte le Calathea e Maranta sono sicure per cani e gatti?"
+        ],
+        "a": [
+          "是的。竹芋科的孔雀竹芋、青苹果竹芋、猫眼竹芋及肖竹芋属（Goeppertia / Calathea / Maranta）均经 ASPCA 列为对猫狗无毒，非常受养宠家庭欢迎。",
+          "Yes—popular prayer plants across Goeppertia, Calathea, and Maranta are listed by the ASPCA as non-toxic to cats and dogs, making them favourite colourful foliage picks for pet homes.",
+          "Sì: le principali piante della famiglia delle Marantaceae (Goeppertia, Calathea, Maranta) sono confermate non tossiche per cani e gatti secondo ASPCA."
+        ]
+      }
+    ]
+  },
+  "succulent-summer": {
+    "checklist": [
+      [
+        "连续阴雨刚转晴时立刻倒空托盘、把淋湿多肉移到通风遮阴处，切忌湿盆直接迎午后烈日。",
+        "After a rainy spell, empty saucers immediately and shelter wet succulents in breezy bright shade rather than midday sun.",
+        "Dopo giorni di pioggia svuota subito i sottovasi e tieni le succulente bagnate in ombra luminosa e ventilata lontano dal sole forte."
+      ],
+      [
+        "优先检查上釉瓷盆与套盆内的厚土盆——它们常比红陶小盆多湿好几天，极易闷熟化水。",
+        "Inspect glazed and cachepot containers first: they stay saturated days longer than small unglazed terracotta pots.",
+        "Controlla prima i vasi smaltati o nei coprivasi, che restano fradici giorni più a lungo rispetto alla terracotta."
+      ],
+      [
+        "气温持续超过 32°C 时改用傍晚凉爽时极少量沿盆边润根，并保证空气持续流动。",
+        "Above 32°C, give only sparse evening rim sips when leaves shrink markedly and keep air moving with open windows or a gentle fan.",
+        "Sopra i 32°C bagna pochissimo solo di sera lungo il bordo quando le foglie cedono molto e garantisci costante ricambio d’aria."
+      ]
+    ],
+    "mistakes": [
+      "多肉度夏伤亡最惨重的瞬间往往不是阴雨天本身，而是“连阴雨转晴的第一天暴晒”加上“看见底叶干皱就中午浇透水”。高温高湿组合会在 24 小时内把根颈蒸出黑腐；拉 50% 遮阳网、拉开盆距和严格避开高温时段浇水才是活过三伏天的关键。",
+      "Most summer succulent losses strike not during the rain itself, but on the first blazing sunny afternoon afterward—or from soaking dormant plants during midday heat. Hot, wet, stagnant pots trigger black rot within 24 hours; shade cloth, spacing pots apart, and cool-evening restraint save far more plants.",
+      "Gran parte delle perdite estive avviene al primo pomeriggio rovente dopo la pioggia o bagnando a mezzogiorno piante a riposo. Caldo, acqua e aria ferma scatenano il marciume in 24 ore: ombra parziale, spazio tra i vasi e acqua minima di sera fanno la differenza."
+    ],
+    "faq": [
+      {
+        "q": [
+          "夏天多肉休眠期要完全一滴水都不浇吗？",
+          "Should I stop watering succulents completely all summer?",
+          "Devo smettere del tutto di bagnare le succulente in estate?"
+        ],
+        "a": [
+          "视品种与室温而定：生石花、龟甲龙、熊童子等严格冬型种盛夏基本断水；普通景天科（拟石莲、桃蛋等）若外圈多片叶片明显起皱发软，可在凉爽傍晚沿盆边少量给水（不浇透）维持毛细根不干死，切忌高温闷湿。",
+          "It depends on the genus: strict winter growers (Lithops, Dioscorea, bear’s paw) rest almost bone dry, whereas common Echeveria and Graptopetalum appreciate a light cool-evening rim sip when outer leaves wrinkle heavily—never a full drench in humid heat.",
+          "Dipende dal genere: specie invernali come Lithops, Dioscorea o zampa d’orso restano quasi asciutte, mentre Echeveria e simili tollerano un leggero giro d’acqua serale lungo il bordo solo se le foglie raggrinziscono molto."
+        ]
+      },
+      {
+        "q": [
+          "多肉晒伤的白色干斑还能恢复吗？",
+          "Will white sunburn scars on succulent leaves heal?",
+          "Le macchie bianche da scottatura solare sulle succulente spariscono?"
+        ],
+        "a": [
+          "已经晒焦的浅褐或白干斑是永久疤痕，无法变回原样，但只要中心生长点完好，植株不会死。把花盆撤回柔和光位或加遮阳网，随着春秋生长新叶展开，受损老叶最终会被自然代谢替换。",
+          "Sunburn scars are permanent on existing blades, yet as long as the central crown stays green and firm the plant recovers. Add shade immediately and wait for fresh autumn rings to gradually grow out the scarred leaves.",
+          "Le bruciature solari restano permanenti sulle foglie colpite, ma se il centro è sano la pianta si riprende: ombreggia subito e attendi che le nuove foglie autunnali sostituiscano quelle segnate."
+        ]
+      },
+      {
+        "q": [
+          "室内空调房养多肉夏天还需要遮阴控水吗？",
+          "Do succulents kept in an air-conditioned room still go summer dormant?",
+          "Le succulente in una stanza con aria condizionata entrano comunque in riposo estivo?"
+        ],
+        "a": [
+          "室温恒定在 24–26°C 的空调房能大幅减轻高温闷热休眠，多肉度夏容易得多；但玻璃窗后正午直射温度仍可飙到 35°C 以上，贴窗摆放时仍需注意拉薄帘隔热并确保通风。",
+          "Cool air-conditioned rooms (24–26°C) dramatically reduce summer heat dormancy and rot risk, though sunlit glass sills can still heat past 35°C—keep a little airflow and shield from fierce midday window glare.",
+          "Le stanze climatizzate (24–26°C) riducono molto lo stress estivo, ma dietro i vetri al sole la temperatura può comunque superare i 35°C: mantieni buona aria e scherma le ore centrali più intense."
+        ]
+      }
+    ]
+  },
+  "cactus-guide": {
+    "checklist": [
+      [
+        "先分清手里的仙人掌属于“沙漠型（金琥、仙人球）”还是“热带雨林附生型（蟹爪兰、昙花）”，两者的光水完全相反。",
+        "Identify whether your cactus is a desert type (golden barrel) or a tropical forest epiphyte (Christmas cactus)—their light and water needs are opposites.",
+        "Distingui sempre tra cactus desertici (cuscino della suocera) ed epifiti di foresta (cactus di Natale): hanno esigenze opposte di luce e acqua."
+      ],
+      [
+        "沙漠仙人掌用至少 60%–75% 矿物颗粒土并在冬季保持 5–12°C 干冷休眠；森林仙人掌用疏松兰花树皮泥炭土并保持微润不积水。",
+        "Pot desert cacti in 60–75% mineral grit with a dry cool winter rest (5–12°C); grow forest cacti in airy bark-peat mix kept lightly moist during growth.",
+        "Usa 60–75% di inerti e riposo invernale asciutto per i cactus desertici; terriccio arioso con corteccia e umidità più regolare per quelli di foresta."
+      ],
+      [
+        "观测顶端新生刺座间距判断光照是否充足，发现变尖变绿立刻逐步移向更明亮窗位。",
+        "Compare spine spacing at the growing tip against lower ribs—narrowing pale growth means it needs brighter light gradually.",
+        "Confronta la distanza delle nuove areole in cima con le file più basse: una cima chiara e stretta segnala poca luce."
+      ]
+    ],
+    "mistakes": [
+      "把所有带“仙人掌”名字的植物放在同一窗台、用同一浇水节奏，是造成蟹爪兰干瘪或金琥烂球的首要原因。蟹爪兰、令箭荷花原生在热带雨林树枝上，暴晒和彻底久旱都会让茎节发紫发皱；而沙漠球类冬季只要浇大水几乎必烂根。",
+      "Grouping every cactus on one sill under one watering schedule quickly kills one of them: rainforest epiphytes like Christmas cactus shrivel in desert drought and scorching glass, while desert barrels rot if kept warm and wet through dim winter months.",
+      "Trattare tutti i cactus allo stesso modo rovina facilmente metà collezione: i cactus di foresta soffrono il sole rovente e la siccità prolungata, mentre quelli desertici marciscono se bagnati in inverno al buio."
+    ],
+    "faq": [
+      {
+        "q": [
+          "沙漠仙人掌冬季为什么最好“低温断水”？",
+          "Why do desert cacti need a cool, dry winter rest?",
+          "Perché i cactus desertici hanno bisogno di un riposo invernale fresco e asciutto?"
+        ],
+        "a": [
+          "冬季日照短弱，仙人掌进入生理休眠几乎不吸水；如果一边浇水一边摆在温暖暗处，不是直接烂根，就是强行抽出一截细弱畸形的“葫芦顶”徒长段。干爽凉爽（5–12°C）越冬既保命又能促来年开花。",
+          "Short, dim winter days halt normal growth. Watering in warm indoor dimness either rots inactive roots or forces skinny, deformed etiolated tips; a dry, cool rest (5–12°C) keeps the form round and triggers spring buds.",
+          "Con poca luce invernale la crescita si ferma: bagnare al caldo provoca marciume o cime filate e deformi. Un riposo fresco (5–12°C) e asciutto preserva la forma e favorisce i fiori primaverili."
+        ]
+      },
+      {
+        "q": [
+          "蟹爪兰夏天为什么叶片发红发软、看着像要死了？",
+          "Why do Christmas cactus segments turn reddish and limp in summer?",
+          "Perché il cactus di Natale diventa rossastro e floscio in estate?"
+        ],
+        "a": [
+          "两种最常见原因：一是直射阳光过强造成红褐晒斑应激，二是高温闷湿引起细根受损吸不到水。先检查盆土干湿并移到明亮散射光凉爽处，如果茎基发软可立刻剪取健康顶节重新扦插。",
+          "Either too much direct sun (reddish stress pigment) or heat-stressed roots failing to absorb water. Check soil moisture, shift to bright cool indirect light, and propagate firm green segments if the base turns mushy.",
+          "Di solito dipende da sole diretto eccessivo o radici stressate dal caldo. Controlla il terriccio, sposta la pianta in luce diffusa fresca e, se la base cede, fai talee dai segmenti verdi sani."
+        ]
+      },
+      {
+        "q": [
+          "徒长变尖的仙人掌还能变回圆球吗？",
+          "Can an etiolated, pointy cactus turn round again?",
+          "Un cactus allungato e appuntito può tornare tondo?"
+        ],
+        "a": [
+          "已经拉细变尖的那一段无法缩回圆润；不过逐步加强全日照后，上方新长出的部分会重新变宽。柱状仙人掌也可在春夏从变细处下方平整切头，让母株在光足处长出健壮新侧芽。",
+          "The already stretched narrow waist stays permanent, though stronger sun makes newer upper growth widen again. Columnar cacti can be cleanly trimmed below the thin waist in warm spring so strong light pushes thick new side offsets.",
+          "Il tratto già ristretto resta tale, ma aumentando la luce la nuova crescita in alto si allargherà di nuovo. I cactus colonnari si possono anche tagliare in primavera sotto il restringimento per stimolare nuovi polloni robusti."
+        ]
+      }
+    ]
+  },
+  "phalaenopsis-care": {
+    "checklist": [
+      [
+        "花谢后先透过透明内盆核查根系与中心水苔状态，再决定留绿花梗还是先修根换新树皮。",
+        "Inspect roots and the inner moss core through the clear pot after flowering before deciding whether to keep a green spike or repot.",
+        "A fine fioritura guarda radici e centro del vaso trasparente prima di decidere se conservare lo stelo verde o rinvasare."
+      ],
+      [
+        "只用消毒剪刀切除完全干黄的花梗或空瘪发黑的烂根，绝不剪掉表面银白但捏着硬实的健康根。",
+        "Sanitise shears and trim only fully dried spikes or mushy/hollow roots—never cut firm silvery-white live roots.",
+        "Usa forbici disinfettate e taglia solo steli secchi o radici molli e vuote, mai le radici argentate ma sode."
+      ],
+      [
+        "复花期靠秋季 3–4 周夜间 15–17°C 温差促芽，期间保持明亮散射光与规律淡肥。",
+        "To trigger next season’s spike, give 3–4 weeks of cooler autumn nights (15–17°C) alongside bright indirect light and light feeding.",
+        "Per stimolare il nuovo stelo floreale offri in autunno 3–4 settimane di notti fresche (15–17°C) con buona luce diffusa."
+      ]
+    ],
+    "mistakes": [
+      "蝴蝶兰花谢后最常见的错误是“一刀切”或“盲目换大盆”：有些花友把本来还能二次抽花枝的绿花梗剪得太早，而另一些则在根系已经腐烂发空时硬留花梗催花，最终拖垮整株。记住先保根叶强壮，再谈二次开花。",
+      "Two opposite mistakes derail post-bloom moth orchids: leaving a green spike to rebloom on a weak plant with rotting roots (exhausting it), or upsizing into a huge pot of dense compost. Prioritise firm leaves and active green root tips in an airy, snug pot first—blooms always follow healthy roots.",
+      "Due errori opposti compromettono la Phalaenopsis dopo la fioritura: forzare una seconda fioritura su una pianta con radici marce oppure rinvasarla in un vaso enorme e compatto. Punta sempre prima su radici sane e substrato arioso: i fiori seguiranno naturalmente."
+    ],
+    "faq": [
+      {
+        "q": [
+          "蝴蝶兰长出的新芽怎么区分是新根还是新花梗？",
+          "How do I tell a new moth orchid flower spike from a new root?",
+          "Come distinguere un nuovo stelo floreale da una nuova radice nella Phalaenopsis?"
+        ],
+        "a": [
+          "看形状和节鳞：新根尖端圆润光滑（像蜡笔头），后方很快发白变银绿；新花梗扁平带小“手套”状分瓣尖端，略微向上生长且节间有细小三角形苞片。",
+          "Roots have smooth, rounded crayon-like tips that turn silvery behind the growing tip, whereas flower spikes look flattened with a mitten-shaped tip, visible triangular node scales, and usually emerge just beneath a leaf midline.",
+          "Le radici hanno punta tonda e liscia seguita da una parte argentata; gli steli floreali sono appiattiti con punta a “manopola”, piccole squame triangolari ai nodi e spuntano sotto la linea centrale della foglia."
+        ]
+      },
+      {
+        "q": [
+          "蝴蝶兰换盆后水苔和松树皮选哪个更不容易烂根？",
+          "Should I repot a moth orchid in sphagnum moss or orchid bark?",
+          "Per rinvasare la Phalaenopsis è meglio lo sfagno o la corteccia?"
+        ],
+        "a": [
+          "大多数居家环境选粗细适中的发酵松树皮（可混 15%–20% 粗水苔或珍珠岩）最不容易沤烂，浇完 5–8 天自然收干；纯水苔保水极强，只适合干燥气候或能严格管住手少浇水的人。",
+          "Medium-grade fir bark (optionally blended with 15–20% loose sphagnum or perlite) is far more forgiving in most homes and resists soggy core rot; pure sphagnum suits very dry rooms or disciplined, infrequent waterers.",
+          "La corteccia di pino media (eventualmente con 15–20% di sfagno soffice) è molto più sicura contro i ristagni nella maggior parte delle case; lo sfagno puro richiede grande cautela."
+        ]
+      },
+      {
+        "q": [
+          "蝴蝶兰伸出花盆外面的气生根要塞回盆里或剪掉吗？",
+          "Should I tuck or cut aerial roots growing outside my orchid pot?",
+          "Devo infilare nel vaso o tagliare le radici aeree dell’orchidea?"
+        ],
+        "a": [
+          "千万别剪！健康的银白气生根正在帮植株从空气中吸收水分和氧气，硬往盆里掰反而容易折断。顺其自然留着即可，干燥季节可偶尔轻喷气生根（避开叶心）。",
+          "Leave them intact—firm silvery aerial roots breathe and absorb ambient moisture, and forcing stiff roots back into bark snaps them. Only trim hollow, papery dead roots.",
+          "Non tagliarle: le radici aeree sode respirano e assorbono umidità, mentre forzarle nel vaso le spezza. Elimina solo quelle completamente secche o vuote."
+        ]
+      }
+    ]
+  },
+  "bulb-flower-guide": {
+    "checklist": [
+      [
+        "买球时先核对包装是否标注“已预冷 / 五度球（Prepared）”，再用上方球根花期倒推计算器定出上盆与入室日。",
+        "Check whether bulbs are sold pre-chilled (“prepared”) before buying, then map your exact potting and move-in dates with the planner above.",
+        "Verifica se i bulbi sono già refrigerati (“preparati”), poi calcola date di messa a dimora e forzatura con il pianificatore qui sopra."
+      ],
+      [
+        "低温春化期保持 2–9°C 黑暗微潮（切忌冰冻和积水），且绝不要把球根和成熟苹果、香蕉放在同一冰箱隔层。",
+        "Hold chilling bulbs dark and barely damp at 2–9°C—never frozen or soggy—and keep them away from ripening apples or bananas whose ethylene gas aborts flower buds.",
+        "Durante il freddo tieni i bulbi al buio a 2–9°C appena umidi, senza gelo né ristagni, e lontani da mele o banane mature che rilasciano etilene."
+      ],
+      [
+        "移入室内见光后避开暖气片直烤，保持 15–18°C 凉爽明亮可让花梗直立且花期延长一倍。",
+        "Once shoots emerge indoors, place them in bright cool light (15–18°C) away from radiators so stems stay sturdy and blooms last twice as long.",
+        "Quando i germogli passano alla luce, scegli una zona luminosa e fresca (15–18°C) lontana dai termosifoni per steli robusti e fioriture più lunghe."
+      ]
+    ],
+    "mistakes": [
+      "室内种球根最常翻车的两件事：一是误把需要 12 周以上低温的郁金香和水仙当成免春化纸白水仙直接摆暖气房，结果只长叶子不开花或严重夹箭；二是把种球放进堆满苹果梨的冰箱冷藏，水果释放的乙烯直接把球心花芽“熏死”。",
+      "Two classic mistakes spoil forced bulbs: skipping the full chilling window on tulips or daffodils (leaving short stuck blooms or pure foliage), and chilling bulbs beside apples or pears in a fruit drawer—ethylene gas quietly aborts flower buds inside the bulb.",
+      "Due errori rovinano spesso la forzatura: saltare il periodo di freddo necessario a tulipani o narcisi (ottenendo solo foglie) e conservare i bulbi nel frigorifero accanto a mele o pere, il cui etilene danneggia i boccioli interni."
+    ],
+    "faq": [
+      {
+        "q": [
+          "哪些室内球根不需要冰箱冷藏春化、买来就能种？",
+          "Which indoor bulbs bloom without needing a cold chilling period?",
+          "Quali bulbi fioriscono in casa senza bisogno di freddo preventivo?"
+        ],
+        "a": [
+          "纸白水仙（Paperwhite Narcissus）与朱顶红（Amaryllis / Hippeastrum）天生不需要低温春化，常温上盆或水培 4–8 周即可开花；风信子、郁金香、葡萄风信子则必须满足冷处理（或直接买预冷球）。",
+          "Paperwhite narcissus and amaryllis (Hippeastrum) need zero cold chilling—just pot or set over pebbles in warmth and expect flowers in 4–8 weeks. Hyacinths, tulips, and crocuses require full chilling unless sold pre-chilled.",
+          "Narcisi paperwhite e amaryllis (Hippeastrum) non richiedono freddo preventivo e fioriscono in 4–8 settimane; giacinti, tulipani e crochi richiedono invece il freddo salvo acquisto di bulbi già preparati."
+        ]
+      },
+      {
+        "q": [
+          "室内水培或盆栽开花后的郁金香、风信子来年还能在室内复花吗？",
+          "Can forced indoor tulips or hyacinths be forced indoors a second year?",
+          "I tulipani o i giacinti forzati in casa possono rifiorire al chiuso l’anno dopo?"
+        ],
+        "a": [
+          "再次室内水培强迫开花几乎很难饱满，因为一次水培耗光了球内养分。花后立刻剪去残花、保留绿叶转栽到室外阳光花坛养球，1–2 年后它们可以在户外花园里重新开出漂亮春花。",
+          "Forced bulbs rarely rebloom strongly indoors a second time because forcing depletes their reserves. Snip spent blooms while leaving green leaves, plant them outdoors in sunny soil once frost passes, and many return in garden beds over 1–2 years.",
+          "Difficilmente rifioriscono bene con una seconda forzatura al chiuso perché esauriscono le riserve. Taglia solo i fiori sfioriti, conserva le foglie verdi e piantali in piena terra al sole: molti tornano a fiorire in giardino dopo 1–2 anni."
+        ]
+      },
+      {
+        "q": [
+          "纸白水仙长得太高东倒西歪怎么办？",
+          "How do I keep tall paperwhite narcissus stems from flopping over?",
+          "Come evitare che i narcisi paperwhite si pieghino per il peso?"
+        ],
+        "a": [
+          "把容器放在光线极强且凉爽（15–18°C）的窗台最能控制高度；另外许多园艺试验表明，嫩芽长到 3–5 cm 后改用稀释至约 4%–5% 酒精度的清水（例如 1 份 40° 伏特加兑 7 份水）浇灌，能安全矮化茎杆约三分之一而不影响花朵大小。",
+          "Strong bright light and cool rooms (15–18°C) keep stems sturdier. Once roots form and shoots reach 3–5 cm, replacing plain water with a 4–5% alcohol solution (about 1 part 40% spirits to 7 parts water) is a well-tested horticultural trick that shortens stems by roughly a third without shrinking blooms.",
+          "Luce molto forte e ambienti freschi (15–18°C) mantengono gli steli più compatti; in alternativa puoi legarli precocemente con un supporto discreto o piantarli più in profondità in un vaso alto."
+        ]
+      }
+    ]
+  },
+  "large-plant-guide": {
+    "checklist": [
+      [
+        "下单前用卷尺配合上方空间适配计算器核对墙角净宽、过道留空、层高与盆径，别让叶片伸进开门轨迹。",
+        "Measure corner width, walkway clearance, ceiling height, and pot diameter with our space calculator above before ordering.",
+        "Misura angolo, spazio di passaggio, altezza del soffitto e diametro del vaso con il calcolatore qui sopra prima di acquistare."
+      ],
+      [
+        "提前规划“不搬整盆也能倒干托盘水”的方案：带滑轮重型托盘或大号吸水管能省去大麻烦。",
+        "Plan drainage before delivery: set heavy planters on locking caster caddies or keep a large turkey baster handy to empty saucers without lifting.",
+        "Organizza il drenaggio prima della consegna: usa un sottovaso con ruote robuste oppure una siringa da cucina per togliere l’acqua in eccesso senza sollevare il vaso."
+      ],
+      [
+        "站在预计最高叶片高度抬头看窗，确认顶冠不会顶进天花板阴影带，并远离空调与暖气出风口。",
+        "Check window sightlines at mature canopy height so upper leaves sit in daylight rather than ceiling shadow, well clear of vents.",
+        "Verifica la vista verso la finestra all’altezza della chioma adulta, lontano dalle bocchette di aria calda o fredda."
+      ]
+    ],
+    "mistakes": [
+      "买客厅大型绿植最常后悔的是“按刚买时的苗圃尺寸选位，没算半年后展开的冠幅和移动浇水难度”。另一大隐蔽坑是把带排水孔的塑料大盆直接塞进贴身大装饰缸里，浇完水倒不出来，三个月后底部烂成黑泥才发现。",
+      "Buyers frequently measure only the nursery pot instead of the mature canopy spread and door swing—or drop a 35 cm nursery pot inside a tight ceramic planter with no way to drain runoff, causing silent root rot within months.",
+      "Chi acquista grandi piante spesso misura solo il vaso attuale ignorando l’ampiezza della chioma adulta, oppure infila il vaso in un portavaso troppo stretto dove è impossibile svuotare l’acqua di scolo, causando marciume radicale."
+    ],
+    "faq": [
+      {
+        "q": [
+          "客厅大落地绿植浇水搬不动，怎么确保不积水？",
+          "How do I drain a heavy floor plant I cannot carry to the sink?",
+          "Come far scolare una grande pianta da pavimento troppo pesante da spostare?"
+        ],
+        "a": [
+          "在装饰盆底垫 2–3 cm 高的稳固支架或陶粒垫块让内盆悬空不泡水，再准备一支大号吸水滴管（或迷你虹吸泵），每次分次慢浇至盆底微出水后立刻吸走托盘余水即可。",
+          "Set the draining inner pot on 2–3 cm pot feet inside a slightly wider saucer so roots never sit in runoff, water slowly in small passes, and siphon away excess water with a turkey baster or hand pump.",
+          "Solleva il vaso forato su piedini da 2–3 cm dentro un sottovaso ampio, bagna lentamente in più riprese e aspira subito l’acqua di scolo con una grossa pipetta o pompetta."
+        ]
+      },
+      {
+        "q": [
+          "家里有猫狗，最推荐哪两种大型落地绿植？",
+          "What are the best pet-safe large floor plants for a living room?",
+          "Quali sono le migliori grandi piante da pavimento sicure per cani e gatti?"
+        ],
+        "a": [
+          "发财树（Pachira aquatica）和散尾葵（Dypsis lutescens）都是经 ASPCA 确认对猫狗无毒的大型绿植，能在明亮散射光客厅轻松长到 1.5 米以上；避开有毒的琴叶榕、龟背竹、橡皮树、天堂鸟和巴西铁树。",
+          "Money tree (Pachira aquatica) and areca palm (Dypsis lutescens) are both ASPCA non-toxic to cats and dogs and easily fill bright indirect living-room corners at 1.5 m+—avoiding toxic fiddle-leaf fig, monstera, rubber plant, and bird of paradise.",
+          "Pachira (Pachira aquatica) e palma areca (Dypsis lutescens) sono entrambe non tossiche secondo ASPCA e arredano bene soggiorni luminosi oltre 1,5 m, evitando Ficus lyrata, monstera, Ficus elastica e strelitzia."
+        ]
+      },
+      {
+        "q": [
+          "大型落地绿植买回来多久需要换一次大盆？",
+          "How often do large floor houseplants need repotting?",
+          "Ogni quanto vanno rinvasate le grandi piante da pavimento?"
+        ],
+        "a": [
+          "成熟大株通常 2–3 年才换一次，甚至在达到期望高度后可以长期不换大盆——只需每年春季刮除表层 5–8 cm 老化旧土、换入新鲜肥沃颗粒营养土（Top-dressing）并配合生长期薄肥即可。",
+          "Established floor trees typically need repotting only every 2–3 years. Once they reach the maximum pot size you want indoors, simply top-dress—replacing the upper 5–8 cm of spent soil with fresh mix each spring.",
+          "Gli esemplari grandi si rinvasano solo ogni 2–3 anni. Raggiunta la dimensione massima desiderata, basta rinnovare ogni primavera i primi 5–8 cm di terriccio superficiale (rincalzo)."
+        ]
+      }
+    ]
+  },
+  "fiddle-leaf-fig-care": {
+    "checklist": [
+      [
+        "在花盆面向窗户的一侧贴小标签，记录每一片落叶的日期、层高与颜色，3 天就能看出诱因是风口还是根水。",
+        "Tag the window side of the pot and log each dropped leaf’s height, side, and spots—patterns reveal draughts versus root stress within days.",
+        "Segna il lato verso la finestra e annota altezza e colore di ogni foglia caduta: in pochi giorni capirai se la causa sono correnti o radici."
+      ],
+      [
+        "同时检查原育苗硬土球与外圈新土湿度，避开“外圈湿烂、核心干透”的假象。",
+        "Probe both the original nursery root ball and the outer soil ring—a dry core inside wet compost mimics overwatering and dehydration at once.",
+        "Controlla separatamente la zolla originale e il terriccio nuovo esterno: un centro secco dentro terra bagnata trae spesso in inganno."
+      ],
+      [
+        "排查期间固定摆位不再来回搬盆，也绝不在狂掉叶时追加肥料。",
+        "Keep the tree locked in one bright draught-free spot while diagnosing and hold all fertiliser until leaf drop stops.",
+        "Mantieni stabile la posizione luminosa senza spostare la pianta e sospendi il concime finché la caduta si arresta."
+      ]
+    ],
+    "mistakes": [
+      "琴叶榕一掉叶，许多花友会陷入“恐慌三连”：先挪去晒太阳、再浇大水、两天后又买营养液补救，结果连续的环境震荡把原本只掉两片叶的小应激直接逼成全株秃杆。稳住位置、只改一个确认过的根因，是救琴叶榕的铁律。",
+      "When a fiddle-leaf fig drops two leaves, panicked owners often move it, soak it, and fertilise it all in the same week—triggering a stress cascade that strips half the trunk. Lock in bright light, fix one verified root cause, and judge recovery by the next emerging bud.",
+      "Alla caduta delle prime foglie molti spostano, bagnano e concimano tutto insieme nella stessa settimana, scatenando una perdita massiccia. Fissa una buona luce, correggi una sola causa verificata e attendi la stabilizzazione."
+    ],
+    "faq": [
+      {
+        "q": [
+          "琴叶榕新叶背面布满密密麻麻小红点是红蜘蛛还是水肿？",
+          "Are tiny red dots on new fiddle-leaf fig leaves pests or edema?",
+          "I puntini rossi sulle foglie nuove del Ficus lyrata sono parassiti o edema?"
+        ],
+        "a": [
+          "如果红点藏在嫩叶组织内部、擦不掉也没移动虫体，多是“生理性水肿（Edema）”——浇水忽干忽湿导致新叶细胞胀破，通常随叶片长大变硬后自然淡去；先白纸轻拍排除叶背移动红蜘蛛，再稳住浇水节奏即可。",
+          "If the red freckles sit inside expanding leaf tissue and nothing moves when tapped over paper, it is usually edema—cells bursting from uneven watering. Consistent watering prevents it on future leaves, and dots typically fade as the blade matures.",
+          "Se i puntini sono interni al tessuto giovane e non si muove nulla scuotendo su carta bianca, è di solito edema da irrigazione irregolare: spesso si attenuano crescendo la foglia e si prevengono regolarizzando l’acqua."
+        ]
+      },
+      {
+        "q": [
+          "光杆琴叶榕在树干上刻芽（Notching）真的有效吗？",
+          "Does notching a bare fiddle-leaf fig trunk actually trigger new branches?",
+          "Incidere il tronco spoglio del Ficus lyrata (notching) stimola davvero nuovi rami?"
+        ],
+        "a": [
+          "在春夏生长最旺、光照充足的健壮植株上，用消毒小刀在休眠芽点上方 5 mm 处轻切深达木质部三分之一的小口（避开环切）确实常能阻断顶端优势促发侧芽，但对光照不足或虚弱植株成功率不高，打顶修剪往往更稳妥。",
+          "On a vigorous tree in peak spring light, a shallow sanitised notch 5 mm above a dormant node (cutting roughly a third through the bark) can interrupt apical dominance and push a side shoot, though pruning the top tip is more consistent.",
+          "Su una pianta vigorosa in piena luce primaverile una piccola incisione pulita 5 mm sopra un nodo può stimolare un ramo laterale, ma la cimatura dell’apice resta più affidabile."
+        ]
+      },
+      {
+        "q": [
+          "琴叶榕为什么冬天特别容易从底部一片片落叶？",
+          "Why do fiddle-leaf figs drop lower leaves in winter?",
+          "Perché il Ficus lyrata perde spesso le foglie basse in inverno?"
+        ],
+        "a": [
+          "冬季白昼骤短、老窗边冷空气下沉加上暖气房极干，同时耗水变慢却沿用夏季浇水频率，最易触发底叶脱落。冬季把琴叶榕移到家里最亮且远离冷窗玻璃与暖气口的位置，并把浇水拉长到两周左右一次。",
+          "Short winter days, chilly window panes, dry heating vents, and unchanged summer watering schedules combine to shock roots and lower leaves. Give it your brightest draught-free spot and stretch watering closer to every 12–16 days.",
+          "Giornate corte, vetri freddi, termosifoni e annaffiature troppo frequenti rispetto al ritmo invernale causano la caduta delle foglie basse. Spostala nel punto più luminoso senza spifferi e dirada l’acqua."
+        ]
+      }
+    ]
+  },
+  "hydroponic-guide": {
+    "checklist": [
+      [
+        "选用广口容器方便以后顺利取出分叉根团，并在瓶外画一道标线只淹没根系、绝不泡湿叶片与叶柄。",
+        "Pick a wide-mouth vessel so branched roots come out undamaged, and mark a waterline that covers roots while keeping leaves dry.",
+        "Scegli un vaso a imboccatura larga per estrarre bene le radici e segna il livello in modo da lasciare asciutte le foglie."
+      ],
+      [
+        "长期水培每次换水彻底刷净瓶肩和瓶底生物膜，并按容器实际净水量稀释水培专用全营养液。",
+        "Scrub inner biofilm at each full water change and dilute hydroponic-specific complete nutrients strictly to the vessel’s net liquid volume.",
+        "Lava la patina interna a ogni cambio completo e dosa la soluzione nutritiva idroponica sul volume effettivo di acqua."
+      ],
+      [
+        "透明玻璃瓶侧面避免阳光直晒防爆绿藻，必要时套不透明外杯而让上方叶片正常受光。",
+        "Shield clear glass walls from direct sun using an opaque sleeve so algae do not bloom while foliage still enjoys bright light.",
+        "Schermare le pareti trasparenti dal sole diretto frena le alghe lasciando comunque molta luce alle foglie."
+      ]
+    ],
+    "mistakes": [
+      "长期水培最容易犯的错是把普通土培肥直接倒进瓶里、或每次水位降了就不断往里补满浓营养液。水分蒸发后盐分留在瓶中越积越浓，很快会把白根烧黑发臭；另一常见误区是用细颈窄口瓶，几个月后根团长满瓶肚只能砸瓶。",
+      "Two mistakes spoil long-term water culture: using ordinary soil fertiliser (which lacks balanced chelated micronutrients and clouds quickly) or topping up evaporation with full-strength feed so salts concentrate and burn roots. Narrow-neck bottles also trap branching roots when it is time to clean or pot up.",
+      "Due errori rovinano l’idrocoltura prolungata: usare concime da terra (che intorbida l’acqua e manca di microelementi) o rabboccare sempre con soluzione a dose piena concentrando i sali fino a bruciare le radici."
+    ],
+    "faq": [
+      {
+        "q": [
+          "所有室内植物都可以长期纯水培吗？",
+          "Can every houseplant live permanently in plain water?",
+          "Tutte le piante da appartamento possono vivere a lungo in sola acqua?"
+        ],
+        "a": [
+          "不是。绿萝、富贵竹、吊兰、龟背竹、蔓绿绒、常春藤和合果芋较能适应水培；而多肉、仙人掌、虎皮兰、金钱树、发财树等极怕根系长期缺氧的物种，纯水培极易腐烂。",
+          "No. Pothos, lucky bamboo, spider plants, monstera, philodendron, and syngonium adapt well to water culture, whereas succulents, cacti, snake plants, ZZ plants, and money trees rot quickly when roots lack air.",
+          "No: pothos, bambù della fortuna, falangio, monstera e filodendri si adattano bene, mentre succulente, cactus, sansevieria, zamioculcas e pachira marciscono rapidamente in acqua."
+        ]
+      },
+      {
+        "q": [
+          "水培植物的根变成褐色甚至长绿苔是不是烂了？",
+          "Are brown or greenish roots in water always rotting?",
+          "Le radici marroni o verdastre in acqua sono sempre marce?"
+        ],
+        "a": [
+          "光看颜色不准，要靠轻轻冲洗和手感判断：富贵竹健康老根常呈橙红或浅褐色，见光根表面也会沾浅绿藻，但只要坚实有弹性、无异味就完全健康；一碰就滑脱发黏发臭才是真烂根。",
+          "Colour alone can mislead—healthy lucky bamboo roots often turn orange-brown and lit roots pick up harmless green algae. Firm, springy, odour-free roots are healthy; mushy, slippery, foul-smelling roots that shed skin are rotting.",
+          "Il colore da solo inganna: radici sane possono essere arancioni o velate di alghe. Se restano sode, elastiche e inodori sono sane; se scivolano via molli e maleodoranti sono marce."
+        ]
+      },
+      {
+        "q": [
+          "水培绿萝和富贵竹多久加一次营养液？",
+          "How often should I add hydroponic fertiliser to water-grown plants?",
+          "Ogni quanto aggiungere concime idroponico alle piante in acqua?"
+        ],
+        "a": [
+          "春夏生长季每 3–4 周在彻底洗瓶换新水后，按水培营养液标签极稀浓度添加一次即可；平时水位下降只补清水不补肥，秋冬季休眠期完全停肥。",
+          "In spring and summer, add weak hydroponic-labelled nutrient solution once every 3–4 weeks right after a full vessel rinse and water change. Top up evaporation with plain water only, and pause feeding in autumn and winter.",
+          "In primavera ed estate aggiungi una soluzione idroponica molto diluita ogni 3–4 settimane dopo aver lavato il vaso e cambiato l’acqua; rabbocca l’evaporazione solo con acqua pulita e sospendi in inverno."
+        ]
+      }
+    ]
+  },
+  "aquatic-plant-guide": {
+    "checklist": [
+      [
+        "水深一定从种植篮顶部的“生长点（芽心）”量到水面，而不是从水缸底面量起，并对照品种标签调整垫台高度。",
+        "Always measure water depth from the crown (growing point) to the surface—not from the container floor—and raise young baskets on stable risers.",
+        "Misura sempre la profondità dal punto di crescita alla superficie dell’acqua, non dal fondo del mastello, rialzando i cestelli giovani se necessario."
+      ],
+      [
+        "睡莲用沉重无肥塘泥/黏土并压铺 2 cm 干净细石防翻泥，铜钱草则用浅盘半水半土并保持容器水平。",
+        "Plant water lilies in heavy clay loam capped with 2 cm clean gravel; grow pennywort in a level shallow half-soil, half-water dish.",
+        "Pianta le ninfee in terra pesante argillosa coperta da 2 cm di ghiaia; coltiva la soldinella in una vaschetta in piano con terra e acqua."
+      ],
+      [
+        "及时捞除发黄烂叶减少水体富营养化与爆绿水，并核对每天至少 5–6 小时直接日照。",
+        "Skim yellowing pads promptly to curb murky green water and confirm 5–6+ hours of unobstructed sun for reliable blooms.",
+        "Rimuovi subito le foglie gialle o marce per limitare le alghe e verifica almeno 5–6 ore di sole diretto per avere fiori."
+      ]
+    ],
+    "mistakes": [
+      "家庭小缸养水生植物最常见的翻车有三样：直接用含珍珠岩的轻质营养土导致整缸漂浮变泥汤、把睡莲放在只有散射光的北阳台却苦等开花、以及买到大型池塘品种塞进 25 cm 小碗里导致浮叶拥挤闷烂。先选对微型品种和沉重泥土就成功了一大半。",
+      "Three pitfalls ruin patio water gardens: potting in buoyant peat-perlite soil (turning the bowl into floating soup), expecting water lilies to bloom in shade, and squeezing vigorous pond varieties into tiny 25 cm bowls. Matching dwarf cultivars with heavy clay loam and full sun solves all three.",
+      "Tre errori tipici nei mastelli d’acqua: usare terriccio universale leggero che galleggia, aspettarsi fiori all’ombra e mettere varietà vigorose da laghetto in ciotole da 25 cm. Varietà nane, terra argillosa pesante e pieno sole risolvono tutto."
+    ],
+    "faq": [
+      {
+        "q": [
+          "小水缸里的水总是发绿变浑怎么办？",
+          "Why does the water in my patio water lily bowl keep turning green?",
+          "Perché l’acqua nel mastello della ninfea diventa verde?"
+        ],
+        "a": [
+          "阳光直射加水中多余氮磷养分会引发单细胞绿藻爆发。先确保浮叶覆盖水面一半以上形成自然遮阴、肥料埋在泥底不撒进水里、及时清走腐叶，并沿着缸壁缓慢换掉三分之一老水。",
+          "Direct sun plus dissolved nutrients fuel green algae. Push fertiliser tabs deep into the clay (never into the water), remove decaying pads promptly, let floating pads shade half the surface, and gently replace one-third of the water along the rim.",
+          "Sole diretto e nutrienti disciolti favoriscono le alghe. Inserisci le pastiglie di concime in profondità nel fango, rimuovi le foglie marce, lascia che le foglie ombreggino metà superficie e cambia delicatamente un terzo dell’acqua."
+        ]
+      },
+      {
+        "q": [
+          "水生植物小缸需要每天全部换水吗？",
+          "Should I empty and replace all the water in a bowl pond every week?",
+          "Devo svuotare e cambiare tutta l’acqua del mastello ogni settimana?"
+        ],
+        "a": [
+          "不需要，频繁全换水反而破坏稳定水温和微生态、冲起底泥。平时只需补足蒸发掉的水位，水变浑或起油膜时沿缸壁缓慢更换 1/3 晾置过的室温清水即可。",
+          "No—full weekly drains stir up mud and shock aquatic roots with temperature swings. Simply top up evaporation with rested water and do gentle one-third partial changes only if water clouds or develops surface film.",
+          "No: svuotamenti completi sollevano fango e creano sbalzi termici. Rabbocca l’evaporazione con acqua decantata ed esegui solo cambi parziali di un terzo se l’acqua si intorbida."
+        ]
+      },
+      {
+        "q": [
+          "阳台碗莲和微型睡莲冬天结冰怎么办？",
+          "How do I overwinter a patio water lily bowl where water freezes?",
+          "Come far svernare una ninfea in mastello se d’inverno gela?"
+        ],
+        "a": [
+          "耐寒睡莲块茎在浅缸里如果整缸冻透仍会冻死。入冬结冰前把种植篮整盆移到不结冰的凉爽车库、冷阳台或无暖气室内（保持 2–10°C、泥土浸在浅水或湿润封袋里不干枯），开春回暖后再移回阳光露台。",
+          "Even hardy water lilies die if a shallow bowl freezes solid. Before hard frost, move the basket into a cool frost-free garage or unheated bright corner (2–10°C) submerged in a tub or kept evenly damp until spring warmth returns.",
+          "Anche le ninfee rustiche muoiono se un mastello basso gela fino al fondo. Prima delle gelate sposta il cestello in un garage fresco senza gelo (2–10°C) immerso o umido fino a primavera."
+        ]
+      }
+    ]
+  },
+  "fern-care-guide": {
+    "checklist": [
+      [
+        "每次补水前同时摸吊盆外沿与中心泥土，并清理覆盖在中心新卷芽上的枯碎老叶。",
+        "Feel both the outer rim and the centre of hanging fern baskets before watering, clearing fallen litter off emerging centre fiddleheads.",
+        "Controlla sempre sia il bordo sia il centro dei cestini appesi e libera i giovani germogli centrali dalle foglioline cadute."
+      ],
+      [
+        "拿一条轻薄纸巾在空调或暖气运行时放花盆旁测风向，立刻挪离单侧热风直吹位。",
+        "Hold a thin tissue strip beside the fronds when heating runs to spot hidden hot draughts that crisp one side of the basket.",
+        "Usa una striscia di carta leggera a riscaldamento acceso per individuare eventuali getti d’aria calda che seccano un lato."
+      ],
+      [
+        "养宠家庭务必核对拉丁名：真蕨（Nephrolepis / Adiantum / Asplenium）无毒，文竹/武竹（Asparagus）对猫狗有毒。",
+        "Pet households: confirm true fern genera (Nephrolepis, Adiantum, Asplenium—all non-toxic) and never confuse them with toxic Asparagus “ferns”.",
+        "Se hai animali verifica il genere: le vere felci (Nephrolepis, Adiantum, Asplenium) sono sicure, mentre l’Asparagus è tossico."
+      ]
+    ],
+    "mistakes": [
+      "养室内蕨类最容易顾此失彼：要么干到整个根团发轻发硬才浇水（水顺缝直漏、中心依然干枯），要么怕干而让底盘常年泡水导致中心新卷芽发黑软烂。稳定微润、透气排水加 50% 以上空气湿度，比大干大湿好养十倍。",
+      "Indoor ferns suffer most at the two extremes: letting fibrous root balls dry brick-hard (so water channels straight down the edges) or leaving baskets standing in saucers until central curls turn black. Steady wrung-sponge moisture plus 50%+ humidity avoids both.",
+      "Le felci soffrono gli estremi: zolle lasciate seccare fino a diventare dure (dove l’acqua scivola via ai bordi) oppure ristagni costanti che anneriscono i nuovi germogli. Umidità regolare e aria sopra il 50% evitano entrambi."
+    ],
+    "faq": [
+      {
+        "q": [
+          "波士顿蕨、鸟巢蕨和铁线蕨，新手最推荐从哪一种开始？",
+          "Which indoor fern is easiest for beginners: Boston, bird’s nest, or maidenhair?",
+          "Quale felce è più facile per chi inizia: Boston, nido d’uccello o capelvenere?"
+        ],
+        "a": [
+          "鸟巢蕨（Asplenium nidus）叶片革质偏厚，耐室内干燥能力远高于细叶铁线蕨，是新手首选；其次是波士顿蕨；铁线蕨（Adiantum）叶极薄、几小时失水就可能整盆焦脆，更适合浴室亮窗或加湿器旁。",
+          "Bird’s nest fern (Asplenium nidus) has thicker leathery fronds that handle typical living-room air far better than delicate maidenhair fern (Adiantum). Boston fern sits comfortably in the middle.",
+          "La felce nido d’uccello (Asplenium nidus) ha fronde più spesse e resiste molto meglio all’aria di casa rispetto alla delicatissima capelvenere (Adiantum); la felce di Boston è una buona via di mezzo."
+        ]
+      },
+      {
+        "q": [
+          "鸟巢蕨浇水能不能直接浇在中间窝里？",
+          "Should I water into the central rosette of a bird’s nest fern?",
+          "Posso versare acqua al centro della rosetta della felce nido d’uccello?"
+        ],
+        "a": [
+          "不要！鸟巢蕨中心毛茸茸的生长点（窝心）一旦积水闷湿极易烂心，整株会迅速死亡。每次浇水请拨开外围老叶、只沿外圈盆土缓慢均匀浇透。",
+          "Never—water sitting inside the fuzzy central crown of a bird’s nest fern quickly causes fatal crown rot. Lift outer fronds gently and water only the surrounding potting mix.",
+          "Mai: l’acqua intrappolata nel cuore centrale della felce nido d’uccello provoca marciume letale. Solleva le fronde esterne e bagna solo il terriccio intorno."
+        ]
+      },
+      {
+        "q": [
+          "蕨类盆土长满毛茸茸的白色或褐色“蜘蛛脚”是虫还是根？",
+          "What are the fuzzy brown spider-like legs creeping over my fern pot?",
+          "Cosa sono i fusti pelosi simili a zampe di ragno sul vaso della felce?"
+        ],
+        "a": [
+          "如果是狼尾蕨 / 兔脚蕨（Davallia），那毛茸茸的褐色粗条正是它用来吸收空气水分和攀附生长的地上根茎，完全健康且千万别剪掉或硬埋进土里！",
+          "On rabbit’s foot ferns (Davallia), those furry brown “legs” are healthy above-ground rhizomes that absorb moisture and anchor the plant—never cut them off or bury them under soil.",
+          "Nella felce zampa di coniglio (Davallia) quei rami pelosi bruni sono rizomi aerei del tutto sani: non vanno mai tagliati né sepolti nel terriccio."
+        ]
+      }
+    ]
+  },
+  "air-plant-guide": {
+    "checklist": [
+      [
+        "每次补水都把空凤从玻璃球、木座或金属架里取出来操作，浇完彻底晾干再放回。",
+        "Always lift air plants out of glass globes, wood mounts, or wire holders to water, returning them only once completely dry.",
+        "Estrai sempre la tillandsia da sfere di vetro o supporti prima di bagnarla e rimettila solo quando è del tutto asciutta."
+      ],
+      [
+        "补水尽量安排在上午通风明亮处，随后轻甩积水并倒扣在干毛巾上 3–4 小时，确保叶腋和壶底零残留水珠。",
+        "Water in the morning, shake out trapped drops gently, and dry upside down on a towel in moving air for 3–4 hours.",
+        "Bagna al mattino, scuoti con cura le gocce e lascia asciugare capovolta su un asciugamano all’aria per 3–4 ore."
+      ],
+      [
+        "按叶片绒毛厚度区分频次：绿叶光滑种勤泡、白绒毛干燥种（如霸王）少泡且重通风强光。",
+        "Match method to leaf texture: soak smooth green types regularly, but give fuzzy silver xeric species brief rinses and faster drying.",
+        "Adatta il metodo alle foglie: immersioni regolari per le specie verdi lisce, risciacqui rapidi e asciugatura veloce per quelle argentate e pelose."
+      ]
+    ],
+    "mistakes": [
+      "养死空气凤梨最经典的死法几乎只有一种：在密闭玻璃球里直接朝里面喷水、或晚上泡完直接正立放回架子，水顺叶脉流进叶鞘基部整晚闷着，不出三天一碰叶片全散架发黑。上午补水、甩干倒晾、4 小时内彻底干爽，能让你轻松养到开花爆侧芽。",
+      "Nearly every fatal air-plant loss traces back to trapped base moisture: misting inside a glass orb or setting a wet plant upright in the evening so water pools inside the sheath overnight. Morning watering plus upside-down airflow drying within 4 hours prevents crown rot almost completely.",
+      "Quasi tutte le perdite di tillandsia derivano dall’acqua rimasta alla base: nebulizzare dentro una sfera di vetro o riporre la pianta dritta di sera fa marcire il cuore in pochi giorni. Bagnare al mattino e asciugare capovolta entro 4 ore evita il problema."
+    ],
+    "faq": [
+      {
+        "q": [
+          "空气凤梨开花时可以整株泡水吗？",
+          "Can I soak an air plant while it is blooming?",
+          "Posso immergere una tillandsia mentre è in fiore?"
+        ],
+        "a": [
+          "不行，花朵浸水后会瞬间发褐腐烂缩短花期。开花期间改用柔和细水流只冲洗下部绿叶、避开鲜艳苞片与花蕊，或倒持着只浸湿叶下半段，随后同样彻底晾干。",
+          "No—submerging delicate blooms turns petals mushy and cuts flowering short. Rinse only the lower foliage gently while keeping flowers dry, then dry upside down as usual.",
+          "No: immergere i fiori li rovina subito. Durante la fioritura risciacqua delicatamente solo le foglie basse tenendo asciutto il fiore, poi fai asciugare bene."
+        ]
+      },
+      {
+        "q": [
+          "空气凤梨底部长出的褐色小根要剪掉吗？",
+          "Should I trim the dry brown roots on the base of an air plant?",
+          "Devo tagliare le piccole radici secche alla base della tillandsia?"
+        ],
+        "a": [
+          "不用刻意剪，但想修整齐也没问题。空气凤梨的根只用来固定抓附树干，不负责吸水（靠叶片鳞片吸收）；留着方便绑在沉木或支架上，剪掉细碎死根也不会伤到植株。",
+          "Either way is fine—Tillandsia roots anchor the plant to branches rather than absorbing water (leaves handle that). Keep them if mounting onto driftwood, or snip stray dry threads neatly without cutting into the green base.",
+          "Non è necessario ma si possono rifilare: le radici servono solo ad ancorarsi ai rami, mentre l’acqua entra dalle foglie. Conservale se la fissi su un legno o accorciale senza toccare la base viva."
+        ]
+      },
+      {
+        "q": [
+          "空气凤梨底部发黑松动是不是已经没救了？",
+          "If the base of an air plant turns dark and loose leaves pull out, can it recover?",
+          "Se la base della tillandsia diventa nera e le foglie centrali si staccano si può salvare?"
+        ],
+        "a": [
+          "如果最外圈几片老叶略褐但中心坚硬不散，通常只是自然老化或正常褐底品种特征（如霸王底部天生深褐）；但若中心生长点发黑发臭、一拔整撮心叶脱落，则是不可逆的烂心，无法复生。",
+          "Note that some species naturally have darker brown bases—test firmness first. If the centre feels rock-solid, it is fine; if the central core turns black, mushy, and pulls loose cleanly, crown rot is irreversible.",
+          "Alcune specie hanno naturalmente la base bruna: controlla la consistenza. Se il cuore è sodo la pianta è sana; se invece il centro è nero, molle e si sfila tirando leggermente, il marciume è irreversibile."
+        ]
+      }
+    ]
+  },
+  "pothos-yellow": {
+    "checklist": [
+      [
+        "把发黄叶片顺着藤蔓一路摸回土面，先分辨是靠近盆底的 1–2 片老叶自然老化，还是多条藤同时发黄。",
+        "Trace yellow leaves back to soil level to separate 1–2 ageing basal leaves from multi-vine yellowing across the pot.",
+        "Segui le foglie gialle fino al vaso per distinguere 1–2 foglie vecchie da un ingiallimento diffuso su più tralci."
+      ],
+      [
+        "提起内盆检查套盆是否存水、底孔土是否湿冷发酸，再对照上方绿萝黄叶决策工具确定下一步。",
+        "Lift the inner pot out of its cover to check for standing water and cool soggy bottom soil, then match signs in the check tool above.",
+        "Solleva il vaso interno dal coprivaso per controllare ristagni e umidità sul fondo, poi usa la verifica guidata qui sopra."
+      ],
+      [
+        "水培黄叶先查是否有叶片/叶柄泡进水里腐烂，或换水后室温水温骤变刺激根系。",
+        "For water-grown pothos, remove any submerged leaf stalks immediately and check for sudden cold-water shock after water changes.",
+        "In idrocoltura rimuovi subito eventuali foglie immerse e verifica sbalzi termici dell’acqua usata per il cambio."
+      ]
+    ],
+    "mistakes": [
+      "看到绿萝黄叶最容易慌着立刻浇大水或灌浓肥。绿萝土培黄叶中超过七成源自底孔积水或盆土久湿不干，盲目补水施肥等于雪上加霜；先剪掉已全黄叶片、清干套盆、等土干透再按盆重恢复浇水，往往两周就能稳住。",
+      "Reacting to yellow pothos leaves with extra water and plant food backfires more than 70% of the time, because trapped saucer water and soggy soil cause far more yellowing than drought or hunger. Clear standing water, inspect roots, and wait for the mix to dry before watering again.",
+      "Reagire alle foglie gialle del pothos dando subito acqua e concime peggiora la situazione nella maggior parte dei casi: ristagni nel coprivaso e terra fradicia sono le cause principali. Svuota l’acqua, lascia asciugare e osserva i nuovi getti."
+    ],
+    "faq": [
+      {
+        "q": [
+          "绿萝已经发黄的叶子还会变回绿色吗？",
+          "Will a yellow pothos leaf turn green again once I fix the watering?",
+          "Una foglia gialla di pothos può tornare verde dopo aver corretto le cure?"
+        ],
+        "a": [
+          "不会。叶绿素一旦分解就无法逆转，等叶片完全变黄后用干净剪刀齐叶柄剪除即可；判断抢救是否成功的标准是未来 7–14 天内不再成批冒出新的黄叶，且藤尖继续抽出油绿新叶。",
+          "No—chlorophyll loss is permanent. Snip fully yellow blades neatly at the stalk and judge recovery by whether neighbouring leaves stay green and vine tips push fresh growth over the next 7–14 days.",
+          "No: la perdita di clorofilla è permanente. Taglia le foglie ormai gialle e valuta la ripresa osservando se le altre restano verdi e spuntano nuove foglie nei 7–14 giorni successivi."
+        ]
+      },
+      {
+        "q": [
+          "绿萝换盆后底部一片接一片发黄正常吗？",
+          "Why are bottom leaves yellowing one after another right after repotting pothos?",
+          "Perché le foglie basse del pothos ingialliscono dopo il rinvaso?"
+        ],
+        "a": [
+          "换盆轻微伤根或新盆过大蓄水太久常引发 1–2 周底叶发黄。先确认新盆排水孔畅通、没浇成泥潭，摆在明亮散射光处暂停施肥；如果超过两周仍在疯狂黄叶并伴随茎软，需要检查是否沤根。",
+          "Mild root disturbance or an oversized pot that stays wet too long often causes lower-leaf yellowing for 1–2 weeks. Keep light bright, skip fertiliser, let the mix dry properly between drinks, and inspect roots if stems soften.",
+          "Un lieve stress radicale o un vaso troppo grande che resta bagnato possono causare qualche foglia gialla per 1–2 settimane. Tieni buona luce, non concimare e controlla le radici se i fusti diventano molli."
+        ]
+      },
+      {
+        "q": [
+          "绿萝叶片上有浅黄色斑块，怎么区分正常黄金葛斑纹和病态黄叶？",
+          "How do I tell natural golden pothos variegation from unhealthy yellowing?",
+          "Come distinguere la variegatura dorata naturale del pothos dall’ingiallimento malato?"
+        ],
+        "a": [
+          "正常花斑自新叶展开时就已存在、界线清晰且整片叶硬挺油亮；病态黄叶则是原本纯绿的叶片逐渐整体褪色发暗发软、通常从老叶或边缘向里蔓延并容易一碰脱落。",
+          "Natural variegation appears as crisp cream-or-gold splashes on firm, glossy leaves right as they unfurl. Unhealthy yellowing washes softly across previously green blades that lose firmness and detach easily.",
+          "La variegatura naturale compare fin dall’apertura con macchie definite su foglie sode e lucide; l’ingiallimento da stress sbiadisce invece foglie prima verdi rendendole molli e facili a cadere."
+        ]
+      }
+    ]
+  },
+  "pothos-rescue": {
+    "checklist": [
+      [
+        "脱盆轻抖旧泥后逐根轻拉测试：硬实带弹性的根保留（哪怕沾土发褐），外皮一捋滑脱露细丝且发臭的全部剪光。",
+        "Gently tug wet roots after unpotting: keep firm elastic roots even if soil-stained, and snip away every mushy root whose outer sleeve slips off.",
+        "Svasa e testa le radici: conserva quelle sode ed elastiche anche se scure di terra, eliminando quelle molli che si sfilano lasciando un filamento."
+      ],
+      [
+        "每次剪完腐烂组织立刻用酒精擦净剪刀，再剪取健康顶梢做水插备份，绝不把病菌带到新切口。",
+        "Wipe shears with alcohol after cutting rot before taking backup stem-node cuttings from firm green tips.",
+        "Disinfetta le forbici dopo aver tagliato le parti marce prima di prelevare talee di sicurezza dalle cime sane."
+      ],
+      [
+        "留根重栽必须改用贴合剩余根量的小号透气盆 + 新鲜疏松加珍珠岩配土，原大盆与发臭旧土一律弃用。",
+        "Repot surviving roots into a smaller, snug draining pot with fresh airy perlite mix—discard sour old compost and clean the pot thoroughly.",
+        "Rinvasa le radici rimaste in un vaso più piccolo con terriccio nuovo e perlite, gettando via il vecchio substrato acido."
+      ]
+    ],
+    "mistakes": [
+      "抢救烂根绿萝最容易半途而废的地方，是把“只剩一小把根”的植株又塞回原来大花盆和旧土里，或者剪腐烂茎段时没切够高、切面还留着褐色维管束黑心。宁可多剪掉 2 cm 保切口洁白无斑，并随手留几段健康茎节水插兜底。",
+      "Two mistakes undo root-rot rescues: repotting a shrunken root ball back into the same oversized pot (or old sour mix), and stopping stem cuts too low where brown decay still hides inside the core. Cut back into clean, uniform green tissue and always root a few spare cuttings.",
+      "Due errori compromettono il recupero: rimettere poche radici nello stesso vaso grande o nella vecchia terra e tagliare troppo vicino al marciume lasciando striature scure nel fusto. Taglia fino al tessuto verde sano e fai sempre qualche talea di riserva."
+    ],
+    "faq": [
+      {
+        "q": [
+          "绿萝根全部烂光了，还能剪枝重新救活吗？",
+          "Can a pothos with zero healthy roots left still be saved?",
+          "Un pothos rimasto completamente senza radici sane si può ancora salvare?"
+        ],
+        "a": [
+          "完全可以！只要藤蔓上方还有硬实绿叶和带褐色气生根凸点的茎节，就从发软褐变处上方至少 2 个节以上剪取健康茎段，放干净清水里每周换水，2–3 周就能长出全新白根重获新生。",
+          "Yes—as long as firm green vines with healthy nodes remain above the decay. Cut at least two nodes above any soft dark stem, root the clean segments in fresh water changed weekly, and new white roots appear within 2–3 weeks.",
+          "Sì, finché restano tralci verdi sodi con nodi sani sopra il marciume. Taglia almeno due nodi sopra la parte molle e fai radicare le talee in acqua pulita cambiata ogni settimana: nuove radici spuntano in 2–3 settimane."
+        ]
+      },
+      {
+        "q": [
+          "修完烂根水插的绿萝枝条切口又发黑怎么办？",
+          "Why did the cut end of my rescued pothos cutting turn black in water?",
+          "Perché l’estremità della talea salvata di pothos è diventata di nuovo nera in acqua?"
+        ],
+        "a": [
+          "多半是上次剪切没有完全越过隐性感染段，或剪刀和瓶子没消毒。立刻把发黑那段单独取出，用消毒刀片再向上切到完全洁白清爽的新节下方，换一个全新洗净的杯子和清水单独观察。",
+          "Hidden decay was still travelling up the stem or bacteria lingered on the blade or jar. Separate that cutting immediately, re-cut higher into clean solid green tissue with a sanitised blade, and place it alone in a freshly washed glass.",
+          "Il marciume stava risalendo il fusto o erano rimasti batteri su lama o bicchiere. Isola subito la talea, taglia più in alto su tessuto sano con lama disinfettata e mettila da sola in un bicchiere pulito."
+        ]
+      },
+      {
+        "q": [
+          "修完烂根刚重新上盆的绿萝要马上浇透水吗？",
+          "Should I water a pothos immediately after trimming root rot and repotting?",
+          "Devo annaffiare subito il pothos dopo aver tagliato le radici marce e rinvasato?"
+        ],
+        "a": [
+          "先晾干切口 1–2 小时，用微润但松散透气的新鲜配土上盆，少量浇水定根至排水孔刚见微湿即可，随后放在柔和散射光高通风处，务必等表土干透再进行下一次正常浇水。",
+          "Let trimmed root cuts air-dry for 1–2 hours, pot into lightly damp airy mix, give a modest settling drink until barely draining, and then let the mix dry thoroughly before resuming normal watering in bright indirect light.",
+          "Lascia asciugare i tagli per 1–2 ore, rinvasa in substrato arioso appena umido, dai poca acqua di assestamento e attendi poi che asciughi bene prima della bagnatura successiva."
+        ]
+      }
+    ]
+  },
+  "snake-soft": {
+    "checklist": [
+      [
+        "顺着软叶从叶尖一路轻捏到土面：只有折痕处弯折多为外力压伤，整片薄皱看是否久旱，叶脚发软透明则高度警惕烂根。",
+        "Feel from leaf tip to soil line: a local crease means mechanical injury, overall thin wrinkles point to drought, while a soft watery base signals rhizome rot.",
+        "Tasta dalla punta al terreno: una piega localizzata è un urto, rughe diffuse su zolla secca indicano sete, una base molle e traslucida segnala marciume."
+      ],
+      [
+        "掂盆重并摸排水孔附近深层泥土——绝不凭干硬表土就给软叶虎皮兰补水。",
+        "Weigh the pot and feel through the drainage holes—never water a drooping snake plant just because the surface looks dry.",
+        "Valuta il peso del vaso e tocca vicino ai fori di scolo: non bagnare mai una sansevieria molle guardando solo la superficie."
+      ],
+      [
+        "排查寒冷窗玻璃和空调冷风，给紧挨着的一片健康叶拍张对照图，观察 3–5 天基部是否保持硬实。",
+        "Move away from cold glass or icy draughts and photograph an adjacent firm leaf to track whether softness is spreading.",
+        "Allontana dal vetro freddo e fotografa una foglia sana vicina per verificare nei giorni successivi se la base resta soda."
+      ]
+    ],
+    "mistakes": [
+      "虎皮兰叶片一发软下垂，最危险的直觉反应就是“以为它缺水蔫了，马上浇一大壶水”。实际上九成叶脚发软的虎皮兰正处于根茎闷烂边缘，这一壶水往往直接判了死刑。记住先摸叶脚和底孔湿度，软烂立刻脱盆停水晾干。",
+      "The costliest reflex when a snake plant flops over is assuming it is thirsty and pouring on more water. Nine times out of ten, a soft yielding base means underground rhizome rot—and extra water finishes it off. Check deep moisture and the rhizome first, and dry out any mushy clump immediately.",
+      "L’errore più grave davanti a una sansevieria molle è pensare che abbia sete e bagnarla subito. Nella maggior parte dei casi una base cedevole indica marciume del rizoma: controlla prima la profondità del vaso e asciuga subito le parti sane."
+    ],
+    "faq": [
+      {
+        "q": [
+          "虎皮兰被门或窗框压弯折断的叶片还能直起来吗？",
+          "Will a creased or bent snake plant leaf stand upright again?",
+          "Una foglia piegata della sansevieria torna dritta da sola?"
+        ],
+        "a": [
+          "已经折出硬痕的叶片无法自动直回，但只要叶脚仍翠绿坚实，它依然能正常光合作用；如果实在影响美观，可用消毒剪刀在折痕下方斜剪，剪下的健康上半叶还能切段晾干 3 天后做叶插。",
+          "A permanent mechanical crease will not straighten on its own, though a firm green base keeps functioning fine. For a tidier silhouette, trim cleanly below the crease—and propagate the firm upper segment after drying the cut for 3 days.",
+          "Una piega netta resta permanente, ma finché la base è soda la foglia resta vitale. Se disturba l’estetica, taglia con lama pulita sotto la piega e usa la parte alta sana per talee dopo 3 giorni di asciugatura."
+        ]
+      },
+      {
+        "q": [
+          "虎皮兰叶脚烂了，上面的硬叶片能切下来叶插救活吗？",
+          "If a snake plant rots at the base, can I root the firm upper leaf section?",
+          "Se la base della sansevieria marcisce, posso radicare la parte alta soda?"
+        ],
+        "a": [
+          "可以！用消毒剪刀在所有发黄发软区域上方至少 3 cm 处切下完全硬实的绿叶段，记住底部方向（别插反），在阴凉通风处晾干切口 3–5 天，再浅插进微干颗粒沙质土或浅清水里等待 4–8 周发根。",
+          "Yes! Cut cleanly at least 3 cm above any mushy or yellowed tissue into solid green blade, mark which end goes down (never plant upside down), callus 3–5 days in dry shade, and root in gritty mix or shallow water over 4–8 weeks.",
+          "Sì: taglia almeno 3 cm sopra il tessuto molle, segna il verso corretto della base, lascia cicatrizzare 3–5 giorni all’ombra e fai radicare in substrato drenante o pochissima acqua in 4–8 settimane."
+        ]
+      },
+      {
+        "q": [
+          "虎皮兰受冻叶片变透明发软能恢复吗？",
+          "Can frostbitten, watery snake plant leaves recover after cold exposure?",
+          "Le foglie della sansevieria danneggiate dal freddo possono riprendersi?"
+        ],
+        "a": [
+          "已经呈水渍透明的冻伤叶细胞壁已破裂，无法恢复，需立刻齐基部切除以防细菌向下腐烂；移到 15–20°C 温暖干燥散射光处停水观察，只要地下根茎硬实，春季就能重新抽新叶。",
+          "Watery, translucent cold-damaged blades have ruptured cells and cannot recover—trim them cleanly before secondary rot reaches the rhizome. Keep the pot warm (15–20°C) and dry; firm rhizomes will push fresh spears in spring.",
+          "Le foglie traslucide gelate non recuperano e vanno tagliate prima che il marciume scenda al rizoma. Tieni il vaso al caldo (15–20°C) e asciutto: se il rizoma è sodo, emetterà nuovi getti in primavera."
+        ]
+      }
+    ]
+  },
+  "monstera-support": {
+    "checklist": [
+      [
+        "沿着同一条主茎量连续三片已展开变硬的叶片宽度与节间距，别拿母株大叶和同盆小苗混比。",
+        "Measure width and internode spacing across three successive hardened leaves on the SAME stem, ignoring younger sibling stems in the pot.",
+        "Misura larghezza e distanza tra nodi di tre foglie mature sullo stesso fusto, senza confrontarle con piantine più giovani nello stesso vaso."
+      ],
+      [
+        "若叶片越长越小且节间拉长，优先逐步移近明亮散射光窗边，而非盲目加浓肥。",
+        "If blades shrink and internodes stretch, move closer to bright indirect window light before touching fertiliser.",
+        "Se le foglie si rimpiccioliscono e gli internodi si allungano, aumenta prima la luce diffusa anziché aggiungere concime."
+      ],
+      [
+        "顺着气生根那一侧立稳支撑柱、只轻绑主茎不束叶柄，并把叶面持续朝向主光源。",
+        "Stake the aerial-root back of the stem loosely between nodes and keep leaf faces turned steadily toward the window.",
+        "Metti il tutore dietro le radici aeree legando solo il fusto tra i nodi e lascia le foglie rivolte verso la finestra."
+      ]
+    ],
+    "mistakes": [
+      "花友催龟背竹开背最常走的两条弯路：一是光线本来很暗却不断灌氮肥，结果只长出又长又软的细叶柄和不开孔小叶；二是花盆刚长满 3 片小叶的幼苗就被苛求立刻开大孔。只要光照足够、主茎稳定向上，随着株龄成熟（常在第 5–7 片成熟叶后）裂叶自然就会出现。",
+      "Two traps frustrate monstera growers waiting for fenestrations: dosing heavy fertiliser in dim rooms (producing floppy, leggy whole leaves) and expecting juvenile seedlings to split before reaching mature size. Bright indirect light, sturdy upright support, and patience reliably bring splits once stems mature.",
+      "Due errori bloccano le incisioni della monstera: concimare molto in poca luce (ottenendo foglie intere e fusti deboli) e aspettarsi fori su piante ancora troppo giovani. Luce diffusa intensa, tutore stabile e maturazione del fusto portano naturalmente le aperture."
+    ],
+    "faq": [
+      {
+        "q": [
+          "幼苗龟背竹大概养多久才会开始开背裂叶？",
+          "How old does a monstera need to be before leaves start splitting?",
+          "Quanto tempo serve prima che una giovane monstera faccia foglie incise?"
+        ],
+        "a": [
+          "在明亮散射光和温暖生长期下，实生小苗或小插穗通常需长到 1–2 年、第 5–8 片成熟叶宽达 18–25 cm 左右时，会先出现边缘侧裂，随后进一步成熟才长出叶片内部封闭孔洞。",
+          "In bright indirect light, young plants typically begin forming edge splits after 1–2 years (around leaves 5–8, roughly 18–25 cm wide), developing inner enclosed holes later as the stem matures further.",
+          "Con luce diffusa intensa le piante giovani iniziano di solito a incidere i margini dopo 1–2 anni (intorno alla 5ª–8ª foglia larga 18–25 cm), sviluppando i fori interni in una fase ancora più matura."
+        ]
+      },
+      {
+        "q": [
+          "已经长好的不开孔龟背竹老叶以后会自己裂开吗？",
+          "Will existing solid monstera leaves split later once I give more light?",
+          "Le foglie intere già formate si incideranno aumentando la luce?"
+        ],
+        "a": [
+          "不会。每片叶片是否裂叶在叶鞘内发育成形时就已经定型，老叶会终身保持原样；改善光照和立架后，请观察接下来新抽出的 2–3 片新叶是否变宽并出现裂口。",
+          "No—leaf shape is fixed before the blade finishes unfurling. After improving light and support, evaluate progress strictly on the next 2–3 newly unfurled leaves.",
+          "No: la forma della foglia è già definita prima dell’apertura. Dopo aver migliorato luce e tutore, valuta il risultato sulle 2–3 foglie nuove successive."
+        ]
+      },
+      {
+        "q": [
+          "龟背竹歪向一边快把花盆压翻了怎么扶正？",
+          "How do I straighten a leaning monstera that threatens to tip its pot?",
+          "Come raddrizzare una monstera inclinata che rischia di ribaltare il vaso?"
+        ],
+        "a": [
+          "切忌硬掰已经木质化的弯茎（极易咔嚓折断）。改用较重的红陶套盆稳住重心，在气生根背面斜插稳固支撑柱托住现有弯势，然后分几周把最柔韧的顶端新茎逐步向上牵引即可。",
+          "Never force a stiff curved lower stem straight—it will snap. Anchor the pot inside a heavy outer planter, set a sturdy pole behind the existing lean to carry its weight, and gently guide the flexible newest tip upward over several weeks.",
+          "Non raddrizzare mai a forza un fusto rigido perché si spezza: stabilizza il vaso in un portavaso pesante, sostieni il peso con un tutore robusto e guida verso l’alto solo l’apice giovane e flessibile."
+        ]
+      }
+    ]
+  },
+  "succulent-collapse": {
+    "checklist": [
+      [
+        "立刻把化水多肉从密集托盘移出、放在明亮遮阴高通风处，绝不共用底盘水或继续喷雾。",
+        "Isolate the pot immediately out of crowded trays into bright breezy shade—never share watering trays or mist.",
+        "Isola subito il vaso dai vassoi affollati in ombra luminosa e ariosa, senza mai condividere sottovasi né nebulizzare."
+      ],
+      [
+        "用侧光检查紧贴茎干的叶片基部并拍照留底，轻轻拿掉已松脱的果冻状烂叶，勿强行撕扯健康叶。",
+        "Photograph the stem border in side light and remove only loose jelly-like leaves without tearing firm tissue.",
+        "Fotografa il margine sul fusto in luce laterale e rimuovi solo le foglie già staccate e gelatinose senza strappare parti sane."
+      ],
+      [
+        "若莲座型有茎多肉基部发黑蔓延，用酒精消毒刀片果断切至全绿洁净截面，晾干结痂 3–5 天后再重新诱根。",
+        "If black rot climbs a stemmed rosette, cut cleanly into solid uniform green tissue (re-sanitising the blade after touching rot) and callus 3–5 days before re-rooting.",
+        "Se il marciume nero risale il fusto, taglia fino a tessuto verde uniforme disinfettando la lama tra un taglio e l’altro e lascia cicatrizzare 3–5 giorni."
+      ]
+    ],
+    "mistakes": [
+      "处理多肉化水黑腐时最致命的失误是“切得太保守”和“刚切完就插进湿土里”。只要维管束里残留一丁点褐色菌丝，三天后就会再次整株化水；切到截面纯绿无任何褐点、放在阴凉通风处晾到切口结出干痂，才是保种成功的关键。",
+      "The two biggest mistakes when rescuing rotting succulents are cutting too close to the rot (leaving hidden brown vascular streaks behind) and sticking fresh wet cuts straight into damp mix. Slice until the cross-section is spotless green and let it dry 3–5 days before potting.",
+      "I due errori più comuni nel recupero sono tagliare troppo vicino al marciume (lasciando striature brune nel fusto) e interrare subito la talea in terra umida. Taglia fino al verde pulito e fai cicatrizzare 3–5 giorni."
+    ],
+    "faq": [
+      {
+        "q": [
+          "多肉最底下几片老叶干瘪变薄像纸，是不是化水？",
+          "Are thin, papery bottom leaves on a succulent a sign of rot?",
+          "Le foglie basali sottili e cartacee di una succulenta sono marciume?"
+        ],
+        "a": [
+          "不是！干薄发皱如纸片是健康的自然底叶消耗，清掉枯叶避免藏虫即可；真正危险的化水表现为厚叶变得半透明像果冻、一捏出水、轻轻一碰就从绿茎上整片脱落。",
+          "No—dry, thin, papery lower leaves are normal reabsorption as the rosette grows. Dangerous rot turns thick leaves translucent, watery, and jelly-soft so they detach at the slightest touch.",
+          "No: foglie basse sottili e secche indicano normale ricambio. Il marciume trasforma invece le foglie spesse in tessuto traslucido e molle che cade al minimo tocco."
+        ]
+      },
+      {
+        "q": [
+          "从化水黑腐株上掰下来的健康顶叶还能用来叶插吗？",
+          "Can firm upper leaves from a rotting succulent still be propagated?",
+          "Le foglie alte ancora sode di una succulenta con marciume possono radicare?"
+        ],
+        "a": [
+          "只要叶片远离黑腐段、基部生长点洁白干净无褐点且手感硬实，就可以单独放在隔离的干纸巾或小碟上晾干观察；但千万别直接混进你其他健康叶插盘，防止隐性真菌交叉感染。",
+          "Yes, provided they sit well away from decay with spotless pale bases and firm texture—set them aside on a separate dry saucer to callus and monitor, keeping them strictly out of healthy propagation trays.",
+          "Sì, purché siano lontane dal marciume, ben sode e con base pulita: mettile ad asciugare su un piattino separato senza mai mescolarle ai vassoi sani."
+        ]
+      },
+      {
+        "q": [
+          "生石花或无茎多肉化水了也能切顶救吗？",
+          "Can stemless succulents like Lithops be beheaded to save them?",
+          "I Lithops o altre succulente senza fusto si possono cimare per salvarli?"
+        ],
+        "a": [
+          "不能。生石花没有莲座茎干，切顶无法再生新株；只能立刻停水、加强通风并把已发软半透明的病头从群生盆中清理隔离，保住其余尚未受染的硬实个体。",
+          "No—stemless plants like Lithops cannot regenerate from a beheaded crown. Stop watering immediately, maximise dry airflow, and remove collapsing bodies cleanly to protect healthy neighbours.",
+          "No: specie senza fusto come i Lithops non rigenerano dalla cima tagliata. Sospendi subito l’acqua, arieggia e separa le teste molli per proteggere quelle ancora sane."
+        ]
+      }
+    ]
+  },
+  "orchid-buds": {
+    "checklist": [
+      [
+        "拿白纸垫在花梗后拍一张序列表照，分清是最早开的老花自然谢幕，还是未开先黄的异常掉苞。",
+        "Photograph the spike against white paper to separate oldest open blooms fading naturally from unopened buds blasting early.",
+        "Fotografa lo stelo su carta bianca per distinguere la fine naturale dei fiori più vecchi dalla caduta precoce dei boccioli chiusi."
+      ],
+      [
+        "拉上夜间窗帘检查整串花梗是否被夹在冷玻璃外侧，并远离暖气风口与成熟苹果、香蕉果盘。",
+        "Close curtains at night to ensure no buds are trapped against cold glass, and keep spikes away from heaters and ripening fruit bowls.",
+        "Chiudi le tende di sera per controllare che i boccioli non restino contro il vetro freddo e allontanali da termosifoni e frutta matura."
+      ],
+      [
+        "拆开包装套盆检查中心水苔是否湿重、根系是否健康，再标记 2 枚饱满花苞跟踪后续稳定性。",
+        "Slip off decorative wraps to inspect the inner moss core before watering, then track two plump buds to confirm bud drop has stopped.",
+        "Togli il coprivaso per verificare lo sfagno centrale prima di bagnare, poi controlla due boccioli turgidi nei giorni successivi."
+      ]
+    ],
+    "mistakes": [
+      "看到蝴蝶兰掉花苞，很多花友会忍不住到处换房间找“好风水”或者频繁朝花苞喷水保湿。偏偏搬动温差和花苞沾水正是加速消苞的两大元凶；找到远离冷玻璃、暖气口和果盘的稳定散射光位置并固定不动，最能保住剩余饱满花苞。",
+      "When orchid buds start dropping, moving the pot from room to room or misting buds makes bud blast worse: sudden temperature swings and trapped droplets trigger even more drop. Lock in one steady, bright, draught-free spot away from fruit bowls so remaining plump buds can open.",
+      "Quando cadono i boccioli spostare continuamente la pianta o nebulizzare i fiori peggiora il problema. Fissa una sola posizione luminosa e stabile, lontana da spifferi e frutta matura, per salvare i boccioli ancora sodi."
+    ],
+    "faq": [
+      {
+        "q": [
+          "为什么成熟水果放在蝴蝶兰旁边会让花苞掉光？",
+          "Why does ripening fruit make orchid buds drop?",
+          "Perché la frutta matura vicino all’orchidea fa cadere i boccioli?"
+        ],
+        "a": [
+          "苹果、香蕉、番茄、鳄梨等成熟水果会持续释放微量的乙烯气体（植物催熟激素），兰花花苞对乙烯极其敏感，哪怕在餐桌旁摆一两天就可能迅速黄萎脱落。",
+          "Ripening apples, bananas, tomatoes, and avocados release ethylene gas—a plant ageing hormone to which orchid buds are hypersensitive, causing premature yellowing and drop within days.",
+          "Mele, banane, pomodori e avocado maturi rilasciano etilene, un ormone vegetale a cui i boccioli delle orchidee sono sensibilissimi, facendoli ingiallire e cadere rapidamente."
+        ]
+      },
+      {
+        "q": [
+          "冬天从花店买蝴蝶兰带回家怎么防止受冷掉苞？",
+          "How do I bring a blooming orchid home in winter without losing buds?",
+          "Come trasportare a casa un’orchidea fiorita in inverno senza perdere i boccioli?"
+        ],
+        "a": [
+          "出门前请花店用双层牛皮纸或无纺布连花带盆严密包好保温，尽量缩短在室外冷风中停留的时间（几分钟低温就足以冷伤花苞）；回到暖室后等 1 小时缓慢拆袋回温，不要直接摆到暖气片上。",
+          "Have the shop wrap the entire pot and spike in double layers of paper before stepping outside—even a few minutes in freezing wind can blast buds—then let the wrapped pot warm gradually indoors for an hour away from heaters.",
+          "Falla avvolgere bene in doppio strato di carta prima di uscire al freddo (bastano pochi minuti di vento gelido per rovinare i boccioli), poi lasciala acclimatare in casa per un’ora lontano dai termosifoni."
+        ]
+      },
+      {
+        "q": [
+          "已经发黄起皱的花苞还能打开吗？",
+          "Can an orchid bud that has already turned yellow or wrinkled still open?",
+          "Un bocciolo di orchidea già giallo o raggrinzito può ancora aprirsi?"
+        ],
+        "a": [
+          "几乎不会再开了，它会自行干枯脱落，不必强行掰拽。把注意力放在同一枝花梗上仍翠绿饱满的其余花苞——排除温差、乙烯和烂根后，它们通常能顺利绽放。",
+          "No—once a bud turns yellow and papery it will drop naturally. Focus on keeping the remaining plump green buds steady so they finish opening cleanly.",
+          "No: una volta ingiallito cadrà da solo. Concentrati piuttosto sui boccioli rimasti verdi e turgidi, che con condizioni stabili si apriranno regolarmente."
+        ]
+      }
+    ]
+  },
+  "travel-water": {
+    "checklist": [
+      [
+        "出发前两周用浇水记录本实测一次各盆的变轻周期，别凭记忆猜哪盆能撑几天。",
+        "Log one real drying cycle two weeks ahead in our Watering Log instead of guessing how long each pot lasts.",
+        "Misura un ciclo reale di asciugatura due settimane prima nel nostro Diario delle annaffiature invece di andare a memoria."
+      ],
+      [
+        "按“无需浇水 / 到时摸土检查 / 提前试跑棉绳”分成三组物理摆开，并用我的花园一键打印出差代养卡。",
+        "Physically group pots into Do-Not-Water, Check-On-Date, and Trial-Wick zones, and print a sitter checklist from My Garden.",
+        "Separa fisicamente i vasi in tre gruppi (Non bagnare / Controlla / Stoppino) e stampa la scheda da Il mio giardino."
+      ],
+      [
+        "算账时扣掉出发前已经过去的天数，并给代管人留清晰条件：“盆轻土干再浇，还重就拍照别浇”。",
+        "Subtract days already elapsed since the last watering when picking check dates, leaving condition-based notes rather than blind water-every-pot orders.",
+        "Sottrai i giorni già passati dall’ultima annaffiatura e lascia istruzioni basate sul controllo di peso e terra."
+      ]
+    ],
+    "mistakes": [
+      "出门旅行害死最多室内植物的做法不是“干死”，而是出发当天把全屋湿盆又统统浇满并留在装满水的浴缸/深托盘里，或者让好心朋友按固定日期给每盆都灌水。回来时耐旱植物烂成泥、喜湿植物还是干了；分组贴条加提前试跑才是零损失秘诀。",
+      "More holiday houseplants die from overwatering than drought: soaking already damp pots on departure day, leaving pots standing in a filled tub, or asking a kind neighbour to water everything blindly. Grouping by real drying cycle and leaving weight-check rules saves your whole collection.",
+      "Più piante muoiono in vacanza per troppa acqua che per sete: bagnare vasi già umidi prima di partire, lasciarli in ammollo o chiedere di bagnare tutto senza controllare. Dividere per ciclo reale e lasciare istruzioni chiare salva tutta la collezione."
+    ],
+    "faq": [
+      {
+        "q": [
+          "出门前把所有花盆从窗台搬离太阳直晒有用吗？",
+          "Does moving houseplants back slightly from sunny windows help while away?",
+          "Spostare leggermente le piante dal sole diretto aiuta durante una vacanza?"
+        ],
+        "a": [
+          "非常有用！把紧贴南窗/西窗的花盆向室内退后 1–1.5 米（保持有自然散射光，绝不关进全黑储藏室），能显著降低叶片蒸腾和盆土蒸发，常能把浇水周期延长 30%–50%。",
+          "Yes—pulling pots 1–1.5 m back from hot south or west glass (while keeping natural indirect daylight, never locking them in a dark cupboard) slows evaporation and often stretches drying time by 30–50%.",
+          "Sì: arretrare i vasi di 1–1,5 m dai vetri molto soleggiati (lasciando comunque luce naturale, mai al buio) rallenta l’evaporazione e allunga i tempi del 30–50%."
+        ]
+      },
+      {
+        "q": [
+          "自动浇水玻璃球（Watering globes）靠谱吗？",
+          "Are glass watering globes reliable for a two-week vacation?",
+          "Le sfere di vetro auto-irriganti sono affidabili per due settimane di vacanza?"
+        ],
+        "a": [
+          "表现很不稳定：在疏松土里往往一两天就哗啦流空把盆泡涝，在细泥炭土里又容易被土堵住一滴不出。如果非要用，务必像棉绳一样在出发前至少提前 5 天实测一遍。",
+          "Hit-or-miss: in chunky mix they dump all their water in 24 hours, while dense peat clogs the narrow neck so nothing flows. If you try one, test it at least 5 days before leaving—just like a cotton wick.",
+          "Poco prevedibili: in terriccio arioso si svuotano in un giorno, in torba fine spesso si otturano. Se vuoi usarle, provale almeno 5 giorni prima di partire."
+        ]
+      },
+      {
+        "q": [
+          "如果完全没人上门照顾，出门 15 天前要给植物施肥吗？",
+          "Should I fertilise houseplants right before leaving for a two-week trip?",
+          "Conviene concimare le piante prima di partire per due settimane?"
+        ],
+        "a": [
+          "绝对不要！施肥会刺激新叶猛长从而加快耗水，而且万一水分偏干，高盐肥料反而更容易烧根。出发前两周停止施肥，让植物平稳度过假期即可。",
+          "Never—fertiliser pushes thirsty new growth and raises root-burn risk if pots dry down while you are gone. Skip feeding for two weeks before departure.",
+          "Mai: il concime stimola nuova crescita che consuma più acqua e aumenta il rischio di bruciature radicali se il vaso asciuga. Sospendi il concime nelle due settimane prima della partenza."
+        ]
+      }
+    ]
+  },
+  "bathroom-light": {
+    "checklist": [
+      [
+        "大白天关掉浴霸和镜前灯、按平时习惯关门，站在预定摆盆位置判断能看到多少自然天空。",
+        "Turn off bathroom lights at midday with the door closed as usual and check real daylight from the exact planned shelf.",
+        "A mezzogiorno spegni le luci e chiudi la porta come d’abitudine per verificare quanta luce naturale raggiunge la mensola scelta."
+      ],
+      [
+        "把浴室有磨砂窗的高位亮区与镜柜下方暗角分开看，并用上方浴室光照检查器决定选种还是配灯。",
+        "Test bright frosted-window shelves separately from shadowed cabinet corners using the bathroom light check above.",
+        "Valuta separatamente la mensola vicino al vetro satinato rispetto agli angoli scuri sotto lo specchio."
+      ],
+      [
+        "别因为洗澡起雾就跳过摸土——排风扇抽风常让小吊盆比想象中干得更快。",
+        "Do not skip soil checks because the mirror steams up—exhaust fans dry small hanging baskets faster than expected.",
+        "Non saltare il controllo del terriccio per il vapore della doccia: l’aspiratore può asciugare i vasi appesi molto in fretta."
+      ]
+    ],
+    "mistakes": [
+      "最常见的浴室养花误区是“听说蕨类喜欢湿气，就把波士顿蕨放进无窗暗卫生间”。湿度永远不能替代阳光进行光合作用；无窗卫生间哪怕每天开着 1 小时顶灯，几周后植物还是会逐叶枯萎。要么靠有窗亮位，要么老老实实加装定时 LED 植物灯或换到门外走廊。",
+      "The biggest bathroom plant myth is that shower steam replaces sunlight. Humidity cannot power photosynthesis: even moisture-loving ferns decline inside a windowless room lit only during brief visits. Either place plants near a bright frosted window, add a timed LED grow bulb, or stage them just outside the lit doorway.",
+      "Il mito più diffuso è che il vapore della doccia sostituisca la luce: l’umidità non alimenta la fotosintesi e in un bagno cieco anche le felci deperiscono. Scegli una finestra luminosa, installa una lampada LED con timer oppure sposta la pianta fuori dalla porta."
+    ],
+    "faq": [
+      {
+        "q": [
+          "完全无窗的卫生间可以两盆植物每周轮换晒太阳吗？",
+          "Can I rotate two plants weekly between a windowless bathroom and a sunny room?",
+          "Posso alternare due piante ogni settimana tra un bagno cieco e una stanza luminosa?"
+        ],
+        "a": [
+          "可以，这是无窗卫生间不装补光灯时唯一可持续的做法！选绿萝、袖珍椰子或金钱树准备两盆，每 7–10 天把卫生间那盆搬回明亮散射光窗边“充电”两周，并记住暗处那盆一定要少浇水。",
+          "Yes—rotating two tough low-light plants (such as pothos, parlour palm, or ZZ plant) every 7–10 days with a bright window recovery spot is the only reliable no-grow-light strategy for a windowless bathroom.",
+          "Sì: alternare ogni 7–10 giorni due piante robuste (pothos, palma della fortuna o zamioculcas) con un periodo di recupero vicino a una finestra luminosa è l’unico metodo sostenibile senza lampada."
+        ]
+      },
+      {
+        "q": [
+          "有磨砂玻璃窗的明亮浴室最适合养什么植物？",
+          "Which houseplants thrive best in a bright bathroom with a frosted window?",
+          "Quali piante crescono meglio in un bagno luminoso con vetro satinato?"
+        ],
+        "a": [
+          "磨砂玻璃正好把直射光柔化成完美的明亮散射光，配合洗澡的自然湿度，最适合波士顿蕨、鸟巢蕨、孔雀竹芋、绿萝、蝴蝶兰和空气凤梨（注意避开莲蓬头直接冲淋与肥皂水溅入）。",
+          "Frosted glass diffuses harsh sun into ideal bright indirect light. Paired with shower humidity, Boston fern, bird’s nest fern, peacock calathea, pothos, moth orchid, and air plants thrive—just keep pots out of direct soap splash.",
+          "Il vetro satinato trasforma il sole in luce diffusa ideale: insieme all’umidità della doccia è perfetto per felce di Boston, felce nido d’uccello, calatea, pothos, Phalaenopsis e tillandsia, lontano dagli schizzi di sapone."
+        ]
+      },
+      {
+        "q": [
+          "洗澡时的洗发水或沐浴露泡沫溅到叶子上要紧吗？",
+          "Does shampoo or soap splash hurt bathroom houseplants?",
+          "Gli schizzi di sapone o shampoo danneggiano le piante in bagno?"
+        ],
+        "a": [
+          "偶尔极少量问题不大，但反复溅到含香精和表面活性剂的洗护泡沫会损伤叶面蜡质、灼伤娇嫩蕨叶。摆在淋浴区外侧台面或高于花洒的位置，不小心溅到及时用清水轻冲即可。",
+          "Repeated splashes of scented soap or shampoo strip protective leaf wax and spot delicate fern fronds. Keep pots clear of direct shower spray and rinse foliage lightly with plain water if splashed.",
+          "Schizzi ripetuti di sapone o shampoo danneggiano la cera protettiva e macchiano le foglie delicate. Tieni i vasi fuori dal getto diretto e risciacqua con acqua pulita se si bagnano di schiuma."
+        ]
+      }
+    ]
+  },
+  "soil-crust": {
+    "checklist": [
+      [
+        "先看白色物质停在哪儿：盆沿水线硬圈多为矿盐，土表绒毛多为表层霉菌，松散多孔颗粒多是珍珠岩，叶腋白絮则优先查粉蚧。",
+        "Check location first: hard rim rings suggest mineral salts, fuzzy threads on damp soil are surface mould, light porous grains are perlite, and cottony tufts at leaf joints point to mealybugs.",
+        "Osserva prima la posizione: anelli duri sul bordo indicano sali, peluria sul terriccio umido è muffa, granuli leggeri sono perlite e ciuffi alle ascelle indicano cocciniglie."
+      ],
+      [
+        "取少量放在深色碟子上滴两滴清水，5 秒辨清不变形的珍珠岩与会软化的盐壳。",
+        "Test a pinch on a dark saucer with two drops of water to separate unchanging perlite from softening salt crust.",
+        "Metti pochi granuli su un piattino scuro con due gocce d’acqua per distinguere perlite da depositi salini."
+      ],
+      [
+        "遇到盐霜停肥并用清水淋洗排走托盘流出液；遇到表土霉菌先清枯叶、加强通风并拉长浇水间隔。",
+        "Flush salt crusts with plain water when watering is next due (discarding runoff); for surface mould, clear decaying debris, boost airflow, and let the top dry.",
+        "Per i sali risciacqua con acqua pulita alla prossima bagnatura scartando lo scolo; per la muffa pulisci i residui, arieggia e fai asciugare la superficie."
+      ]
+    ],
+    "mistakes": [
+      "看见土面发白就立刻喷强效杀菌剂，往往用错了力气：白霜九成不是病害，要么是无害的透气珍珠岩，要么是硬水与过量追肥析出的矿盐，要么是通风差浇水勤引来的腐生表霉。先辨明四类来源，省药又不伤根。",
+      "Spraying fungicide on every white soil mark wastes effort: most white buildup is harmless perlite, hard-water and fertiliser salts, or benign saprophytic mould driven by damp stagnant air. Identifying which of the four causes you have avoids unnecessary chemicals.",
+      "Spruzzare fungicidi su ogni patina bianca è quasi sempre inutile: spesso si tratta di perlite innocua, depositi di calcare e concime oppure muffa superficiale da aria ferma e umidità eccessiva."
+    ],
+    "faq": [
+      {
+        "q": [
+          "盆土表面长了一层白色绒毛霉菌对人或植物有害吗？",
+          "Is fuzzy white mould on houseplant soil harmful to the plant or people?",
+          "La muffa bianca pelosa sul terriccio fa male alla pianta o alle persone?"
+        ],
+        "a": [
+          "表土白色绒毛多为分解有机质的腐生真菌，本身不直接侵染健康根系，但它是“盆土长期偏湿且通风不足”的强烈预警信号。刮除表层发霉土与枯叶、把盆挪到通风亮处并等表土干透再浇即可消失；过敏或哮喘人群清理时建议戴口罩。",
+          "White fuzzy soil mould is usually a harmless saprophytic fungus feeding on damp organic matter—not a plant disease—but it warns that soil stays wet too long with weak airflow. Scrape off the top layer, boost ventilation, and dry out between waterings (wear a mask if mould-sensitive).",
+          "Di solito è un fungo saprofita innocuo che decompone la materia organica umida, non una malattia della pianta, ma avvisa che il terriccio resta bagnato con poca aria. Rimuovi lo strato superficiale, arieggia e dirada l’acqua."
+        ]
+      },
+      {
+        "q": [
+          "红陶盆外壁渗出一片片白霜能洗掉吗，对植物有影响吗？",
+          "What is the white chalky buildup on the outside of my terracotta pot?",
+          "Cos’è la patina bianca gessosa fuori dal vaso di terracotta?"
+        ],
+        "a": [
+          "那是透气的红陶壁把水和溶解矿盐吸到外壁蒸发后留下的自然“泛碱（Efflorescence）”，说明陶盆正在帮你透气排水，本身无害；想清理只需用温水配少量白醋刷洗空盆即可。",
+          "That chalky patina is natural efflorescence—dissolved minerals pulled through porous clay as moisture evaporates. It is harmless and normal; scrub empty pots with warm water and diluted white vinegar if you prefer a fresh finish.",
+          "È normale efflorescenza: i sali dell’acqua e del concime attraversano la terracotta porosa e cristallizzano asciugando. È innocua e si pulisce sui vasi vuoti con acqua tiepida e poco aceto."
+        ]
+      },
+      {
+        "q": [
+          "肉桂粉撒在土面真的能彻底防霉吗？",
+          "Does sprinkling cinnamon on potting soil really stop mould?",
+          "Spolverare cannella sul terriccio elimina davvero la muffa?"
+        ],
+        "a": [
+          "肉桂粉只有微弱的表层抑菌辅助作用，如果不解决浇水过勤、光线暗和空气滞闷的根源，撒再多肉桂粉几天后还是会返潮发霉，甚至结块板结表土。改善通风和控水才是治本之道。",
+          "Cinnamon has only mild surface antifungal effects and can cake on damp mix; unless you fix overwatering, dim light, and stale air, mould returns quickly. Better airflow and drier intervals solve the root cause.",
+          "La cannella ha solo un lieve effetto superficiale: senza correggere eccesso d’acqua, poca luce e aria ferma la muffa ritorna subito. Ventilazione e asciugatura tra le bagnature risolvono la causa reale."
+        ]
+      }
+    ]
+  },
+  "leaf-specks": {
+    "checklist": [
+      [
+        "同时挑老叶、新叶与外观正常的邻叶，先用湿软布轻擦光滑叶面排除水垢灰尘（毛叶与白粉多肉不擦）。",
+        "Check an old leaf, new leaf, and healthy neighbour—wiping one smooth blade with a damp cloth first to rule out mineral water spots (skip fuzzy or powdery leaves).",
+        "Controlla una foglia vecchia, una nuova e una sana vicina, pulendo prima una foglia liscia con panno umido per escludere aloni d’acqua."
+      ],
+      [
+        "在叶片下方垫干净白纸轻拍，用手机微距或放大镜看移动小点：圆点带细网多为红蜘蛛，细长爬虫伴银斑黑点多为蓟马。",
+        "Tap over clean white paper and zoom in: tiny round moving specks with webbing suggest spider mites; slender insects with silvery streaks and black dots point to thrips.",
+        "Picchietta su carta bianca e ingrandisci: puntini tondi mobili con ragnatele indicano acari; insetti sottili con strie argentate e puntini neri indicano tripidi."
+      ],
+      [
+        "确诊前就先隔离花盆，并对所有接触过的周边植物及窗台一并复查。",
+        "Isolate the pot as soon as movement appears and inspect adjacent plants along the same sill or shelf.",
+        "Isola il vaso appena vedi movimento e controlla tutte le piante vicine sullo stesso davanzale."
+      ]
+    ],
+    "mistakes": [
+      "面对叶片小白点最容易犯两个误判：一是只拍一次白纸没看到虫就判定“不是虫害”（蓟马幼虫常藏在未展开的新叶卷筒或花苞里，一次拍打很容易漏网）；二是把红蜘蛛和蓟马混为一谈，只提高湿度却不管钻进新芽产卵的蓟马。",
+      "Two missteps let leaf pests spread: assuming a single empty paper tap clears the plant (thrips hide deep inside unfurling leaf rolls and flowers), and treating thrips with humidity alone as if they were spider mites. Match the pest first, then repeat inspections across multiple leaves.",
+      "Due errori facilitano la diffusione: fidarsi di una sola prova negativa su carta (i tripidi si nascondono nelle foglie giovani arrotolate) e trattare i tripidi solo aumentando l’umidità come per il ragnetto rosso."
+    ],
+    "faq": [
+      {
+        "q": [
+          "红蜘蛛和蓟马造成的叶片损伤有什么直观区别？",
+          "How do spider mite marks differ visually from thrips damage?",
+          "Come si distinguono visivamente i danni del ragnetto rosso da quelli dei tripidi?"
+        ],
+        "a": [
+          "红蜘蛛吸汁会留下针尖大小、密密麻麻的黄白雾状失绿小点，严重时叶背与叶柄交叉处出现极细蜘蛛网；蓟马则刮食表皮留下金属银白色擦痕、扭曲畸形新叶，以及如胡椒粉般的黑色小排泄点。",
+          "Spider mites create dense pinprick yellow-white stippling and fine silky webs under leaves and at petiole forks. Thrips scrape out silvery-metallic streaks, distort emerging leaves, and leave tiny black pepper-like frass specks.",
+          "Il ragnetto rosso provoca una fitta punteggiatura giallo-bianca e ragnatele sottili sul retro; i tripidi lasciano striature argentate, foglie giovani deformate e puntini neri simili a pepe."
+        ]
+      },
+      {
+        "q": [
+          "为什么开暖气的冬天红蜘蛛特别容易爆发？",
+          "Why do spider mites explode indoors during heated winters?",
+          "Perché il ragnetto rosso esplode in casa d’inverno con il riscaldamento?"
+        ],
+        "a": [
+          "红蜘蛛极其喜欢温暖、干燥且无自然风吹雨淋的室内环境，在 25°C 以上干暖气房里一周就能繁殖一代。冬季把植物远离暖气片、每 2–3 周用室温水冲洗叶背，能大幅压低爆发几率。",
+          "Spider mites multiply fastest in warm, dry, dust-coated air with zero rain or wind—completing a generation in about a week near heaters. Keeping plants clear of radiators and showering leaf undersides every 2–3 weeks breaks their momentum.",
+          "Gli acari si riproducono rapidissimamente nell’aria calda, secca e ferma vicino ai termosifoni. Tenere le piante lontane dal calore diretto e risciacquare sotto le foglie ogni 2–3 settimane ne frena la comparsa."
+        ]
+      },
+      {
+        "q": [
+          "被红蜘蛛或蓟马咬花的老叶治好虫后还能恢复光滑吗？",
+          "Will stippled or silver-scarred leaves heal after pests are gone?",
+          "Le foglie punteggiate o argentate guariscono dopo aver eliminato i parassiti?"
+        ],
+        "a": [
+          "已经受损的老叶疤痕不会消失。判断虫害是否彻底清除的唯一标准，是标记一片受害边界拍照对比，同时确认后续展开的 2–3 片新叶完全光滑洁净、白纸测试连续数周零活虫。",
+          "Existing feeding scars remain permanent. Confirm eradication by photographing a marked vein border and verifying that the next 2–3 new leaves emerge spotless with zero moving pests on repeat paper taps.",
+          "Le cicatrici sulle foglie già colpite restano. La guarigione si verifica controllando che le 2–3 foglie nuove successive nascano intatte e che non compaiano più insetti mobili su carta bianca."
+        ]
+      }
+    ]
+  },
+  "water-cloudy": {
+    "checklist": [
+      [
+        "先倒一小杯水对着白纸观察：杯中清澈说明只是瓶壁长绿苔，彻底刷瓶即可，不必修剪健康根系。",
+        "Pour a sample into a clear cup against white paper first: clear water means only jar-wall algae—scrub the glass without cutting firm roots.",
+        "Versa un campione in un bicchiere trasparente davanti a carta bianca: se è limpido si tratta solo di alghe sulle pareti del vaso."
+      ],
+      [
+        "若杯水真浑或有酸臭味，立刻取出装饰石子，用三杯清水对照法把健康枝、可疑枝与空白对照分开过夜。",
+        "If water itself is cloudy or sour, remove decorative pebbles and run a 24-hour three-glass plain-water test to isolate the offending stem.",
+        "Se l’acqua è davvero torbida o maleodorante, togli i sassolini e fai la prova dei tre bicchieri per 24 ore per individuare il fusto responsabile."
+      ],
+      [
+        "排查期间一律改用清水、停用营养液，并给透明玻璃容器套上遮光杯套减少爆藻。",
+        "Pause all liquid nutrients until water stays crystal clear for several days, and shade clear glass sides from direct sunlight.",
+        "Sospendi il concime liquido finché l’acqua resta limpida per più giorni e scherma il vetro dal sole diretto."
+      ]
+    ],
+    "mistakes": [
+      "水培瓶一发浑，最容易白忙活的操作是“不取石子不洗瓶，直接倒掉旧水又加新水加营养液”。藏在玻璃珠和石子缝里的腐烂碎叶与黏滑细菌膜还在，第二天水照样发臭；把石子全部撤出、单独隔离软底枝并暂用纯清水，往往一天就能锁定罪魁祸首。",
+      "Simply pouring out cloudy water and refilling around decorative pebbles rarely fixes cloudiness: rotting debris and bacterial slime cling under the stones and re-cloud the jar within 24 hours. Strip out pebbles, scrub the glass, isolate soft bases, and pause nutrients until clear.",
+      "Cambiare l’acqua lasciando sassi e biglie sul fondo risolve raramente il problema: residui marci e batteri restano nascosti tra i sassolini e intorbidiscono il vaso già il giorno dopo. Togli i sassi, lava bene il vetro e isola i fusti molli."
+    ],
+    "faq": [
+      {
+        "q": [
+          "水培瓶里放几块木炭真的能让水不变浑吗？",
+          "Does dropping horticultural charcoal into a water vase prevent clouding?",
+          "Mettere carbonella nel vaso d’acqua impedisce davvero che si intorbidisca?"
+        ],
+        "a": [
+          "园艺活性炭能吸附部分异味和微量杂质，但挡不住腐烂茎基或泡水烂叶滋生的细菌爆发。保持水位仅淹没根系、定期洗瓶和及时清理烂根才是根本，炭块只算锦上添花。",
+          "Horticultural charcoal helps absorb mild odours and impurities, yet it cannot stop bacterial blooms from rotting stems or submerged leaves. Clean glass, dry foliage above the waterline, and firm roots do the real work.",
+          "Il carbone attivo orticolo attenua odori e impurità, ma non ferma i batteri da fusti marci o foglie immerse. Vetro pulito, foglie fuori dall’acqua e radici sane restano fondamentali."
+        ]
+      },
+      {
+        "q": [
+          "水培植物长了一层绿色滑腻藻膜，洗瓶时能用洗洁精或漂白水吗？",
+          "How should I disinfect a slimy propagation jar safely?",
+          "Come pulire e igienizzare in sicurezza un vaso d’acqua viscido?"
+        ],
+        "a": [
+          "取出植物后，用温水、少量温和洗洁精或白醋配合瓶刷彻底刷净瓶壁和瓶底，再用大量流动清水反复冲到零残留即可；若刚装过严重烂根枝，可用极稀稀释漂白水（1∶20）浸泡空瓶 10 分钟后彻底冲净晾干。",
+          "Remove plants first, scrub the empty glass with warm soapy water or white vinegar and a bottle brush, and rinse thoroughly. After severe rot, soak the empty jar 10 minutes in a 1:20 diluted bleach rinse, then flush completely with plain water.",
+          "Togli le piante, lava bene il vaso vuoto con acqua calda, detersivo delicato o aceto bianco usando uno scovolino e risciacqua a fondo. Dopo un marciume grave puoi igienizzare il vetro vuoto e risciacquare abbondantemente."
+        ]
+      },
+      {
+        "q": [
+          "水培绿萝或富贵竹长了青苔根须，可以直接拿去冲掉吗？",
+          "Can I rinse green algae off healthy roots in a water jar?",
+          "Posso sciacquare via le alghe verdi dalle radici sane in idrocoltura?"
+        ],
+        "a": [
+          "可以。把根系放在温和流动的室温水龙头下用手指极轻柔地顺根冲去表面浮藻（切忌用力揉搓折断脆嫩白根），同时给玻璃瓶换个不透光的套杯挡住侧面光照，青苔就不会反复卷土重来。",
+          "Yes—hold roots under a gentle lukewarm stream and swish lightly without rubbing off fragile root hairs. Slipping the glass into an opaque sleeve stops algae from regrowing while keeping light on the leaves.",
+          "Sì: sciacqua delicatamente le radici sotto un filo d’acqua tiepida senza strofinare quelle giovani e proteggi le pareti del vaso con un coprivaso opaco per evitare che le alghe ritornino."
+        ]
+      }
+    ]
+  }
+}

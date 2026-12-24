@@ -105,6 +105,14 @@ const { chromium } = require('playwright-core');
       await page.locator('#wl-reset').click();
       assert.equal(new URL(page.url()).search, '');
 
+      // 5. Guide depth section + checklist + clickable FAQs at 320px
+      await page.goto(`http://localhost/${prefix}lighting-guide.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} lighting-guide depth overflow`);
+      assert.equal(await page.locator('#guide-deep .guide-checklist li').count(), 3);
+      assert.equal(await page.locator('#guide-faq details.faq').count(), 3);
+      await page.locator('#guide-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#guide-faq details.faq').first().evaluate((el) => el.open), true);
+
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
       await context.close();
       console.log(`${prefix || 'zh'} tools hub & pet-safety checker passed`);

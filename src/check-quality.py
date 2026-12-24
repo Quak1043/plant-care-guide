@@ -332,6 +332,11 @@ def main() -> int:
 
         if is_article and not article_schema_found:
             fail("json-ld-article", f"{fname}: guide page missing Article JSON-LD")
+        if is_article:
+            if 'class="guide-depth"' not in raw or '"FAQPage"' not in raw:
+                fail("guide-depth", f"{fname}: guide page missing .guide-depth section or FAQPage JSON-LD")
+            if raw.count('class="faq"') < 3:
+                fail("guide-depth", f"{fname}: guide page expected >= 3 visible FAQs")
 
         # i18n checks on EN / IT pages
         if lang in ("en", "it"):
