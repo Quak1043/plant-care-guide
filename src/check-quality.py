@@ -432,6 +432,11 @@ def main() -> int:
             marker = "<dt>宠物安全</dt>" if not prefix else 'class="plant-traits"'
             if marker not in profile_html:
                 fail("profile-traits", f"{prefix}{pid}.html missing pet-safety/traits block ({marker})")
+            if 'class="plant-depth"' not in profile_html or 'id="plant-faq"' not in profile_html or '"FAQPage"' not in profile_html:
+                fail("profile-depth", f"{prefix}{pid}.html missing seasonal/propagation depth section or FAQPage JSON-LD")
+            faq_count = profile_html.count('class="faq"')
+            if faq_count < 3:
+                fail("profile-depth", f"{prefix}{pid}.html expected >= 3 visible FAQs, found {faq_count}")
 
     if 'data-filter="pet"' not in (ROOT / "encyclopedia.html").read_text("utf8"):
         fail("plant-finder", "encyclopedia.html missing pet-safety filter pills")

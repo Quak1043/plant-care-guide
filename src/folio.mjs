@@ -2,6 +2,7 @@ import {readingPaths,compareGuide} from './reading-paths.mjs';
 import {checkpoint} from './checkpoints.mjs';
 import {checkRoutes} from './check-routes.mjs';
 import {plantSearch} from './plant-search.mjs';
+import {plantDepth} from './plant-depth.mjs';
 import {caseLinks} from './case-links.mjs';
 import {directory} from './directory.mjs';
 import {discover} from './discovery.mjs';
@@ -114,6 +115,6 @@ export async function publishLayout(root,built,plants,pages){
   const rendered=toolkit(addCalculators(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,name,t),id,i,url,t);
   const page=readingPaths(discover(plant?profileNotes(rendered,plant,i):rendered,id,i),id,i,url,name,t);
   const linked=caseLinks(checkRoutes(page,id,i,url,t),id,i,name,url,t,topics[i]);
-  await writeFile(path,mobile(compareGuide(checkpoint(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),{id,i,t,rows,url,name,plants,questions}),id,i),id,plant||current,t));
+  await writeFile(path,mobile(compareGuide(checkpoint(plantDepth(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),{plant,plants,i,t,name,url}),{id,i,t,rows,url,name,plants,questions}),id,i),id,plant||current,t));
  }
 }

@@ -77,6 +77,15 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 40);
       assert.equal(await page.locator('#pet-swap-panel').isHidden(), true);
 
+      // 3. Plant profile depth section + clickable FAQs + safe-swap link at 320px
+      await page.goto(`http://localhost/${prefix}plant-monstera.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} monstera depth overflow`);
+      assert.equal(await page.locator('#care-deep .depth-card').count(), 3);
+      assert.equal(await page.locator('#plant-faq details.faq').count(), 3);
+      await page.locator('#plant-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#plant-faq details.faq').first().evaluate((el) => el.open), true);
+      assert.ok((await page.locator('.depth-swaps a').count()) >= 3, `${prefix || 'zh'} toxic plant should show safe swap links`);
+
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
       await context.close();
       console.log(`${prefix || 'zh'} tools hub & pet-safety checker passed`);
