@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plant-care-v5';
+const CACHE_VERSION = 'plant-care-v6';
 const CORE_SHELL = [
   './',
   'en-index.html',
@@ -27,6 +27,9 @@ const CORE_SHELL = [
   'soil-mix.html',
   'en-soil-mix.html',
   'it-soil-mix.html',
+  'watering-calc.html',
+  'en-watering-calc.html',
+  'it-watering-calc.html',
   'manifest.webmanifest',
   'assets/sprig.svg',
   'css/style.css',
@@ -41,6 +44,7 @@ const CORE_SHELL = [
   'js/diagnose.js',
   'js/calendar-guide.js',
   'js/soil-mix.js',
+  'js/watering-calc.js',
   'js/garden.json',
   'js/search-index.json',
   'js/search-index-en.json',

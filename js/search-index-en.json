@@ -499,9 +499,16 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 7 calculators, 8 wizards & 26 checks",
+    "sub": "Tool hub · 8 calculators, 8 wizards & 26 checks",
     "url": "en-tools.html",
     "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space"
+  },
+  {
+    "kind": "tool",
+    "title": "40-plant watering schedule calculator",
+    "sub": "Tool · Pot size, terracotta vs plastic, light & .ics reminder",
+    "url": "en-watering-calc.html",
+    "keywords": "how often to water houseplant watering schedule frequency calculator terracotta plastic winter summer ics reminder"
   },
   {
     "kind": "tool",

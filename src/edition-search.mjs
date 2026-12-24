@@ -98,9 +98,15 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 7 calculators, 8 wizards & 26 checks', 'Raccolta strumenti · 7 calcolatori, 8 guide e 26 verifiche'),
+        sub: t('Tool hub · 8 calculators, 8 wizards & 26 checks', 'Raccolta strumenti · 8 calcolatori, 8 guide e 26 verifiche'),
         url: url('tools'),
         keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio'),
+      },
+      {
+        title: t('40-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (40 piante)'),
+        sub: t('Tool · Pot size, terracotta vs plastic, light & .ics reminder', 'Strumento · Vaso, terracotta o plastica, luce e promemoria .ics'),
+        url: url('watering-calc'),
+        keywords: t('how often to water houseplant watering schedule frequency calculator terracotta plastic winter summer ics reminder', 'ogni quanto annaffiare frequenza annaffiature calcolatore terracotta plastica estate inverno promemoria ics'),
       },
       {
         title: t('Houseplant potting mix recipe generator', 'Generatore ricette substrato per piante'),

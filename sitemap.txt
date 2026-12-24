@@ -43,6 +43,7 @@ https://plant-care-guide.xyz/window-light.html
 https://plant-care-guide.xyz/diagnose.html
 https://plant-care-guide.xyz/calendar.html
 https://plant-care-guide.xyz/soil-mix.html
+https://plant-care-guide.xyz/watering-calc.html
 https://plant-care-guide.xyz/plant-pothos.html
 https://plant-care-guide.xyz/plant-snake.html
 https://plant-care-guide.xyz/plant-monstera.html
@@ -193,6 +194,7 @@ https://plant-care-guide.xyz/en-tools.html
 https://plant-care-guide.xyz/en-top10-plants.html
 https://plant-care-guide.xyz/en-travel-water.html
 https://plant-care-guide.xyz/en-water-cloudy.html
+https://plant-care-guide.xyz/en-watering-calc.html
 https://plant-care-guide.xyz/en-watering-guide.html
 https://plant-care-guide.xyz/en-window-light.html
 https://plant-care-guide.xyz/en-category-foliage.html
@@ -305,6 +307,7 @@ https://plant-care-guide.xyz/it-tools.html
 https://plant-care-guide.xyz/it-top10-plants.html
 https://plant-care-guide.xyz/it-travel-water.html
 https://plant-care-guide.xyz/it-water-cloudy.html
+https://plant-care-guide.xyz/it-watering-calc.html
 https://plant-care-guide.xyz/it-watering-guide.html
 https://plant-care-guide.xyz/it-window-light.html
 https://plant-care-guide.xyz/it-category-foliage.html

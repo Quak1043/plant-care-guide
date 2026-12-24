@@ -29,6 +29,7 @@
           { "label": "首页", "href": "index.html" },
           { "label": "免费工具箱", "href": "tools.html" },
           { "label": "症状综合诊断", "href": "diagnose.html" },
+          { "label": "浇水周期计算", "href": "watering-calc.html" },
           { "label": "月度养护日历", "href": "calendar.html" },
           { "label": "配土配方生成", "href": "soil-mix.html" },
           { "label": "窗向光照匹配", "href": "window-light.html" },

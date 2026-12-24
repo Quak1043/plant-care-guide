@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Houseplant watering calculator · Plant Care Guide</title><meta name="description" content="Estimate realistic soil-check watering intervals for 40 common houseplants based on pot size, terracotta vs plastic material, window light and season, with .ics reminders.">
+<link rel="canonical" href="https://plant-care-guide.xyz/en-watering-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plant Care Guide">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Houseplant watering calculator · Plant Care Guide">
+<meta property="og:description" content="Estimate realistic soil-check watering intervals for 40 common houseplants based on pot size, terracotta vs plastic material, window light and season, with .ics reminders.">
+<meta property="og:url" content="https://plant-care-guide.xyz/en-watering-calc.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Houseplant watering calculator · Plant Care Guide">
+<meta name="twitter:description" content="Estimate realistic soil-check watering intervals for 40 common houseplants based on pot size, terracotta vs plastic material, window light and season, with .ics reminders.">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/hero.webp">
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/watering-calc.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-watering-calc.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-watering-calc.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/watering-calc.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://plant-care-guide.xyz/en-watering-calc.html#faq","mainEntity":[{"@type":"Question","name":"Why shouldn’t I water houseplants on a fixed “every 7 days” schedule?","acceptedAnswer":{"@type":"Answer","text":"The exact same pothos can dry out in 4 days inside a 12 cm terracotta pot on a sunny sill, or stay damp for 18 days inside a 20 cm glazed pot in winter low light. Use this estimator as a “when to check soil moisture” rhythm, and always feel deep mix before pouring."}},{"@type":"Question","name":"How much do terracotta, plastic, and cachepots change watering intervals?","acceptedAnswer":{"@type":"Answer","text":"Significantly. Unglazed terracotta breathes through its walls and dries roughly 20% faster than plastic—great for succulents, snake plants, and heavy-handed waterers. Plastic liners tucked inside decorative cachepots dry 15–25% slower and must never sit in trapped runoff."}},{"@type":"Question","name":"How much water should I pour each time I actually water?","acceptedAnswer":{"@type":"Answer","text":"For standard pots with drainage holes, water slowly and evenly across the surface until a small stream exits the bottom drainage holes, wait 10–15 minutes, and discard saucer runoff. Shallow surface splashes leave lower roots bone dry."}},{"@type":"Question","name":"Which houseplants are sensitive to plain tap water?","acceptedAnswer":{"@type":"Answer","text":"Venus flytraps and cushion moss require mineral-free distilled, reverse-osmosis, or rainwater—tap minerals burn their roots quickly. Peacock calatheas, dracaenas, and spider plants also brown less at the tips when given filtered or rainwater."}}]}</script>
+<meta name="theme-color" content="#184936"><link rel="icon" href="assets/sprig.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/editions.css"><link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body><a class="skip-link" href="#content">Skip to main content</a><header class="mast"><div><a class="wordmark" href="en-index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">Plant Care Guide</a><nav class="routes" aria-label="Main navigation"><a href="care-en.html">Plants</a><a href="en-articles.html">Guides</a><a href="en-tools.html">Tools</a><a href="en-pet-safety.html">Pet safety</a><a href="en-garden.html">My garden</a><a href="en-index.html#visual-check">Leaf check</a></nav><nav class="editions" aria-label="Language"><a lang="zh-CN" href="watering-calc.html">中文</a> · <a aria-current="page" lang="en" href="en-watering-calc.html">English</a> · <a lang="it" href="it-watering-calc.html">Italiano</a></nav></div></header>
+<div id="content" tabindex="-1"></div><main><h1>Houseplant watering calculator</h1><p class="hub-lead">Stop killing plants with rigid “water every Sunday” schedules. Pick any of our 40 houseplants plus your pot size, pot material, window light, and season to estimate a realistic soil-check rhythm, exact dryness cue, and downloadable .ics calendar reminder.</p>
+<form id="wc-form" class="wl-controls" aria-label="Estimate houseplant watering check interval">
+  <div class="wl-grid-inputs">
+    <label for="wc-plant">1. Choose houseplant (40 species)
+      <select id="wc-plant"><option value="plant-pothos" selected>Golden pothos (Epipremnum aureum)</option><option value="plant-snake">Snake plant (Sansevieria trifasciata)</option><option value="plant-monstera">Swiss cheese plant (Monstera deliciosa)</option><option value="plant-spider">Spider plant (Chlorophytum comosum)</option><option value="plant-fiddle">Fiddle-leaf fig (Ficus lyrata)</option><option value="plant-succulent">Rosette succulents (Succulent)</option><option value="plant-lucky-bamboo">Lucky bamboo (Dracaena sanderiana)</option><option value="plant-dracaena">Corn plant (Dracaena fragrans)</option><option value="plant-english-ivy">English ivy (Hedera helix)</option><option value="plant-bird-of-paradise">Bird of paradise (Strelitzia reginae)</option><option value="plant-zz">ZZ plant (Zamioculcas zamiifolia)</option><option value="plant-evergreen">Dumb cane (Dieffenbachia)</option><option value="plant-orchid">Orchids (Orchidaceae)</option><option value="plant-fern">Indoor ferns (Fern)</option><option value="plant-fortune">Money tree (Pachira aquatica)</option><option value="plant-peacock-calathea">Peacock plant (Calathea makoyana)</option><option value="plant-watermelon-peperomia">Watermelon peperomia (Peperomia argyraea)</option><option value="plant-rubber-plant">Rubber plant (Ficus elastica)</option><option value="plant-parlor-palm">Parlour palm (Chamaedorea elegans)</option><option value="plant-hoya">Wax plant (Hoya carnosa)</option><option value="plant-pachyphytum">Lavender pebbles (Graptopetalum amethystinum)</option><option value="plant-bear-paw">Bear’s paw (Cotyledon tomentosa)</option><option value="plant-haworthia">Window haworthia (Haworthia cooperi)</option><option value="plant-golden-barrel">Golden barrel cactus (Echinocactus grusonii)</option><option value="plant-dragon-bone">Dragon fruit cactus (Hylocereus undatus)</option><option value="plant-turtle-back">Elephant’s foot (Dioscorea elephantipes)</option><option value="plant-aloe">Aloe vera (Aloe vera)</option><option value="plant-lithops">Living stones (Lithops)</option><option value="plant-phalaenopsis">Moth orchid (Phalaenopsis)</option><option value="plant-dendrobium">Dendrobium orchid (Dendrobium)</option><option value="plant-hyacinth">Hyacinth (Hyacinthus orientalis)</option><option value="plant-jasmine">Arabian jasmine (Jasminum sambac)</option><option value="plant-gardenia">Gardenia (Gardenia jasminoides)</option><option value="plant-areca-palm">Areca palm (Dypsis lutescens)</option><option value="plant-yucca">Spineless yucca (Yucca elephantipes)</option><option value="plant-water-lily">Water lily (Nymphaea)</option><option value="plant-pennywort">Marsh pennywort (Hydrocotyle vulgaris)</option><option value="plant-tillandsia">Air plant (Tillandsia)</option><option value="plant-sundew">Venus flytrap (Dionaea muscipula)</option><option value="plant-moss">Pincushion moss (Leucobryum glaucum)</option></select>
+    </label>
+    <label for="wc-size">2. Pot size
+      <select id="wc-size">
+        <option value="small">Small (10–12 cm / 4–5 in)</option>
+        <option value="medium" selected>Medium (15–18 cm / 6–7 in)</option>
+        <option value="large">Large (22+ cm / 9+ in)</option>
+      </select>
+    </label>
+    <label for="wc-mat">3. Pot material
+      <select id="wc-mat">
+        <option value="terracotta">Unglazed terracotta (dries faster)</option>
+        <option value="plastic" selected>Plastic or glazed with drainage (standard)</option>
+        <option value="cachepot">Liner inside decorative cachepot (slower)</option>
+      </select>
+    </label>
+    <label for="wc-light">4. Window light level
+      <select id="wc-light">
+        <option value="bright">Bright direct sun</option>
+        <option value="indirect" selected>Bright indirect light</option>
+        <option value="low">Low light / farther from window</option>
+      </select>
+    </label>
+    <label for="wc-season">5. Current season
+      <select id="wc-season">
+        <option value="active" selected>Spring–Summer (active growth)</option>
+        <option value="rest">Autumn–Winter (slow rest)</option>
+      </select>
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="wc-status" aria-live="polite">Adjust any of the 5 conditions above to update your soil-check interval.</output>
+    <div class="wl-action-btns">
+      <button type="button" id="wc-ics" class="pet-swap-btn">Download .ics check reminder</button>
+      <button type="button" id="wc-copy" class="pet-swap-btn">Copy schedule link</button>
+      <button type="button" id="wc-reset" class="clear-query" hidden>Reset</button>
+    </div>
+    <span id="wc-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="wc-result" class="cal-spotlight" data-plant="plant-pothos" aria-live="polite">
+  <h2>Golden pothos</h2>
+  <p>Top 2–3 cm dry and pot feels noticeably lighter</p>
+</section>
+<section class="hub-section" id="wc-table-section">
+  <h2>40 houseplants: summer vs winter watering check table</h2>
+  <p>Baseline assumes a medium pot with drainage in bright indirect light; terracotta or direct sun dries faster, while large pots and dim corners stay damp much longer.</p>
+  <div class="table-scroll">
+    <table class="cal-table wc-table">
+      <thead>
+        <tr>
+          <th scope="col">Plant</th>
+          <th scope="col">Spring–Summer</th>
+          <th scope="col">Autumn–Winter</th>
+          <th scope="col">When to water</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr>
+        <th scope="row"><a href="en-plant-pothos.html">Golden pothos</a><small class="cal-south-sub"><i>Epipremnum aureum</i></small></th>
+        <td>6–9 days</td>
+        <td>10–15 days</td>
+        <td>Top 2–3 cm dry and pot feels noticeably lighter</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-snake.html">Snake plant</a><small class="cal-south-sub"><i>Sansevieria trifasciata</i></small></th>
+        <td>14–24 days</td>
+        <td>25–46 days</td>
+        <td>Bone-dry top to bottom (check drainage holes too) before watering</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-monstera.html">Swiss cheese plant</a><small class="cal-south-sub"><i>Monstera deliciosa</i></small></th>
+        <td>7–10 days</td>
+        <td>12–17 days</td>
+        <td>Top 3–4 cm dry (clean wooden skewer) before watering</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-spider.html">Spider plant</a><small class="cal-south-sub"><i>Chlorophytum comosum</i></small></th>
+        <td>5–8 days</td>
+        <td>8–14 days</td>
+        <td>Top 2–3 cm dry and pot feels noticeably lighter</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-fiddle.html">Fiddle-leaf fig</a><small class="cal-south-sub"><i>Ficus lyrata</i></small></th>
+        <td>7–10 days</td>
+        <td>12–17 days</td>
+        <td>Top 3–4 cm dry (clean wooden skewer) before watering</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-succulent.html">Rosette succulents</a><small class="cal-south-sub"><i>Succulent</i></small></th>
+        <td>12–18 days</td>
+        <td>22–34 days</td>
+        <td>Mix bone-dry and lowest outer leaves feel slightly soft/flexible</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-lucky-bamboo.html">Lucky bamboo</a><small class="cal-south-sub"><i>Dracaena sanderiana</i></small></th>
+        <td>7–10 days</td>
+        <td>10–14 days refresh</td>
+        <td>Top up water below 3 cm; full jar refresh and glass scrub every 7–10 days</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-dracaena.html">Corn plant</a><small class="cal-south-sub"><i>Dracaena fragrans</i></small></th>
+        <td>8–12 days</td>
+        <td>13–20 days</td>
+        <td>Top 3–4 cm dry and pot feels light</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-english-ivy.html">English ivy</a><small class="cal-south-sub"><i>Hedera helix</i></small></th>
+        <td>3–5 days</td>
+        <td>4–8 days</td>
+        <td>Top 1–2 cm feels dry while lower mix stays lightly damp</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-bird-of-paradise.html">Bird of paradise</a><small class="cal-south-sub"><i>Strelitzia reginae</i></small></th>
+        <td>5–8 days</td>
+        <td>8–14 days</td>
+        <td>Top 3–4 cm dry (clean wooden skewer) before watering</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-zz.html">ZZ plant</a><small class="cal-south-sub"><i>Zamioculcas zamiifolia</i></small></th>
+        <td>14–24 days</td>
+        <td>25–46 days</td>
+        <td>Bone-dry top to bottom (check drainage holes too) before watering</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-evergreen.html">Dumb cane</a><small class="cal-south-sub"><i>Dieffenbachia</i></small></th>
+        <td>6–9 days</td>
+        <td>10–15 days</td>
+        <td>Top 2–3 cm dry and pot feels noticeably lighter</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-orchid.html">Orchids</a><small class="cal-south-sub"><i>Orchidaceae</i></small></th>
+        <td>5–9 days</td>
+        <td>7–14 days</td>
+        <td>Check clear pot: outer roots turn silvery AND inner core feels light/nearly dry</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-fern.html">Indoor ferns</a><small class="cal-south-sub"><i>Fern</i></small></th>
+        <td>2–4 days</td>
+        <td>3–6 days</td>
+        <td>Water as soon as the surface loses sheen—never let it dry bone-dry</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-fortune.html">Money tree</a><small class="cal-south-sub"><i>Pachira aquatica</i></small></th>
+        <td>9–14 days</td>
+        <td>15–24 days</td>
+        <td>Top 50%+ of the pot completely dry and light</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-peacock-calathea.html">Peacock plant</a><small class="cal-south-sub"><i>Calathea makoyana</i></small></th>
+        <td>3–5 days</td>
+        <td>4–8 days</td>
+        <td>Top 1–2 cm barely drying; keep steady even moisture</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-watermelon-peperomia.html">Watermelon peperomia</a><small class="cal-south-sub"><i>Peperomia argyraea</i></small></th>
+        <td>7–10 days</td>
+        <td>12–17 days</td>
+        <td>Top 50%+ of the pot completely dry and light</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-rubber-plant.html">Rubber plant</a><small class="cal-south-sub"><i>Ficus elastica</i></small></th>
+        <td>7–11 days</td>
+        <td>12–19 days</td>
+        <td>Top 3–4 cm dry (clean wooden skewer) before watering</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-parlor-palm.html">Parlour palm</a><small class="cal-south-sub"><i>Chamaedorea elegans</i></small></th>
+        <td>6–9 days</td>
+        <td>10–15 days</td>
+        <td>Top 2–3 cm dry and pot feels noticeably lighter</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-hoya.html">Wax plant</a><small class="cal-south-sub"><i>Hoya carnosa</i></small></th>
+        <td>9–14 days</td>
+        <td>16–27 days</td>
+        <td>Mix bone-dry and lowest outer leaves feel slightly soft/flexible</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-pachyphytum.html">Lavender pebbles</a><small class="cal-south-sub"><i>Graptopetalum amethystinum</i></small></th>
+        <td>12–18 days</td>
+        <td>22–34 days</td>
+        <td>Mix bone-dry and lowest outer leaves feel slightly soft/flexible</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-bear-paw.html">Bear’s paw</a><small class="cal-south-sub"><i>Cotyledon tomentosa</i></small></th>
+        <td>12–18 days</td>
+        <td>22–34 days</td>
+        <td>Mix bone-dry and lowest outer leaves feel slightly soft/flexible</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-haworthia.html">Window haworthia</a><small class="cal-south-sub"><i>Haworthia cooperi</i></small></th>
+        <td>10–16 days</td>
+        <td>18–30 days</td>
+        <td>Bone-dry top to bottom (check drainage holes too) before watering</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-golden-barrel.html">Golden barrel cactus</a><small class="cal-south-sub"><i>Echinocactus grusonii</i></small></th>
+        <td>18–28 days</td>
+        <td>32–53 days</td>
+        <td>Gritty mix bone-dry top to bottom plus 3–5 extra dry days</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-dragon-bone.html">Dragon fruit cactus</a><small class="cal-south-sub"><i>Hylocereus undatus</i></small></th>
+        <td>12–18 days</td>
+        <td>22–34 days</td>
+        <td>Gritty mix bone-dry top to bottom plus 3–5 extra dry days</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-turtle-back.html">Elephant’s foot</a><small class="cal-south-sub"><i>Dioscorea elephantipes</i></small></th>
+        <td>Summer rest (dry)</td>
+        <td>10–16 days (active)</td>
+        <td>Winter grower! Water when dry in autumn–spring; STOP watering in summer dormancy</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-aloe.html">Aloe vera</a><small class="cal-south-sub"><i>Aloe vera</i></small></th>
+        <td>14–21 days</td>
+        <td>25–40 days</td>
+        <td>Bone-dry top to bottom (check drainage holes too) before watering</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-lithops.html">Living stones</a><small class="cal-south-sub"><i>Lithops</i></small></th>
+        <td>Dry (split/summer)</td>
+        <td>Autumn 21–35 d; dry winter</td>
+        <td>Water lightly ONLY in autumn when tops wrinkle; ZERO water during spring splitting or summer rest</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-phalaenopsis.html">Moth orchid</a><small class="cal-south-sub"><i>Phalaenopsis</i></small></th>
+        <td>6–10 days</td>
+        <td>8–15 days</td>
+        <td>Check clear pot: outer roots turn silvery AND inner core feels light/nearly dry</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-dendrobium.html">Dendrobium orchid</a><small class="cal-south-sub"><i>Dendrobium</i></small></th>
+        <td>5–9 days</td>
+        <td>7–14 days</td>
+        <td>Water when media dries in growth; reduce sharply in cool winter to trigger blooms</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-hyacinth.html">Hyacinth</a><small class="cal-south-sub"><i>Hyacinthus orientalis</i></small></th>
+        <td>3–5 days</td>
+        <td>4–8 days</td>
+        <td>Keep mix lightly moist while budding (or water just below bulb base in glass)</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-jasmine.html">Arabian jasmine</a><small class="cal-south-sub"><i>Jasminum sambac</i></small></th>
+        <td>2–4 days</td>
+        <td>3–6 days</td>
+        <td>Top 1–2 cm feels dry while lower mix stays lightly damp</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-gardenia.html">Gardenia</a><small class="cal-south-sub"><i>Gardenia jasminoides</i></small></th>
+        <td>3–5 days</td>
+        <td>4–8 days</td>
+        <td>Top 1–2 cm barely drying; keep steady even moisture</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-areca-palm.html">Areca palm</a><small class="cal-south-sub"><i>Dypsis lutescens</i></small></th>
+        <td>5–8 days</td>
+        <td>8–14 days</td>
+        <td>Top 2–3 cm dry and pot feels noticeably lighter</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-yucca.html">Spineless yucca</a><small class="cal-south-sub"><i>Yucca elephantipes</i></small></th>
+        <td>14–21 days</td>
+        <td>25–40 days</td>
+        <td>Bone-dry top to bottom (check drainage holes too) before watering</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-water-lily.html">Water lily</a><small class="cal-south-sub"><i>Nymphaea</i></small></th>
+        <td>3–5 days</td>
+        <td>4–8 days</td>
+        <td>Always submerged: top up evaporation every 3–5 days in warm sun</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-pennywort.html">Marsh pennywort</a><small class="cal-south-sub"><i>Hydrocotyle vulgaris</i></small></th>
+        <td>2–4 days</td>
+        <td>3–6 days</td>
+        <td>Keep 1–3 cm standing water in shallow bowl; top up before it dries</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-tillandsia.html">Air plant</a><small class="cal-south-sub"><i>Tillandsia</i></small></th>
+        <td>7–10 days</td>
+        <td>10–15 days</td>
+        <td>Soil-free soak: submerge whole plant when leaves curl inward slightly</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-sundew.html">Venus flytrap</a><small class="cal-south-sub"><i>Dionaea muscipula</i></small></th>
+        <td>2–4 days</td>
+        <td>3–6 days</td>
+        <td>Keep 1–2 cm pure/rain water in tray (just lightly damp in winter dormancy)</td>
+      </tr>
+<tr>
+        <th scope="row"><a href="en-plant-moss.html">Pincushion moss</a><small class="cal-south-sub"><i>Leucobryum glaucum</i></small></th>
+        <td>1–2 days</td>
+        <td>1–3 days</td>
+        <td>Rootless moss absorbs via leaves: mist lightly before cushions turn crisp/pale</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="hub-section hub-note" id="wc-more-tools">
+  <h2>Refine your rhythm with real pot logs</h2>
+  <p><a href="en-watering-guide.html#waterLog">Open per-pot Watering Log →</a> · <a href="en-diagnose.html">Symptom diagnosis wizard →</a> · <a href="en-soil-mix.html">Potting mix recipe generator →</a> · <a href="en-tools.html">All free plant tools →</a></p>
+</section>
+<section class="faq-section" id="wc-faq">
+  <h2>Watering frequency FAQ</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">Why shouldn’t I water houseplants on a fixed “every 7 days” schedule?</summary><div class="faq__a"><p>The exact same pothos can dry out in 4 days inside a 12 cm terracotta pot on a sunny sill, or stay damp for 18 days inside a 20 cm glazed pot in winter low light. Use this estimator as a “when to check soil moisture” rhythm, and always feel deep mix before pouring.</p></div></details>
+<details class="faq"><summary class="faq__q">How much do terracotta, plastic, and cachepots change watering intervals?</summary><div class="faq__a"><p>Significantly. Unglazed terracotta breathes through its walls and dries roughly 20% faster than plastic—great for succulents, snake plants, and heavy-handed waterers. Plastic liners tucked inside decorative cachepots dry 15–25% slower and must never sit in trapped runoff.</p></div></details>
+<details class="faq"><summary class="faq__q">How much water should I pour each time I actually water?</summary><div class="faq__a"><p>For standard pots with drainage holes, water slowly and evenly across the surface until a small stream exits the bottom drainage holes, wait 10–15 minutes, and discard saucer runoff. Shallow surface splashes leave lower roots bone dry.</p></div></details>
+<details class="faq"><summary class="faq__q">Which houseplants are sensitive to plain tap water?</summary><div class="faq__a"><p>Venus flytraps and cushion moss require mineral-free distilled, reverse-osmosis, or rainwater—tap minerals burn their roots quickly. Peacock calatheas, dracaenas, and spider plants also brown less at the tips when given filtered or rainwater.</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="watering-calc-data">{"plants":[{"id":"plant-pothos","name":"Golden pothos","latin":"Epipremnum aureum","url":"en-plant-pothos.html","min":6,"max":9,"mode":"soil","cue":"top2"},{"id":"plant-snake","name":"Snake plant","latin":"Sansevieria trifasciata","url":"en-plant-snake.html","min":14,"max":24,"mode":"dry","cue":"bone"},{"id":"plant-monstera","name":"Swiss cheese plant","latin":"Monstera deliciosa","url":"en-plant-monstera.html","min":7,"max":10,"mode":"soil","cue":"top3"},{"id":"plant-spider","name":"Spider plant","latin":"Chlorophytum comosum","url":"en-plant-spider.html","min":5,"max":8,"mode":"soil","cue":"top2"},{"id":"plant-fiddle","name":"Fiddle-leaf fig","latin":"Ficus lyrata","url":"en-plant-fiddle.html","min":7,"max":10,"mode":"soil","cue":"top3"},{"id":"plant-succulent","name":"Rosette succulents","latin":"Succulent","url":"en-plant-succulent.html","min":12,"max":18,"mode":"dry","cue":"bone_leaf"},{"id":"plant-lucky-bamboo","name":"Lucky bamboo","latin":"Dracaena sanderiana","url":"en-plant-lucky-bamboo.html","min":7,"max":10,"mode":"hydro","cue":"hydro"},{"id":"plant-dracaena","name":"Corn plant","latin":"Dracaena fragrans","url":"en-plant-dracaena.html","min":8,"max":12,"mode":"soil","cue":"top3_clean"},{"id":"plant-english-ivy","name":"English ivy","latin":"Hedera helix","url":"en-plant-english-ivy.html","min":3,"max":5,"mode":"moist","cue":"top1"},{"id":"plant-bird-of-paradise","name":"Bird of paradise","latin":"Strelitzia reginae","url":"en-plant-bird-of-paradise.html","min":5,"max":8,"mode":"soil","cue":"top3"},{"id":"plant-zz","name":"ZZ plant","latin":"Zamioculcas zamiifolia","url":"en-plant-zz.html","min":14,"max":24,"mode":"dry","cue":"bone"},{"id":"plant-evergreen","name":"Dumb cane","latin":"Dieffenbachia","url":"en-plant-evergreen.html","min":6,"max":9,"mode":"soil","cue":"top2"},{"id":"plant-orchid","name":"Orchids","latin":"Orchidaceae","url":"en-plant-orchid.html","min":5,"max":9,"mode":"orchid","cue":"orchid"},{"id":"plant-fern","name":"Indoor ferns","latin":"Fern","url":"en-plant-fern.html","min":2,"max":4,"mode":"moist","cue":"moist"},{"id":"plant-fortune","name":"Money tree","latin":"Pachira aquatica","url":"en-plant-fortune.html","min":9,"max":14,"mode":"soil","cue":"half"},{"id":"plant-peacock-calathea","name":"Peacock plant","latin":"Calathea makoyana","url":"en-plant-peacock-calathea.html","min":3,"max":5,"mode":"moist","cue":"moist_clean"},{"id":"plant-watermelon-peperomia","name":"Watermelon peperomia","latin":"Peperomia argyraea","url":"en-plant-watermelon-peperomia.html","min":7,"max":10,"mode":"soil","cue":"half"},{"id":"plant-rubber-plant","name":"Rubber plant","latin":"Ficus elastica","url":"en-plant-rubber-plant.html","min":7,"max":11,"mode":"soil","cue":"top3"},{"id":"plant-parlor-palm","name":"Parlour palm","latin":"Chamaedorea elegans","url":"en-plant-parlor-palm.html","min":6,"max":9,"mode":"soil","cue":"top2"},{"id":"plant-hoya","name":"Wax plant","latin":"Hoya carnosa","url":"en-plant-hoya.html","min":9,"max":14,"mode":"dry","cue":"bone_leaf"},{"id":"plant-pachyphytum","name":"Lavender pebbles","latin":"Graptopetalum amethystinum","url":"en-plant-pachyphytum.html","min":12,"max":18,"mode":"dry","cue":"bone_leaf"},{"id":"plant-bear-paw","name":"Bear’s paw","latin":"Cotyledon tomentosa","url":"en-plant-bear-paw.html","min":12,"max":18,"mode":"dry","cue":"bone_leaf"},{"id":"plant-haworthia","name":"Window haworthia","latin":"Haworthia cooperi","url":"en-plant-haworthia.html","min":10,"max":16,"mode":"dry","cue":"bone"},{"id":"plant-golden-barrel","name":"Golden barrel cactus","latin":"Echinocactus grusonii","url":"en-plant-golden-barrel.html","min":18,"max":28,"mode":"dry","cue":"bone_cactus"},{"id":"plant-dragon-bone","name":"Dragon fruit cactus","latin":"Hylocereus undatus","url":"en-plant-dragon-bone.html","min":12,"max":18,"mode":"dry","cue":"bone_cactus"},{"id":"plant-turtle-back","name":"Elephant’s foot","latin":"Dioscorea elephantipes","url":"en-plant-turtle-back.html","min":10,"max":16,"mode":"wintergrow","cue":"wintergrow"},{"id":"plant-aloe","name":"Aloe vera","latin":"Aloe vera","url":"en-plant-aloe.html","min":14,"max":21,"mode":"dry","cue":"bone"},{"id":"plant-lithops","name":"Living stones","latin":"Lithops","url":"en-plant-lithops.html","min":21,"max":35,"mode":"lithops","cue":"lithops"},{"id":"plant-phalaenopsis","name":"Moth orchid","latin":"Phalaenopsis","url":"en-plant-phalaenopsis.html","min":6,"max":10,"mode":"orchid","cue":"orchid"},{"id":"plant-dendrobium","name":"Dendrobium orchid","latin":"Dendrobium","url":"en-plant-dendrobium.html","min":5,"max":9,"mode":"orchid","cue":"orchid_rest"},{"id":"plant-hyacinth","name":"Hyacinth","latin":"Hyacinthus orientalis","url":"en-plant-hyacinth.html","min":3,"max":5,"mode":"moist","cue":"bulb"},{"id":"plant-jasmine","name":"Arabian jasmine","latin":"Jasminum sambac","url":"en-plant-jasmine.html","min":2,"max":4,"mode":"moist","cue":"top1"},{"id":"plant-gardenia","name":"Gardenia","latin":"Gardenia jasminoides","url":"en-plant-gardenia.html","min":3,"max":5,"mode":"moist","cue":"moist_clean"},{"id":"plant-areca-palm","name":"Areca palm","latin":"Dypsis lutescens","url":"en-plant-areca-palm.html","min":5,"max":8,"mode":"soil","cue":"top2"},{"id":"plant-yucca","name":"Spineless yucca","latin":"Yucca elephantipes","url":"en-plant-yucca.html","min":14,"max":21,"mode":"dry","cue":"bone"},{"id":"plant-water-lily","name":"Water lily","latin":"Nymphaea","url":"en-plant-water-lily.html","min":3,"max":5,"mode":"aquatic","cue":"aquatic"},{"id":"plant-pennywort","name":"Marsh pennywort","latin":"Hydrocotyle vulgaris","url":"en-plant-pennywort.html","min":2,"max":4,"mode":"aquatic","cue":"semiaquatic"},{"id":"plant-tillandsia","name":"Air plant","latin":"Tillandsia","url":"en-plant-tillandsia.html","min":7,"max":10,"mode":"airplant","cue":"airplant"},{"id":"plant-sundew","name":"Venus flytrap","latin":"Dionaea muscipula","url":"en-plant-sundew.html","min":2,"max":4,"mode":"bog","cue":"bog"},{"id":"plant-moss","name":"Pincushion moss","latin":"Leucobryum glaucum","url":"en-plant-moss.html","min":1,"max":2,"mode":"moss","cue":"moss"}],"cues":{"top1":{"trigger":"Top 1–2 cm feels dry while lower mix stays lightly damp","method":"Water evenly until runoff appears, then drain completely."},"top2":{"trigger":"Top 2–3 cm dry and pot feels noticeably lighter","method":"Soak thoroughly and drain; in dim rooms wait an extra 2–3 days."},"top3":{"trigger":"Top 3–4 cm dry (clean wooden skewer) before watering","method":"Pour in two slow passes so the root ball absorbs evenly; empty saucers."},"top3_clean":{"trigger":"Top 3–4 cm dry and pot feels light","method":"Use filtered or rainwater when possible to minimise brown leaf tips."},"half":{"trigger":"Top 50%+ of the pot completely dry and light","method":"Err on the dry side—soak well when due, then drain every drop."},"moist":{"trigger":"Water as soon as the surface loses sheen—never let it dry bone-dry","method":"Keep evenly moist (not soggy) and pair with steady ambient humidity."},"moist_clean":{"trigger":"Top 1–2 cm barely drying; keep steady even moisture","method":"Use room-temperature filtered or rainwater to avoid mineral edge burn."},"bone":{"trigger":"Bone-dry top to bottom (check drainage holes too) before watering","method":"Drench thoroughly only once bone-dry; stretch to 3–5 weeks in cool winter."},"bone_leaf":{"trigger":"Mix bone-dry and lowest outer leaves feel slightly soft/flexible","method":"Soak on breezy days and keep crowns dry; cut back sharply in peak heat or cold."},"bone_cactus":{"trigger":"Gritty mix bone-dry top to bottom plus 3–5 extra dry days","method":"Soak deeply in warm sunny months; withhold almost all water in cool winter."},"wintergrow":{"trigger":"Winter grower! Water when dry in autumn–spring; STOP watering in summer dormancy","method":"Opposite of most plants: keep Dioscorea dry in cool shade during summer rest."},"lithops":{"trigger":"Water lightly ONLY in autumn when tops wrinkle; ZERO water during spring splitting or summer rest","method":"Never water while old leaves are still absorbing—wait until outer shells turn papery."},"orchid":{"trigger":"Check clear pot: outer roots turn silvery AND inner core feels light/nearly dry","method":"Soak 10 minutes or flush bark thoroughly, drain completely, and keep leaf crown dry."},"orchid_rest":{"trigger":"Water when media dries in growth; reduce sharply in cool winter to trigger blooms","method":"Mist or lightly wet only if canes shrivel noticeably during winter rest."},"bulb":{"trigger":"Keep mix lightly moist while budding (or water just below bulb base in glass)","method":"Never submerge the bulb body itself; reduce water as foliage fades after bloom."},"hydro":{"trigger":"Top up water below 3 cm; full jar refresh and glass scrub every 7–10 days","method":"Use rested or filtered water covering only roots (3–5 cm)—keep leaves above water."},"aquatic":{"trigger":"Always submerged: top up evaporation every 3–5 days in warm sun","method":"Top up gently along the rim so soil stays settled; remove decaying pads promptly."},"semiaquatic":{"trigger":"Keep 1–3 cm standing water in shallow bowl; top up before it dries","method":"Hot sunny days evaporate trays quickly—refresh water weekly to stay clear."},"airplant":{"trigger":"Soil-free soak: submerge whole plant when leaves curl inward slightly","method":"Soak 15–20 minutes in room-temp water, shake gently, and dry upside down within 4 hours."},"bog":{"trigger":"Keep 1–2 cm pure/rain water in tray (just lightly damp in winter dormancy)","method":"STRICTLY distilled, RO, or rainwater only—tap water minerals kill Venus flytraps."},"moss":{"trigger":"Rootless moss absorbs via leaves: mist lightly before cushions turn crisp/pale","method":"Mist with distilled/rainwater in cool indirect light or a terrarium—never waterlog."}},"labels":{"checkEvery":"Check moisture every {min}–{max} days","checkSingle":"Check moisture every {min} days","hydroEvery":"Refresh jar every {min}–{max} days (top up level in between)","aquaticEvery":"Always wet: check & top up water level every {min}–{max} days","airEvery":"Soak 15–20 min every {min}–{max} days, then dry upside down","mossEvery":"Mist lightly with pure/rainwater every {min}–{max} days","dormantStop":"Dormant/rest phase right now: hold off water (inspect only every {min}–{max} days)","triggerTitle":"When to actually water (dryness signal)","methodTitle":"Recommended method & caution","factorsTitle":"How your setup shifts the timing","factorSoil":"Adjusted for pot size ({size}), pot material ({mat}), window light ({light}), and season ({season}). Always confirm with deep soil & pot weight before pouring.","factorSpecial":"Special cultivation type (hydroponic, soil-free, epiphytic, or strict dormancy): schedule is driven mainly by light and season rather than standard pot soil drying.","sizeLabels":{"small":"Small 10–12 cm · dries faster","medium":"Medium 15–18 cm · baseline","large":"Large 22+ cm · dries slower"},"matLabels":{"terracotta":"Unglazed terracotta · faster drying","plastic":"Plastic / glazed with hole · baseline","cachepot":"Cachepot / slow-drain · slower drying"},"lightLabels":{"bright":"Bright direct sun · faster use","indirect":"Bright indirect · baseline","low":"Low light · much slower use"},"seasonLabels":{"active":"Spring–Summer growth","rest":"Autumn–Winter slow rest"},"linksTitle":"Helpful next steps:","profileBtn":"Open {name} full care profile","logBtn":"Track real drying days in Watering Log","diagBtn":"Yellow or drooping? Diagnose first","mixBtn":"Generate airy potting mix","logHref":"en-watering-guide.html#waterLog","diagHref":"en-diagnose.html","mixHref":"en-soil-mix.html","icsTitle":"Check {name} moisture","icsDesc":"From Plant Care Guide: weigh pot and check deep mix first ({cue}).","icsDone":"Downloaded recurring .ics check reminder","copied":"Watering schedule link copied","statusFmt":"{name}: {range}"}}</script>
+<script defer src="js/watering-calc.js"></script></main>
+<footer><small class="art-note">AI-generated plant and care illustrations are for reference only.</small><div class="endmark"><a class="wordmark" href="en-index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">Plant Care Guide</a><a class="directory-link" href="en-index.html#directory">Care directory</a></div><a href="en-tools.html">Free plant tools</a> · <a href="en-watering-calc.html">Houseplant watering calculator</a> · <a href="en-soil-mix.html">Potting mix recipe generator</a> · <a href="en-diagnose.html">Symptom diagnosis wizard</a> · <a href="en-calendar.html">Monthly plant care calendar</a> · <a href="en-window-light.html">Window-light plant matcher</a> · <a href="en-pet-safety.html">Pet-safe plant checker</a> · <a href="en-about.html">About</a> · <a href="en-privacy.html">Privacy</a> · <a href="en-credits.html">Credits</a> · <a href="en-contact.html">Contact</a></footer></body></html>

@@ -31,11 +31,15 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
         ? `<p class="depth-swaps"><a href="${url('diagnose')}">${esc(
             t('多症状叠加？用症状与虫害综合诊断向导排序排查 →', 'Multiple symptoms? Run the Interactive Symptom Diagnosis Wizard →', 'Più sintomi insieme? Avvia la Diagnosi guidata sintomi →')
           )}</a></p>`
-        : ['watering-guide', 'fertilizer-guide', 'travel-water'].includes(id)
-          ? `<p class="depth-swaps"><a href="${url('calendar')}">${esc(
-              t('按当前月份与南北半球查看 12 个月养护日历 →', 'Check this month’s seasonal watering & feeding calendar →', 'Consulta il calendario mensile di annaffiature e concimi →')
+        : id === 'watering-guide'
+          ? `<p class="depth-swaps"><a href="${url('watering-calc')}">${esc(
+              t('用 40 种室内植物浇水周期计算器按花盆材质与季节测算检查间隔 →', 'Estimate your pot’s exact check interval in the 40-Plant Watering Calculator →', 'Calcola il ritmo di controllo con il Calcolatore annaffiature (40 piante) →')
             )}</a></p>`
-          : '';
+          : ['fertilizer-guide', 'travel-water'].includes(id)
+            ? `<p class="depth-swaps"><a href="${url('calendar')}">${esc(
+                t('按当前月份与南北半球查看 12 个月养护日历 →', 'Check this month’s seasonal watering & feeding calendar →', 'Consulta il calendario mensile di annaffiature e concimi →')
+              )}</a></p>`
+            : '';
 
   let faqBlock = '';
   let faqScript = '';

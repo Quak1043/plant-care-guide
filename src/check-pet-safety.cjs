@@ -26,7 +26,7 @@ const { chromium } = require('playwright-core');
       // 1. Free tools hub: layout, counts, same-language links, 320px overflow
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
-      assert.equal(await page.locator('#calculators .hub-card').count(), 7);
+      assert.equal(await page.locator('#calculators .hub-card').count(), 8);
       assert.equal(await page.locator('#planners .hub-card').count(), 8);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
 
@@ -173,9 +173,30 @@ const { chromium } = require('playwright-core');
       await page.locator('#sm-faq details.faq summary').first().click();
       assert.equal(await page.locator('#sm-faq details.faq').first().evaluate((el) => el.open), true);
 
+      // 9. 40-Plant Watering Schedule Calculator at 320px (species, terracotta vs winter, .ics, reload, reset)
+      await page.goto(`http://localhost/${prefix}watering-calc.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} watering-calc overflow`);
+      await page.locator('#wc-plant').selectOption('plant-monstera');
+      const baseMin = Number(await page.locator('#wc-result').getAttribute('data-min-days'));
+      await page.locator('#wc-season').selectOption('rest');
+      await page.locator('#wc-light').selectOption('low');
+      const winterMin = Number(await page.locator('#wc-result').getAttribute('data-min-days'));
+      assert.ok(winterMin > baseMin, `${prefix || 'zh'} winter low-light must stretch interval (${winterMin} vs ${baseMin})`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} watering-calc result overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#wc-plant').inputValue(), 'plant-monstera');
+      assert.equal(await page.locator('#wc-season').inputValue(), 'rest');
+      await page.locator('#wc-ics').click();
+      const icsText = await page.evaluate(() => window.lastWateringIcs || '');
+      assert.ok(icsText.includes('BEGIN:VCALENDAR') && icsText.includes('RRULE:FREQ=DAILY;INTERVAL='), `${prefix || 'zh'} watering-calc .ics generation failed`);
+      await page.locator('#wc-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#wc-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#wc-faq details.faq').first().evaluate((el) => el.open), true);
+
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
       await context.close();
-      console.log(`${prefix || 'zh'} tools hub, soil-mix, diagnose, calendar & pet-safety passed`);
+      console.log(`${prefix || 'zh'} tools hub, watering-calc, soil-mix, diagnose, calendar & pet-safety passed`);
     }));
   } finally {
     await browser.close();

@@ -130,6 +130,16 @@ export function renderToolsHub(i, url, t) {
   const checks = checkEntries(i, url);
   const calculators = [
     {
+      href: url('watering-calc'),
+      badge: t('40 种 + .ics', '40 plants + .ics', '40 specie + .ics'),
+      title: t('40 种室内植物浇水周期计算器', '40-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (40 piante)'),
+      desc: t(
+        '按具体植物、花盆大小、红陶/塑料/套盆材质、窗边光照与季节算出真实检查间隔与触发信号，并可一键导出 .ics 循环提醒。',
+        'Pick any of 40 houseplants plus pot size, terracotta/plastic material, window light, and season for realistic soil-check intervals and an .ics reminder.',
+        'Scegli tra 40 piante, vaso, terracotta o plastica, luce e stagione per stimare il ritmo di controllo del terriccio con promemoria .ics.'
+      ),
+    },
+    {
       href: url('soil-mix'),
       badge: t('8 套配方', '8 recipes', '8 ricette'),
       title: t('室内植物配土配方生成器（按科属与升数）', 'Potting mix recipe & ratio generator', 'Generatore ricette substrato per pianta'),
@@ -306,12 +316,12 @@ export function renderToolsHub(i, url, t) {
     )
   )}</p>
 <div class="hub-stats" aria-label="${esc(t('工具数量概览', 'Tool overview', 'Panoramica strumenti'))}">
-  <div><strong>7</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
+  <div><strong>8</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
   <div><strong>8</strong><span>${esc(t('套向导、匹配与日历工具', 'Wizards, matchers & calendars', 'Guide interattive e calendari'))}</span></div>
   <div><strong>${checks.length}</strong><span>${esc(t('项症状诊断自查', 'Symptom decision checks', 'Verifiche guidate'))}</span></div>
 </div>
 <section class="hub-section" id="calculators">
-  <h2>${esc(t('计算器与配方换算（7 款）', 'Shareable calculators & recipes (7)', 'Calcolatori e ricette condivisibili (7)'))}</h2>
+  <h2>${esc(t('计算器与配方换算（8 款）', 'Shareable calculators & recipes (8)', 'Calcolatori e ricette condivisibili (8)'))}</h2>
   ${renderCards(calculators)}
 </section>
 <section class="hub-section" id="planners">

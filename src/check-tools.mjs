@@ -1285,6 +1285,103 @@ for (const lang of ['zh-CN', 'en', 'it']) {
   assert.equal(smClimate.value, 'balanced');
   assert.equal(new URL(smWin.location.href).search, '');
   }
+
+  // 40-plant watering schedule calculator (pot/material/light/season math, winter-grower, .ics, invalid params, reset)
+  {
+    const wcRoot = new MockElement('main');
+    const wcForm = new MockElement('form', { id: 'wc-form' });
+    const wcPlant = new MockElement('select', { id: 'wc-plant', value: 'plant-monstera' });
+    const wcSize = new MockElement('select', { id: 'wc-size', value: 'medium' });
+    const wcMat = new MockElement('select', { id: 'wc-mat', value: 'plastic' });
+    const wcLight = new MockElement('select', { id: 'wc-light', value: 'indirect' });
+    const wcSeason = new MockElement('select', { id: 'wc-season', value: 'active' });
+    const wcStatus = new MockElement('output', { id: 'wc-status' });
+    const wcIcs = new MockElement('button', { id: 'wc-ics' });
+    const wcCopy = new MockElement('button', { id: 'wc-copy' });
+    const wcReset = new MockElement('button', { id: 'wc-reset', hidden: true });
+    const wcCopyStatus = new MockElement('span', { id: 'wc-copy-status' });
+    wcForm.append(wcPlant, wcSize, wcMat, wcLight, wcSeason, wcStatus, wcIcs, wcCopy, wcReset, wcCopyStatus);
+    const wcResult = new MockElement('section', { id: 'wc-result' });
+    const wcData = new MockElement('script', {
+      id: 'watering-calc-data',
+      textContent: JSON.stringify({
+        plants: [
+          { id: 'plant-monstera', name: 'Monstera', latin: 'Monstera deliciosa', url: 'en-plant-monstera.html', min: 7, max: 10, mode: 'soil', cue: 'top3' },
+          { id: 'plant-turtle-back', name: 'Elephant foot', latin: 'Dioscorea elephantipes', url: 'en-plant-turtle-back.html', min: 10, max: 16, mode: 'wintergrow', cue: 'wintergrow' },
+        ],
+        cues: {
+          top3: { trigger: 'Top 3 cm dry', method: 'Soak and drain' },
+          wintergrow: { trigger: 'Winter active, summer dry', method: 'Stop in summer' },
+        },
+        labels: {
+          checkEvery: 'Check every {min}-{max} days',
+          checkSingle: 'Check every {min} days',
+          dormantStop: 'Dormant dry ({min}-{max} days)',
+          triggerTitle: 'When',
+          methodTitle: 'Method',
+          factorsTitle: 'Factors',
+          factorSoil: '{size} {mat} {light} {season}',
+          factorSpecial: 'Special',
+          sizeLabels: { small: 'S', medium: 'M', large: 'L' },
+          matLabels: { terracotta: 'T', plastic: 'P', cachepot: 'C' },
+          lightLabels: { bright: 'B', indirect: 'I', low: 'Lo' },
+          seasonLabels: { active: 'Summer', rest: 'Winter' },
+          linksTitle: 'Links:',
+          profileBtn: '{name}',
+          logBtn: 'Log',
+          diagBtn: 'Diag',
+          mixBtn: 'Mix',
+          logHref: 'en-watering-guide.html#waterLog',
+          diagHref: 'en-diagnose.html',
+          mixHref: 'en-soil-mix.html',
+          icsTitle: 'Check {name}',
+          icsDesc: 'Cue: {cue}',
+          icsDone: 'ICS ok',
+          copied: 'Copied',
+          statusFmt: '{name}: {range}',
+        },
+      }),
+    });
+    wcRoot.append(wcForm, wcResult, wcData);
+
+    const { context: wcCtx, win: wcWin } = makeSandbox(lang, wcRoot, {
+      url: 'https://plant-care-guide.xyz/en-watering-calc.html?plant=bogus&size=huge&season=mars',
+    });
+    runScript('js/watering-calc.js', wcCtx);
+    assert.equal(wcResult.dataset.plant, 'plant-monstera', `Invalid watering-calc params must fall back (${lang})`);
+    const baseMin = Number(wcResult.dataset.minDays);
+    assert.equal(baseMin, 7);
+
+    // Winter + large + cachepot + low light must dramatically stretch check interval
+    wcSeason.value = 'rest';
+    wcSize.value = 'large';
+    wcMat.value = 'cachepot';
+    wcLight.value = 'low';
+    wcSeason.dispatchEvent(new MockEvent('change'));
+    assert.ok(Number(wcResult.dataset.minDays) > baseMin * 2, `Winter low-light large pot must stretch interval (${lang})`);
+    assert.equal(new URL(wcWin.location.href).searchParams.get('season'), 'rest');
+
+    // Terracotta + small + bright + active must shorten below baseline
+    wcSeason.value = 'active';
+    wcSize.value = 'small';
+    wcMat.value = 'terracotta';
+    wcLight.value = 'bright';
+    wcMat.dispatchEvent(new MockEvent('change'));
+    assert.ok(Number(wcResult.dataset.minDays) < baseMin, `Small terracotta bright window must dry faster (${lang})`);
+
+    // ICS button generates valid VCALENDAR with RRULE
+    wcIcs.click();
+    assert.match(wcWin.lastWateringIcs || '', /BEGIN:VCALENDAR[\s\S]*RRULE:FREQ=DAILY;INTERVAL=\d+/);
+
+    // Winter-growing Dioscorea elephantipes stays dormant dry in active (summer) season
+    wcPlant.value = 'plant-turtle-back';
+    wcPlant.dispatchEvent(new MockEvent('change'));
+    assert.match(wcResult.querySelector('h2').textContent, /Dormant/, `Winter grower must warn dormant in summer (${lang})`);
+
+    wcReset.click();
+    assert.equal(wcPlant.value, 'plant-monstera');
+    assert.equal(new URL(wcWin.location.href).search, '');
+  }
 }
 
 /* ----------------------------------------------- 8. Test js/care-check.js */
@@ -1578,5 +1675,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose, calendar-guide & soil-mix verified.'
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose, calendar-guide, soil-mix & watering-calc verified.'
 );
