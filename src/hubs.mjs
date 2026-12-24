@@ -130,6 +130,16 @@ export function renderToolsHub(i, url, t) {
   const checks = checkEntries(i, url);
   const calculators = [
     {
+      href: url('soil-mix'),
+      badge: t('8 套配方', '8 recipes', '8 ricette'),
+      title: t('室内植物配土配方生成器（按科属与升数）', 'Potting mix recipe & ratio generator', 'Generatore ricette substrato per pianta'),
+      desc: t(
+        '按龟背竹、多肉、蝴蝶兰、蕨类、客厅大盆等 8 大品类与花盆升数，结合房间潮湿/干燥自动算出每种基质升数、杯数与替代材料。',
+        'Pick from 8 plant-group recipes (aroids, succulents, orchids, ferns, floor trees), pot size, and room humidity to calculate exact litres, cups, and local swaps.',
+        'Scegli tra 8 ricette (aracee, succulente, orchidee, felci, grandi piante), misura del vaso e umidità per ottenere litri, tazze e alternative.'
+      ),
+    },
+    {
       href: `${url('repotting-guide')}#soil-volume`,
       badge: t('可分享链接', 'Shareable link', 'Link condivisibile'),
       title: t('换盆用土量估算器（圆台花盆）', 'Potting mix & soil volume calculator', 'Calcolatore del terriccio per rinvaso'),
@@ -296,12 +306,12 @@ export function renderToolsHub(i, url, t) {
     )
   )}</p>
 <div class="hub-stats" aria-label="${esc(t('工具数量概览', 'Tool overview', 'Panoramica strumenti'))}">
-  <div><strong>6</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
+  <div><strong>7</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
   <div><strong>8</strong><span>${esc(t('套向导、匹配与日历工具', 'Wizards, matchers & calendars', 'Guide interattive e calendari'))}</span></div>
   <div><strong>${checks.length}</strong><span>${esc(t('项症状诊断自查', 'Symptom decision checks', 'Verifiche guidate'))}</span></div>
 </div>
 <section class="hub-section" id="calculators">
-  <h2>${esc(t('计算器与体积换算（6 款）', 'Shareable calculators (6)', 'Calcolatori condivisibili (6)'))}</h2>
+  <h2>${esc(t('计算器与配方换算（7 款）', 'Shareable calculators & recipes (7)', 'Calcolatori e ricette condivisibili (7)'))}</h2>
   ${renderCards(calculators)}
 </section>
 <section class="hub-section" id="planners">

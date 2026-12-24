@@ -42,6 +42,7 @@ https://plant-care-guide.xyz/pet-safety.html
 https://plant-care-guide.xyz/window-light.html
 https://plant-care-guide.xyz/diagnose.html
 https://plant-care-guide.xyz/calendar.html
+https://plant-care-guide.xyz/soil-mix.html
 https://plant-care-guide.xyz/plant-pothos.html
 https://plant-care-guide.xyz/plant-snake.html
 https://plant-care-guide.xyz/plant-monstera.html
@@ -185,6 +186,7 @@ https://plant-care-guide.xyz/en-propagation-guide.html
 https://plant-care-guide.xyz/en-repotting-guide.html
 https://plant-care-guide.xyz/en-snake-soft.html
 https://plant-care-guide.xyz/en-soil-crust.html
+https://plant-care-guide.xyz/en-soil-mix.html
 https://plant-care-guide.xyz/en-succulent-collapse.html
 https://plant-care-guide.xyz/en-succulent-summer.html
 https://plant-care-guide.xyz/en-tools.html
@@ -296,6 +298,7 @@ https://plant-care-guide.xyz/it-propagation-guide.html
 https://plant-care-guide.xyz/it-repotting-guide.html
 https://plant-care-guide.xyz/it-snake-soft.html
 https://plant-care-guide.xyz/it-soil-crust.html
+https://plant-care-guide.xyz/it-soil-mix.html
 https://plant-care-guide.xyz/it-succulent-collapse.html
 https://plant-care-guide.xyz/it-succulent-summer.html
 https://plant-care-guide.xyz/it-tools.html

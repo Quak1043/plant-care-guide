@@ -26,7 +26,7 @@ const { chromium } = require('playwright-core');
       // 1. Free tools hub: layout, counts, same-language links, 320px overflow
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
-      assert.equal(await page.locator('#calculators .hub-card').count(), 6);
+      assert.equal(await page.locator('#calculators .hub-card').count(), 7);
       assert.equal(await page.locator('#planners .hub-card').count(), 8);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
 
@@ -152,9 +152,30 @@ const { chromium } = require('playwright-core');
       await page.locator('#cal-faq details.faq summary').first().click();
       assert.equal(await page.locator('#cal-faq details.faq').first().evaluate((el) => el.open), true);
 
+      // 8. Potting Mix Recipe Generator at 320px (presets, pot quick-fill, climate shift, reload, reset)
+      await page.goto(`http://localhost/${prefix}soil-mix.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} soil-mix overflow`);
+      assert.equal(await page.locator('#sm-result').getAttribute('data-preset'), 'aroid');
+      assert.equal(await page.locator('#sm-result').getAttribute('data-drain-pct'), '25');
+      await page.locator('#sm-climate').selectOption('humid');
+      assert.equal(await page.locator('#sm-result').getAttribute('data-drain-pct'), '35');
+      await page.locator('#sm-preset').selectOption('succulent');
+      await page.locator('#sm-pot').selectOption('12');
+      assert.equal(await page.locator('#sm-volume').inputValue(), '12');
+      assert.equal(await page.locator('#sm-result').getAttribute('data-drain-pct'), '75');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} soil-mix result overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#sm-preset').inputValue(), 'succulent');
+      assert.equal(await page.locator('#sm-volume').inputValue(), '12');
+      assert.equal(await page.locator('#sm-climate').inputValue(), 'humid');
+      await page.locator('#sm-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#sm-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#sm-faq details.faq').first().evaluate((el) => el.open), true);
+
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
       await context.close();
-      console.log(`${prefix || 'zh'} tools hub, diagnose, calendar & pet-safety passed`);
+      console.log(`${prefix || 'zh'} tools hub, soil-mix, diagnose, calendar & pet-safety passed`);
     }));
   } finally {
     await browser.close();

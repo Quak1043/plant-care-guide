@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 主题在首次绘制前应用：v7 把这段逻辑放在 body 末尾的 main.js 里，深色模式用户每次都会先闪一帧白底 -->
+<script>!function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>室内植物配土配方生成器 · 龟背竹、多肉、蝴蝶兰基质比例与升数换算 - 绿植养护指南</title>
+<meta name="description" content="内置龟背竹天南星科、多肉仙人掌、虎皮兰、蕨类竹芋、客厅大盆树、蝴蝶兰与扦插等 8 套室内植物配土配方，按花盆升数与潮湿干燥自动换算基质用量并附替代材料。">
+<meta name="theme-color" content="#2d6a4f">
+<link rel="canonical" href="https://plant-care-guide.xyz/soil-mix.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="绿植养护指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="室内植物配土配方生成器 · 龟背竹、多肉、蝴蝶兰基质比例与升数换算 - 绿植养护指南">
+<meta property="og:description" content="内置龟背竹天南星科、多肉仙人掌、虎皮兰、蕨类竹芋、客厅大盆树、蝴蝶兰与扦插等 8 套室内植物配土配方，按花盆升数与潮湿干燥自动换算基质用量并附替代材料。">
+<meta property="og:url" content="https://plant-care-guide.xyz/soil-mix.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/repotting-guide.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="室内植物配土配方生成器 · 龟背竹、多肉、蝴蝶兰基质比例与升数换算 - 绿植养护指南">
+<meta name="twitter:description" content="内置龟背竹天南星科、多肉仙人掌、虎皮兰、蕨类竹芋、客厅大盆树、蝴蝶兰与扦插等 8 套室内植物配土配方，按花盆升数与潮湿干燥自动换算基质用量并附替代材料。">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/repotting-guide.webp">
+
+<link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
+     v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://plant-care-guide.xyz/#website",
+      "url": "https://plant-care-guide.xyz",
+      "name": "绿植养护指南",
+      "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://plant-care-guide.xyz/#organization",
+      "name": "绿植养护指南",
+      "url": "https://plant-care-guide.xyz",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://plant-care-guide.xyz/assets/sprig.svg"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://plant-care-guide.xyz/soil-mix.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么不能直接用小区园土或一整袋通用营养土养所有室内植物？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "室外园土放进花盆后极易板结发硬、排水缓慢并携带虫卵；即便是袋装通用泥炭土，对龟背竹、多肉、虎皮兰和蝴蝶兰也往往保水过重。按植物原生态习惯掺入对应比例的珍珠岩、浮石或松树皮，才能在“浇透水”和“根系透气”之间取得平衡。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "珍珠岩、浮石/火山岩、松树皮和蛭石分别起什么作用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "珍珠岩和浮石（火山岩/鹿沼土）负责撑开排水透气孔隙，浮石更重不易浮水；松树皮（或椰壳块）提供粗颗粒结构、模仿热带雨林附生环境并防止泥炭塌陷；蛭石则偏向保水保肥，适合蕨类、竹芋或插穗发根，但绝不适合多肉和仙人掌。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以用椰糠代替泥炭土给室内植物配土吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。脱盐缓冲处理过的优质椰糠（Coco coir）环保可再生、干透后比泥炭更容易重新吸水，非常适合作为室内配土的基础保水层；但椰糠本身几乎不含养分，且劣质椰糠含盐偏高，使用前建议先看包装是否标明“低 EC / 已脱盐”，生长期按常规稀释施肥即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "花盆底部铺一层陶粒或碎石子，真的能增强排水吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "并不能——这是一个常见误区。在细土底下铺粗石子反而会抬高“滞水层（Perched water table）”，把最潮湿的一层土推到离植物根系更近的位置，同时减少可用根系空间。真正有效的方法是把透气颗粒均匀拌进整盆土里，并保证花盆底孔畅通、不积托盘水。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://plant-care-guide.xyz/soil-mix.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://plant-care-guide.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "配土配方生成",
+          "item": "https://plant-care-guide.xyz/soil-mix.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
+<!-- Google CMP (Funding Choices) -->
+<script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/soil-mix.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-soil-mix.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-soil-mix.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/soil-mix.html">
+<link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body data-page-kind="tools" data-page="soil-mix">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/><path d="M12 14.45l5.74 5.88L12 26.21l-5.74-5.88z"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v7.26L4.07 18.34A2 2 0 0 0 5.66 21h12.68a2 2 0 0 0 1.59-2.66L14 10.26V3"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 7a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/><path d="M19 7h1a2 2 0 0 1 0 4h-1"/><path d="M5 7H4a2 2 0 0 0 0 4h1"/><path d="M19 11h1a2 2 0 0 1 0 4h-1"/><path d="M5 11H4a2 2 0 0 0 0 4h1"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="12" y1="18" x2="12" y2="21"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 6 19.5 6 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 18 19.5 18 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 13 13 13 8"/></symbol>
+  <symbol id="i-seedling" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M12 7a4 4 0 0 0-4-4c-2 0-3 1.5-3 3 0 2 1.5 3 3 3 1.5 0 2.5-1 4-2z"/><path d="M12 7a4 4 0 0 1 4-4c2 0 3 1.5 3 3 0 2-1.5 3-3 3-1.5 0-2.5-1-4-2z"/></symbol>
+  <symbol id="i-cactus" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M8 16V8a4 4 0 0 1 8 0v8"/><path d="M10 8V6a2 2 0 0 1 4 0v2"/><path d="M8 4h8"/><circle cx="12" cy="4" r="1"/></symbol>
+  <symbol id="i-herb" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1 5-3 7h-1c-1.5 2-2 4-2 6H9c0-2-.5-4-2-6H6c-2-2-3-4.5-3-7a7 7 0 0 1 7-7z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M17 21v-5"/><path d="M7 21v-5"/><path d="M12 21v-10"/><path d="M12 11a4 4 0 0 1-4-4V4h8v3a4 4 0 0 1-4 4z"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-clover" viewBox="0 0 24 24"><path d="M16 17c0-2.5 2-4 4-4"/><path d="M8 17c0-2.5-2-4-4-4"/><path d="M12 12c-2.5 0-4 2-4 4"/><path d="M12 12c2.5 0 4 2 4 4"/><path d="M12 12V2"/><path d="M12 2a4 4 0 0 0-4 4c0 2.5 2 4 4 4"/><path d="M12 2a4 4 0 0 1 4 4c0 2.5-2 4-4 4"/></symbol>
+  <symbol id="i-bamboo" viewBox="0 0 24 24"><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/><line x1="12" y1="8" x2="12" y2="22"/><line x1="6" y1="6" x2="18" y2="6"/><line x1="6" y1="14" x2="18" y2="14"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-butterfly" viewBox="0 0 24 24"><path d="M12 2v7"/><path d="M12 9c-3-4-8-4-9-2 0 2 3 5 9 7"/><path d="M12 9c3-4 8-4 9-2 0 2-3 5-9 7"/><path d="M12 16v6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M12 2v6"/><path d="M12 8a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0v-6a4 4 0 0 0-4-4z"/><path d="M6 11H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2"/><path d="M18 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M21.5 2.5l-3 3L14 4l-3 3-4 4 2 2-10 9 2 2 9-10 2 2 4-4 3-3-1.5-4.5 3-3z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-snowflake" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M12 6l4-4"/><path d="M12 6l-4-4"/><path d="M12 18l4 4"/><path d="M12 18l-4 4"/><path d="M21 10l-3 2 3 2"/><path d="M3 10l3 2-3 2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="M8.5 8.5l7 7"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2C12 2 8 6 8 10C8 14 12 18 16 18C20 18 24 14 24 10C24 6 20 2 16 2Z" fill="#2d6a4f"/><path d="M16 18V30" fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22C8 22 4 26 4 30H12" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/><path d="M20 22C24 22 28 26 28 30H20" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+</svg>
+
+
+<header class="mast"><div><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><nav class="routes" aria-label="主导航"><a href="encyclopedia.html">植物百科</a><a href="articles.html">养护指南</a><a href="tools.html">工具箱</a><a href="pet-safety.html">宠物安全</a><a href="garden.html">我的花园</a><a href="./#visual-check">症状自查</a></nav><nav class="editions" aria-label="Language"><a aria-current="page" lang="zh-CN" href="soil-mix.html">中文</a> · <a lang="en" href="en-soil-mix.html">English</a> · <a lang="it" href="it-soil-mix.html">Italiano</a></nav><button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button></div></header>
+
+<main id="main">
+
+<header class="page-header"><div class="container">
+<h1>室内植物配土配方生成器</h1>
+<p>按植物科属、花盆大小与房间潮湿程度自动输出精准基质比例、升数与家用杯数，附本地替代材料清单。</p>
+</div></header>
+<div class="container hub-page">
+<p class="hub-lead">不同室内植物对“保水”和“透气”的要求天差地别。选择植物品类、花盆尺寸（或直接输入目标升数）以及你家房间通风湿度，立刻换算出每种基质的精准升数与家用杯数，并附本地替代材料与一键复制购物单。</p>
+<form id="sm-form" class="wl-controls" aria-label="配置室内植物配土配方">
+  <div class="wl-grid-inputs">
+    <label for="sm-preset">1. 植物品类预设（8 套配方）
+      <select id="sm-preset"><option value="aroid" selected>天南星科粗颗粒土（龟背竹 / 绿萝 / 蔓绿绒）</option><option value="succulent">多肉与沙漠仙人掌颗粒土（桃蛋 / 玉露 / 芦荟 / 金琥）</option><option value="snake">耐旱观叶透气土（虎皮兰 / 金钱树 / 龙血树 / 丝兰）</option><option value="fern">喜湿保水透气土（波士顿蕨 / 铁线蕨 / 孔雀竹芋）</option><option value="ficus">客厅大盆树稳根土（琴叶榕 / 橡皮树 / 发财树 / 散尾葵 / 天堂鸟）</option><option value="orchid">附生兰花无土配方（蝴蝶兰 / 石斛兰）</option><option value="general">通用室内观叶入门土（吊兰 / 椒草 / 常春藤 / 茉莉 / 栀子）</option><option value="cutting">扦插发根与小苗缓苗介质（绿萝 / 龟背竹 / 吊兰 / 椒草插穗）</option></select>
+    </label>
+    <label for="sm-pot">2. 按常见花盆直径快选（可选）
+      <select id="sm-pot"><option value="custom" selected>手动输入总升数（默认 5 L）</option><option value="0.7">10 cm 桌面小盆（约 0.7 L）</option><option value="1.1">12 cm 标准小盆（约 1.1 L）</option><option value="2">15 cm 常见中盆（约 2.0 L）</option><option value="3.5">18 cm 进阶中盆（约 3.5 L）</option><option value="6">22 cm 较大盆栽（约 6.0 L）</option><option value="12">28 cm 客厅大盆（约 12.0 L）</option><option value="22">35 cm 特大落地盆（约 22.0 L）</option></select>
+    </label>
+    <label for="sm-volume">3. 目标总配土量（升 L）
+      <input id="sm-volume" type="number" min="0.5" max="100" step="0.5" value="5" required>
+    </label>
+    <label for="sm-climate">4. 房间湿度与浇水习惯微调
+      <select id="sm-climate">
+        <option value="balanced" selected>常规室内通风（标准配比）</option>
+        <option value="humid">偏暗 / 潮湿 / 爱多浇水（+10% 透气颗粒）</option>
+        <option value="dry">干燥暖气房 / 陶盆 / 常忘浇水（+10% 保水）</option>
+      </select>
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="sm-status" aria-live="polite">已按 5 L 天南星科标准配比换算，随时调整上方条件实时更新。</output>
+    <div class="wl-action-btns">
+      <button type="button" id="sm-copy-list" class="pet-swap-btn">复制配土清单</button>
+      <button type="button" id="sm-copy-link" class="pet-swap-btn">复制配方链接</button>
+      <button type="button" id="sm-reset" class="clear-query" hidden>恢复默认</button>
+    </div>
+    <span id="sm-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="sm-result" class="cal-spotlight" data-preset="aroid" aria-live="polite">
+  <h2>天南星科粗颗粒土（龟背竹 / 绿萝 / 蔓绿绒）</h2>
+  <p>天南星科在热带雨林常攀附树干生长，肉质粗根既喜湿又极怕闷。松树皮和珍珠岩撑起大孔隙，浇透后多余水秒排，根系呼吸顺畅、不易黄叶烂根。</p>
+</section>
+<section class="hub-section" id="sm-table-section">
+  <h2>8 大室内植物标准配土比例速查表</h2>
+  <p>不知道准确新盆需要几升土？先用我们的「换盆用土量估算器」减去旧根团体积，再把算出的升数填进上方即可。 <a href="repotting-guide.html#soil-volume">打开换盆用土量估算器 →</a></p>
+  <div class="table-scroll">
+    <table class="cal-table sm-table">
+      <thead>
+        <tr>
+          <th scope="col">植物类别</th>
+          <th scope="col">标准体积比例</th>
+          <th scope="col">代表植物</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr>
+        <th scope="row">天南星科（龟背竹/绿萝）</th>
+        <td>40% 泥炭土或脱盐椰糠 + 25% 发酵松树皮 + 25% 中粗珍珠岩或浮石 + 10% 蚯蚓粪或腐熟缓释有机质</td>
+        <td>龟背竹、绿萝、蔓绿绒、万年青、春羽</td>
+      </tr>
+<tr>
+        <th scope="row">多肉与沙漠仙人掌</th>
+        <td>40% 中粗珍珠岩或浮石 + 35% 泥炭土或脱盐椰糠 + 25% 粗河沙 / 火山岩颗粒</td>
+        <td>景天多肉、桃蛋、熊童子、玉露、芦荟、金琥、生石花</td>
+      </tr>
+<tr>
+        <th scope="row">虎皮兰与金钱树</th>
+        <td>50% 泥炭土或脱盐椰糠 + 35% 中粗珍珠岩或浮石 + 15% 发酵松树皮</td>
+        <td>虎皮兰、金钱树、巴西铁树、丝兰、球兰</td>
+      </tr>
+<tr>
+        <th scope="row">蕨类与孔雀竹芋</th>
+        <td>55% 泥炭土或脱盐椰糠 + 20% 中粗珍珠岩或浮石 + 15% 发酵松树皮 + 10% 中粒蛭石</td>
+        <td>波士顿蕨、铁线蕨、孔雀竹芋、青苹果竹芋、铜钱草土培</td>
+      </tr>
+<tr>
+        <th scope="row">客厅大盆树（榕/棕榈）</th>
+        <td>50% 泥炭土或脱盐椰糠 + 25% 发酵松树皮 + 20% 中粗珍珠岩或浮石 + 5% 蚯蚓粪或腐熟缓释有机质</td>
+        <td>琴叶榕、橡皮树、发财树、散尾葵、袖珍椰子、天堂鸟</td>
+      </tr>
+<tr>
+        <th scope="row">蝴蝶兰等附生兰花</th>
+        <td>65% 发酵松树皮 + 20% 长纤维优质水苔 + 15% 粗珍珠岩 + 园艺活性炭颗粒</td>
+        <td>蝴蝶兰、石斛兰及常见附生洋兰</td>
+      </tr>
+<tr>
+        <th scope="row">通用室内观叶入门土</th>
+        <td>60% 泥炭土或脱盐椰糠 + 25% 中粗珍珠岩或浮石 + 15% 发酵松树皮</td>
+        <td>吊兰、西瓜皮椒草、常春藤、栀子、茉莉、多数普通观叶</td>
+      </tr>
+<tr>
+        <th scope="row">扦插发根专用介质</th>
+        <td>50% 泥炭土或脱盐椰糠 + 50% 中粗珍珠岩或浮石</td>
+        <td>水插转土苗、茎节土插、吊兰走茎小苗、嫩枝扦插</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="hub-section hub-note" id="sm-more-tools">
+  <h2>换盆配套工具</h2>
+  <p><a href="repotting-guide.html#pot-fit">换盆试盆间隙计算器 →</a> · <a href="repotting-guide.html#soil-volume">圆台花盆用土升数计算器 →</a> · <a href="calendar.html">查看几月最适合换盆 →</a> · <a href="tools.html">全部免费工具箱 →</a></p>
+</section>
+<section class="faq-section" id="sm-faq">
+  <h2>室内配土常见问题</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">为什么不能直接用小区园土或一整袋通用营养土养所有室内植物？</summary><div class="faq__a"><p>室外园土放进花盆后极易板结发硬、排水缓慢并携带虫卵；即便是袋装通用泥炭土，对龟背竹、多肉、虎皮兰和蝴蝶兰也往往保水过重。按植物原生态习惯掺入对应比例的珍珠岩、浮石或松树皮，才能在“浇透水”和“根系透气”之间取得平衡。</p></div></details>
+<details class="faq"><summary class="faq__q">珍珠岩、浮石/火山岩、松树皮和蛭石分别起什么作用？</summary><div class="faq__a"><p>珍珠岩和浮石（火山岩/鹿沼土）负责撑开排水透气孔隙，浮石更重不易浮水；松树皮（或椰壳块）提供粗颗粒结构、模仿热带雨林附生环境并防止泥炭塌陷；蛭石则偏向保水保肥，适合蕨类、竹芋或插穗发根，但绝不适合多肉和仙人掌。</p></div></details>
+<details class="faq"><summary class="faq__q">可以用椰糠代替泥炭土给室内植物配土吗？</summary><div class="faq__a"><p>可以。脱盐缓冲处理过的优质椰糠（Coco coir）环保可再生、干透后比泥炭更容易重新吸水，非常适合作为室内配土的基础保水层；但椰糠本身几乎不含养分，且劣质椰糠含盐偏高，使用前建议先看包装是否标明“低 EC / 已脱盐”，生长期按常规稀释施肥即可。</p></div></details>
+<details class="faq"><summary class="faq__q">花盆底部铺一层陶粒或碎石子，真的能增强排水吗？</summary><div class="faq__a"><p>并不能——这是一个常见误区。在细土底下铺粗石子反而会抬高“滞水层（Perched water table）”，把最潮湿的一层土推到离植物根系更近的位置，同时减少可用根系空间。真正有效的方法是把透气颗粒均匀拌进整盆土里，并保证花盆底孔畅通、不积托盘水。</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="soil-mix-data">{"presets":[{"id":"aroid","label":"天南星科粗颗粒土（龟背竹 / 绿萝 / 蔓绿绒）","shortLabel":"天南星科（龟背竹/绿萝）","plantsText":"龟背竹、绿萝、蔓绿绒、万年青、春羽","why":"天南星科在热带雨林常攀附树干生长，肉质粗根既喜湿又极怕闷。松树皮和珍珠岩撑起大孔隙，浇透后多余水秒排，根系呼吸顺畅、不易黄叶烂根。","avoid":"别把未发酵生树皮直接拌入土中（会发热夺氮），也不要把盆土压得死实。","ingredients":[{"role":"moisture","color":"base","name":"泥炭土或脱盐椰糠（基础保水土）","swap":"可用优质通用营养土替代，避免直接挖园土","pct":40},{"role":"structure","color":"bark","name":"发酵松树皮（0.5–1.5 cm 中颗粒）","swap":"可用脱盐椰壳块（Coco chips）替代","pct":25},{"role":"drainage","color":"drain","name":"中粗珍珠岩或浮石（透气排水）","swap":"浮石/火山岩不易浮水且更耐用","pct":25},{"role":"nutrient","color":"compost","name":"蚯蚓粪或腐熟缓释有机质","swap":"无蚯蚓粪时可减掉并改用生长期稀释液肥","pct":10}],"links":[{"href":"plant-monstera.html","label":"龟背竹养护详解"},{"href":"plant-pothos.html","label":"绿萝养护详解"},{"href":"araceae-guide.html#araceae-check","label":"天南星科牵引与支架自查"}]},{"id":"succulent","label":"多肉与沙漠仙人掌颗粒土（桃蛋 / 玉露 / 芦荟 / 金琥）","shortLabel":"多肉与沙漠仙人掌","plantsText":"景天多肉、桃蛋、熊童子、玉露、芦荟、金琥、生石花","why":"多肉和沙漠仙人掌储水都在肥厚叶/茎里，根系最怕湿冷久停。高达 65% 的无机颗粒保证浇水后 2–4 天内干透，大幅降低夏季黑腐与化水风险。","avoid":"绝对不要加蛭石或细建筑沙（细沙遇水会像水泥一样板结封死透气孔）。","ingredients":[{"role":"drainage","color":"drain","name":"中粗珍珠岩或浮石（透气排水）","swap":"浮石/火山岩不易浮水且更耐用","pct":40},{"role":"moisture","color":"base","name":"泥炭土或脱盐椰糠（基础保水土）","swap":"可用优质通用营养土替代，避免直接挖园土","pct":35},{"role":"drainage","color":"grit","name":"粗河沙 / 火山岩颗粒（2–5 mm）","swap":"可用麦饭石、绿沸石或粗赤玉土替代，切忌细沙","pct":25}],"links":[{"href":"succulent-summer.html#summer-check","label":"多肉度夏护理自查"},{"href":"cactus-guide.html#cactus-check","label":"沙漠 vs 附生仙人掌自查"},{"href":"plant-aloe.html","label":"芦荟养护详解"}]},{"id":"snake","label":"耐旱观叶透气土（虎皮兰 / 金钱树 / 龙血树 / 丝兰）","shortLabel":"虎皮兰与金钱树","plantsText":"虎皮兰、金钱树、巴西铁树、丝兰、球兰","why":"虎皮兰的地下根茎和金钱树的储水块茎极易在普通重土里闷烂；50% 基础土搭配 50% 透气颗粒与细树皮，兼顾直立支撑与快速回干。","avoid":"换盆切忌一步换太深太大的高盆，浅盆配透气土比深大盆安全得多。","ingredients":[{"role":"moisture","color":"base","name":"泥炭土或脱盐椰糠（基础保水土）","swap":"可用优质通用营养土替代，避免直接挖园土","pct":50},{"role":"drainage","color":"drain","name":"中粗珍珠岩或浮石（透气排水）","swap":"浮石/火山岩不易浮水且更耐用","pct":35},{"role":"structure","color":"bark","name":"发酵松树皮（0.5–1.5 cm 中颗粒）","swap":"可用脱盐椰壳块（Coco chips）替代","pct":15}],"links":[{"href":"plant-snake.html","label":"虎皮兰养护详解"},{"href":"plant-zz.html","label":"金钱树养护详解"},{"href":"snake-soft.html#snake-check","label":"虎皮兰软叶倒伏自查"}]},{"id":"fern","label":"喜湿保水透气土（波士顿蕨 / 铁线蕨 / 孔雀竹芋）","shortLabel":"蕨类与孔雀竹芋","plantsText":"波士顿蕨、铁线蕨、孔雀竹芋、青苹果竹芋、铜钱草土培","why":"蕨类和竹芋须根细密、不耐彻底干旱，但同样怕积水烂根。椰糠/泥炭加少量蛭石锁住均匀润度，同时靠 35% 珍珠岩和细树皮防止缺氧板结。","avoid":"别因为喜湿就用纯泥炭不加颗粒——浇几次水后盆底会塌成死泥团导致烂心。","ingredients":[{"role":"moisture","color":"base","name":"泥炭土或脱盐椰糠（基础保水土）","swap":"可用优质通用营养土替代，避免直接挖园土","pct":55},{"role":"drainage","color":"drain","name":"中粗珍珠岩或浮石（透气排水）","swap":"浮石/火山岩不易浮水且更耐用","pct":20},{"role":"structure","color":"bark","name":"发酵松树皮（0.5–1.5 cm 中颗粒）","swap":"可用脱盐椰壳块（Coco chips）替代","pct":15},{"role":"moisture","color":"compost","name":"中粒蛭石（温和锁水保肥）","swap":"无蛭石时可改加 10% 细椰糠或蚯蚓粪","pct":10}],"links":[{"href":"calathea-care.html#calathea-check","label":"竹芋焦边与卷叶自查"},{"href":"fern-care-guide.html#fern-check","label":"室内养蕨焦边自查"},{"href":"plant-peacock-calathea.html","label":"孔雀竹芋养护详解"}]},{"id":"ficus","label":"客厅大盆树稳根土（琴叶榕 / 橡皮树 / 发财树 / 散尾葵 / 天堂鸟）","shortLabel":"客厅大盆树（榕/棕榈）","plantsText":"琴叶榕、橡皮树、发财树、散尾葵、袖珍椰子、天堂鸟","why":"大盆深度大，底部极易长期积潮难干。25% 中颗粒树皮和 20% 珍珠岩/浮石能稳稳托住粗大木质根并加速深层回干，避免大盆烂根狂掉叶。","avoid":"大盆最忌“花盆一次买大两三号”和“盆底铺鹅卵石”，请用试盆间隙计算器确认边距。","ingredients":[{"role":"moisture","color":"base","name":"泥炭土或脱盐椰糠（基础保水土）","swap":"可用优质通用营养土替代，避免直接挖园土","pct":50},{"role":"structure","color":"bark","name":"发酵松树皮（0.5–1.5 cm 中颗粒）","swap":"可用脱盐椰壳块（Coco chips）替代","pct":25},{"role":"drainage","color":"drain","name":"中粗珍珠岩或浮石（透气排水）","swap":"浮石/火山岩不易浮水且更耐用","pct":20},{"role":"nutrient","color":"compost","name":"蚯蚓粪或腐熟缓释有机质","swap":"无蚯蚓粪时可减掉并改用生长期稀释液肥","pct":5}],"links":[{"href":"large-plant-guide.html#space-fit","label":"客厅大盆空间适配计算器"},{"href":"fiddle-leaf-fig-care.html#fiddle-check","label":"琴叶榕掉叶排查自查"},{"href":"plant-fortune.html","label":"发财树养护详解（猫狗安全）"}]},{"id":"orchid","label":"附生兰花无土配方（蝴蝶兰 / 石斛兰）","shortLabel":"蝴蝶兰等附生兰花","plantsText":"蝴蝶兰、石斛兰及常见附生洋兰","why":"蝴蝶兰和石斛兰天生抓附在热带树皮上，根外覆海绵状根被（Velamen），必须完全无土。松树皮主导透气，少量水苔微调保水，粗颗粒和炭粒保持清冽不酸败。","avoid":"绝对不能用普通营养土或泥炭栽蝴蝶兰，一周内就会把肉质气生根闷烂！水苔也别塞太紧。","ingredients":[{"role":"structure","color":"bark","name":"发酵松树皮（0.5–1.5 cm 中颗粒）","swap":"可用脱盐椰壳块（Coco chips）替代","pct":65},{"role":"moisture","color":"base","name":"长纤维优质水苔（疏松蓄水）","swap":"偏湿地区可用细椰壳块替代以减少闷根","pct":20},{"role":"drainage","color":"grit","name":"粗珍珠岩 + 园艺活性炭颗粒","swap":"无炭粒时全用粗浮石或陶粒碎块即可","pct":15}],"links":[{"href":"phalaenopsis-care.html#phalaenopsis-check","label":"蝴蝶兰花后护根与换盆自查"},{"href":"plant-phalaenopsis.html","label":"蝴蝶兰养护详解"},{"href":"orchid-buds.html#orchid-buds-check","label":"蝴蝶兰掉花苞交互自查"}]},{"id":"general","label":"通用室内观叶入门土（吊兰 / 椒草 / 常春藤 / 茉莉 / 栀子）","shortLabel":"通用室内观叶入门土","plantsText":"吊兰、西瓜皮椒草、常春藤、栀子、茉莉、多数普通观叶","why":"把普通袋装营养土升级成真正适合室内散射光环境的“万金油”：60% 基础土搭配 25% 珍珠岩和 15% 细树皮，干湿分明、新手极难浇死。","avoid":"别把这配方直接套用在沙漠多肉或蝴蝶兰上——这两类需要更高颗粒或纯树皮。","ingredients":[{"role":"moisture","color":"base","name":"泥炭土或脱盐椰糠（基础保水土）","swap":"可用优质通用营养土替代，避免直接挖园土","pct":60},{"role":"drainage","color":"drain","name":"中粗珍珠岩或浮石（透气排水）","swap":"浮石/火山岩不易浮水且更耐用","pct":25},{"role":"structure","color":"bark","name":"发酵松树皮（0.5–1.5 cm 中颗粒）","swap":"可用脱盐椰壳块（Coco chips）替代","pct":15}],"links":[{"href":"repotting-guide.html#soil-volume","label":"圆台花盆用土量计算器"},{"href":"plant-spider.html","label":"吊兰养护详解（猫狗安全）"},{"href":"plant-watermelon-peperomia.html","label":"西瓜皮椒草养护详解"}]},{"id":"cutting","label":"扦插发根与小苗缓苗介质（绿萝 / 龟背竹 / 吊兰 / 椒草插穗）","shortLabel":"扦插发根专用介质","plantsText":"水插转土苗、茎节土插、吊兰走茎小苗、嫩枝扦插","why":"刚剪下的切口和嫩白水根极怕浓肥烧根与厌氧黑茎。1:1 的脱盐椰糠与珍珠岩纯净无肥、含氧量高，保湿而不积水，大幅提高生根成活率。","avoid":"生根期切勿拌入缓释肥、鸡粪肥或浇浓液肥，等长出 2 片稳健新叶后再换正常配土。","ingredients":[{"role":"moisture","color":"base","name":"泥炭土或脱盐椰糠（基础保水土）","swap":"可用优质通用营养土替代，避免直接挖园土","pct":50},{"role":"drainage","color":"drain","name":"中粗珍珠岩或浮石（透气排水）","swap":"浮石/火山岩不易浮水且更耐用","pct":50}],"links":[{"href":"propagation-guide.html#propagation-check","label":"扦插与分株进度自查"},{"href":"pothos-rescue.html","label":"烂根重插与水转土指南"}]}],"labels":{"totalFmt":"目标总配土量：{vol} L（约 {cups} 杯 240 ml 量杯 / {bottles} 瓶 500 ml 矿泉水瓶）","climateNotes":{"balanced":"标准室内配比（未额外偏移）","humid":"已为潮湿/暗房/手重浇水自动加 +10% 透气排水比例","dry":"已为干燥暖气房/陶盆自动加 +10% 保水缓冲比例"},"amountFmt":"{l} L（约 {cups} 杯）","whyTitle":"为什么这样配土？","avoidTitle":"配土避坑提醒","linksTitle":"配套计算器与植物档案：","copiedList":"已复制配土购物与混合清单","copiedLink":"已复制当前配方分享链接","listHeader":"【室内植物配土清单】","statusFmt":"{name} · 总量 {vol} L · {note}"}}</script>
+<script defer src="js/soil-mix.js"></script>
+</div>
+</main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
+<footer class="footer"><small class="art-note">植物与养护配图由 AI 生成，仅供对照参考。</small><div class="endmark"><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><a class="directory-link" href="./#directory">养护速查目录</a></div>
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">绿植养护指南</p>
+        <p class="footer__desc">帮助每一位植物新手轻松上手，让绿色生活触手可及。我们相信，每个人都能成为优秀的植物守护者。</p>
+      </div>
+      <div>
+        <p class="footer__title">快速链接</p>
+        <ul class="footer__links">
+          <li><a href="./">首页</a></li>
+          <li><a href="tools.html">免费工具箱</a></li>
+          <li><a href="diagnose.html">症状综合诊断</a></li>
+          <li><a href="calendar.html">月度养护日历</a></li>
+          <li><a href="soil-mix.html">配土配方生成</a></li>
+          <li><a href="window-light.html">窗向光照匹配</a></li>
+          <li><a href="pet-safety.html">宠物安全自查</a></li>
+          <li><a href="garden.html">我的花园</a></li>
+          <li><a href="articles.html">文章列表</a></li>
+          <li><a href="encyclopedia.html">植物百科</a></li>
+          <li><a href="pest-article.html">病虫害</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">法律信息</p>
+        <ul class="footer__links">
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="credits.html">图片来源与版权</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">植物分类</p>
+        <ul class="footer__links">
+          <li><a href="category-foliage.html">观叶植物</a></li>
+          <li><a href="category-succulent.html">多肉仙人掌</a></li>
+          <li><a href="category-flowering.html">开花植物</a></li>
+          <li><a href="category-large-plants.html">大型绿植</a></li>
+          <li><a href="category-hydroponic.html">水培水生</a></li>
+          <li><a href="category-fern-special.html">蕨类与另类</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 绿植养护指南. 保留所有权利.</p>
+      <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
+           按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
+           避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
+      <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

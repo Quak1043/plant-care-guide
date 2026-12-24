@@ -98,9 +98,15 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 6 calculators, 8 wizards & 26 checks', 'Raccolta strumenti · 6 calcolatori, 8 guide e 26 verifiche'),
+        sub: t('Tool hub · 7 calculators, 8 wizards & 26 checks', 'Raccolta strumenti · 7 calcolatori, 8 guide e 26 verifiche'),
         url: url('tools'),
         keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio'),
+      },
+      {
+        title: t('Houseplant potting mix recipe generator', 'Generatore ricette substrato per piante'),
+        sub: t('Tool · 8 soil ratios in litres & cups (aroid, succulent, orchid)', 'Strumento · 8 ricette substrato in litri e tazze'),
+        url: url('soil-mix'),
+        keywords: t('potting mix soil recipe ratio monstera aroid succulent cactus orchid bark perlite pumice coco coir litres cups', 'terriccio substrato ricetta proporzioni monstera aracee succulente cactus orchidea corteccia perlite pomice cocco litri'),
       },
       {
         title: t('Interactive symptom & pest diagnosis wizard', 'Diagnosi guidata sintomi e parassiti'),

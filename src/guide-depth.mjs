@@ -23,7 +23,19 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
     ? `<p class="depth-swaps"><a href="${url('window-light')}">${esc(
         t('用窗向光照匹配器测算你家窗位 →', 'Test your exact window in the Window-Light Plant Matcher →', 'Calcola la tua finestra con lo strumento Luce finestra →')
       )}</a></p>`
-    : '';
+    : ['repotting-guide', 'succulent-summer', 'cactus-guide', 'phalaenopsis-care', 'araceae-guide'].includes(id)
+      ? `<p class="depth-swaps"><a href="${url('soil-mix')}">${esc(
+          t('用室内植物配土配方生成器按升数算出精准基质比例 →', 'Generate exact potting mix litres & ratios by plant group →', 'Calcola le proporzioni esatte del substrato in litri →')
+        )}</a></p>`
+      : ['pest-article', 'leaf-specks', 'pothos-yellow', 'soil-crust'].includes(id)
+        ? `<p class="depth-swaps"><a href="${url('diagnose')}">${esc(
+            t('多症状叠加？用症状与虫害综合诊断向导排序排查 →', 'Multiple symptoms? Run the Interactive Symptom Diagnosis Wizard →', 'Più sintomi insieme? Avvia la Diagnosi guidata sintomi →')
+          )}</a></p>`
+        : ['watering-guide', 'fertilizer-guide', 'travel-water'].includes(id)
+          ? `<p class="depth-swaps"><a href="${url('calendar')}">${esc(
+              t('按当前月份与南北半球查看 12 个月养护日历 →', 'Check this month’s seasonal watering & feeding calendar →', 'Consulta il calendario mensile di annaffiature e concimi →')
+            )}</a></p>`
+          : '';
 
   let faqBlock = '';
   let faqScript = '';

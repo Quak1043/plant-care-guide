@@ -1186,6 +1186,105 @@ for (const lang of ['zh-CN', 'en', 'it']) {
   assert.equal(cHem.value, 'north');
   assert.equal(cFocus.value, 'all');
   assert.equal(new URL(cWin.location.href).search, '');
+
+  // Potting mix recipe generator (presets, pot quick-fill, humid/dry +10% shift, invalid URL fallback, reset)
+  {
+  const smRoot = new MockElement('main');
+  const smForm = new MockElement('form', { id: 'sm-form' });
+  const smPreset = new MockElement('select', { id: 'sm-preset', value: 'aroid' });
+  const smPot = new MockElement('select', { id: 'sm-pot', value: 'custom' });
+  const smVol = new MockElement('input', { id: 'sm-volume', type: 'number', value: '5' });
+  const smClimate = new MockElement('select', { id: 'sm-climate', value: 'balanced' });
+  const smStatus = new MockElement('output', { id: 'sm-status' });
+  const smCopyList = new MockElement('button', { id: 'sm-copy-list' });
+  const smCopyLink = new MockElement('button', { id: 'sm-copy-link' });
+  const smReset = new MockElement('button', { id: 'sm-reset', hidden: true });
+  const smCopyStatus = new MockElement('span', { id: 'sm-copy-status' });
+  smForm.append(smPreset, smPot, smVol, smClimate, smStatus, smCopyList, smCopyLink, smReset, smCopyStatus);
+  const smResult = new MockElement('section', { id: 'sm-result' });
+  const smData = new MockElement('script', {
+    id: 'soil-mix-data',
+    textContent: JSON.stringify({
+      presets: [
+        {
+          id: 'aroid',
+          label: 'Chunky aroid mix',
+          shortLabel: 'Aroids',
+          why: 'Airy',
+          avoid: 'Do not pack',
+          ingredients: [
+            { role: 'moisture', color: 'base', name: 'Coco coir', swap: 'Peat', pct: 40 },
+            { role: 'structure', color: 'bark', name: 'Pine bark', swap: 'Coco chips', pct: 25 },
+            { role: 'drainage', color: 'drain', name: 'Perlite', swap: 'Pumice', pct: 25 },
+            { role: 'nutrient', color: 'compost', name: 'Castings', swap: 'Feed', pct: 10 },
+          ],
+          links: [{ href: 'en-plant-monstera.html', label: 'Monstera' }],
+        },
+        {
+          id: 'succulent',
+          label: 'Succulent mix',
+          shortLabel: 'Succulents',
+          why: 'Fast drain',
+          avoid: 'No sand',
+          ingredients: [
+            { role: 'drainage', color: 'drain', name: 'Perlite', swap: 'Pumice', pct: 40 },
+            { role: 'moisture', color: 'base', name: 'Base mix', swap: 'Coir', pct: 35 },
+            { role: 'drainage', color: 'grit', name: 'Grit', swap: 'Lava', pct: 25 },
+          ],
+          links: [{ href: 'en-plant-aloe.html', label: 'Aloe' }],
+        },
+      ],
+      labels: {
+        totalFmt: '{vol} L ({cups} cups)',
+        climateNotes: { balanced: 'Std', humid: 'Humid +10%', dry: 'Dry +10%' },
+        amountFmt: '{l} L (~{cups} cups)',
+        whyTitle: 'Why',
+        avoidTitle: 'Avoid',
+        linksTitle: 'Links:',
+        copiedList: 'List copied',
+        copiedLink: 'Link copied',
+        listHeader: 'Recipe',
+        statusFmt: '{name} {vol} L {note}',
+      },
+    }),
+  });
+  smRoot.append(smForm, smResult, smData);
+
+  const { context: smCtx, win: smWin } = makeSandbox(lang, smRoot, {
+    url: 'https://plant-care-guide.xyz/en-soil-mix.html?preset=bogus&vol=-5&climate=mars',
+  });
+  runScript('js/soil-mix.js', smCtx);
+  assert.equal(smResult.dataset.preset, 'aroid', `Invalid soil-mix params must fall back to aroid (${lang})`);
+  assert.equal(smResult.dataset.drainPct, '25', `Balanced aroid drainage must be 25% (${lang})`);
+
+  // Humid adjustment boosts drainage +10% (25 -> 35)
+  smClimate.value = 'humid';
+  smClimate.dispatchEvent(new MockEvent('change'));
+  assert.equal(smResult.dataset.drainPct, '35', `Humid adjustment must raise drainage by +10% (${lang})`);
+  assert.equal(new URL(smWin.location.href).searchParams.get('climate'), 'humid');
+
+  // Dry adjustment lowers drainage -10% (25 -> 15)
+  smClimate.value = 'dry';
+  smClimate.dispatchEvent(new MockEvent('change'));
+  assert.equal(smResult.dataset.drainPct, '15', `Dry adjustment must lower drainage by 10% (${lang})`);
+
+  // Pot preset updates volume & URL; switching to succulent recalculates drainage (65 - 10 = 55% in dry mode)
+  smPot.value = '12';
+  smPot.dispatchEvent(new MockEvent('change'));
+  assert.equal(smVol.value, '12');
+  smPreset.value = 'succulent';
+  smPreset.dispatchEvent(new MockEvent('change'));
+  assert.equal(smResult.dataset.preset, 'succulent');
+  assert.equal(smResult.dataset.drainPct, '55', `Succulent dry mode must shift 65 -> 55% drainage (${lang})`);
+  assert.equal(new URL(smWin.location.href).searchParams.get('vol'), '12');
+
+  // Reset restores defaults & clears search
+  smReset.click();
+  assert.equal(smPreset.value, 'aroid');
+  assert.equal(smVol.value, '5');
+  assert.equal(smClimate.value, 'balanced');
+  assert.equal(new URL(smWin.location.href).search, '');
+  }
 }
 
 /* ----------------------------------------------- 8. Test js/care-check.js */
@@ -1479,5 +1578,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose & calendar-guide verified.'
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose, calendar-guide & soil-mix verified.'
 );

@@ -803,6 +803,7 @@ function renderShortcodes(html, ctx) {
     )
     .replace(/\{\{diagnoseHub\}\}/g, () => renderDiagnoseHub(0, (k) => `${k}.html`, (zh) => zh))
     .replace(/\{\{calendarHub\}\}/g, () => renderCalendarHub(0, (k) => `${k}.html`, (zh) => zh))
+    .replace(/\{\{soilMixHub\}\}/g, () => renderSoilMixHub(0, (k) => `${k}.html`, (zh) => zh))
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
 
   out = fill(out, {
@@ -873,6 +874,7 @@ import { profiles } from './src/profiles.mjs';
 import { checkEntries } from './src/care-checks.mjs';
 import { renderToolsHub, renderPetSafetyHub, petSafetyFaqs, renderWindowLightHub, windowLightFaqs } from './src/hubs.mjs';
 import { renderDiagnoseHub, diagnoseFaqs, renderCalendarHub, calendarFaqs } from './src/diagnose-calendar.mjs';
+import { renderSoilMixHub, soilMixFaqs } from './src/soil-mix.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
   const pages = await readJSON(join(SRC, 'data', 'pages.json'));
@@ -921,6 +923,7 @@ async function main() {
     if (merged.id === 'window-light') merged.faq = windowLightFaqs(0);
     if (merged.id === 'diagnose') merged.faq = diagnoseFaqs(0);
     if (merged.id === 'calendar') merged.faq = calendarFaqs(0);
+    if (merged.id === 'soil-mix') merged.faq = soilMixFaqs(0);
 
     const canonical = merged.id === 'home' ? `${site.url}/` : `${site.url}/${merged.file}`;
     const ogImageKey = merged.image || 'hero';

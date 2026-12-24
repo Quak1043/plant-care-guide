@@ -499,9 +499,16 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 6 calculators, 8 wizards & 26 checks",
+    "sub": "Tool hub · 7 calculators, 8 wizards & 26 checks",
     "url": "en-tools.html",
     "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space"
+  },
+  {
+    "kind": "tool",
+    "title": "Houseplant potting mix recipe generator",
+    "sub": "Tool · 8 soil ratios in litres & cups (aroid, succulent, orchid)",
+    "url": "en-soil-mix.html",
+    "keywords": "potting mix soil recipe ratio monstera aroid succulent cactus orchid bark perlite pumice coco coir litres cups"
   },
   {
     "kind": "tool",
