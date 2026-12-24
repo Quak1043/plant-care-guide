@@ -320,7 +320,7 @@ main .topic-next p{margin:0 0 1rem;line-height:1.7}
 .edition-search-empty{margin:0;padding:.85rem;font-size:.92rem;color:var(--quiet)}
 .edition-search-all{display:block;margin-top:.25rem;padding:.65rem .75rem;border-top:1px solid var(--line);font-size:.88rem;font-weight:600;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
 .edition-search-all:hover{text-decoration:underline}
-.hub-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:-36px 0 48px}
+.hub-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:-36px 0 48px}
 .hub-strip a{display:grid;gap:4px;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:var(--wash);color:var(--ink);text-decoration:none}
 .hub-strip a:hover{border-color:var(--ink);text-decoration:none}
 .hub-strip strong{font:600 1.08rem/1.35 var(--display)}
@@ -484,6 +484,9 @@ html:is([lang=en],[lang=it]) main .guide-depth{width:100%}
 .sm-amt{font-size:.94rem;color:var(--ink)}
 .sm-ing-card h3{margin:.1rem 0 0;font:600 1rem/1.35 var(--display);color:var(--ink);overflow-wrap:anywhere}
 .sm-swap{margin:0;font-size:.86rem;line-height:1.5;color:var(--quiet);overflow-wrap:anywhere}
+.plant-tool-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.15rem}
+.cmp-verdicts{margin-top:1rem}
+.cmp-live-table .tile-pet{margin:0}
 @media print{
   .wl-controls,#cal-more-tools,#cal-faq{display:none!important}
   .cal-spotlight{border:1px solid #444;break-inside:avoid}

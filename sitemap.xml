@@ -264,6 +264,9 @@
     <loc>https://plant-care-guide.xyz/watering-calc.html</loc>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/compare.html</loc>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/plant-pothos.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pothos.webp</image:loc></image:image>
@@ -715,6 +718,9 @@
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/en-calendar.html</loc>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/en-compare.html</loc>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/en-contact.html</loc>
@@ -1366,6 +1372,9 @@
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/it-calendar.html</loc>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/it-compare.html</loc>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/it-contact.html</loc>

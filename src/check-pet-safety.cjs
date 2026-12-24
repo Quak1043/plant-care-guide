@@ -27,7 +27,7 @@ const { chromium } = require('playwright-core');
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
       assert.equal(await page.locator('#calculators .hub-card').count(), 8);
-      assert.equal(await page.locator('#planners .hub-card').count(), 8);
+      assert.equal(await page.locator('#planners .hub-card').count(), 9);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
 
       // 2. Pet-safety checker & safe-swap finder
@@ -77,9 +77,10 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 40);
       assert.equal(await page.locator('#pet-swap-panel').isHidden(), true);
 
-      // 3. Plant profile depth section + clickable FAQs + safe-swap link at 320px
+      // 3. Plant profile depth section + pre-filled tool strip + clickable FAQs + safe-swap link at 320px
       await page.goto(`http://localhost/${prefix}plant-monstera.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} monstera depth overflow`);
+      assert.equal(await page.locator('#care-deep .plant-tool-strip a').count(), 4);
       assert.equal(await page.locator('#care-deep .depth-card').count(), 3);
       assert.equal(await page.locator('#plant-faq details.faq').count(), 3);
       await page.locator('#plant-faq details.faq summary').first().click();
@@ -194,9 +195,28 @@ const { chromium } = require('playwright-core');
       await page.locator('#wc-faq details.faq summary').first().click();
       assert.equal(await page.locator('#wc-faq details.faq').first().evaluate((el) => el.open), true);
 
+      // 10. Side-by-Side 40-Plant Comparison Tool at 320px (matchup preset, swap, reload, reset)
+      await page.goto(`http://localhost/${prefix}compare.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} compare overflow`);
+      assert.equal(await page.locator('#cmp-result').getAttribute('data-a'), 'plant-monstera');
+      assert.equal(await page.locator('#cmp-result').getAttribute('data-b'), 'plant-pothos');
+      await page.locator('.cmp-preset-btn[data-a="plant-snake"][data-b="plant-zz"]').click();
+      assert.equal(await page.locator('#cmp-result').getAttribute('data-a'), 'plant-snake');
+      assert.equal(await page.locator('#cmp-result').getAttribute('data-b'), 'plant-zz');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} compare result overflow`);
+      await page.locator('#cmp-swap').click();
+      assert.equal(await page.locator('#cmp-result').getAttribute('data-a'), 'plant-zz');
+      await page.reload();
+      assert.equal(await page.locator('#cmp-a').inputValue(), 'plant-zz');
+      assert.equal(await page.locator('#cmp-b').inputValue(), 'plant-snake');
+      await page.locator('#cmp-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#cmp-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#cmp-faq details.faq').first().evaluate((el) => el.open), true);
+
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
       await context.close();
-      console.log(`${prefix || 'zh'} tools hub, watering-calc, soil-mix, diagnose, calendar & pet-safety passed`);
+      console.log(`${prefix || 'zh'} tools hub, compare, watering-calc, soil-mix, diagnose, calendar & pet-safety passed`);
     }));
   } finally {
     await browser.close();

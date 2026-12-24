@@ -213,6 +213,16 @@ export function renderToolsHub(i, url, t) {
 
   const planners = [
     {
+      href: url('compare'),
+      badge: t('双株对比', 'Side by side', 'Confronto'),
+      title: t('40 种室内植物双株对比工具', 'Side-by-side houseplant comparison tool', 'Confronto tra due piante da interno'),
+      desc: t(
+        '任选两盆植物（内置 8 组热门对决），同屏对比光照、ASPCA 猫狗安全性、耐旱度、湿度、株型与推荐配土并给出选购建议。',
+        'Compare any two of 40 houseplants on light, ASPCA pet safety, drought tolerance, humidity, size, and potting mix—with 8 popular matchups.',
+        'Confronta due delle 40 piante su luce, sicurezza animali ASPCA, siccità, umidità, dimensione e substrato ideale con 8 sfide popolari.'
+      ),
+    },
+    {
       href: url('diagnose'),
       badge: t('综合诊断', 'Triage wizard', 'Diagnosi guidata'),
       title: t('室内植物症状与虫害综合诊断向导', 'Interactive symptom & pest diagnosis wizard', 'Diagnosi guidata sintomi e parassiti'),
@@ -317,7 +327,7 @@ export function renderToolsHub(i, url, t) {
   )}</p>
 <div class="hub-stats" aria-label="${esc(t('工具数量概览', 'Tool overview', 'Panoramica strumenti'))}">
   <div><strong>8</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
-  <div><strong>8</strong><span>${esc(t('套向导、匹配与日历工具', 'Wizards, matchers & calendars', 'Guide interattive e calendari'))}</span></div>
+  <div><strong>9</strong><span>${esc(t('套对比、向导、匹配与日历工具', 'Comparators, wizards & calendars', 'Confronti, guide e calendari'))}</span></div>
   <div><strong>${checks.length}</strong><span>${esc(t('项症状诊断自查', 'Symptom decision checks', 'Verifiche guidate'))}</span></div>
 </div>
 <section class="hub-section" id="calculators">
@@ -325,7 +335,7 @@ export function renderToolsHub(i, url, t) {
   ${renderCards(calculators)}
 </section>
 <section class="hub-section" id="planners">
-  <h2>${esc(t('诊断向导、月度日历、窗向测光与宠物安全（8 套）', 'Wizards, calendar, light matcher & pet safety (8)', 'Diagnosi, calendario, luce e sicurezza animali (8)'))}</h2>
+  <h2>${esc(t('双株对比、诊断向导、月度日历、窗向测光与宠物安全（9 套）', 'Comparison, wizards, calendar, light & pet safety (9)', 'Confronto, diagnosi, calendario, luce e animali (9)'))}</h2>
   ${renderCards(planners)}
 </section>
 <section class="hub-section" id="symptom-checks">

@@ -32,6 +32,7 @@
           { "label": "浇水周期计算", "href": "watering-calc.html" },
           { "label": "月度养护日历", "href": "calendar.html" },
           { "label": "配土配方生成", "href": "soil-mix.html" },
+          { "label": "植物双株对比", "href": "compare.html" },
           { "label": "窗向光照匹配", "href": "window-light.html" },
           { "label": "宠物安全自查", "href": "pet-safety.html" },
           { "label": "我的花园", "href": "garden.html" },

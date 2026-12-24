@@ -4,6 +4,7 @@ import {renderToolsHub,renderPetSafetyHub,petSafetyFaqJsonLd,renderWindowLightHu
 import {renderDiagnoseHub,diagnoseFaqJsonLd,renderCalendarHub,calendarFaqJsonLd} from './diagnose-calendar.mjs';
 import {renderSoilMixHub,soilMixFaqJsonLd} from './soil-mix.mjs';
 import {renderWateringCalcHub,wateringCalcFaqJsonLd} from './watering-calc.mjs';
+import {renderCompareHub,compareFaqJsonLd} from './compare.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
@@ -77,7 +78,7 @@ export async function editions(root,site,plants,pages,categories,built){
  for(const [i,l] of langs.entries()){
   const t=(a,b)=>i?b:a;
   const brand=t('Plant Care Guide','Guida alle piante');
-  const labels={index:brand,articles:t('Guides','Guide'),encyclopedia:t('Plants','Piante'),garden:t('My garden','Il mio giardino'),tools:t('Free plant tools','Strumenti gratuiti'),['pet-safety']:t('Pet-safe plant checker','Piante sicure per animali'),['window-light']:t('Window-light plant matcher','Abbinamento luce finestra'),diagnose:t('Symptom diagnosis wizard','Diagnosi guidata sintomi'),calendar:t('Monthly plant care calendar','Calendario cure mensili'),['soil-mix']:t('Potting mix recipe generator','Generatore ricette substrato'),['watering-calc']:t('Houseplant watering calculator','Calcolatore annaffiature piante'),about:t('About','Chi siamo'),privacy:t('Privacy','Privacy'),credits:t('Credits','Crediti'),contact:t('Contact','Contatti')};
+  const labels={index:brand,articles:t('Guides','Guide'),encyclopedia:t('Plants','Piante'),garden:t('My garden','Il mio giardino'),tools:t('Free plant tools','Strumenti gratuiti'),['pet-safety']:t('Pet-safe plant checker','Piante sicure per animali'),['window-light']:t('Window-light plant matcher','Abbinamento luce finestra'),diagnose:t('Symptom diagnosis wizard','Diagnosi guidata sintomi'),calendar:t('Monthly plant care calendar','Calendario cure mensili'),['soil-mix']:t('Potting mix recipe generator','Generatore ricette substrato'),['watering-calc']:t('Houseplant watering calculator','Calcolatore annaffiature piante'),compare:t('Houseplant comparison tool','Confronto tra piante da interno'),about:t('About','Chi siamo'),privacy:t('Privacy','Privacy'),credits:t('Credits','Crediti'),contact:t('Contact','Contatti')};
   const name=id=>labels[id]||catNames[id]?.[i]||trans.get(id)[i];
   const a=(id,txt=name(id),query='')=>`<a href="${file(id,l)}${query}">${txt}</a>`;
   const light=p=>[t('Tolerates lower light','Tollera poca luce'),t('Indirect light','Luce diffusa'),t('Bright light','Luce intensa')][['耐阴','散射光','强光'].indexOf(p.light)];
@@ -216,6 +217,10 @@ export async function editions(root,site,plants,pages,categories,built){
     desc=t('Estimate realistic soil-check watering intervals for 40 common houseplants based on pot size, terracotta vs plastic material, window light and season, with .ics reminders.','Calcola il ritmo realistico di controllo annaffiature per 40 piante da interno in base a vaso, materiale, luce e stagione, con promemoria .ics scaricabile.');
     body=renderWateringCalcHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name);
    }
+   else if(id==='compare'){
+    desc=t('Compare any two of 40 houseplants side by side on window light, ASPCA cat & dog safety, drought tolerance, humidity, mature size and ideal potting mix with clear verdicts.','Confronta due delle 40 piante da interno su luce, sicurezza animali ASPCA, siccità, umidità, dimensione e substrato ideale con consigli chiari per la scelta.');
+    body=renderCompareHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name,light);
+   }
    else if(id==='privacy'){
     body='<p>'+info.privacy+'</p><h2>'+t('What stays in this browser','Dati salvati nel browser')+'</h2><p>'+
      t('All three languages share your garden, watering log and large text preference in this browser profile. Clearing site data removes them all.','Le tre lingue condividono il giardino, il diario delle annaffiature e la preferenza per il testo grande nello stesso profilo del browser. Cancellando i dati del sito li rimuovi tutti.')+'</p><ul><li>'+
@@ -243,7 +248,7 @@ export async function editions(root,site,plants,pages,categories,built){
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(metaDesc)}">
 <meta name="twitter:image" content="${ogImage}">`;
-   const articleSchema=article?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:title,description:metaDesc,inLanguage:l,dateModified:article.updated||article.date||'',author:{'@type':'Organization',name:brand},publisher:{'@type':'Organization',name:brand,url:site.url},mainEntityOfPage:canonical,image:ogImage}).replace(/</g,'\\u003c')}</script>`:id==='pet-safety'?petSafetyFaqJsonLd(i+1,canonical):id==='window-light'?windowLightFaqJsonLd(i+1,canonical):id==='diagnose'?diagnoseFaqJsonLd(i+1,canonical):id==='calendar'?calendarFaqJsonLd(i+1,canonical):id==='soil-mix'?soilMixFaqJsonLd(i+1,canonical):id==='watering-calc'?wateringCalcFaqJsonLd(i+1,canonical):'';
+   const articleSchema=article?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:title,description:metaDesc,inLanguage:l,dateModified:article.updated||article.date||'',author:{'@type':'Organization',name:brand},publisher:{'@type':'Organization',name:brand,url:site.url},mainEntityOfPage:canonical,image:ogImage}).replace(/</g,'\\u003c')}</script>`:id==='pet-safety'?petSafetyFaqJsonLd(i+1,canonical):id==='window-light'?windowLightFaqJsonLd(i+1,canonical):id==='diagnose'?diagnoseFaqJsonLd(i+1,canonical):id==='calendar'?calendarFaqJsonLd(i+1,canonical):id==='soil-mix'?soilMixFaqJsonLd(i+1,canonical):id==='watering-calc'?wateringCalcFaqJsonLd(i+1,canonical):id==='compare'?compareFaqJsonLd(i+1,canonical):'';
    const html=`<!doctype html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${esc(metaDesc)}">
@@ -254,7 +259,7 @@ ${articleSchema}
 ${id==='index'?'<link rel="stylesheet" href="css/triage.css">':''}<meta name="theme-color" content="#184936"><link rel="icon" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/editions.css"><script defer src="js/editions.js"></script></head>
 <body><a class="skip-link" href="#content">${t('Skip to main content','Vai al contenuto principale')}</a><header>${switcher(id)}<nav>${['index','encyclopedia','articles','garden'].map(x=>a(x)).join(' ')}</nav></header>
 <div id="content" tabindex="-1"></div><main><h1>${name(id)}</h1>${body}</main>
-<footer>${['tools','watering-calc','soil-mix','diagnose','calendar','window-light','pet-safety','about','privacy','credits','contact'].map(x=>a(x)).join(' · ')}</footer></body></html>\n`;
+<footer>${['tools','compare','watering-calc','soil-mix','diagnose','calendar','window-light','pet-safety','about','privacy','credits','contact'].map(x=>a(x)).join(' · ')}</footer></body></html>\n`;
    if(/undefined|[一-鿿]/.test(html.replace('中文','')))throw Error(id+' '+html.replace('中文','').match(/.{0,30}(?:undefined|[一-鿿]).{0,30}/));
    await writeFile(join(root,file(id,l)),html);
    built.push({file:file(id,l),size:Buffer.byteLength(html)});

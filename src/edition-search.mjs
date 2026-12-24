@@ -98,9 +98,15 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 8 calculators, 8 wizards & 26 checks', 'Raccolta strumenti · 8 calcolatori, 8 guide e 26 verifiche'),
+        sub: t('Tool hub · 8 calculators, 9 wizards & 26 checks', 'Raccolta strumenti · 8 calcolatori, 9 guide e 26 verifiche'),
         url: url('tools'),
         keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio'),
+      },
+      {
+        title: t('Side-by-side houseplant comparison tool', 'Confronto tra due piante da interno'),
+        sub: t('Tool · Compare 40 species on light, pet safety & care', 'Strumento · Confronta 40 specie su luce, animali e cure'),
+        url: url('compare'),
+        keywords: t('compare vs versus monstera pothos snake zz plant areca parlor palm fiddle leaf fig rubber plant which easier', 'confronto vs monstera pothos sansevieria zamioculcas palma areca ficus lyrata elastica quale scegliere'),
       },
       {
         title: t('40-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (40 piante)'),

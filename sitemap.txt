@@ -44,6 +44,7 @@ https://plant-care-guide.xyz/diagnose.html
 https://plant-care-guide.xyz/calendar.html
 https://plant-care-guide.xyz/soil-mix.html
 https://plant-care-guide.xyz/watering-calc.html
+https://plant-care-guide.xyz/compare.html
 https://plant-care-guide.xyz/plant-pothos.html
 https://plant-care-guide.xyz/plant-snake.html
 https://plant-care-guide.xyz/plant-monstera.html
@@ -122,6 +123,7 @@ https://plant-care-guide.xyz/en-bulb-flower-guide.html
 https://plant-care-guide.xyz/en-cactus-guide.html
 https://plant-care-guide.xyz/en-calathea-care.html
 https://plant-care-guide.xyz/en-calendar.html
+https://plant-care-guide.xyz/en-compare.html
 https://plant-care-guide.xyz/en-contact.html
 https://plant-care-guide.xyz/en-credits.html
 https://plant-care-guide.xyz/en-diagnose.html
@@ -235,6 +237,7 @@ https://plant-care-guide.xyz/it-bulb-flower-guide.html
 https://plant-care-guide.xyz/it-cactus-guide.html
 https://plant-care-guide.xyz/it-calathea-care.html
 https://plant-care-guide.xyz/it-calendar.html
+https://plant-care-guide.xyz/it-compare.html
 https://plant-care-guide.xyz/it-contact.html
 https://plant-care-guide.xyz/it-credits.html
 https://plant-care-guide.xyz/it-diagnose.html

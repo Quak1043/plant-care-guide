@@ -20,7 +20,7 @@ new = routes((root/'sitemap.txt').read_text('utf8'))
 changed = set(subprocess.check_output(['git','diff','--name-only',before,'HEAD'],text=True).splitlines())
 # Only notify pages that embed a changed interactive tool.
 tools = changed & {'js/'+name+'.js' for name in
-                   ('pot-fit','pothos-check','kit','dose','water-log','tools','garden','garden-store','garden-quick','list-filter','care-check','edition-search','calculators','pet-safety','window-light','diagnose','calendar-guide','soil-mix','watering-calc')}
+                   ('pot-fit','pothos-check','kit','dose','water-log','tools','garden','garden-store','garden-quick','list-filter','care-check','edition-search','calculators','pet-safety','window-light','diagnose','calendar-guide','soil-mix','watering-calc','compare')}
 affected, assets = set(), set()
 if tools:
     for path in new:

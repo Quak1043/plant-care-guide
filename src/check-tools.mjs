@@ -1382,6 +1382,79 @@ for (const lang of ['zh-CN', 'en', 'it']) {
     assert.equal(wcPlant.value, 'plant-monstera');
     assert.equal(new URL(wcWin.location.href).search, '');
   }
+
+  // Side-by-side 40-plant comparison tool (invalid params, matchup preset, swap, same-plant warning, reset)
+  {
+    const cpRoot = new MockElement('main');
+    const cpForm = new MockElement('form', { id: 'cmp-form' });
+    const cpA = new MockElement('select', { id: 'cmp-a', value: 'plant-monstera' });
+    const cpB = new MockElement('select', { id: 'cmp-b', value: 'plant-pothos' });
+    const cpPreset = new MockElement('button', { className: 'facet-pill cmp-preset-btn', dataset: { a: 'plant-snake', b: 'plant-areca-palm' } });
+    const cpStatus = new MockElement('output', { id: 'cmp-status' });
+    const cpSwap = new MockElement('button', { id: 'cmp-swap' });
+    const cpCopy = new MockElement('button', { id: 'cmp-copy' });
+    const cpReset = new MockElement('button', { id: 'cmp-reset', hidden: true });
+    const cpCopyStatus = new MockElement('span', { id: 'cmp-copy-status' });
+    cpForm.append(cpA, cpB, cpPreset, cpStatus, cpSwap, cpCopy, cpReset, cpCopyStatus);
+    const cpResult = new MockElement('section', { id: 'cmp-result' });
+    const mkP = (id, name, lightRank, pet, drought, easy, size) => ({
+      id, name, latin: name, url: `en-${id}.html`, waterUrl: `en-watering-calc.html?plant=${id}`,
+      soilPreset: 'aroid', soilLabel: 'Mix', soilUrl: 'en-soil-mix.html?preset=aroid', diagUrl: 'en-diagnose.html',
+      lightRank, lightLabel: 'Light', easy, diffLabel: easy ? 'Easy' : 'Adv',
+      pet, petLabel: pet, petNote: pet, drought, droughtLabel: drought, humidity: 'medium', humidityLabel: 'Med', size, sizeLabel: size,
+    });
+    const cpData = new MockElement('script', {
+      id: 'compare-data',
+      textContent: JSON.stringify({
+        plants: [
+          mkP('plant-monstera', 'Monstera', 1, 'toxic', 'medium', true, 'floor'),
+          mkP('plant-pothos', 'Pothos', 0, 'toxic', 'medium', true, 'medium'),
+          mkP('plant-snake', 'Snake plant', 0, 'toxic', 'high', true, 'medium'),
+          mkP('plant-areca-palm', 'Areca palm', 1, 'safe', 'medium', true, 'floor'),
+        ],
+        labels: {
+          sameWarn: 'Same plant warning',
+          colFeature: 'Feature', rowLight: 'Light', rowPet: 'Pet', rowDiff: 'Diff', rowDrought: 'Drought',
+          rowHumidity: 'Humidity', rowSize: 'Size', rowSoil: 'Soil', rowTools: 'Tools',
+          waterLink: 'Water', profileLink: 'Profile', pickTitleFmt: 'Choose {name}',
+          reasons: { petSafe: 'Pet safe!', lowerLight: 'Low light!', drought: 'Drought!', easy: 'Easy!', compact: 'Compact!', floor: 'Floor!', bright: 'Bright!', fallback: 'Style' },
+          copied: 'Copied', statusFmt: '{a} vs {b}',
+        },
+      }),
+    });
+    cpRoot.append(cpForm, cpResult, cpData);
+
+    const { context: cpCtx, win: cpWin } = makeSandbox(lang, cpRoot, {
+      url: 'https://plant-care-guide.xyz/en-compare.html?a=bogus&b=nope',
+    });
+    runScript('js/compare.js', cpCtx);
+    assert.equal(cpResult.dataset.a, 'plant-monstera', `Invalid compare params must fall back (${lang})`);
+    assert.equal(cpResult.dataset.b, 'plant-pothos');
+    assert.equal(cpResult.querySelector('.cmp-verdicts').querySelectorAll('article').length, 2);
+
+    // Preset click updates both selectors, URL & renders pet-safe verdict for Areca Palm
+    cpPreset.click();
+    assert.equal(cpResult.dataset.a, 'plant-snake');
+    assert.equal(cpResult.dataset.b, 'plant-areca-palm');
+    assert.equal(new URL(cpWin.location.href).searchParams.get('a'), 'plant-snake');
+    assert.equal(new URL(cpWin.location.href).searchParams.get('b'), 'plant-areca-palm');
+
+    // Swap flips A and B cleanly
+    cpSwap.click();
+    assert.equal(cpResult.dataset.a, 'plant-areca-palm');
+    assert.equal(cpResult.dataset.b, 'plant-snake');
+
+    // Selecting same plant hides verdict cards and displays same-plant warning
+    cpB.value = 'plant-areca-palm';
+    cpB.dispatchEvent(new MockEvent('change'));
+    assert.equal(cpResult.querySelectorAll('.cmp-verdicts').length, 0);
+    assert.ok(cpResult.querySelector('.diag-avoid'));
+
+    cpReset.click();
+    assert.equal(cpA.value, 'plant-monstera');
+    assert.equal(cpB.value, 'plant-pothos');
+    assert.equal(new URL(cpWin.location.href).search, '');
+  }
 }
 
 /* ----------------------------------------------- 8. Test js/care-check.js */
@@ -1675,5 +1748,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose, calendar-guide, soil-mix & watering-calc verified.'
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose, calendar-guide, soil-mix, watering-calc & compare verified.'
 );

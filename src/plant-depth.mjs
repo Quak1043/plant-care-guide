@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { pickSafeSwaps } from './hubs.mjs';
+import { plantToolMeta } from './compare.mjs';
 
 const depthData = JSON.parse(readFileSync(new URL('./data/plant-depth.json', import.meta.url), 'utf8'));
 
@@ -44,8 +45,31 @@ export function plantDepth(html, { plant, plants, i, t, name, url }) {
     )
     .join('\n');
 
+  const toolMeta = plantToolMeta(plant);
+  const localName = name(plant.id);
+  const partnerId = plant.id === 'plant-pothos' ? 'plant-monstera' : 'plant-pothos';
+  const toolBtns = [
+    `<a class="diag-link" href="${url('watering-calc')}?plant=${plant.id}">${esc(
+      t(`${localName}浇水周期计算 →`, `${localName} watering schedule →`, `Calcolo acqua: ${localName} →`)
+    )}</a>`,
+    toolMeta.soilPreset
+      ? `<a class="diag-link" href="${url('soil-mix')}?preset=${toolMeta.soilPreset}">${esc(
+          t('一键生成推荐配土比例 →', 'Generate ideal potting mix →', 'Ricetta substrato ideale →')
+        )}</a>`
+      : '',
+    `<a class="diag-link" href="${url('diagnose')}?group=${toolMeta.diagGroup}">${esc(
+      t('叶片异常症状诊断 →', 'Diagnose leaf symptoms →', 'Diagnosi sintomi foglie →')
+    )}</a>`,
+    `<a class="diag-link" href="${url('compare')}?a=${plant.id}&amp;b=${partnerId}">${esc(
+      t('与其他植物对比 →', 'Compare with another plant →', 'Confronta con un’altra pianta →')
+    )}</a>`,
+  ]
+    .filter(Boolean)
+    .join('');
+
   const section = `<section class="plant-depth" id="care-deep">
 <h2>${esc(t('四季养护、繁殖与宠物安全', 'Seasonal care, propagation & pet safety', 'Cure stagionali, propagazione e sicurezza animali'))}</h2>
+<div class="plant-tool-strip" aria-label="${esc(t('针对本品种的专属互动工具', 'Pre-filled interactive tools for this plant', 'Strumenti interattivi per questa pianta'))}">${toolBtns}</div>
 <div class="depth-grid">
   <article class="depth-card">
     <h3>${esc(t('春夏与秋冬养护节奏', 'Seasonal care rhythm', 'Ritmo stagionale'))}</h3>

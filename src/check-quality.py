@@ -395,6 +395,7 @@ def main() -> int:
             "calendar.html",
             "soil-mix.html",
             "watering-calc.html",
+            "compare.html",
             "repotting-guide.html#soil-volume",
             "fertilizer-guide.html#dose",
             "watering-guide.html#waterLog",
@@ -442,8 +443,8 @@ def main() -> int:
             marker = "<dt>宠物安全</dt>" if not prefix else 'class="plant-traits"'
             if marker not in profile_html:
                 fail("profile-traits", f"{prefix}{pid}.html missing pet-safety/traits block ({marker})")
-            if 'class="plant-depth"' not in profile_html or 'id="plant-faq"' not in profile_html or '"FAQPage"' not in profile_html:
-                fail("profile-depth", f"{prefix}{pid}.html missing seasonal/propagation depth section or FAQPage JSON-LD")
+            if 'class="plant-depth"' not in profile_html or 'class="plant-tool-strip"' not in profile_html or 'id="plant-faq"' not in profile_html or '"FAQPage"' not in profile_html:
+                fail("profile-depth", f"{prefix}{pid}.html missing seasonal/propagation depth section, tool strip or FAQPage JSON-LD")
             faq_count = profile_html.count('class="faq"')
             if faq_count < 3:
                 fail("profile-depth", f"{prefix}{pid}.html expected >= 3 visible FAQs, found {faq_count}")
@@ -555,6 +556,10 @@ def main() -> int:
         wc_faqs = wc_html.count('class="faq"')
         if 'id="watering-calc-data"' not in wc_html or 'src="js/watering-calc.js"' not in wc_html or '"FAQPage"' not in wc_html or 'class="cal-table wc-table"' not in wc_html or wc_faqs < 4:
             fail("hubs", f"{prefix}watering-calc.html missing watering-calc-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
+        cmp_html = (ROOT / f"{prefix}compare.html").read_text("utf8")
+        cmp_faqs = cmp_html.count('class="faq"')
+        if 'id="compare-data"' not in cmp_html or 'src="js/compare.js"' not in cmp_html or '"FAQPage"' not in cmp_html or 'class="cal-table cmp-table"' not in cmp_html or cmp_faqs < 4:
+            fail("hubs", f"{prefix}compare.html missing compare-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
 
     check_labels = set()
     # Verify interactive decision tools are rendered on all three editions
@@ -608,7 +613,7 @@ def main() -> int:
             fail("privacy-backup", f"{prefix}privacy.html: garden section does not disclose JSON backup export/import")
 
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'"):
+    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'"):
         if tracked not in indexnow_src:
             fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 
