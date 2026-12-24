@@ -28,6 +28,16 @@ const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('nod
   await save(en,'plant-aloe','2031-03-01');
   await it.locator('#saved li').nth(1).waitFor();
   assert.deepEqual(await state(),{'plant-pothos':'2031-02-01','plant-aloe':'2031-03-01'});
+  // Batch .ics export across all scheduled plants
+  for (const tab of [zh, en, it]) {
+    assert.equal(await tab.locator('#garden-ics-all').isDisabled(), false);
+    const dl = tab.waitForEvent('download');
+    await tab.locator('#garden-ics-all').click();
+    const ics = fs.readFileSync(await (await dl).path(), 'utf8');
+    assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 2);
+    assert.ok(ics.includes('DTSTART:20310201T090000') && ics.includes('DTSTART:20310301T090000'));
+    assert.ok(ics.includes('END:VCALENDAR'));
+  }
   await save(it,'plant-pothos','2032-02-29');
   const item=zh.locator('#tasks li').filter({hasText:'2032-02-29'});
   await item.locator('button').filter({hasText:'完成检查'}).press('Enter');
@@ -36,6 +46,8 @@ const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('nod
   await zh.waitForFunction(()=>document.querySelectorAll('#tasks li').length===1);
   assert.deepEqual(await state(),{'plant-pothos':''});
   assert.equal(await en.locator('#garden-export').isDisabled(),false);
+  assert.equal(await en.locator('#garden-ics-all').isDisabled(),true);
+  assert.equal(await zh.locator('#garden-ics-all').isDisabled(),true);
   await en.locator('#garden-import-file').setInputFiles({
     name:'garden-backup.json',
     mimeType:'application/json',

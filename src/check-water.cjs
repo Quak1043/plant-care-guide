@@ -17,8 +17,9 @@ assert.equal(await list.locator('button:disabled').count(),3)
 await filter.selectOption('Fern')
 assert.equal(await list.count(),2)
 assert.match(await list.first().innerText(),/01-04/)
+assert.match(await p.locator('#waterSummary').innerText(),/3/)
 const download=p.waitForEvent('download')
-await tools.locator('button').click()
+await tools.locator('#water-export').click()
 assert.deepEqual(JSON.parse(fs.readFileSync(await (await download).path(),'utf8')),rows)
 await filter.selectOption('Rose')
 await list.locator('button').click()
@@ -37,6 +38,26 @@ assert.deepEqual(await stored(),rows.slice(1))
 await form.locator('button').click()
 assert.equal((await stored())[0].pot,'Green')
 assert.deepEqual((await stored()).slice(1),rows.slice(1))
+
+// Safe JSON merge import, idempotent dedupe, interval summary, invalid guard & corruption recovery
+const backupPayload=JSON.stringify([
+ {pot:'Monstera',day:'2026-01-06',soil:'Dry 3cm',action:'Watered'},
+ {pot:'Monstera',day:'2026-01-13',soil:'Dry 3cm',action:'Watered'},
+ {pot:'BadFuture',day:'2099-01-01',soil:'Dry'}
+])
+await p.locator('#water-import-file').setInputFiles({name:'water-backup.json',mimeType:'application/json',buffer:Buffer.from(backupPayload)})
+await filter.selectOption('Monstera')
+assert.equal(await list.count(),2)
+assert.match(await p.locator('#waterSummary').innerText(),/7/)
+const beforeDedupe=(await stored()).length
+await p.locator('#water-import-file').setInputFiles({name:'water-backup.json',mimeType:'application/json',buffer:Buffer.from(backupPayload)})
+assert.equal((await stored()).length,beforeDedupe)
+await p.locator('#water-import-file').setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from('{broken')})
+assert.equal((await stored()).length,beforeDedupe)
+await p.evaluate(key=>localStorage.setItem(key,'{corrupted'),key)
+await p.locator('#water-import-file').setInputFiles({name:'recover.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([{pot:'Pothos',day:'2026-02-01',soil:'Light'}]))})
+assert.equal((await stored()).length,1)
+assert.equal((await stored())[0].pot,'Pothos')
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=320))
 console.log(l||'zh','passed')
 }))

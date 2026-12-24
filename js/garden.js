@@ -25,17 +25,25 @@ $('recipe').onsubmit = e => {
   ).join(' · ') : '至少一项份数应大于 0。';
 };
 
-function calendar(p, date) {
+function calendarBundle(items, filename) {
   const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
-  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plant Care Guide//Garden//ZH',
-    'BEGIN:VEVENT','UID:'+p.id+'-'+date+'@plant-care-guide.xyz','DTSTAMP:'+stamp,
-    'DTSTART:'+date.replaceAll('-','')+'T090000','DURATION:PT15M',
-    'SUMMARY:检查'+p.nameZh+'是否需要补水','URL:https://plant-care-guide.xyz/'+p.id+'.html',
-    'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:检查'+p.nameZh,
-    'END:VALARM','END:VEVENT','END:VCALENDAR',''];
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plant Care Guide//Garden//ZH'];
+  for (const [p, date] of items) {
+    lines.push(
+      'BEGIN:VEVENT','UID:'+p.id+'-'+date+'@plant-care-guide.xyz','DTSTAMP:'+stamp,
+      'DTSTART:'+date.replaceAll('-','')+'T090000','DURATION:PT15M',
+      'SUMMARY:检查'+p.nameZh+'是否需要补水','URL:https://plant-care-guide.xyz/'+p.id+'.html',
+      'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:检查'+p.nameZh,
+      'END:VALARM','END:VEVENT'
+    );
+  }
+  lines.push('END:VCALENDAR','');
   const href = URL.createObjectURL(new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'}));
-  el('a','',{href,download:p.id+'-'+date+'.ics'}).click();
+  el('a','',{href,download:filename}).click();
   setTimeout(()=>URL.revokeObjectURL(href),30000);
+}
+function calendar(p, date) {
+  calendarBundle([[p, date]], p.id+'-'+date+'.ics');
 }
 
 function start(plants) {
@@ -94,9 +102,14 @@ function start(plants) {
       $('saved').textContent='备份文件无效，未修改现有记录。';
     }
   };
+  const icsAllBtn=button('导出全部日历（.ics）',()=>{
+    const scheduled=Object.entries(entries).filter(([,d])=>Boolean(d)).sort((a,b)=>a[1].localeCompare(b[1])).map(([id,d])=>[byId.get(id),d]).filter(([p])=>Boolean(p));
+    if(scheduled.length) calendarBundle(scheduled,'plant-care-schedule.ics');
+  });
+  icsAllBtn.id='garden-ics-all';
   const printBtn=button('打印托养手册',()=>window.print());
   printBtn.id='garden-print';
-  backupBar.append(exportBtn,importBtn,printBtn,importInput);
+  backupBar.append(exportBtn,importBtn,icsAllBtn,printBtn,importInput);
   const sitterSheet=el('section','',{id:'sitter-sheet',className:'sitter-sheet'});
   $('tasks').after(backupBar,sitterSheet);
   const petText = p => ({
@@ -143,6 +156,7 @@ function start(plants) {
     $('tasks').replaceChildren();
     const sorted=Object.entries(entries).sort((a,b)=>(a[1]||'z').localeCompare(b[1]||'z'));
     exportBtn.disabled=!sorted.length;
+    icsAllBtn.disabled=!sorted.some(([,date])=>Boolean(date));
     $('saved').textContent=(writable?'':'存储不可用，修改仅在本页有效。')+'已收藏 '+sorted.length+' 种植物';
     for (const [id,date] of sorted) {
       const p=byId.get(id);

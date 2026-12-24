@@ -613,6 +613,8 @@ for (const lang of ['en', 'it']) {
   assert.match(savedText, lang === 'it' ? /Scaduto 2026-01-01/ : /Overdue 2026-01-01/, `Overdue badge missing (${lang}): ${savedText}`);
   const sitterSheet = root.querySelector('#sitter-sheet');
   assert.ok(sitterSheet && sitterSheet.querySelectorAll('.sitter-card').length === 1, `Sitter handbook must render 1 saved card (${lang})`);
+  const icsAllBtn = root.querySelector('#garden-ics-all');
+  assert.ok(icsAllBtn && !icsAllBtn.disabled, `Batch .ics button should be enabled when a check date is scheduled (${lang})`);
 }
 
 /* ---------------------------------------------- 6. Test js/water-log.js */
@@ -654,12 +656,30 @@ for (const lang of ['zh-CN', 'en', 'it']) {
   rmBtn.click();
   assert.equal(list.children.length, 0);
 
+  // Merge-import backup, deduplication & observed interval summary
+  const imp = context.waterLogImport(
+    JSON.stringify([
+      { pot: 'Window Pothos', day: '2026-01-01', soil: 'Dry', action: 'Watered' },
+      { pot: 'Window Pothos', day: '2026-01-08', soil: 'Dry', action: 'Watered' },
+      { pot: 'FuturePlant', day: '2099-01-01', soil: 'Dry' },
+    ])
+  );
+  assert.deepEqual({ ...imp }, { imported: 2, dupes: 0, skipped: 1 });
+  const imp2 = context.waterLogImport(
+    JSON.stringify([{ pot: 'Window Pothos', day: '2026-01-01', soil: 'Dry', action: 'Watered' }])
+  );
+  assert.deepEqual({ ...imp2 }, { imported: 0, dupes: 1, skipped: 0 });
+  assert.throws(() => context.waterLogImport('{invalid'));
+  assert.throws(() => context.waterLogImport('[{"pot":"","day":"bad"}]'));
+
   // Corrupted storage resilience
   const { context: badCtx } = makeSandbox(lang, root, {
     storage: { 'plant-care.water.v1': '{broken' },
   });
   runScript('js/water-log.js', badCtx);
   assert.ok(status.textContent.length > 0);
+  const rec = badCtx.waterLogImport(JSON.stringify([{ pot: 'Recovered', day: '2026-01-05', soil: 'Moist' }]));
+  assert.deepEqual({ ...rec }, { imported: 1, dupes: 0, skipped: 0 });
 }
 
 /* ----------------------------------------------- 7. Test js/list-filter.js */

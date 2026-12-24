@@ -62,12 +62,37 @@ if(get('plan')){
       get('status').textContent=it?'File di backup non valido. Dati invariati.':'Invalid backup file. Existing plants unchanged.';
     }
   };
+  const buildIcs=(items,filename)=>{
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plant Care Guide//Garden//'+(it?'IT':'EN')];
+    for(const [id,date] of items){
+      const label=(it?'Controlla ':'Check ')+data[id].name;
+      lines.push(
+        'BEGIN:VEVENT','UID:'+id+'-'+date+'@plant-care-guide.xyz','DTSTAMP:'+stamp,
+        'DTSTART:'+date.replaceAll('-','')+'T090000','DURATION:PT15M',
+        'SUMMARY:'+label,'URL:https://plant-care-guide.xyz/'+data[id].url,
+        'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+label,'END:VALARM','END:VEVENT'
+      );
+    }
+    lines.push('END:VCALENDAR','');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+    a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  };
+  const icsAllBtn=document.createElement('button');
+  icsAllBtn.type='button';
+  icsAllBtn.id='garden-ics-all';
+  icsAllBtn.textContent=it?'Esporta tutto (.ics)':'Export all (.ics)';
+  icsAllBtn.onclick=()=>{
+    const scheduled=Object.entries(saved).filter(([id,date])=>Object.hasOwn(data,id)&&Boolean(date)).sort((a,b)=>a[1].localeCompare(b[1]));
+    if(scheduled.length)buildIcs(scheduled,'plant-care-schedule.ics');
+  };
   const printBtn=document.createElement('button');
   printBtn.type='button';
   printBtn.id='garden-print';
   printBtn.textContent=it?'Stampa manuale':'Print sitter handbook';
   printBtn.onclick=()=>window.print();
-  backupBar.append(exportBtn,importBtn,printBtn,importInput);
+  backupBar.append(exportBtn,importBtn,icsAllBtn,printBtn,importInput);
   const sitterSheet=document.createElement('section');
   sitterSheet.id='sitter-sheet';
   sitterSheet.className='sitter-sheet';
@@ -127,6 +152,7 @@ if(get('plan')){
     get('saved').replaceChildren();
     const list=Object.entries(saved).filter(([id])=>Object.hasOwn(data,id));
     exportBtn.disabled=!list.length;
+    icsAllBtn.disabled=!list.some(([,date])=>Boolean(date));
     for(const [id,date] of list){
       const item=document.createElement('li'),link=document.createElement('a'),remove=document.createElement('button');
       const change=document.createElement('button');
@@ -174,14 +200,7 @@ if(get('plan')){
   get('calendar').onclick=()=>{
     if(!day.checkValidity()){day.reportValidity();return;}
     if(!day.value){day.required=true;day.reportValidity();day.required=false;return;}
-    const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plant Care Guide//Garden//'+(it?'IT':'EN'),'BEGIN:VEVENT',
-      'UID:'+first.value+'-'+day.value+'@plant-care-guide.xyz','DTSTAMP:'+stamp,
-      'DTSTART:'+day.value.replaceAll('-','')+'T090000','DURATION:PT15M',
-      'SUMMARY:'+(it?'Controlla ':'Check ')+data[first.value].name,'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+(it?'Controlla ':'Check ')+data[first.value].name,'END:VALARM','END:VEVENT','END:VCALENDAR',''];
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));
-    a.download=first.value+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    buildIcs([[first.value,day.value]],first.value+'.ics');
   };
   get('mix').oninput=()=>get('mix').querySelector('output').value='';
   get('mix').onsubmit=e=>{
