@@ -98,9 +98,15 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 8 calculators, 9 wizards & 26 checks', 'Raccolta strumenti · 8 calcolatori, 9 guide e 26 verifiche'),
+        sub: t('Tool hub · 8 calculators, 10 wizards & 26 checks', 'Raccolta strumenti · 8 calcolatori, 10 guide e 26 verifiche'),
         url: url('tools'),
         keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio'),
+      },
+      {
+        title: t('5-step houseplant finder quiz', 'Test: quale pianta da interno scegliere'),
+        sub: t('Tool · Match top 3 plants by pets, light & habit', 'Strumento · Trova le 3 piante ideali per casa tua'),
+        url: url('quiz'),
+        keywords: t('quiz what houseplant should i get beginner finder pet safe low light match recommender', 'test quale pianta da interno scegliere principianti sicura animali poca luce consigli'),
       },
       {
         title: t('Side-by-side houseplant comparison tool', 'Confronto tra due piante da interno'),

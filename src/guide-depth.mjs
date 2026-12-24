@@ -39,7 +39,11 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
             ? `<p class="depth-swaps"><a href="${url('calendar')}">${esc(
                 t('按当前月份与南北半球查看 12 个月养护日历 →', 'Check this month’s seasonal watering & feeding calendar →', 'Consulta il calendario mensile di annaffiature e concimi →')
               )}</a></p>`
-            : '';
+            : ['top10-plants', 'article-detail'].includes(id)
+              ? `<p class="depth-swaps"><a href="${url('quiz')}">${esc(
+                  t('不知道第一盆买什么？做 30 秒「5 步选植小测试」直接出 Top 3 →', 'Still undecided? Take our 30-second 5-Step Houseplant Finder Quiz →', 'Ancora indeciso? Fai il Test in 5 passi per trovare la tua pianta ideale →')
+                )}</a></p>`
+              : '';
 
   let faqBlock = '';
   let faqScript = '';

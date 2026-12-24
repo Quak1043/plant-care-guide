@@ -487,6 +487,10 @@ html:is([lang=en],[lang=it]) main .guide-depth{width:100%}
 .plant-tool-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.15rem}
 .cmp-verdicts{margin-top:1rem}
 .cmp-live-table .tile-pet{margin:0}
+.qz-card h3{margin:.15rem 0 0;font:600 1.15rem/1.35 var(--display)}
+.qz-card h3 a{color:var(--ink);text-decoration:none}
+.qz-card h3 a:hover{text-decoration:underline}
+.qz-compare-cta{margin:1.1rem 0 0}
 @media print{
   .wl-controls,#cal-more-tools,#cal-faq{display:none!important}
   .cal-spotlight{border:1px solid #444;break-inside:avoid}

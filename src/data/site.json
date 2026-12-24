@@ -28,6 +28,7 @@
         "links": [
           { "label": "首页", "href": "index.html" },
           { "label": "免费工具箱", "href": "tools.html" },
+          { "label": "5 步选植测试", "href": "quiz.html" },
           { "label": "症状综合诊断", "href": "diagnose.html" },
           { "label": "浇水周期计算", "href": "watering-calc.html" },
           { "label": "月度养护日历", "href": "calendar.html" },

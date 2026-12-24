@@ -396,6 +396,7 @@ def main() -> int:
             "soil-mix.html",
             "watering-calc.html",
             "compare.html",
+            "quiz.html",
             "repotting-guide.html#soil-volume",
             "fertilizer-guide.html#dose",
             "watering-guide.html#waterLog",
@@ -560,6 +561,10 @@ def main() -> int:
         cmp_faqs = cmp_html.count('class="faq"')
         if 'id="compare-data"' not in cmp_html or 'src="js/compare.js"' not in cmp_html or '"FAQPage"' not in cmp_html or 'class="cal-table cmp-table"' not in cmp_html or cmp_faqs < 4:
             fail("hubs", f"{prefix}compare.html missing compare-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
+        qz_html = (ROOT / f"{prefix}quiz.html").read_text("utf8")
+        qz_faqs = qz_html.count('class="faq"')
+        if 'id="quiz-data"' not in qz_html or 'src="js/quiz.js"' not in qz_html or '"FAQPage"' not in qz_html or 'class="cal-table qz-table"' not in qz_html or qz_faqs < 4:
+            fail("hubs", f"{prefix}quiz.html missing quiz-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
 
     check_labels = set()
     # Verify interactive decision tools are rendered on all three editions
@@ -613,7 +618,7 @@ def main() -> int:
             fail("privacy-backup", f"{prefix}privacy.html: garden section does not disclose JSON backup export/import")
 
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'"):
+    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
         if tracked not in indexnow_src:
             fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 

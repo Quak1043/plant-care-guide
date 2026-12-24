@@ -499,9 +499,16 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 8 calculators, 9 wizards & 26 checks",
+    "sub": "Tool hub · 8 calculators, 10 wizards & 26 checks",
     "url": "en-tools.html",
     "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space"
+  },
+  {
+    "kind": "tool",
+    "title": "5-step houseplant finder quiz",
+    "sub": "Tool · Match top 3 plants by pets, light & habit",
+    "url": "en-quiz.html",
+    "keywords": "quiz what houseplant should i get beginner finder pet safe low light match recommender"
   },
   {
     "kind": "tool",

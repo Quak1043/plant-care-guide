@@ -1455,6 +1455,70 @@ for (const lang of ['zh-CN', 'en', 'it']) {
     assert.equal(cpB.value, 'plant-pothos');
     assert.equal(new URL(cpWin.location.href).search, '');
   }
+
+  // 5-step houseplant finder quiz (strict ASPCA pet-safe filter, low-light match, compare-top-2 link, invalid params, reset)
+  {
+    const qzRoot = new MockElement('main');
+    const qzForm = new MockElement('form', { id: 'qz-form' });
+    const qzPet = new MockElement('select', { id: 'qz-pet', value: 'any' });
+    const qzLight = new MockElement('select', { id: 'qz-light', value: 'indirect' });
+    const qzWater = new MockElement('select', { id: 'qz-water', value: 'medium' });
+    const qzSize = new MockElement('select', { id: 'qz-size', value: 'any' });
+    const qzGoal = new MockElement('select', { id: 'qz-goal', value: 'beginner' });
+    const qzStatus = new MockElement('output', { id: 'qz-status' });
+    const qzCopy = new MockElement('button', { id: 'qz-copy' });
+    const qzReset = new MockElement('button', { id: 'qz-reset', hidden: true });
+    const qzCopyStatus = new MockElement('span', { id: 'qz-copy-status' });
+    qzForm.append(qzPet, qzLight, qzWater, qzSize, qzGoal, qzStatus, qzCopy, qzReset, qzCopyStatus);
+    const qzResult = new MockElement('section', { id: 'qz-result' });
+    const mkQ = (id, name, light, pet, drought, size, easy, bloom, foliage, succulent) => ({
+      id, name, latin: name, url: `en-${id}.html`, waterUrl: `en-watering-calc.html?plant=${id}`,
+      soilUrl: 'en-soil-mix.html?preset=general', light, lightLabel: light, pet, petLabel: pet,
+      drought, droughtLabel: drought, size, sizeLabel: size, easy, bloom, foliage, succulent, specialty: false,
+    });
+    const qzData = new MockElement('script', {
+      id: 'quiz-data',
+      textContent: JSON.stringify({
+        compareBase: 'en-compare.html',
+        plants: [
+          mkQ('plant-snake', 'Snake', 'low', 'toxic', 'high', 'medium', true, false, true, false),
+          mkQ('plant-parlor-palm', 'Parlor palm', 'low', 'safe', 'medium', 'compact', true, false, true, false),
+          mkQ('plant-spider', 'Spider', 'indirect', 'safe', 'medium', 'medium', true, false, true, false),
+          mkQ('plant-fortune', 'Money tree', 'indirect', 'safe', 'medium', 'floor', true, false, true, false),
+          mkQ('plant-jasmine', 'Jasmine', 'bright', 'safe', 'low', 'medium', true, true, false, false),
+        ],
+        labels: {
+          topTitle: 'Top {n}', matchFmt: '{pct}%', rank1: '#1', rank2: '#2', rank3: '#3',
+          compareTop: 'Compare top 2', profileLink: 'Profile', waterLink: 'Water', soilLink: 'Soil',
+          why: { petSafe: 'Safe', lightExact: 'Light', lightFlex: 'Flex', droughtMatch: 'Water', sizeMatch: 'Size', easy: 'Easy', bloom: 'Bloom', foliage: 'Foliage' },
+          copied: 'Copied', statusFmt: '{n} {top}',
+        },
+      }),
+    });
+    qzRoot.append(qzForm, qzResult, qzData);
+
+    const { context: qzCtx, win: qzWin } = makeSandbox(lang, qzRoot, {
+      url: 'https://plant-care-guide.xyz/en-quiz.html?pet=bogus&light=mars&goal=nope',
+    });
+    runScript('js/quiz.js', qzCtx);
+    assert.equal(qzPet.value, 'any', `Invalid quiz params must fall back safely (${lang})`);
+    assert.equal(qzResult.querySelector('.qz-cards').querySelectorAll('article').length, 3);
+    assert.match(qzResult.querySelector('.qz-compare-cta').querySelector('a').href, /^en-compare\.html\?a=plant-.*&b=plant-/);
+
+    // Strict ASPCA pet-safe filter + low light must NEVER include toxic snake plant and must rank parlor palm #1
+    qzPet.value = 'safe';
+    qzLight.value = 'low';
+    qzPet.dispatchEvent(new MockEvent('change'));
+    const safeCards = qzResult.querySelector('.qz-cards').querySelectorAll('article');
+    assert.ok(safeCards.every((c) => c.dataset.pet === 'safe'), `Pet-safe quiz must strictly exclude toxic species (${lang})`);
+    assert.equal(qzResult.dataset.top, 'plant-parlor-palm', `Low-light pet-safe top pick must be parlor palm (${lang})`);
+    assert.equal(new URL(qzWin.location.href).searchParams.get('pet'), 'safe');
+
+    qzReset.click();
+    assert.equal(qzPet.value, 'any');
+    assert.equal(qzLight.value, 'indirect');
+    assert.equal(new URL(qzWin.location.href).search, '');
+  }
 }
 
 /* ----------------------------------------------- 8. Test js/care-check.js */
@@ -1748,5 +1812,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose, calendar-guide, soil-mix, watering-calc & compare verified.'
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose, calendar-guide, soil-mix, watering-calc, compare & quiz verified.'
 );

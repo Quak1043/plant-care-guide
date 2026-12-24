@@ -45,6 +45,7 @@ https://plant-care-guide.xyz/calendar.html
 https://plant-care-guide.xyz/soil-mix.html
 https://plant-care-guide.xyz/watering-calc.html
 https://plant-care-guide.xyz/compare.html
+https://plant-care-guide.xyz/quiz.html
 https://plant-care-guide.xyz/plant-pothos.html
 https://plant-care-guide.xyz/plant-snake.html
 https://plant-care-guide.xyz/plant-monstera.html
@@ -186,6 +187,7 @@ https://plant-care-guide.xyz/en-pothos-rescue.html
 https://plant-care-guide.xyz/en-pothos-yellow.html
 https://plant-care-guide.xyz/en-privacy.html
 https://plant-care-guide.xyz/en-propagation-guide.html
+https://plant-care-guide.xyz/en-quiz.html
 https://plant-care-guide.xyz/en-repotting-guide.html
 https://plant-care-guide.xyz/en-snake-soft.html
 https://plant-care-guide.xyz/en-soil-crust.html
@@ -300,6 +302,7 @@ https://plant-care-guide.xyz/it-pothos-rescue.html
 https://plant-care-guide.xyz/it-pothos-yellow.html
 https://plant-care-guide.xyz/it-privacy.html
 https://plant-care-guide.xyz/it-propagation-guide.html
+https://plant-care-guide.xyz/it-quiz.html
 https://plant-care-guide.xyz/it-repotting-guide.html
 https://plant-care-guide.xyz/it-snake-soft.html
 https://plant-care-guide.xyz/it-soil-crust.html

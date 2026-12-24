@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 主题在首次绘制前应用：v7 把这段逻辑放在 body 末尾的 main.js 里，深色模式用户每次都会先闪一帧白底 -->
+<script>!function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 步选植小测试：哪盆室内植物最适合你？新手与养宠精准匹配 - 绿植养护指南</title>
+<meta name="description" content="回答猫狗安全、采光、浇水习惯、摆放空间与风格偏好 5 个日常问题，30 秒从 40 种室内植物里算出 Top 3 精准推荐并直达浇水与配土工具。">
+<meta name="theme-color" content="#2d6a4f">
+<link rel="canonical" href="https://plant-care-guide.xyz/quiz.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="绿植养护指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="5 步选植小测试：哪盆室内植物最适合你？新手与养宠精准匹配 - 绿植养护指南">
+<meta property="og:description" content="回答猫狗安全、采光、浇水习惯、摆放空间与风格偏好 5 个日常问题，30 秒从 40 种室内植物里算出 Top 3 精准推荐并直达浇水与配土工具。">
+<meta property="og:url" content="https://plant-care-guide.xyz/quiz.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/article-detail.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="5 步选植小测试：哪盆室内植物最适合你？新手与养宠精准匹配 - 绿植养护指南">
+<meta name="twitter:description" content="回答猫狗安全、采光、浇水习惯、摆放空间与风格偏好 5 个日常问题，30 秒从 40 种室内植物里算出 Top 3 精准推荐并直达浇水与配土工具。">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/article-detail.webp">
+
+<link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
+     v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://plant-care-guide.xyz/#website",
+      "url": "https://plant-care-guide.xyz",
+      "name": "绿植养护指南",
+      "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://plant-care-guide.xyz/#organization",
+      "name": "绿植养护指南",
+      "url": "https://plant-care-guide.xyz",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://plant-care-guide.xyz/assets/sprig.svg"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://plant-care-guide.xyz/quiz.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "从来没养过花、总把植物养死，选哪几种室内植物最不容易翻车？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "新手成功率最高的三类是：耐旱耐阴的虎皮兰和金钱树（2–4 周浇一次水）、耐阴好水插的绿萝，以及对猫狗完全安全又省心的袖珍椰子和吊兰。选对之后牢记“土不干透别急着浇”，基本就能轻松养活。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家里有爱啃叶子的猫狗，做这个选植测试会完全避开有毒植物吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "会的。只要在第 1 题选择“家里有会啃叶子的猫狗”，系统会严格按 ASPCA 猫狗毒理记录过滤，只从 15 种确认对猫狗无毒的室内植物里为你匹配结果，绝不混入绿萝、虎皮兰、龟背竹、芦荟或百合等有毒品种。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果房间几乎没有阳光直射，应该选什么植物？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "若能看到明亮天空散射光（如无遮挡北窗或离亮窗 1–2 米），可优先选袖珍椰子、绿萝、虎皮兰、金钱树或巴西铁树；若属于完全无窗的暗房间或走廊，任何植物都需要配一盏每天定时 8–10 小时的全光谱 LED 补光灯才能长期健康生长。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "测出前 3 名植物后，怎么知道具体该放哪扇窗、几天浇水、配什么土？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每张推荐结果卡片都自带直达链接：一键打开该植物的预填浇水周期计算器、对应科属配土配方生成器和完整养护档案，底部还可以一键把最心仪的前 2 名送进「双株对比工具」做最终二选一。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://plant-care-guide.xyz/quiz.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://plant-care-guide.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "5 步选植测试",
+          "item": "https://plant-care-guide.xyz/quiz.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
+<!-- Google CMP (Funding Choices) -->
+<script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/quiz.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-quiz.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-quiz.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/quiz.html">
+<link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body data-page-kind="tools" data-page="quiz">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/><path d="M12 14.45l5.74 5.88L12 26.21l-5.74-5.88z"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v7.26L4.07 18.34A2 2 0 0 0 5.66 21h12.68a2 2 0 0 0 1.59-2.66L14 10.26V3"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 7a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/><path d="M19 7h1a2 2 0 0 1 0 4h-1"/><path d="M5 7H4a2 2 0 0 0 0 4h1"/><path d="M19 11h1a2 2 0 0 1 0 4h-1"/><path d="M5 11H4a2 2 0 0 0 0 4h1"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="12" y1="18" x2="12" y2="21"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 6 19.5 6 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 18 19.5 18 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 13 13 13 8"/></symbol>
+  <symbol id="i-seedling" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M12 7a4 4 0 0 0-4-4c-2 0-3 1.5-3 3 0 2 1.5 3 3 3 1.5 0 2.5-1 4-2z"/><path d="M12 7a4 4 0 0 1 4-4c2 0 3 1.5 3 3 0 2-1.5 3-3 3-1.5 0-2.5-1-4-2z"/></symbol>
+  <symbol id="i-cactus" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M8 16V8a4 4 0 0 1 8 0v8"/><path d="M10 8V6a2 2 0 0 1 4 0v2"/><path d="M8 4h8"/><circle cx="12" cy="4" r="1"/></symbol>
+  <symbol id="i-herb" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1 5-3 7h-1c-1.5 2-2 4-2 6H9c0-2-.5-4-2-6H6c-2-2-3-4.5-3-7a7 7 0 0 1 7-7z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M17 21v-5"/><path d="M7 21v-5"/><path d="M12 21v-10"/><path d="M12 11a4 4 0 0 1-4-4V4h8v3a4 4 0 0 1-4 4z"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-clover" viewBox="0 0 24 24"><path d="M16 17c0-2.5 2-4 4-4"/><path d="M8 17c0-2.5-2-4-4-4"/><path d="M12 12c-2.5 0-4 2-4 4"/><path d="M12 12c2.5 0 4 2 4 4"/><path d="M12 12V2"/><path d="M12 2a4 4 0 0 0-4 4c0 2.5 2 4 4 4"/><path d="M12 2a4 4 0 0 1 4 4c0 2.5-2 4-4 4"/></symbol>
+  <symbol id="i-bamboo" viewBox="0 0 24 24"><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/><line x1="12" y1="8" x2="12" y2="22"/><line x1="6" y1="6" x2="18" y2="6"/><line x1="6" y1="14" x2="18" y2="14"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-butterfly" viewBox="0 0 24 24"><path d="M12 2v7"/><path d="M12 9c-3-4-8-4-9-2 0 2 3 5 9 7"/><path d="M12 9c3-4 8-4 9-2 0 2-3 5-9 7"/><path d="M12 16v6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M12 2v6"/><path d="M12 8a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0v-6a4 4 0 0 0-4-4z"/><path d="M6 11H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2"/><path d="M18 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M21.5 2.5l-3 3L14 4l-3 3-4 4 2 2-10 9 2 2 9-10 2 2 4-4 3-3-1.5-4.5 3-3z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-snowflake" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M12 6l4-4"/><path d="M12 6l-4-4"/><path d="M12 18l4 4"/><path d="M12 18l-4 4"/><path d="M21 10l-3 2 3 2"/><path d="M3 10l3 2-3 2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="M8.5 8.5l7 7"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2C12 2 8 6 8 10C8 14 12 18 16 18C20 18 24 14 24 10C24 6 20 2 16 2Z" fill="#2d6a4f"/><path d="M16 18V30" fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22C8 22 4 26 4 30H12" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/><path d="M20 22C24 22 28 26 28 30H20" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+</svg>
+
+
+<header class="mast"><div><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><nav class="routes" aria-label="主导航"><a href="encyclopedia.html">植物百科</a><a href="articles.html">养护指南</a><a href="tools.html">工具箱</a><a href="pet-safety.html">宠物安全</a><a href="garden.html">我的花园</a><a href="./#visual-check">症状自查</a></nav><nav class="editions" aria-label="Language"><a aria-current="page" lang="zh-CN" href="quiz.html">中文</a> · <a lang="en" href="en-quiz.html">English</a> · <a lang="it" href="it-quiz.html">Italiano</a></nav><button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button></div></header>
+
+<main id="main">
+
+<header class="page-header"><div class="container">
+<h1>5 步选植小测试：哪盆室内植物最适合你？</h1>
+<p>回答宠物安全、采光、浇水习惯、空间与风格 5 个问题，30 秒从 40 种植物里算出你的 Top 3 精准推荐。</p>
+</div></header>
+<div class="container hub-page">
+<p class="hub-lead">面对花市里几十种室内植物不知从哪一盆入手？回答下面 5 个日常居住问题（宠物安全、房间采光、浇水习惯、空间大小与喜好风格），30 秒从 40 种常见室内植物里算出最适合你家的 Top 3，并直接生成每盆的浇水周期与配土方案。</p>
+<form id="qz-form" class="wl-controls" aria-label="5 步选出最适合你家的室内植物">
+  <div class="wl-grid-inputs">
+    <label for="qz-pet">1. 家里有会啃叶子的猫狗吗？
+      <select id="qz-pet">
+        <option value="any" selected>没有宠物 / 宠物碰不到花架</option>
+        <option value="safe">有猫狗！只推荐 ASPCA 无毒植物（严格过滤）</option>
+      </select>
+    </label>
+    <label for="qz-light">2. 预定摆放位置的自然采光
+      <select id="qz-light">
+        <option value="low">偏暗角落 / 朝北窗 / 办公桌</option>
+        <option value="indirect" selected>明亮散射光（窗边 0.5–2 米，无暴晒）</option>
+        <option value="bright">向阳强光窗台（每天 3–4 小时以上直射光）</option>
+      </select>
+    </label>
+    <label for="qz-water">3. 坦白说，你的浇水习惯是？
+      <select id="qz-water">
+        <option value="high">常出差 / 容易忘浇水（越耐旱越好）</option>
+        <option value="medium" selected>每周能顺手检查摸土一次（中等）</option>
+        <option value="low">喜欢隔两三天照料喷水 / 水培也没问题</option>
+      </select>
+    </label>
+    <label for="qz-size">4. 你想摆多大的株型？
+      <select id="qz-size">
+        <option value="any" selected>大小不限，好养就行</option>
+        <option value="compact">小巧桌面 / 窄窗台盆栽</option>
+        <option value="medium">中型盆栽 / 书架垂吊藤本</option>
+        <option value="floor">高大落地客厅主角绿植</option>
+      </select>
+    </label>
+    <label for="qz-goal">5. 你的经验与审美偏好
+      <select id="qz-goal">
+        <option value="beginner" selected>新手入门：皮实好活最重要</option>
+        <option value="foliage">热带观叶：看大叶片或精致叶纹</option>
+        <option value="bloom">赏花闻香：希望开花或有花香</option>
+        <option value="unique">个性趣植：多肉 / 空气凤梨 / 迷你造景</option>
+      </select>
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="qz-status" aria-live="polite">调整上方 5 个问题，即时为你算出最匹配的 Top 3 室内植物。</output>
+    <div class="wl-action-btns">
+      <button type="button" id="qz-copy" class="pet-swap-btn">复制测试结果链接</button>
+      <button type="button" id="qz-reset" class="clear-query" hidden>重新测试</button>
+    </div>
+    <span id="qz-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="qz-result" class="cal-spotlight" data-top="plant-pothos" aria-live="polite">
+  <h2>新手明亮散射光推荐：吊兰、绿萝与袖珍椰子</h2>
+  <p>启用 JavaScript 可根据你的 5 项条件从 40 种植物里精准打分排序；也可直接查看下方按场景整理的选植速查表。</p>
+</section>
+<section class="hub-section" id="qz-cheat-section">
+  <h2>6 大常见居住场景选植速查表</h2>
+  <div class="table-scroll">
+    <table class="cal-table qz-table">
+      <thead>
+        <tr>
+          <th scope="col">居住场景</th>
+          <th scope="col">首选植物</th>
+          <th scope="col">为什么适合</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr><th scope="row">纯新手 / 怕养死</th><td><a href="plant-pothos.html">绿萝</a> · <a href="plant-snake.html">虎皮兰</a> · <a href="plant-spider.html">吊兰</a></td><td>容错率极高，浇水略早略晚都不易立刻死亡</td></tr>
+<tr><th scope="row">有爱啃叶子的猫狗</th><td><a href="plant-parlor-palm.html">袖珍椰子</a> · <a href="plant-spider.html">吊兰</a> · <a href="plant-fortune.html">发财树</a></td><td>ASPCA 确认无毒，覆盖低光、散射光与客厅大盆</td></tr>
+<tr><th scope="row">经常出差 / 健忘星人</th><td><a href="plant-zz.html">金钱树</a> · <a href="plant-snake.html">虎皮兰</a> · <a href="plant-aloe.html">芦荟</a></td><td>极耐旱，2–4 周浇一次水依然状态挺拔</td></tr>
+<tr><th scope="row">采光偏暗 / 北窗工位</th><td><a href="plant-parlor-palm.html">袖珍椰子</a> · <a href="plant-zz.html">金钱树</a> · <a href="plant-pothos.html">绿萝</a></td><td>耐阴能力强，弱光下只需拉长浇水间隔</td></tr>
+<tr><th scope="row">向阳南窗 / 多肉花朵</th><td><a href="plant-aloe.html">芦荟</a> · <a href="plant-jasmine.html">茉莉</a> · <a href="plant-pachyphytum.html">桃蛋</a></td><td>爱晒太阳，直射光越足株型越紧凑、开花越多</td></tr>
+<tr><th scope="row">客厅大盆视觉主角</th><td><a href="plant-monstera.html">龟背竹</a> · <a href="plant-areca-palm.html">散尾葵</a> · <a href="plant-rubber-plant.html">橡皮树</a></td><td>气场足、辨识度高（养宠优先选散尾葵或发财树）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="hub-section hub-note" id="qz-more-tools">
+  <h2>进一步精确选植与规划</h2>
+  <p><a href="window-light.html">按具体窗户朝向与距离测光 →</a> · <a href="compare.html">40 种植物双株对比工具 →</a> · <a href="pet-safety.html">ASPCA 宠物安全全表 →</a> · <a href="tools.html">全部免费工具箱 →</a></p>
+</section>
+<section class="faq-section" id="qz-faq">
+  <h2>新手选植常见问题</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">从来没养过花、总把植物养死，选哪几种室内植物最不容易翻车？</summary><div class="faq__a"><p>新手成功率最高的三类是：耐旱耐阴的虎皮兰和金钱树（2–4 周浇一次水）、耐阴好水插的绿萝，以及对猫狗完全安全又省心的袖珍椰子和吊兰。选对之后牢记“土不干透别急着浇”，基本就能轻松养活。</p></div></details>
+<details class="faq"><summary class="faq__q">家里有爱啃叶子的猫狗，做这个选植测试会完全避开有毒植物吗？</summary><div class="faq__a"><p>会的。只要在第 1 题选择“家里有会啃叶子的猫狗”，系统会严格按 ASPCA 猫狗毒理记录过滤，只从 15 种确认对猫狗无毒的室内植物里为你匹配结果，绝不混入绿萝、虎皮兰、龟背竹、芦荟或百合等有毒品种。</p></div></details>
+<details class="faq"><summary class="faq__q">如果房间几乎没有阳光直射，应该选什么植物？</summary><div class="faq__a"><p>若能看到明亮天空散射光（如无遮挡北窗或离亮窗 1–2 米），可优先选袖珍椰子、绿萝、虎皮兰、金钱树或巴西铁树；若属于完全无窗的暗房间或走廊，任何植物都需要配一盏每天定时 8–10 小时的全光谱 LED 补光灯才能长期健康生长。</p></div></details>
+<details class="faq"><summary class="faq__q">测出前 3 名植物后，怎么知道具体该放哪扇窗、几天浇水、配什么土？</summary><div class="faq__a"><p>每张推荐结果卡片都自带直达链接：一键打开该植物的预填浇水周期计算器、对应科属配土配方生成器和完整养护档案，底部还可以一键把最心仪的前 2 名送进「双株对比工具」做最终二选一。</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="quiz-data">{"plants":[{"id":"plant-pothos","name":"绿萝","latin":"Epipremnum aureum","url":"plant-pothos.html","waterUrl":"watering-calc.html?plant=plant-pothos","soilUrl":"soil-mix.html?preset=aroid","light":"low","lightLabel":"耐阴","pet":"toxic","petLabel":"对猫狗有毒","drought":"medium","droughtLabel":"每周检查一次","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-snake","name":"虎皮兰","latin":"Sansevieria trifasciata","url":"plant-snake.html","waterUrl":"watering-calc.html?plant=plant-snake","soilUrl":"soil-mix.html?preset=snake","light":"low","lightLabel":"耐阴","pet":"toxic","petLabel":"对猫狗有毒","drought":"high","droughtLabel":"极耐旱省心","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-monstera","name":"龟背竹","latin":"Monstera deliciosa","url":"plant-monstera.html","waterUrl":"watering-calc.html?plant=plant-monstera","soilUrl":"soil-mix.html?preset=aroid","light":"indirect","lightLabel":"散射光","pet":"toxic","petLabel":"对猫狗有毒","drought":"medium","droughtLabel":"每周检查一次","size":"floor","sizeLabel":"客厅落地大盆","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-spider","name":"吊兰","latin":"Chlorophytum comosum","url":"plant-spider.html","waterUrl":"watering-calc.html?plant=plant-spider","soilUrl":"soil-mix.html?preset=general","light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"medium","droughtLabel":"每周检查一次","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-fiddle","name":"琴叶榕","latin":"Ficus lyrata","url":"plant-fiddle.html","waterUrl":"watering-calc.html?plant=plant-fiddle","soilUrl":"soil-mix.html?preset=ficus","light":"bright","lightLabel":"强光","pet":"toxic","petLabel":"对猫狗有毒","drought":"medium","droughtLabel":"每周检查一次","size":"floor","sizeLabel":"客厅落地大盆","easy":false,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-succulent","name":"多肉","latin":"Succulent","url":"plant-succulent.html","waterUrl":"watering-calc.html?plant=plant-succulent","soilUrl":"soil-mix.html?preset=succulent","light":"bright","lightLabel":"强光","pet":"caution","petLabel":"需核对/防刺","drought":"high","droughtLabel":"极耐旱省心","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":true,"specialty":false},{"id":"plant-lucky-bamboo","name":"富贵竹","latin":"Dracaena sanderiana","url":"plant-lucky-bamboo.html","waterUrl":"watering-calc.html?plant=plant-lucky-bamboo","soilUrl":null,"light":"indirect","lightLabel":"散射光","pet":"toxic","petLabel":"对猫狗有毒","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":false,"specialty":true},{"id":"plant-dracaena","name":"巴西铁树","latin":"Dracaena fragrans","url":"plant-dracaena.html","waterUrl":"watering-calc.html?plant=plant-dracaena","soilUrl":"soil-mix.html?preset=snake","light":"low","lightLabel":"耐阴","pet":"toxic","petLabel":"对猫狗有毒","drought":"medium","droughtLabel":"每周检查一次","size":"floor","sizeLabel":"客厅落地大盆","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-english-ivy","name":"常春藤","latin":"Hedera helix","url":"plant-english-ivy.html","waterUrl":"watering-calc.html?plant=plant-english-ivy","soilUrl":"soil-mix.html?preset=general","light":"indirect","lightLabel":"散射光","pet":"toxic","petLabel":"对猫狗有毒","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-bird-of-paradise","name":"天堂鸟","latin":"Strelitzia reginae","url":"plant-bird-of-paradise.html","waterUrl":"watering-calc.html?plant=plant-bird-of-paradise","soilUrl":"soil-mix.html?preset=ficus","light":"bright","lightLabel":"强光","pet":"toxic","petLabel":"对猫狗有毒","drought":"medium","droughtLabel":"每周检查一次","size":"floor","sizeLabel":"客厅落地大盆","easy":false,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-zz","name":"金钱树","latin":"Zamioculcas zamiifolia","url":"plant-zz.html","waterUrl":"watering-calc.html?plant=plant-zz","soilUrl":"soil-mix.html?preset=snake","light":"low","lightLabel":"耐阴","pet":"toxic","petLabel":"对猫狗有毒","drought":"high","droughtLabel":"极耐旱省心","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-evergreen","name":"万年青","latin":"Dieffenbachia","url":"plant-evergreen.html","waterUrl":"watering-calc.html?plant=plant-evergreen","soilUrl":"soil-mix.html?preset=aroid","light":"indirect","lightLabel":"散射光","pet":"toxic","petLabel":"对猫狗有毒","drought":"medium","droughtLabel":"每周检查一次","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-orchid","name":"兰花","latin":"Orchidaceae","url":"plant-orchid.html","waterUrl":"watering-calc.html?plant=plant-orchid","soilUrl":"soil-mix.html?preset=orchid","light":"indirect","lightLabel":"散射光","pet":"caution","petLabel":"需核对/防刺","drought":"medium","droughtLabel":"每周检查一次","size":"compact","sizeLabel":"桌面/窗台小盆","easy":false,"bloom":true,"foliage":false,"succulent":false,"specialty":false},{"id":"plant-fern","name":"蕨类","latin":"Fern","url":"plant-fern.html","waterUrl":"watering-calc.html?plant=plant-fern","soilUrl":"soil-mix.html?preset=fern","light":"low","lightLabel":"耐阴","pet":"caution","petLabel":"需核对/防刺","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":false,"foliage":false,"succulent":false,"specialty":true},{"id":"plant-fortune","name":"发财树","latin":"Pachira aquatica","url":"plant-fortune.html","waterUrl":"watering-calc.html?plant=plant-fortune","soilUrl":"soil-mix.html?preset=ficus","light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"medium","droughtLabel":"每周检查一次","size":"floor","sizeLabel":"客厅落地大盆","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-peacock-calathea","name":"孔雀竹芋","latin":"Calathea makoyana","url":"plant-peacock-calathea.html","waterUrl":"watering-calc.html?plant=plant-peacock-calathea","soilUrl":"soil-mix.html?preset=fern","light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"medium","sizeLabel":"中型/垂吊","easy":false,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-watermelon-peperomia","name":"西瓜皮椒草","latin":"Peperomia argyraea","url":"plant-watermelon-peperomia.html","waterUrl":"watering-calc.html?plant=plant-watermelon-peperomia","soilUrl":"soil-mix.html?preset=general","light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"medium","droughtLabel":"每周检查一次","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-rubber-plant","name":"橡皮树","latin":"Ficus elastica","url":"plant-rubber-plant.html","waterUrl":"watering-calc.html?plant=plant-rubber-plant","soilUrl":"soil-mix.html?preset=ficus","light":"bright","lightLabel":"强光","pet":"toxic","petLabel":"对猫狗有毒","drought":"medium","droughtLabel":"每周检查一次","size":"floor","sizeLabel":"客厅落地大盆","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-parlor-palm","name":"袖珍椰子","latin":"Chamaedorea elegans","url":"plant-parlor-palm.html","waterUrl":"watering-calc.html?plant=plant-parlor-palm","soilUrl":"soil-mix.html?preset=ficus","light":"low","lightLabel":"耐阴","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"medium","droughtLabel":"每周检查一次","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-hoya","name":"球兰","latin":"Hoya carnosa","url":"plant-hoya.html","waterUrl":"watering-calc.html?plant=plant-hoya","soilUrl":"soil-mix.html?preset=snake","light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"high","droughtLabel":"极耐旱省心","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":true,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-pachyphytum","name":"桃蛋","latin":"Graptopetalum amethystinum","url":"plant-pachyphytum.html","waterUrl":"watering-calc.html?plant=plant-pachyphytum","soilUrl":"soil-mix.html?preset=succulent","light":"bright","lightLabel":"强光","pet":"caution","petLabel":"需核对/防刺","drought":"high","droughtLabel":"极耐旱省心","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":true,"specialty":false},{"id":"plant-bear-paw","name":"熊童子","latin":"Cotyledon tomentosa","url":"plant-bear-paw.html","waterUrl":"watering-calc.html?plant=plant-bear-paw","soilUrl":"soil-mix.html?preset=succulent","light":"bright","lightLabel":"强光","pet":"toxic","petLabel":"对猫狗有毒","drought":"high","droughtLabel":"极耐旱省心","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":true,"specialty":false},{"id":"plant-haworthia","name":"玉露","latin":"Haworthia cooperi","url":"plant-haworthia.html","waterUrl":"watering-calc.html?plant=plant-haworthia","soilUrl":"soil-mix.html?preset=succulent","light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"high","droughtLabel":"极耐旱省心","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":true,"specialty":false},{"id":"plant-golden-barrel","name":"金琥","latin":"Echinocactus grusonii","url":"plant-golden-barrel.html","waterUrl":"watering-calc.html?plant=plant-golden-barrel","soilUrl":"soil-mix.html?preset=succulent","light":"bright","lightLabel":"强光","pet":"caution","petLabel":"需核对/防刺","drought":"high","droughtLabel":"极耐旱省心","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":true,"specialty":false},{"id":"plant-dragon-bone","name":"量天尺","latin":"Hylocereus undatus","url":"plant-dragon-bone.html","waterUrl":"watering-calc.html?plant=plant-dragon-bone","soilUrl":"soil-mix.html?preset=succulent","light":"bright","lightLabel":"强光","pet":"caution","petLabel":"需核对/防刺","drought":"high","droughtLabel":"极耐旱省心","size":"floor","sizeLabel":"客厅落地大盆","easy":true,"bloom":false,"foliage":false,"succulent":true,"specialty":false},{"id":"plant-turtle-back","name":"龟甲龙","latin":"Dioscorea elephantipes","url":"plant-turtle-back.html","waterUrl":"watering-calc.html?plant=plant-turtle-back","soilUrl":"soil-mix.html?preset=succulent","light":"indirect","lightLabel":"散射光","pet":"toxic","petLabel":"对猫狗有毒","drought":"high","droughtLabel":"极耐旱省心","size":"compact","sizeLabel":"桌面/窗台小盆","easy":false,"bloom":false,"foliage":false,"succulent":true,"specialty":false},{"id":"plant-aloe","name":"芦荟","latin":"Aloe vera","url":"plant-aloe.html","waterUrl":"watering-calc.html?plant=plant-aloe","soilUrl":"soil-mix.html?preset=succulent","light":"bright","lightLabel":"强光","pet":"toxic","petLabel":"对猫狗有毒","drought":"high","droughtLabel":"极耐旱省心","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":true,"specialty":false},{"id":"plant-lithops","name":"生石花","latin":"Lithops","url":"plant-lithops.html","waterUrl":"watering-calc.html?plant=plant-lithops","soilUrl":"soil-mix.html?preset=succulent","light":"bright","lightLabel":"强光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"high","droughtLabel":"极耐旱省心","size":"compact","sizeLabel":"桌面/窗台小盆","easy":false,"bloom":false,"foliage":false,"succulent":true,"specialty":false},{"id":"plant-phalaenopsis","name":"蝴蝶兰","latin":"Phalaenopsis","url":"plant-phalaenopsis.html","waterUrl":"watering-calc.html?plant=plant-phalaenopsis","soilUrl":"soil-mix.html?preset=orchid","light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"medium","droughtLabel":"每周检查一次","size":"compact","sizeLabel":"桌面/窗台小盆","easy":false,"bloom":true,"foliage":false,"succulent":false,"specialty":false},{"id":"plant-dendrobium","name":"石斛兰","latin":"Dendrobium","url":"plant-dendrobium.html","waterUrl":"watering-calc.html?plant=plant-dendrobium","soilUrl":"soil-mix.html?preset=orchid","light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"medium","droughtLabel":"每周检查一次","size":"medium","sizeLabel":"中型/垂吊","easy":false,"bloom":true,"foliage":false,"succulent":false,"specialty":false},{"id":"plant-hyacinth","name":"风信子","latin":"Hyacinthus orientalis","url":"plant-hyacinth.html","waterUrl":"watering-calc.html?plant=plant-hyacinth","soilUrl":"soil-mix.html?preset=general","light":"bright","lightLabel":"强光","pet":"toxic","petLabel":"对猫狗有毒","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":true,"foliage":false,"succulent":false,"specialty":false},{"id":"plant-jasmine","name":"茉莉","latin":"Jasminum sambac","url":"plant-jasmine.html","waterUrl":"watering-calc.html?plant=plant-jasmine","soilUrl":"soil-mix.html?preset=general","light":"bright","lightLabel":"强光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":true,"foliage":false,"succulent":false,"specialty":false},{"id":"plant-gardenia","name":"栀子花","latin":"Gardenia jasminoides","url":"plant-gardenia.html","waterUrl":"watering-calc.html?plant=plant-gardenia","soilUrl":"soil-mix.html?preset=general","light":"indirect","lightLabel":"散射光","pet":"toxic","petLabel":"对猫狗有毒","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"medium","sizeLabel":"中型/垂吊","easy":false,"bloom":true,"foliage":false,"succulent":false,"specialty":false},{"id":"plant-areca-palm","name":"散尾葵","latin":"Dypsis lutescens","url":"plant-areca-palm.html","waterUrl":"watering-calc.html?plant=plant-areca-palm","soilUrl":"soil-mix.html?preset=ficus","light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"medium","droughtLabel":"每周检查一次","size":"floor","sizeLabel":"客厅落地大盆","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-yucca","name":"荷兰铁","latin":"Yucca elephantipes","url":"plant-yucca.html","waterUrl":"watering-calc.html?plant=plant-yucca","soilUrl":"soil-mix.html?preset=snake","light":"bright","lightLabel":"强光","pet":"toxic","petLabel":"对猫狗有毒","drought":"high","droughtLabel":"极耐旱省心","size":"floor","sizeLabel":"客厅落地大盆","easy":true,"bloom":false,"foliage":true,"succulent":false,"specialty":false},{"id":"plant-water-lily","name":"睡莲","latin":"Nymphaea","url":"plant-water-lily.html","waterUrl":"watering-calc.html?plant=plant-water-lily","soilUrl":null,"light":"bright","lightLabel":"强光","pet":"caution","petLabel":"需核对/防刺","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"medium","sizeLabel":"中型/垂吊","easy":true,"bloom":false,"foliage":false,"succulent":false,"specialty":true},{"id":"plant-pennywort","name":"铜钱草","latin":"Hydrocotyle vulgaris","url":"plant-pennywort.html","waterUrl":"watering-calc.html?plant=plant-pennywort","soilUrl":null,"light":"bright","lightLabel":"强光","pet":"caution","petLabel":"需核对/防刺","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":false,"specialty":true},{"id":"plant-tillandsia","name":"空气凤梨","latin":"Tillandsia","url":"plant-tillandsia.html","waterUrl":"watering-calc.html?plant=plant-tillandsia","soilUrl":null,"light":"indirect","lightLabel":"散射光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"medium","droughtLabel":"每周检查一次","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":false,"specialty":true},{"id":"plant-sundew","name":"捕蝇草","latin":"Dionaea muscipula","url":"plant-sundew.html","waterUrl":"watering-calc.html?plant=plant-sundew","soilUrl":null,"light":"bright","lightLabel":"强光","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"compact","sizeLabel":"桌面/窗台小盆","easy":false,"bloom":false,"foliage":false,"succulent":false,"specialty":true},{"id":"plant-moss","name":"白发藓","latin":"Leucobryum glaucum","url":"plant-moss.html","waterUrl":"watering-calc.html?plant=plant-moss","soilUrl":null,"light":"low","lightLabel":"耐阴","pet":"safe","petLabel":"猫狗安全（ASPCA）","drought":"low","droughtLabel":"喜湿 / 勤照料","size":"compact","sizeLabel":"桌面/窗台小盆","easy":true,"bloom":false,"foliage":false,"succulent":false,"specialty":true}],"compareBase":"compare.html","labels":{"topTitle":"为你精选最匹配的 Top {n} 室内植物","matchFmt":"匹配度 {pct}%","rank1":"首选推荐","rank2":"备选佳作","rank3":"风格之选","compareTop":"把前 2 名送进双株对比工具 →","profileLink":"养护档案","waterLink":"浇水周期","soilLink":"配土配方","why":{"petSafe":"ASPCA 确认对猫狗无毒","lightExact":"精准匹配你家的窗边采光","lightFlex":"能较好适应当前房间亮度","droughtMatch":"契合你偏好的浇水频率","sizeMatch":"株型大小刚好放进预定空间","easy":"新手友好、容错率高","bloom":"能赏花或带清香","foliage":"叶片舒展大气、四季常绿"},"copied":"已复制你的选植测试结果链接","statusFmt":"已为你从 40 种植物中筛选出前 {n} 名（首选：{top}）"}}</script>
+<script defer src="js/quiz.js"></script>
+</div>
+</main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
+<footer class="footer"><small class="art-note">植物与养护配图由 AI 生成，仅供对照参考。</small><div class="endmark"><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><a class="directory-link" href="./#directory">养护速查目录</a></div>
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">绿植养护指南</p>
+        <p class="footer__desc">帮助每一位植物新手轻松上手，让绿色生活触手可及。我们相信，每个人都能成为优秀的植物守护者。</p>
+      </div>
+      <div>
+        <p class="footer__title">快速链接</p>
+        <ul class="footer__links">
+          <li><a href="./">首页</a></li>
+          <li><a href="tools.html">免费工具箱</a></li>
+          <li><a href="quiz.html">5 步选植测试</a></li>
+          <li><a href="diagnose.html">症状综合诊断</a></li>
+          <li><a href="watering-calc.html">浇水周期计算</a></li>
+          <li><a href="calendar.html">月度养护日历</a></li>
+          <li><a href="soil-mix.html">配土配方生成</a></li>
+          <li><a href="compare.html">植物双株对比</a></li>
+          <li><a href="window-light.html">窗向光照匹配</a></li>
+          <li><a href="pet-safety.html">宠物安全自查</a></li>
+          <li><a href="garden.html">我的花园</a></li>
+          <li><a href="articles.html">文章列表</a></li>
+          <li><a href="encyclopedia.html">植物百科</a></li>
+          <li><a href="pest-article.html">病虫害</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">法律信息</p>
+        <ul class="footer__links">
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="credits.html">图片来源与版权</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">植物分类</p>
+        <ul class="footer__links">
+          <li><a href="category-foliage.html">观叶植物</a></li>
+          <li><a href="category-succulent.html">多肉仙人掌</a></li>
+          <li><a href="category-flowering.html">开花植物</a></li>
+          <li><a href="category-large-plants.html">大型绿植</a></li>
+          <li><a href="category-hydroponic.html">水培水生</a></li>
+          <li><a href="category-fern-special.html">蕨类与另类</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 绿植养护指南. 保留所有权利.</p>
+      <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
+           按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
+           避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
+      <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

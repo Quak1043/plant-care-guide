@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plant-care-v7';
+const CACHE_VERSION = 'plant-care-v8';
 const CORE_SHELL = [
   './',
   'en-index.html',
@@ -33,6 +33,9 @@ const CORE_SHELL = [
   'compare.html',
   'en-compare.html',
   'it-compare.html',
+  'quiz.html',
+  'en-quiz.html',
+  'it-quiz.html',
   'manifest.webmanifest',
   'assets/sprig.svg',
   'css/style.css',
@@ -49,6 +52,7 @@ const CORE_SHELL = [
   'js/soil-mix.js',
   'js/watering-calc.js',
   'js/compare.js',
+  'js/quiz.js',
   'js/garden.json',
   'js/search-index.json',
   'js/search-index-en.json',

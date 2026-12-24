@@ -27,7 +27,7 @@ const { chromium } = require('playwright-core');
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
       assert.equal(await page.locator('#calculators .hub-card').count(), 8);
-      assert.equal(await page.locator('#planners .hub-card').count(), 9);
+      assert.equal(await page.locator('#planners .hub-card').count(), 10);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
 
       // 2. Pet-safety checker & safe-swap finder
@@ -214,9 +214,29 @@ const { chromium } = require('playwright-core');
       await page.locator('#cmp-faq details.faq summary').first().click();
       assert.equal(await page.locator('#cmp-faq details.faq').first().evaluate((el) => el.open), true);
 
+      // 11. 5-Step Houseplant Finder Quiz at 320px (strict ASPCA filter, compare-top-2 CTA, reload, reset)
+      await page.goto(`http://localhost/${prefix}quiz.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} quiz overflow`);
+      assert.equal(await page.locator('#qz-result .qz-card').count(), 3);
+      await page.locator('#qz-pet').selectOption('safe');
+      await page.locator('#qz-light').selectOption('low');
+      const cardPets = await page.locator('#qz-result .qz-card').evaluateAll((els) => els.map((e) => e.dataset.pet));
+      assert.ok(cardPets.length === 3 && cardPets.every((v) => v === 'safe'), `${prefix || 'zh'} quiz pet-safe filter leaked non-safe species: ${cardPets}`);
+      assert.equal(await page.locator('#qz-result').getAttribute('data-top'), 'plant-parlor-palm');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} quiz result overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#qz-pet').inputValue(), 'safe');
+      assert.equal(await page.locator('#qz-light').inputValue(), 'low');
+      const cmpHref = await page.locator('.qz-compare-cta a').getAttribute('href');
+      assert.ok(cmpHref && cmpHref.startsWith(`${prefix}compare.html?a=plant-parlor-palm&b=`), `${prefix || 'zh'} unexpected compare CTA: ${cmpHref}`);
+      await page.locator('#qz-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#qz-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#qz-faq details.faq').first().evaluate((el) => el.open), true);
+
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
       await context.close();
-      console.log(`${prefix || 'zh'} tools hub, compare, watering-calc, soil-mix, diagnose, calendar & pet-safety passed`);
+      console.log(`${prefix || 'zh'} tools hub, quiz, compare, watering-calc, soil-mix, diagnose, calendar & pet-safety passed`);
     }));
   } finally {
     await browser.close();

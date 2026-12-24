@@ -823,6 +823,16 @@ function renderShortcodes(html, ctx) {
         (p) => p.light
       )
     )
+    .replace(/\{\{quizHub\}\}/g, () =>
+      renderQuizHub(
+        0,
+        (k) => `${k}.html`,
+        (zh) => zh,
+        plants,
+        (id) => plants.find((p) => p.id === id)?.nameZh || id,
+        (p) => p.light
+      )
+    )
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
 
   out = fill(out, {
@@ -896,6 +906,7 @@ import { renderDiagnoseHub, diagnoseFaqs, renderCalendarHub, calendarFaqs } from
 import { renderSoilMixHub, soilMixFaqs } from './src/soil-mix.mjs';
 import { renderWateringCalcHub, wateringCalcFaqs } from './src/watering-calc.mjs';
 import { renderCompareHub, compareFaqs } from './src/compare.mjs';
+import { renderQuizHub, quizFaqs } from './src/quiz.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
   const pages = await readJSON(join(SRC, 'data', 'pages.json'));
@@ -947,6 +958,7 @@ async function main() {
     if (merged.id === 'soil-mix') merged.faq = soilMixFaqs(0);
     if (merged.id === 'watering-calc') merged.faq = wateringCalcFaqs(0);
     if (merged.id === 'compare') merged.faq = compareFaqs(0);
+    if (merged.id === 'quiz') merged.faq = quizFaqs(0);
 
     const canonical = merged.id === 'home' ? `${site.url}/` : `${site.url}/${merged.file}`;
     const ogImageKey = merged.image || 'hero';
