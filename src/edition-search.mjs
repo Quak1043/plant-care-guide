@@ -98,9 +98,21 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 6 calculators, 26 checks & printables', 'Raccolta strumenti · 6 calcolatori e 26 verifiche'),
+        sub: t('Tool hub · 6 calculators, 8 wizards & 26 checks', 'Raccolta strumenti · 6 calcolatori, 8 guide e 26 verifiche'),
         url: url('tools'),
         keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio'),
+      },
+      {
+        title: t('Interactive symptom & pest diagnosis wizard', 'Diagnosi guidata sintomi e parassiti'),
+        sub: t('Tool · Rank causes from leaf, soil & pest clues', 'Strumento · Cause ordinate per foglie, terriccio e parassiti'),
+        url: url('diagnose'),
+        keywords: t('diagnose wizard yellow leaves brown tips drooping root rot mushy spider mites thrips mould bud drop', 'diagnosi guidata foglie gialle punte secche marciume radicale ragnetto tripidi muffa boccioli'),
+      },
+      {
+        title: t('12-month seasonal houseplant care calendar', 'Calendario cure mensili piante da interno'),
+        sub: t('Tool · Northern & Southern Hemisphere monthly tasks', 'Strumento · Cure mese per mese per entrambi gli emisferi'),
+        url: url('calendar'),
+        keywords: t('calendar monthly seasonal schedule spring summer autumn winter hemisphere repotting fertilising print', 'calendario mensile stagionale primavera estate autunno inverno emisfero rinvaso concime stampa'),
       },
       {
         title: t('Window-light & room plant matcher', 'Abbinamento luce finestra e piante'),

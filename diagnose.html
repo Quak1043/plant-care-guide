@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 主题在首次绘制前应用：v7 把这段逻辑放在 body 末尾的 main.js 里，深色模式用户每次都会先闪一帧白底 -->
+<script>!function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>室内植物症状与虫害综合诊断向导 · 黄叶、烂根、白点快速排查 - 绿植养护指南</title>
+<meta name="description" content="按植物类别、黄叶焦边化水白点等可见症状及深层盆土线索实时排序可能原因，提供 60 秒居家验证步骤、避坑提醒与对应交互自查入口。">
+<meta name="theme-color" content="#2d6a4f">
+<link rel="canonical" href="https://plant-care-guide.xyz/diagnose.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="绿植养护指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="室内植物症状与虫害综合诊断向导 · 黄叶、烂根、白点快速排查 - 绿植养护指南">
+<meta property="og:description" content="按植物类别、黄叶焦边化水白点等可见症状及深层盆土线索实时排序可能原因，提供 60 秒居家验证步骤、避坑提醒与对应交互自查入口。">
+<meta property="og:url" content="https://plant-care-guide.xyz/diagnose.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/pest-article.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="室内植物症状与虫害综合诊断向导 · 黄叶、烂根、白点快速排查 - 绿植养护指南">
+<meta name="twitter:description" content="按植物类别、黄叶焦边化水白点等可见症状及深层盆土线索实时排序可能原因，提供 60 秒居家验证步骤、避坑提醒与对应交互自查入口。">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/pest-article.webp">
+
+<link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
+     v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://plant-care-guide.xyz/#website",
+      "url": "https://plant-care-guide.xyz",
+      "name": "绿植养护指南",
+      "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://plant-care-guide.xyz/#organization",
+      "name": "绿植养护指南",
+      "url": "https://plant-care-guide.xyz",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://plant-care-guide.xyz/assets/sprig.svg"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://plant-care-guide.xyz/diagnose.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "植物黄叶或打蔫时，为什么不能先急着浇水？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "缺水和烂根都会让叶片发黄、变软下垂——因为腐烂的根同样吸不到水。浇水前先掂一下盆重并把手指或干木签探入土下 3–5 厘米：如果深层仍湿重却打蔫，立刻浇水只会把最后一点透气孔堵死，加速烂根。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么在不伤植物的前提下分辨“缺水”和“烂根”？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先做 30 秒盆底检查：把花盆从套盆里拿出来，闻一下排水孔有没有酸腐臭味，摸一下排水孔处的土是发凉湿黏还是轻干松散。再对比叶片位置——干透缺水通常整体变轻、叶片薄而微卷，浇透 4–12 小时就能回挺；烂根常伴随盆重、基部发黑软塌或底叶成批变黄。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "叶片上的小白点、白絮或土面发白，怎么区分虫害、水垢和霉菌？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分三步判断：① 用白纸垫在叶下轻拍叶片，纸上出现会爬的细小红褐点多为红蜘蛛，细长快速爬行加银白斑痕多为蓟马；② 叶腋或根颈出现黏手白棉絮多为粉蚧；③ 陶盆沿的硬白圈多为水垢/肥盐，潮湿土面落叶上的灰白绒毛多为腐生霉菌，清理枯叶并通风控湿即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "植物状态不好时，应该立刻施肥或马上换大盆吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "都不要。植物在烂根、冻伤、失水或刚换环境的应激期，根毛几乎无法吸收浓肥，此时追肥只会加重盐害烧根；盲目换大盆则会增加周围吸不干的湿土，拖慢恢复。先纠正浇水、光照或隔离虫害，等长出稳健新叶后再按需施肥或换盆。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://plant-care-guide.xyz/diagnose.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://plant-care-guide.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "症状综合诊断",
+          "item": "https://plant-care-guide.xyz/diagnose.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
+<!-- Google CMP (Funding Choices) -->
+<script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/diagnose.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-diagnose.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-diagnose.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/diagnose.html">
+<link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body data-page-kind="tools" data-page="diagnose">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/><path d="M12 14.45l5.74 5.88L12 26.21l-5.74-5.88z"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v7.26L4.07 18.34A2 2 0 0 0 5.66 21h12.68a2 2 0 0 0 1.59-2.66L14 10.26V3"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 7a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/><path d="M19 7h1a2 2 0 0 1 0 4h-1"/><path d="M5 7H4a2 2 0 0 0 0 4h1"/><path d="M19 11h1a2 2 0 0 1 0 4h-1"/><path d="M5 11H4a2 2 0 0 0 0 4h1"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="12" y1="18" x2="12" y2="21"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 6 19.5 6 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 18 19.5 18 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 13 13 13 8"/></symbol>
+  <symbol id="i-seedling" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M12 7a4 4 0 0 0-4-4c-2 0-3 1.5-3 3 0 2 1.5 3 3 3 1.5 0 2.5-1 4-2z"/><path d="M12 7a4 4 0 0 1 4-4c2 0 3 1.5 3 3 0 2-1.5 3-3 3-1.5 0-2.5-1-4-2z"/></symbol>
+  <symbol id="i-cactus" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M8 16V8a4 4 0 0 1 8 0v8"/><path d="M10 8V6a2 2 0 0 1 4 0v2"/><path d="M8 4h8"/><circle cx="12" cy="4" r="1"/></symbol>
+  <symbol id="i-herb" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1 5-3 7h-1c-1.5 2-2 4-2 6H9c0-2-.5-4-2-6H6c-2-2-3-4.5-3-7a7 7 0 0 1 7-7z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M17 21v-5"/><path d="M7 21v-5"/><path d="M12 21v-10"/><path d="M12 11a4 4 0 0 1-4-4V4h8v3a4 4 0 0 1-4 4z"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-clover" viewBox="0 0 24 24"><path d="M16 17c0-2.5 2-4 4-4"/><path d="M8 17c0-2.5-2-4-4-4"/><path d="M12 12c-2.5 0-4 2-4 4"/><path d="M12 12c2.5 0 4 2 4 4"/><path d="M12 12V2"/><path d="M12 2a4 4 0 0 0-4 4c0 2.5 2 4 4 4"/><path d="M12 2a4 4 0 0 1 4 4c0 2.5-2 4-4 4"/></symbol>
+  <symbol id="i-bamboo" viewBox="0 0 24 24"><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/><line x1="12" y1="8" x2="12" y2="22"/><line x1="6" y1="6" x2="18" y2="6"/><line x1="6" y1="14" x2="18" y2="14"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-butterfly" viewBox="0 0 24 24"><path d="M12 2v7"/><path d="M12 9c-3-4-8-4-9-2 0 2 3 5 9 7"/><path d="M12 9c3-4 8-4 9-2 0 2-3 5-9 7"/><path d="M12 16v6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M12 2v6"/><path d="M12 8a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0v-6a4 4 0 0 0-4-4z"/><path d="M6 11H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2"/><path d="M18 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M21.5 2.5l-3 3L14 4l-3 3-4 4 2 2-10 9 2 2 9-10 2 2 4-4 3-3-1.5-4.5 3-3z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-snowflake" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M12 6l4-4"/><path d="M12 6l-4-4"/><path d="M12 18l4 4"/><path d="M12 18l-4 4"/><path d="M21 10l-3 2 3 2"/><path d="M3 10l3 2-3 2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="M8.5 8.5l7 7"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2C12 2 8 6 8 10C8 14 12 18 16 18C20 18 24 14 24 10C24 6 20 2 16 2Z" fill="#2d6a4f"/><path d="M16 18V30" fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22C8 22 4 26 4 30H12" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/><path d="M20 22C24 22 28 26 28 30H20" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+</svg>
+
+
+<header class="mast"><div><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><nav class="routes" aria-label="主导航"><a href="encyclopedia.html">植物百科</a><a href="articles.html">养护指南</a><a href="tools.html">工具箱</a><a href="pet-safety.html">宠物安全</a><a href="garden.html">我的花园</a><a href="./#visual-check">症状自查</a></nav><nav class="editions" aria-label="Language"><a aria-current="page" lang="zh-CN" href="diagnose.html">中文</a> · <a lang="en" href="en-diagnose.html">English</a> · <a lang="it" href="it-diagnose.html">Italiano</a></nav><button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button></div></header>
+
+<main id="main">
+
+<header class="page-header"><div class="container">
+<h1>室内植物症状与虫害综合诊断向导</h1>
+<p>按植物类别、可见症状与深层盆土线索实时排序可能原因，给出 60 秒验证法与直达交互自查工具。</p>
+</div></header>
+<div class="container hub-page">
+<p class="hub-lead">叶片发黄、焦边、软倒、掉花苞还是冒出小白点？组合选择植物类别、最明显的症状和盆土/环境线索，系统即时按优先级排出最可能的原因、60 秒居家验证步骤、避坑提醒，并直达对应的交互诊断工具。</p>
+<form id="diag-form" class="wl-controls" aria-label="选择植物症状与盆土线索">
+  <div class="wl-grid-inputs">
+    <label for="diag-group">1. 植物大致类别<select id="diag-group"><option value="any" selected>通用观叶 / 不确定科属</option><option value="aroid">绿萝 / 龟背竹 / 天南星科</option><option value="succulent">多肉 / 仙人掌 / 虎皮兰 / 金钱树</option><option value="orchid">蝴蝶兰 / 兰花 / 球根花</option><option value="fern">蕨类 / 竹芋 / 空气凤梨（喜湿薄叶）</option><option value="palm">琴叶榕 / 橡皮树 / 发财树 / 客厅大盆</option><option value="water">水培绿萝 / 富贵竹 / 睡莲水生</option></select></label>
+    <label for="diag-symptom">2. 最明显的症状<select id="diag-symptom"><option value="yellow" selected>叶片发黄（底叶或成片变黄）</option><option value="brown">叶尖焦枯 / 褐边 / 晒斑</option><option value="droop">整体蔫软 / 卷叶 / 叶片倒伏</option><option value="mushy">透明化水 / 茎基发软发黑 / 烂根</option><option value="pests">小白点 / 细网 / 白棉絮 / 小黑飞 / 介壳</option><option value="crust">土面发白 / 盆沿白霜 / 长绒毛</option><option value="drop">大量掉叶 / 花苞没开就掉</option><option value="stretch">徒长拉长 / 新叶变小 / 不开背不开花</option></select></label>
+    <label for="diag-soil">3. 盆土干湿或近期变化<select id="diag-soil"><option value="unsure" selected>还没摸深层盆土或提盆掂重</option><option value="wet">深层仍潮湿偏重 / 托盘常有水</option><option value="dry">上下都已干透、提盆很轻</option><option value="env">近期刚换盆、挪位、吹冷热风或晒强光</option><option value="waterjar">水培瓶水发浑 / 绿膜 / 有异味</option></select></label>
+  </div>
+  <div class="wl-actions">
+    <output id="diag-summary" aria-live="polite">已就绪：切换上方 3 个选项立即更新诊断顺序。</output>
+    <div class="wl-action-btns">
+      <button type="button" id="diag-copy" class="pet-swap-btn">复制诊断分享链接</button>
+      <button type="button" id="diag-reset" class="clear-query" hidden>恢复默认</button>
+    </div>
+    <span id="diag-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="diag-result" class="diag-result" aria-live="polite">
+  <h2>排查起点：先查深层盆土干湿再动水壶</h2>
+  <p>启用 JavaScript 后，这里会根据你选的植物类别、症状与盆土线索自动排出优先级原因和 60 秒验证步骤；也可以直接从下方 8 大症状入口进入对应指南。</p>
+</section>
+<section class="hub-section" id="diag-quick-map">
+  <h2>8 大高发室内植物症状速查入口</h2>
+  <div class="hub-grid">
+    <a class="hub-card" href="pothos-yellow.html#pothos-check"><span class="hub-badge">黄叶 / 软叶</span><h3>叶片发黄或变软下垂</h3><p>先测深层盆土干湿，分辨积水烂根与干透缺水。</p></a><a class="hub-card" href="calathea-care.html#calathea-check"><span class="hub-badge">焦边 / 焦尖</span><h3>叶尖焦枯、卷边或晒斑</h3><p>排查空调风口、水质肥盐累积、低湿度与午后西晒。</p></a><a class="hub-card" href="succulent-collapse.html#succulent-check"><span class="hub-badge">化水 / 烂根</span><h3>多肉化水、虎皮兰软脚或烂根</h3><p>立刻停水通风，判断留根、晾切或洁净切顶保种。</p></a><a class="hub-card" href="leaf-specks.html#specks-check"><span class="hub-badge">白点 / 虫害</span><h3>小白点、细网、白棉絮或小黑飞</h3><p>隔离花盆并用白纸轻拍叶片，区分红蜘蛛、蓟马与粉蚧。</p></a><a class="hub-card" href="soil-crust.html#soil-crust-check"><span class="hub-badge">土面白霜</span><h3>盆沿白圈、土面绒毛或白颗粒</h3><p>用深色碟滴水测试，区分珍珠岩、水垢盐霜与表土霉菌。</p></a><a class="hub-card" href="orchid-buds.html#orchid-buds-check"><span class="hub-badge">掉叶 / 掉苞</span><h3>大盆突然掉叶或蝴蝶兰掉花苞</h3><p>回溯搬家、冷玻璃与水果乙烯，再查内盆核心湿度。</p></a><a class="hub-card" href="water-cloudy.html#water-cloudy-check"><span class="hub-badge">水培浑水</span><h3>水培瓶刚换水就变浑或发臭</h3><p>透明杯对照分清水体浑浊还是瓶壁藻膜，避免乱剪健康根。</p></a><a class="hub-card" href="window-light.html"><span class="hub-badge">徒长 / 弱光</span><h3>新叶变小、徒长不开背或不开花</h3><p>用窗向光照匹配器测算真实光位，优先增光而非加肥。</p></a>
+  </div>
+</section>
+<section class="hub-section hub-note" id="diag-more-tools">
+  <h2>配套排查工具</h2>
+  <p><a href="window-light.html">窗向光照匹配器 →</a> · <a href="calendar.html">12 个月养护日历 →</a> · <a href="pet-safety.html">猫狗宠物安全自查 →</a> · <a href="tools.html">全部免费工具箱 →</a></p>
+</section>
+<section class="faq-section" id="diag-faq">
+  <h2>症状诊断常见问题</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">植物黄叶或打蔫时，为什么不能先急着浇水？</summary><div class="faq__a"><p>缺水和烂根都会让叶片发黄、变软下垂——因为腐烂的根同样吸不到水。浇水前先掂一下盆重并把手指或干木签探入土下 3–5 厘米：如果深层仍湿重却打蔫，立刻浇水只会把最后一点透气孔堵死，加速烂根。</p></div></details>
+<details class="faq"><summary class="faq__q">怎么在不伤植物的前提下分辨“缺水”和“烂根”？</summary><div class="faq__a"><p>先做 30 秒盆底检查：把花盆从套盆里拿出来，闻一下排水孔有没有酸腐臭味，摸一下排水孔处的土是发凉湿黏还是轻干松散。再对比叶片位置——干透缺水通常整体变轻、叶片薄而微卷，浇透 4–12 小时就能回挺；烂根常伴随盆重、基部发黑软塌或底叶成批变黄。</p></div></details>
+<details class="faq"><summary class="faq__q">叶片上的小白点、白絮或土面发白，怎么区分虫害、水垢和霉菌？</summary><div class="faq__a"><p>分三步判断：① 用白纸垫在叶下轻拍叶片，纸上出现会爬的细小红褐点多为红蜘蛛，细长快速爬行加银白斑痕多为蓟马；② 叶腋或根颈出现黏手白棉絮多为粉蚧；③ 陶盆沿的硬白圈多为水垢/肥盐，潮湿土面落叶上的灰白绒毛多为腐生霉菌，清理枯叶并通风控湿即可。</p></div></details>
+<details class="faq"><summary class="faq__q">植物状态不好时，应该立刻施肥或马上换大盆吗？</summary><div class="faq__a"><p>都不要。植物在烂根、冻伤、失水或刚换环境的应激期，根毛几乎无法吸收浓肥，此时追肥只会加重盐害烧根；盲目换大盆则会增加周围吸不干的湿土，拖慢恢复。先纠正浇水、光照或隔离虫害，等长出稳健新叶后再按需施肥或换盆。</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="diagnose-data">{"causes":{"overwater_rot":{"title":"浇水过频或排水不畅导致闷根 / 烂根","summary":"深层盆土长期潮湿偏重会挤出根系需要的空气，烂根同样吸不到水，因此叶片会发黄、发软甚至成片脱落。","check":"脱出套盆闻排水孔是否有酸腐味，轻捏茎基与排水孔处根系：健康根坚实浅白/浅褐，烂根发黑空瘪、表皮一捋就滑脱。","avoid":"千万不要再补水、不要施肥，也不要在没排查烂根前盲目换更大的花盆。","links":[{"href":"pothos-yellow.html#pothos-check","label":"绿萝/观叶黄叶交互排查"},{"href":"pothos-rescue.html","label":"烂根留根与重插抢救指南"},{"href":"watering-guide.html#waterLog","label":"记录盆土干湿周期"}]},"underwater_dry":{"title":"根团深层缺水或旧土板结不吸水（浇穿流）","summary":"盆很轻且深层干透，或者旧泥炭土干透收缩后水直接沿盆壁缝隙流走，根团中心其实根本没喝到水。","check":"提盆掂重后拿到水槽分 2–3 次慢浇（或浸盆 15 分钟再彻底沥干），4–12 小时后看嫩叶是否重新挺立。","avoid":"别一次狂倒水后把盆泡在托盘积水里过夜，也不要在干蔫期直接灌浓肥。","links":[{"href":"watering-guide.html#waterLog","label":"科学浇透与盆重判断指南"},{"href":"repotting-guide.html#pot-fit","label":"核对是否根满板结需换盆"}]},"check_soil_first":{"title":"先做 30 秒盆重与深层湿度检测（避免误判）","summary":"单看叶面发黄或打蔫无法分辨“旱”与“涝”。土表看起来发白发干，但盆底可能还蓄着水，必须先拿到真实干湿信号。","check":"把干净木筷或手指探入土下 4–5 厘米停留 5 秒：拔出带湿泥发凉说明盆内还湿；干爽无泥且提盆明显轻飘才该浇水。","avoid":"不要按“每周固定一天”机械浇水，也不要把状态不明的盆先追肥再说。","links":[{"href":"watering-guide.html#waterLog","label":"浇水判断指南与记录本"},{"href":"pothos-yellow.html#pothos-check","label":"黄叶三步交互排查"}]},"succulent_rot":{"title":"储水植物基部软腐 / 化水（多肉与虎皮兰高危）","summary":"厚叶变透明像果冻、叶脚发软发黑或一碰脱落，说明盆土闷湿或高温淋雨已引发组织腐烂，普通晾土已不够。","check":"移出托盘放到明亮通风处，轻摸茎干和叶心是否仍硬实发绿；拍下病健交界处，24 小时内观察透明化水是否继续向上蔓延。","avoid":"立刻停水停喷雾；不要把带病叶片混进健康叶插盘；生石花等无茎多肉不要切顶。","links":[{"href":"succulent-collapse.html#succulent-check","label":"多肉化水：观察还是切顶自查"},{"href":"snake-soft.html#snake-check","label":"虎皮兰软叶倒伏自查"},{"href":"succulent-summer.html#summer-check","label":"多肉高温度夏护理自查"}]},"hydro_cloudy":{"title":"水培瓶浑浊、藻膜或浸水茎叶腐败","summary":"瓶水发浑带异味通常来自泡水的叶柄、石子缝里的有机碎屑或软烂根皮；如果只是瓶壁发绿、倒出来水很清，多半只是阳光直晒长藻。","check":"倒一小杯瓶水到透明杯对着白纸看：杯清只洗瓶并遮光；杯浑则取出石子、修掉滑脱软根，可疑枝条单独分瓶用清水观察 24 小时。","avoid":"排查期间立刻停用营养液，不要把玻璃珠/鹅卵石放回瓶底，也不要剪掉坚实发白的正常水生根。","links":[{"href":"water-cloudy.html#water-cloudy-check","label":"水培浑水洗瓶/分瓶/修根自查"},{"href":"hydroponic-guide.html#hydroponic-check","label":"长期水培水位与换水指南"}]},"humidity_water_scorch":{"title":"空气干燥、风口直吹、水质盐分或日晒灼伤","summary":"竹芋、蕨类、吊兰与棕榈叶尖/叶缘发焦，常见于暖气空调风口、自来水氟氯与肥盐累积，或阴雨后突然被午后烈日直烤。","check":"核对花盆是否在空调/暖气风口下、土面盆沿是否有白霜、最近是否频繁加肥或搬到了西晒窗台；用湿布轻拭叶背顺便排除红蜘蛛。","avoid":"不要因为叶尖焦就频繁给湿土加浇水，也不要在强光直晒时往叶片喷水（水珠加闷热易加重叶斑）。","links":[{"href":"calathea-care.html#calathea-check","label":"竹芋焦边与卷叶自查"},{"href":"fern-care-guide.html#fern-check","label":"蕨类干枯焦边自查"},{"href":"fertilizer-guide.html#dose","label":"核对液肥是否过浓"}]},"airplant_care":{"title":"空气凤梨缺水卷曲或叶腋积水软腐","summary":"空气凤梨叶片内卷变窄多为补水不足；若基部变黑发软、一拽中心叶脱落，则是泡水后未倒扣甩干导致叶腋闷水。","check":"轻捏底座是否坚实：坚实发绿且叶缘内卷可充分浸泡 20–30 分钟后倒扣通风晾干；若基部发黑软烂立刻停水隔离。","avoid":"泡完水绝不要直接正放回玻璃罩或闷湿底座，4 小时内叶片必须完全风干。","links":[{"href":"air-plant-guide.html#airplant-check","label":"空气凤梨补水与防烂心自查"}]},"pests_mites_thrips":{"title":"疑似红蜘蛛（叶螨）、蓟马、粉蚧或介壳虫","summary":"叶面密布针尖状失绿小白点、叶背有细丝网多见红蜘蛛；银白划痕伴黑点常见蓟马；叶腋白棉絮为粉蚧，茎叶褐色小硬壳为介壳虫。","check":"立刻把花盆搬离其他植物！在叶片下方垫一张白纸轻拍，看是否有针尖大小的移动小点；再用手机微距拍叶背与叶柄连接处核对虫态。","avoid":"不要和健康植物挨在一起喷雾，不要只清理一次就停手（虫卵 5–7 天后会再孵化，需连续复查 3 周）。","links":[{"href":"leaf-specks.html#specks-check","label":"白纸拍叶查叶螨/蓟马自查"},{"href":"pest-article.html#compare","label":"常见虫害对比与隔离处理指南"}]},"soil_crust_mould":{"title":"盆土白霜：先区分珍珠岩、水垢肥盐、表土霉菌或根粉蚧","summary":"大多数“盆土长白”并非致命病害：陶盆沿硬白圈多为水垢/肥盐，潮湿土表绒毛多为腐生霉菌，多孔白颗粒只是透气珍珠岩；但叶腋/排水孔黏白絮需警惕虫害。","check":"刮一点放在深色碟里滴一滴清水：遇水不变形的多孔颗粒是珍珠岩；硬壳遇水略软是水垢盐霜；发黏棉絮或可见虫体则立刻按粉蚧隔离。","avoid":"不要在盆土本身很湿时强行大水冲洗盐分（会加重沤根），也不要把健康珍珠岩当霉菌挖掉。","links":[{"href":"soil-crust.html#soil-crust-check","label":"花盆白霜/霉层/珍珠岩自查"},{"href":"fertilizer-guide.html#dose","label":"检查施肥是否过频或叠加"}]},"env_shock_drop":{"title":"环境骤变应激（搬家、冷热风、换盆缓苗或乙烯掉苞）","summary":"琴叶榕、橡皮树与蝴蝶兰对温差、冷玻璃、暖气风口、搬动位置和成熟水果释放的乙烯极为敏感，常在变化后 3–14 天内突然掉叶或掉花苞。","check":"回溯过去 2 周是否挪过盆、开过冷窗、吹过空调或紧挨果盘；同时查看透明内盆中心或深层土湿度，确认是否叠加了根部积水。","avoid":"不要因为掉叶就每天换位置折腾，也不要立刻施肥催新叶；稳定摆位 + 观察新芽才是恢复关键。","links":[{"href":"fiddle-leaf-fig-care.html#fiddle-check","label":"琴叶榕/大盆掉叶时间线自查"},{"href":"orchid-buds.html#orchid-buds-check","label":"蝴蝶兰掉花苞交互自查"},{"href":"phalaenopsis-care.html#phalaenopsis-check","label":"蝴蝶兰花后养根与花梗自查"}]},"low_light_stretch":{"title":"长期有效光照不足（徒长、新叶变小、不开背或不开花）","summary":"人眼会自动适应暗处，但离窗 2 米后植物能收到的自然光常不到窗台的 1/4。于是多肉茎节拉长、龟背竹新叶越长越小且不开裂、开花植物只长叶不开花。","check":"用我们的窗向光照匹配器测出当前位置的真实光位，并在晴天中午叶面高度做一次手影测试：如果几乎看不到清晰手影，就需要挪近窗户或加装定时植物灯。","avoid":"光照不够时千万别用加肥“催长”——肥多光少只会让枝条更细弱徒长并烧伤根系。","links":[{"href":"window-light.html","label":"用窗向光照匹配器测真实光位"},{"href":"monstera-support.html#monstera-check","label":"龟背竹不开背三片新叶自查"},{"href":"lighting-guide.html#lighting-check","label":"室内光照地图与补光灯自查"},{"href":"bathroom-light.html#bathroom-check","label":"暗房间/无窗浴室选植自查"}]}},"labels":{"rank1":"首要怀疑","rank2":"同步排除","checkTitle":"60 秒验证法：","avoidTitle":"先别急着做：","linksTitle":"直达对应交互自查与指南：","copied":"已复制当前诊断分享链接","summaryFmt":"根据你选择的植物类型、症状与盆土线索，系统为你排出最可能的前 {n} 个原因："}}</script>
+<script defer src="js/diagnose.js"></script>
+</div>
+</main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
+<footer class="footer"><small class="art-note">植物与养护配图由 AI 生成，仅供对照参考。</small><div class="endmark"><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><a class="directory-link" href="./#directory">养护速查目录</a></div>
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">绿植养护指南</p>
+        <p class="footer__desc">帮助每一位植物新手轻松上手，让绿色生活触手可及。我们相信，每个人都能成为优秀的植物守护者。</p>
+      </div>
+      <div>
+        <p class="footer__title">快速链接</p>
+        <ul class="footer__links">
+          <li><a href="./">首页</a></li>
+          <li><a href="tools.html">免费工具箱</a></li>
+          <li><a href="diagnose.html">症状综合诊断</a></li>
+          <li><a href="calendar.html">月度养护日历</a></li>
+          <li><a href="window-light.html">窗向光照匹配</a></li>
+          <li><a href="pet-safety.html">宠物安全自查</a></li>
+          <li><a href="garden.html">我的花园</a></li>
+          <li><a href="articles.html">文章列表</a></li>
+          <li><a href="encyclopedia.html">植物百科</a></li>
+          <li><a href="pest-article.html">病虫害</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">法律信息</p>
+        <ul class="footer__links">
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="credits.html">图片来源与版权</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">植物分类</p>
+        <ul class="footer__links">
+          <li><a href="category-foliage.html">观叶植物</a></li>
+          <li><a href="category-succulent.html">多肉仙人掌</a></li>
+          <li><a href="category-flowering.html">开花植物</a></li>
+          <li><a href="category-large-plants.html">大型绿植</a></li>
+          <li><a href="category-hydroponic.html">水培水生</a></li>
+          <li><a href="category-fern-special.html">蕨类与另类</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 绿植养护指南. 保留所有权利.</p>
+      <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
+           按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
+           避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
+      <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

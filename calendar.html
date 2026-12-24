@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 主题在首次绘制前应用：v7 把这段逻辑放在 body 末尾的 main.js 里，深色模式用户每次都会先闪一帧白底 -->
+<script>!function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>室内植物 12 个月季节养护日历 · 南北半球月度浇水、施肥与换盆指南 - 绿植养护指南</title>
+<meta name="description" content="支持南北半球季节自动对调与品类筛选，一键查看全年 12 个月室内植物浇水、光照、施肥、换盆与防虫重点，可打印月度检查单。">
+<meta name="theme-color" content="#2d6a4f">
+<link rel="canonical" href="https://plant-care-guide.xyz/calendar.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="绿植养护指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="室内植物 12 个月季节养护日历 · 南北半球月度浇水、施肥与换盆指南 - 绿植养护指南">
+<meta property="og:description" content="支持南北半球季节自动对调与品类筛选，一键查看全年 12 个月室内植物浇水、光照、施肥、换盆与防虫重点，可打印月度检查单。">
+<meta property="og:url" content="https://plant-care-guide.xyz/calendar.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/watering-guide.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="室内植物 12 个月季节养护日历 · 南北半球月度浇水、施肥与换盆指南 - 绿植养护指南">
+<meta name="twitter:description" content="支持南北半球季节自动对调与品类筛选，一键查看全年 12 个月室内植物浇水、光照、施肥、换盆与防虫重点，可打印月度检查单。">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/watering-guide.webp">
+
+<link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
+     v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://plant-care-guide.xyz/#website",
+      "url": "https://plant-care-guide.xyz",
+      "name": "绿植养护指南",
+      "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://plant-care-guide.xyz/#organization",
+      "name": "绿植养护指南",
+      "url": "https://plant-care-guide.xyz",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://plant-care-guide.xyz/assets/sprig.svg"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://plant-care-guide.xyz/calendar.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "室内植物什么时候开始施肥、什么时候必须停肥？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "北半球一般从 3–4 月看到明显新芽萌动后开始按标签稀释施用生长肥，一直持续到 9 月；10 月起随着白昼缩短减半或停肥，冬季 11 月至次年 2 月除非在强效补光灯下旺盛抽新叶，否则一律停肥，避免盐分在休眠根周堆积烧根。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一年中哪几个月最适合给室内植物换盆和扦插繁殖？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "春季 3–5 月（南半球 9–11 月）是绝大多数室内观叶、多肉和兰花换盆、分株与扦插的黄金窗口：温度温和、日照渐长、新根萌发快，缓苗时间最短。除非出现严重烂根抢救，否则尽量避开酷暑盛夏和寒冬深度休眠期动根。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "冬天和夏天的浇水频率差别到底有多大？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通常相差 1.5 到 3 倍。冬季白昼短、窗边光照角度低，植物蒸腾和光合作用大幅放缓，同一盆绿萝或虎皮兰的变干周期可能从夏天的 5–7 天拉长到 14–25 天；暖气房虽然空气干，但盆土深层未必干，仍须靠“掂盆重 + 探深土”判断。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "南半球（澳大利亚、新西兰等）怎么使用这份月度养护日历？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只需在上方将“所在半球”切换为“南半球”，页面会自动把季节节奏平移 6 个月：例如 1 月对应盛夏遮阴防晒与控水度夏，7 月对应深冬控水防冷风，10 月对应春季换盆与繁殖黄金期。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://plant-care-guide.xyz/calendar.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://plant-care-guide.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "月度养护日历",
+          "item": "https://plant-care-guide.xyz/calendar.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
+<!-- Google CMP (Funding Choices) -->
+<script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/calendar.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-calendar.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-calendar.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/calendar.html">
+<link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body data-page-kind="tools" data-page="calendar">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/><path d="M12 14.45l5.74 5.88L12 26.21l-5.74-5.88z"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v7.26L4.07 18.34A2 2 0 0 0 5.66 21h12.68a2 2 0 0 0 1.59-2.66L14 10.26V3"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 7a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/><path d="M19 7h1a2 2 0 0 1 0 4h-1"/><path d="M5 7H4a2 2 0 0 0 0 4h1"/><path d="M19 11h1a2 2 0 0 1 0 4h-1"/><path d="M5 11H4a2 2 0 0 0 0 4h1"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="12" y1="18" x2="12" y2="21"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 6 19.5 6 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 18 19.5 18 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 13 13 13 8"/></symbol>
+  <symbol id="i-seedling" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M12 7a4 4 0 0 0-4-4c-2 0-3 1.5-3 3 0 2 1.5 3 3 3 1.5 0 2.5-1 4-2z"/><path d="M12 7a4 4 0 0 1 4-4c2 0 3 1.5 3 3 0 2-1.5 3-3 3-1.5 0-2.5-1-4-2z"/></symbol>
+  <symbol id="i-cactus" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M8 16V8a4 4 0 0 1 8 0v8"/><path d="M10 8V6a2 2 0 0 1 4 0v2"/><path d="M8 4h8"/><circle cx="12" cy="4" r="1"/></symbol>
+  <symbol id="i-herb" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1 5-3 7h-1c-1.5 2-2 4-2 6H9c0-2-.5-4-2-6H6c-2-2-3-4.5-3-7a7 7 0 0 1 7-7z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M17 21v-5"/><path d="M7 21v-5"/><path d="M12 21v-10"/><path d="M12 11a4 4 0 0 1-4-4V4h8v3a4 4 0 0 1-4 4z"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-clover" viewBox="0 0 24 24"><path d="M16 17c0-2.5 2-4 4-4"/><path d="M8 17c0-2.5-2-4-4-4"/><path d="M12 12c-2.5 0-4 2-4 4"/><path d="M12 12c2.5 0 4 2 4 4"/><path d="M12 12V2"/><path d="M12 2a4 4 0 0 0-4 4c0 2.5 2 4 4 4"/><path d="M12 2a4 4 0 0 1 4 4c0 2.5-2 4-4 4"/></symbol>
+  <symbol id="i-bamboo" viewBox="0 0 24 24"><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/><line x1="12" y1="8" x2="12" y2="22"/><line x1="6" y1="6" x2="18" y2="6"/><line x1="6" y1="14" x2="18" y2="14"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-butterfly" viewBox="0 0 24 24"><path d="M12 2v7"/><path d="M12 9c-3-4-8-4-9-2 0 2 3 5 9 7"/><path d="M12 9c3-4 8-4 9-2 0 2-3 5-9 7"/><path d="M12 16v6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M12 2v6"/><path d="M12 8a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0v-6a4 4 0 0 0-4-4z"/><path d="M6 11H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2"/><path d="M18 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M21.5 2.5l-3 3L14 4l-3 3-4 4 2 2-10 9 2 2 9-10 2 2 4-4 3-3-1.5-4.5 3-3z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-snowflake" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M12 6l4-4"/><path d="M12 6l-4-4"/><path d="M12 18l4 4"/><path d="M12 18l-4 4"/><path d="M21 10l-3 2 3 2"/><path d="M3 10l3 2-3 2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="M8.5 8.5l7 7"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2C12 2 8 6 8 10C8 14 12 18 16 18C20 18 24 14 24 10C24 6 20 2 16 2Z" fill="#2d6a4f"/><path d="M16 18V30" fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22C8 22 4 26 4 30H12" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/><path d="M20 22C24 22 28 26 28 30H20" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+</svg>
+
+
+<header class="mast"><div><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><nav class="routes" aria-label="主导航"><a href="encyclopedia.html">植物百科</a><a href="articles.html">养护指南</a><a href="tools.html">工具箱</a><a href="pet-safety.html">宠物安全</a><a href="garden.html">我的花园</a><a href="./#visual-check">症状自查</a></nav><nav class="editions" aria-label="Language"><a aria-current="page" lang="zh-CN" href="calendar.html">中文</a> · <a lang="en" href="en-calendar.html">English</a> · <a lang="it" href="it-calendar.html">Italiano</a></nav><button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button></div></header>
+
+<main id="main">
+
+<header class="page-header"><div class="container">
+<h1>室内植物 12 个月季节养护日历</h1>
+<p>支持南北半球自动切换与品类筛选，一键查看每月浇水、光照、施肥换盆重点并打印月度检查单。</p>
+</div></header>
+<div class="container hub-page">
+<p class="hub-lead">室内植物的浇水、施肥、换盆与防虫节奏随季节剧烈变化。切换南北半球、月份与关注品类，立刻查看本月该做和该停的关键动作，并支持一键打印成冰箱贴月度检查单或分享链接。</p>
+<form id="cal-form" class="wl-controls" aria-label="选择半球、月份与养护品类">
+  <div class="wl-grid-inputs">
+    <label for="cal-hemisphere">所在半球
+      <select id="cal-hemisphere">
+        <option value="north" selected>北半球（中国 / 欧美 / 日本）</option>
+        <option value="south">南半球（澳新 / 南美 / 南非 — 自动对调季节）</option>
+      </select>
+    </label>
+    <label for="cal-month">查看月份
+      <select id="cal-month"><option value="1" selected>1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option><option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select>
+    </label>
+    <label for="cal-focus">重点关注品类
+      <select id="cal-focus">
+        <option value="all" selected>全部室内植物（通用完整清单）</option>
+        <option value="foliage">观叶与客厅大盆（绿萝 / 龟背竹 / 琴叶榕）</option>
+        <option value="succulent">多肉、仙人掌与耐旱植物（虎皮兰 / 金钱树）</option>
+        <option value="orchid">蝴蝶兰、兰花与球根花卉</option>
+        <option value="pet">养猫狗家庭专项提醒</option>
+      </select>
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="cal-status" aria-live="polite">已默认定位到当前月份，可随时切换任意月份或南北半球。</output>
+    <div class="wl-action-btns">
+      <button type="button" id="cal-print" class="pet-swap-btn">打印本月养护单</button>
+      <button type="button" id="cal-copy" class="pet-swap-btn">复制链接</button>
+      <button type="button" id="cal-reset" class="clear-query" hidden>回到本月</button>
+    </div>
+    <span id="cal-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="cal-spotlight" class="cal-spotlight" data-season="winter" aria-live="polite">
+  <h2>低光慢干：拉长浇水间隔，警惕冷玻璃与暖气干燥</h2>
+  <p>短日照下盆土变干速度仅为夏季的 1/2–1/3。务必掂盆重并探深土，用室温静置水少量慢浇、倒空托盘积水。</p>
+</section>
+<section class="hub-section" id="cal-year-overview">
+  <h2>全年 12 个月室内植物养护总览表</h2>
+  <p>下表按北半球月份排列，并在月名旁标出南半球对应的季节月份；不开启 JavaScript 或直接打印整页也能完整查阅全年重点。</p>
+  <div class="table-scroll">
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th scope="col">月份</th>
+          <th scope="col">季节阶段</th>
+          <th scope="col">浇水节奏</th>
+          <th scope="col">施肥建议</th>
+          <th scope="col">本月关键动作</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr>
+        <th scope="row">1 月<small class="cal-south-sub">（南半球 7 月）</small></th>
+        <td>深冬休眠期</td>
+        <td>极少浇水（等深土干透）</td>
+        <td>全月停肥</td>
+        <td>擦灰增光、远离冷窗缝</td>
+      </tr>
+<tr>
+        <th scope="row">2 月<small class="cal-south-sub">（南半球 8 月）</small></th>
+        <td>晚冬蓄势期</td>
+        <td>按盆实测，略微回升</td>
+        <td>暂不追肥，等新芽出现</td>
+        <td>查盆底露根、备配土与花盆</td>
+      </tr>
+<tr>
+        <th scope="row">3 月<small class="cal-south-sub">（南半球 9 月）</small></th>
+        <td>早春萌发期</td>
+        <td>干速加快，恢复常规检查</td>
+        <td>见新芽后半量起肥</td>
+        <td>首批换盆、修剪徒长枝</td>
+      </tr>
+<tr>
+        <th scope="row">4 月<small class="cal-south-sub">（南半球 10 月）</small></th>
+        <td>仲春黄金季</td>
+        <td>生长期规律浇透沥干</td>
+        <td>按标签稀释常规施肥</td>
+        <td>主力换盆、分株与扦插</td>
+      </tr>
+<tr>
+        <th scope="row">5 月<small class="cal-south-sub">（南半球 11 月）</small></th>
+        <td>晚春旺长期</td>
+        <td>勤查盆重，防晴热突然干透</td>
+        <td>生长期按标签稀释施肥</td>
+        <td>完成收尾换盆、巡查叶背</td>
+      </tr>
+<tr>
+        <th scope="row">6 月<small class="cal-south-sub">（南半球 12 月）</small></th>
+        <td>初夏升温期</td>
+        <td>高频检查，清晨浇水更稳</td>
+        <td>健康旺长继续薄肥，休眠停肥</td>
+        <td>西窗拉纱帘、规划假期代管</td>
+      </tr>
+<tr>
+        <th scope="row">7 月<small class="cal-south-sub">（南半球 1 月）</small></th>
+        <td>盛夏酷暑期</td>
+        <td>热带勤查，多肉极少控水</td>
+        <td>高温超 32°C 暂停施肥</td>
+        <td>加强通风、查叶螨与防晒</td>
+      </tr>
+<tr>
+        <th scope="row">8 月<small class="cal-south-sub">（南半球 2 月）</small></th>
+        <td>晚夏过渡期</td>
+        <td>保持实测，防暴热失水</td>
+        <td>凉爽后可补最后几轮薄肥</td>
+        <td>冲盐洗盆、预订秋植球根</td>
+      </tr>
+<tr>
+        <th scope="row">9 月<small class="cal-south-sub">（南半球 3 月）</small></th>
+        <td>早秋温和期</td>
+        <td>干速放缓，逐步拉长间隔</td>
+        <td>本月收尾施肥（减半浓度）</td>
+        <td>室外盆检疫入室、最后换盆</td>
+      </tr>
+<tr>
+        <th scope="row">10 月<small class="cal-south-sub">（南半球 4 月）</small></th>
+        <td>仲秋降温期</td>
+        <td>明显减少，严防盆底积冷湿</td>
+        <td>全面停肥（除补光旺长株）</td>
+        <td>启动球根春化、清洗窗玻璃</td>
+      </tr>
+<tr>
+        <th scope="row">11 月<small class="cal-south-sub">（南半球 5 月）</small></th>
+        <td>深秋入冬期</td>
+        <td>拉长至 1.5–2 倍间隔</td>
+        <td>全月停肥</td>
+        <td>远离暖气风口、稳定湿度</td>
+      </tr>
+<tr>
+        <th scope="row">12 月<small class="cal-south-sub">（南半球 6 月）</small></th>
+        <td>初冬低光期</td>
+        <td>全年最低，宁干勿湿</td>
+        <td>全月停肥</td>
+        <td>防冷窗冻伤、节假日托管</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="hub-section hub-note" id="cal-more-tools">
+  <h2>把月度计划落到每一盆植物</h2>
+  <p><a href="garden.html">我的花园（导出 .ics 提醒与托养单）→</a> · <a href="diagnose.html">症状综合诊断向导 →</a> · <a href="window-light.html">窗向光照匹配器 →</a> · <a href="tools.html">全部免费工具箱 →</a></p>
+</section>
+<section class="faq-section" id="cal-faq">
+  <h2>季节养护常见问题</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">室内植物什么时候开始施肥、什么时候必须停肥？</summary><div class="faq__a"><p>北半球一般从 3–4 月看到明显新芽萌动后开始按标签稀释施用生长肥，一直持续到 9 月；10 月起随着白昼缩短减半或停肥，冬季 11 月至次年 2 月除非在强效补光灯下旺盛抽新叶，否则一律停肥，避免盐分在休眠根周堆积烧根。</p></div></details>
+<details class="faq"><summary class="faq__q">一年中哪几个月最适合给室内植物换盆和扦插繁殖？</summary><div class="faq__a"><p>春季 3–5 月（南半球 9–11 月）是绝大多数室内观叶、多肉和兰花换盆、分株与扦插的黄金窗口：温度温和、日照渐长、新根萌发快，缓苗时间最短。除非出现严重烂根抢救，否则尽量避开酷暑盛夏和寒冬深度休眠期动根。</p></div></details>
+<details class="faq"><summary class="faq__q">冬天和夏天的浇水频率差别到底有多大？</summary><div class="faq__a"><p>通常相差 1.5 到 3 倍。冬季白昼短、窗边光照角度低，植物蒸腾和光合作用大幅放缓，同一盆绿萝或虎皮兰的变干周期可能从夏天的 5–7 天拉长到 14–25 天；暖气房虽然空气干，但盆土深层未必干，仍须靠“掂盆重 + 探深土”判断。</p></div></details>
+<details class="faq"><summary class="faq__q">南半球（澳大利亚、新西兰等）怎么使用这份月度养护日历？</summary><div class="faq__a"><p>只需在上方将“所在半球”切换为“南半球”，页面会自动把季节节奏平移 6 个月：例如 1 月对应盛夏遮阴防晒与控水度夏，7 月对应深冬控水防冷风，10 月对应春季换盆与繁殖黄金期。</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="calendar-data">{"months":["1 月","2 月","3 月","4 月","5 月","6 月","7 月","8 月","9 月","10 月","11 月","12 月"],"seasons":[{"seasonKey":"winter","seasonLabel":"深冬休眠期","headline":"低光慢干：拉长浇水间隔，警惕冷玻璃与暖气干燥","shortWater":"极少浇水（等深土干透）","shortFeed":"全月停肥","shortAction":"擦灰增光、远离冷窗缝","water":"短日照下盆土变干速度仅为夏季的 1/2–1/3。务必掂盆重并探深土，用室温静置水少量慢浇、倒空托盘积水。","light":"擦拭大叶上的灰尘提高采光，把耐阴植物稍移近明亮窗边，但夜间务必把叶片与冷玻璃、拉帘外侧隔开 10 cm 以上。","feedRepot":"绝大多数观叶和多肉全月停肥、不轻易换盆（烂根抢救除外）；把换盆工具和新土留到春芽萌动时再用。","watch":"暖气房空气极干，留意竹芋/蕨类焦边及叶背红蜘蛛；水培瓶换水尽量用接近室温的清水防冻根。","focus":{"foliage":"绿萝、龟背竹、琴叶榕拉长浇水周期，保持摆位稳定，减少搬动防掉叶。","succulent":"虎皮兰、多肉与沙漠仙人掌严格控水或近断水，保持室内 10°C 以上并给足向阳窗光。","orchid":"蝴蝶兰花苞期最怕夜间冷风与成熟水果乙烯，浇水前先确认透明盆中心水苔不再湿重。","pet":"冬季室内活动增加，确认圣诞/年宵球根（风信子、水仙）和百合远离猫狗，核对 ASPCA 清单。"},"tools":[{"href":"watering-guide.html#waterLog","label":"记录冬季慢干周期"},{"href":"orchid-buds.html#orchid-buds-check","label":"蝴蝶兰冬季掉苞自查"},{"href":"window-light.html","label":"冬季低角采光重测窗位"}]},{"seasonKey":"winter","seasonLabel":"晚冬蓄势期","headline":"白昼回长：盘点根系与换盆物资，迎接早春新芽","shortWater":"按盆实测，略微回升","shortFeed":"暂不追肥，等新芽出现","shortAction":"查盆底露根、备配土与花盆","water":"白昼开始明显变长，向阳窗台的盆土干速略有回升；仍以深层干湿为准，切勿因立春就提前大水漫灌。","light":"每两周给直立植物转盆 90° 保持株型端正；如果发现新芽苍白细长，提前规划移近亮窗或调整补光灯距。","feedRepot":"检查盆底排水孔是否有密根钻出、旧土是否板结，提前用用土量计算器算好 3–4 月换盆需要买几升新土。","watch":"倒春寒夜间窗台依然可能骤冷；早春第一批暖风易诱发小黑飞与介壳虫复苏，提早翻看叶背与土表。","focus":{"foliage":"修剪冬季枯黄老叶，检查龟背竹气生根与支架，准备春季牵引与换盆。","succulent":"仍保持偏干，若晴天明显增多可开始逐步增加柔和晨光，切忌一次性暴晒。","orchid":"花期接近尾声的蝴蝶兰先看根叶状态再决定留花梗或齐根剪除，避免耗空植株。","pet":"趁春购新植前先查好猫狗安全替代清单，把有毒新苗提前规划在高架或宠物禁入房间。"},"tools":[{"href":"repotting-guide.html#soil-volume","label":"提前估算换盆用土升数"},{"href":"repotting-guide.html#pot-fit","label":"试盆核对新盆间隙"},{"href":"pet-safety.html","label":"春购前查猫狗安全植物"}]},{"seasonKey":"spring","seasonLabel":"早春萌发期","headline":"新芽启动：开启换盆季、半量试肥与逐步复光","shortWater":"干速加快，恢复常规检查","shortFeed":"见新芽后半量起肥","shortAction":"首批换盆、修剪徒长枝","water":"气温回升、日照增强，盆土变干明显加快；开始按“土干 2–3 cm + 掂盆轻”恢复常规浇水频率。","light":"春季太阳高度角升高，原本柔和的南窗/西窗开始变晒，把薄叶竹芋和蕨类往室内微退或配薄纱帘。","feedRepot":"看到明确新芽后再用半量稀释液肥试肥（核对标签毫升数）；根满板结的盆栽选晴暖日换大一号新盆（直径大 2–4 cm）。","watch":"刚换盆后 2–4 周内先不施肥（新土本身含底肥），缓苗期避开强直射光，别因为换盆后略蔫就天天灌水。","focus":{"foliage":"绿萝、吊兰、常春藤剪去冬季徒长弱枝，剪下的健康带节枝条刚好拿去水插繁殖。","succulent":"多肉恢复生长期，开始循序增加浇水和全日照；可给拥挤小盆换颗粒透气土。","orchid":"花谢的蝴蝶兰检查旧水苔是否发黑板结，若介质老化趁春季换成新树皮或透气水苔。","pet":"换盆时及时扫净散落的珍珠岩、缓释肥颗粒与剪下枝叶，避免猫狗好奇误吞。"},"tools":[{"href":"fertilizer-guide.html#dose","label":"换算半量液肥毫升数"},{"href":"propagation-guide.html#propagation-check","label":"春季水插/分株繁殖自查"},{"href":"repotting-guide.html#soil-volume","label":"换盆配土用量计算器"}]},{"seasonKey":"spring","seasonLabel":"仲春黄金季","headline":"全年最佳换盆、分株、扦插与常规施肥月","shortWater":"生长期规律浇透沥干","shortFeed":"按标签稀释常规施肥","shortAction":"主力换盆、分株与扦插","water":"新叶快速展开，需水量明显上升。每次浇水浇透到盆底微流并彻底沥干，顺便冲走冬季累积的轻微盐分。","light":"温和春光是多数植物最舒适的光线；想让龟背竹开背或球兰孕蕾，趁此时移到明亮散射光黄金位。","feedRepot":"全年最适合大型绿植换盆、虎皮兰/吊兰/竹芋分株，以及各类藤本扦插；活跃生长植株按每 2–4 周施稀释液肥。","watch":"开窗通风变多后蚜虫与蓟马可能随室外气流进屋；新买回的盆栽先隔离观察 2 周再并入现有花架。","focus":{"foliage":"给攀援天南星科（绿萝/龟背竹）绑好支柱、只绑主茎不勒叶柄；大盆绿植用大盆空间计算器规划摆位。","succulent":"景天多肉春色最佳，保持大通风与干透浇透，顺便把徒长老桩砍头重新发根。","orchid":"蝴蝶兰新根绿尖萌动时开始极稀兰花液肥；春花球根花谢后剪残花留绿叶养球。","pet":"春季添置客厅大盆可选猫狗无毒的发财树或散尾葵，避开琴叶榕与龟背竹等有毒品种。"},"tools":[{"href":"araceae-guide.html#araceae-check","label":"天南星科牵引与支架自查"},{"href":"garden.html#mix","label":"按份配土体积换算器"},{"href":"large-plant-guide.html#space-fit","label":"客厅大盆空间适配计算器"}]},{"seasonKey":"spring","seasonLabel":"晚春旺长期","headline":"生长加速：跟上补水节奏、做好入夏前防晒与虫害巡检","shortWater":"勤查盆重，防晴热突然干透","shortFeed":"生长期按标签稀释施肥","shortAction":"完成收尾换盆、巡查叶背","water":"气温逼近初夏，小盆和陶盆水分蒸发加快；把喜湿与耐旱盆分开摆放，避免顺手浇水把耐旱盆淹死。","light":"准备移到阳台/露台度夏的植物必须先放明亮散射阴处适应 7–10 天，直接端出室外半小时就可能晒白叶片。","feedRepot":"抓紧完成剩余换盆和扦插（入伏酷暑前让新根长稳）；持续按稀释标签施肥，避免缓释肥与液肥双重叠加。","watch":"高温闷热前每周翻看常春藤、竹芋和观叶植物叶背，早发现红蜘蛛白点能省下后面数周清理。","focus":{"foliage":"高大观叶和吊兰生长期需水多，每次浇水记录实际干透天数，为夏季出差做准备。","succulent":"为多肉提前准备好遮阳网或通风避雨位，连续闷雨前别再手痒浇透。","orchid":"蝴蝶兰避开正午直晒，清晨通风浇水，叶心若不小心沾水用纸巾立刻吸干。","pet":"如果把花盆搬到阳台，注意室外围栏与落地窗边不要留有毒植物让猫狗啃食。"},"tools":[{"href":"leaf-specks.html#specks-check","label":"叶背小白点/红蜘蛛早筛"},{"href":"succulent-summer.html#summer-check","label":"多肉入夏避雨复光自查"},{"href":"window-light.html","label":"核对西晒/南窗夏季光位"}]},{"seasonKey":"summer","seasonLabel":"初夏升温期","headline":"防晒控湿：应对高温西晒、暴雨闷热与出差浇水规划","shortWater":"高频检查，清晨浇水更稳","shortFeed":"健康旺长继续薄肥，休眠停肥","shortAction":"西窗拉纱帘、规划假期代管","water":"改在清晨浇水让根系在升温前吸足水并及时散湿；空调房里靠近出风口的盆土干得快，别和阴角盆一刀切。","light":"西向和南向玻璃在午后极易形成“放大镜烤炉”，耐阴与薄叶植物拉薄纱帘或退后 0.5–1 米。","feedRepot":"旺长热带观叶仍可按稀释低浓度施肥；进入高温半休眠的多肉立刻停肥、暂停非紧急换盆。","watch":"连续阴雨后第一天突然放晴是晒伤和黑腐高发日！室内吹空调时别让冷风直吹发财树、琴叶榕和竹芋。","focus":{"foliage":"水培瓶夏天温度高、阳光强，记得给透明玻璃套遮光罩并每周换水洗瓶防发浑。","succulent":"超过 30°C 开始控水遮阴，浇水只在傍晚通风好时沿盆边少量给水，绝不闷湿过夜。","orchid":"加强空气流通防细菌性软腐，喷雾后确保叶片 1 小时内干爽。","pet":"夏天若准备使用肥皂水或园艺油清虫，务必先把猫狗带离房间并等叶面彻底干透再放回。"},"tools":[{"href":"travel-water.html#travel-check","label":"出门旅行分盆托管自查"},{"href":"water-cloudy.html#water-cloudy-check","label":"夏季水培防浑水自查"},{"href":"garden.html","label":"打印夏季托养检查单"}]},{"seasonKey":"summer","seasonLabel":"盛夏酷暑期","headline":"稳度酷暑：通风降温、防叶螨爆发与多肉严控水","shortWater":"热带勤查，多肉极少控水","shortFeed":"高温超 32°C 暂停施肥","shortAction":"加强通风、查叶螨与防晒","water":"热带观叶（绿萝、龟背竹、蕨类）需水达全年高点，务必先摸深土再浇透沥干；多肉则相反，宁干皱不闷湿。","light":"拉起防晒薄帘过滤正午到 16 点的烈日，但别把房间全天拉黑导致耐阴植物闷暗烂根。","feedRepot":"室内持续闷热高于 32°C 时一律暂停施肥和换盆，减少根系渗透压负担，优先保通风与稳根。","watch":"7 月是红蜘蛛、蓟马和多肉黑腐的头号爆发期：看到叶片失绿细点立刻白纸拍叶，看到透明果冻叶立刻隔离停水。","focus":{"foliage":"给蕨类和竹芋用湿卵石托盘或加湿器稳湿度，避免空调热冷风直吹导致焦边卷叶。","succulent":"用电风扇微风吹拂改善闷热，发现 1–2 片透明化水叶立刻清理隔离并 24 小时复查。","orchid":"夏季蝴蝶兰主攻长新叶和新根，保持散射光与透气树皮，暂不追求高温催花。","pet":"假期请朋友上门照顾时，从“我的花园”导出并打印带宠物安全标注的托养手册。"},"tools":[{"href":"diagnose.html","label":"黄叶/化水/白点综合诊断向导"},{"href":"succulent-collapse.html#succulent-check","label":"多肉化水紧急自查"},{"href":"travel-water.html#travel-check","label":"出差/假期浇水方案自查"}]},{"seasonKey":"summer","seasonLabel":"晚夏过渡期","headline":"防秋老虎：维持通风补水，提前规划秋季球根与换盆","shortWater":"保持实测，防暴热失水","shortFeed":"凉爽后可补最后几轮薄肥","shortAction":"冲盐洗盆、预订秋植球根","water":"连续夏季施肥和自来水浇灌后，如果盆沿出现白圈且盆土排水畅通，可借一次需水日用清水慢淋排走多余盐分。","light":"日落开始提前，但午后西晒依然毒辣；等气温明显转凉后再把拉开的薄纱帘慢慢收回。","feedRepot":"气温跌回 28°C 以下时，活跃生长的绿植可再补 1–2 次薄肥；想冬天室内看风信子/郁金香的现在就可以用花期倒推计算器规划春化日期。","watch":"夏末虫口密度常达高峰，清查吊盆、藤本与室外露养盆底（把室外盆搬回前先排查蜗牛、蚂蚁和介壳虫）。","focus":{"foliage":"修剪夏季疯长的绿萝/常春藤老藤，给大叶植物淋浴冲灰并彻底沥干通风。","succulent":"晚夏夜温稍降时切忌立刻猛浇大水，等真正凉爽干燥再循序恢复正常浇透。","orchid":"检查水苔表面盐霜与气生根，为秋季 8–10°C 昼夜温差促花芽做好根系准备。","pet":"网购秋植郁金香、风信子和水仙种球时记住它们对猫狗有毒，储存冷藏箱时务必密封贴标。"},"tools":[{"href":"soil-crust.html#soil-crust-check","label":"排查盆沿盐霜与淋洗自查"},{"href":"bulb-flower-guide.html#bulb-planner","label":"冬季球根花期倒推计算器"},{"href":"pest-article.html#compare","label":"夏末虫害清理对比指南"}]},{"seasonKey":"autumn","seasonLabel":"早秋温和期","headline":"二次小高峰：露养植物回室检疫、最后一批换盆与蝴蝶兰促花芽","shortWater":"干速放缓，逐步拉长间隔","shortFeed":"本月收尾施肥（减半浓度）","shortAction":"室外盆检疫入室、最后换盆","water":"白昼缩短、气温转凉，盆土蒸发速度开始下降；不要沿用盛夏的浇水间隔，重新用木签和盆重核对。","light":"太阳高度角回落，之前退到房间深处的植物可慢慢挪回窗边亮区，趁温和秋光积累越冬养分。","feedRepot":"这是冬季休眠前最后一次适合补救性换盆和扦插的温和窗口；大多数室内植物在本月施完最后一次减半液肥后准备停肥。","watch":"把夏天搬去阳台/院子的盆栽趁夜间跌破 12–15°C 前移回室内，入室前冲洗叶背并查盆底孔，隔离 2 周防带虫进屋。","focus":{"foliage":"刚搬回室内的龟背竹、琴叶榕会有短暂适应期，先放在光线最接近室外阴影的亮窗边减少落叶。","succulent":"早秋温差大、光线柔和，是多肉全年最容易上色出状态、恢复根系饱满的季节。","orchid":"给蝴蝶兰创造 2–4 周夜间 14–16°C 的温和凉意（白昼 22–25°C），是诱导抽新花梗的关键信号。","pet":"室外回屋的植物重新进入宠物活动区，记得把有毒盆栽放回猫狗够不到的花架。"},"tools":[{"href":"window-light.html","label":"回室选最亮窗位匹配器"},{"href":"phalaenopsis-care.html#phalaenopsis-check","label":"蝴蝶兰促花梗与护根自查"},{"href":"pest-article.html#compare","label":"回室前防带虫检疫清单"}]},{"seasonKey":"autumn","seasonLabel":"仲秋降温期","headline":"转入越冬节奏：全面停肥、启动球根冷藏并调校秋冬光位","shortWater":"明显减少，严防盆底积冷湿","shortFeed":"全面停肥（除补光旺长株）","shortAction":"启动球根春化、清洗窗玻璃","water":"浇水间隔通常比夏天拉长一半以上；阴雨连绵时宁可多等几天，冷湿盆土是最容易闷烂热带根系的组合。","light":"擦亮窗玻璃和叶片灰尘，能白白多赚 15%–20% 宝贵秋冬季自然光；检查是否需要给暗角绿植添置定时 LED 植物灯。","feedRepot":"全面停肥（除非在强效植物灯下持续抽新叶）；停止常规换盆。开始把风信子、郁金香、水仙球根放入 4–9°C 冷藏春化。","watch":"开暖气/地暖前提前检查花盆与暖气片距离（至少隔开 1 米），避免第一天供暖就把竹芋和蕨类烤干。","focus":{"foliage":"少量最底层老叶发黄脱落属于秋日换叶常态；若中上部成片发黄则立刻停水查根。","succulent":"逐步延长多肉与仙人掌断水周期，露养盆在夜温跌破 5–8°C 前全部搬进明亮室内。","orchid":"秋凉后留意蝴蝶兰叶腋伸出的光滑扁头新花梗（不同于圆润带绿尖的气生根），避免碰断。","pet":"如果把球根种球放进家用冰箱冷藏，务必远离苹果/香蕉（防乙烯消苞）且贴好警示防误拿。"},"tools":[{"href":"bulb-flower-guide.html#bulb-planner","label":"计算球根冷藏与移入日期"},{"href":"lighting-guide.html#lighting-check","label":"秋冬自然光与补光灯自查"},{"href":"watering-guide.html#waterLog","label":"更新秋冬浇水间隔记录"}]},{"seasonKey":"autumn","seasonLabel":"深秋入冬期","headline":"防寒保湿：开启暖气后的湿度平衡、低光控水与防冷风","shortWater":"拉长至 1.5–2 倍间隔","shortFeed":"全月停肥","shortAction":"远离暖气风口、稳定湿度","water":"低光照与低温双重叠加，几乎所有观叶植物耗水明显下降；每次浇水前把手指探深一点再决定。","light":"白昼已接近全年最短，如果加装了 LED 植物灯，用定时插座固定每天 8–10 小时开灯，切勿 24 小时常亮。","feedRepot":"保持停肥停换盆；顺便用“我的花园”导出一次 JSON 备份，记录下每盆植物入冬前的健康基线。","watch":"供暖季最常见的两大杀手：紧贴暖气片被烤焦，或因为“觉得干”而给休眠湿土反复浇水导致烂根。","focus":{"foliage":"把喜湿的竹芋、蕨类集中成小组摆放（形成局部微气候），提高湿度比单盆喷水更稳。","succulent":"沙漠仙人掌与多数多肉进入低温休眠，保持明亮干燥；蟹爪兰等圣诞附生仙人掌反而在孕蕾，需保持微潮明亮。","orchid":"抽出的蝴蝶兰花梗用小夹子轻轻固定在支柱上，保持朝向光源不变，花苞膨大前不要猛转花盆。","pet":"节日前购买装饰绿植（如常春藤、一品红、圣诞冬青）前，务必核对猫狗安全性。"},"tools":[{"href":"cactus-guide.html#cactus-check","label":"沙漠仙人掌 vs 蟹爪兰区分自查"},{"href":"diagnose.html","label":"深秋黄叶与焦边诊断向导"},{"href":"garden.html","label":"导出我的花园 JSON 备份"}]},{"seasonKey":"winter","seasonLabel":"初冬低光期","headline":"全年最短日照：极简养护、护住花苞与节假日安全摆位","shortWater":"全年最低，宁干勿湿","shortFeed":"全月停肥","shortAction":"防冷窗冻伤、节假日托管","water":"冬至前后自然光全年最弱，多数室内植物进入低耗水模式。每次浇水用室温水并确保 15 分钟内倒净托盘余水。","light":"把耐寒差的热带植物远离夜里拉帘后的冰冷玻璃，开门通风换气时避免寒风直接灌到叶片上。","feedRepot":"不施肥、不换盆；按倒推日历将已完成冷藏生根的风信子或纸白水仙移入温暖散射光室内催花。","watch":"年底外出过节前先按实测干速分组：多数耐旱盆冬季撑 10–15 天毫无压力，千万别在出门前“多浇点保险水”把根泡烂！","focus":{"foliage":"虎皮兰、金钱树、发财树冬季最怕冷湿烂根，出门前干一点反而最安全。","succulent":"多肉与仙人掌在明亮冷凉窗台几乎断水越冬，注意玻璃结霜时垫纸板隔寒。","orchid":"蝴蝶兰与纸白水仙迎来花期，远离暖气口和圣诞果盘，避免刚鼓起的花苞发黄掉落。","pet":"节假日访客多、花礼多，收到未知花束或盆栽立刻用宠物安全自查表核对（尤其警惕百合对猫的剧毒）。"},"tools":[{"href":"travel-water.html#travel-check","label":"年底外出分盆托管自查"},{"href":"pet-safety.html","label":"节日花礼猫狗安全自查"},{"href":"bulb-flower-guide.html#bulb-planner","label":"催花球根移室节点核对"}]}],"labels":{"southNote":"已自动切换南半球季节：南半球 {m} 对应 {s} 养护节奏。","northNote":"北半球 {m} · {s}","waterTitle":"浇水与湿度","lightTitle":"光照与温度","feedTitle":"施肥、换盆与繁殖","watchTitle":"本月高发隐患","focusTitles":{"all":"四大品类本月要点速览","foliage":"观叶与客厅大盆专项提醒","succulent":"多肉、仙人掌与耐旱植物专项提醒","orchid":"蝴蝶兰与球根花卉专项提醒","pet":"养猫狗家庭本月专项提醒"},"focusLabels":{"foliage":"观叶/大盆","succulent":"多肉/耐旱","orchid":"兰花/球根","pet":"猫狗安全"},"toolsTitle":"本月最常用工具与指南：","copied":"已复制当前月度日历链接","statusFmt":"当前查看：{hem} · {m}（{s}）","hemNorth":"北半球","hemSouth":"南半球"}}</script>
+<script defer src="js/calendar-guide.js"></script>
+</div>
+</main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
+<footer class="footer"><small class="art-note">植物与养护配图由 AI 生成，仅供对照参考。</small><div class="endmark"><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><a class="directory-link" href="./#directory">养护速查目录</a></div>
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">绿植养护指南</p>
+        <p class="footer__desc">帮助每一位植物新手轻松上手，让绿色生活触手可及。我们相信，每个人都能成为优秀的植物守护者。</p>
+      </div>
+      <div>
+        <p class="footer__title">快速链接</p>
+        <ul class="footer__links">
+          <li><a href="./">首页</a></li>
+          <li><a href="tools.html">免费工具箱</a></li>
+          <li><a href="diagnose.html">症状综合诊断</a></li>
+          <li><a href="calendar.html">月度养护日历</a></li>
+          <li><a href="window-light.html">窗向光照匹配</a></li>
+          <li><a href="pet-safety.html">宠物安全自查</a></li>
+          <li><a href="garden.html">我的花园</a></li>
+          <li><a href="articles.html">文章列表</a></li>
+          <li><a href="encyclopedia.html">植物百科</a></li>
+          <li><a href="pest-article.html">病虫害</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">法律信息</p>
+        <ul class="footer__links">
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="credits.html">图片来源与版权</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">植物分类</p>
+        <ul class="footer__links">
+          <li><a href="category-foliage.html">观叶植物</a></li>
+          <li><a href="category-succulent.html">多肉仙人掌</a></li>
+          <li><a href="category-flowering.html">开花植物</a></li>
+          <li><a href="category-large-plants.html">大型绿植</a></li>
+          <li><a href="category-hydroponic.html">水培水生</a></li>
+          <li><a href="category-fern-special.html">蕨类与另类</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 绿植养护指南. 保留所有权利.</p>
+      <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
+           按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
+           避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
+      <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

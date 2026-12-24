@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monthly plant care calendar · Plant Care Guide</title><meta name="description" content="Month-by-month indoor houseplant care calendar for Northern and Southern Hemispheres covering watering, light, fertilising, repotting and pest alerts with a printable sheet.">
+<link rel="canonical" href="https://plant-care-guide.xyz/en-calendar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plant Care Guide">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Monthly plant care calendar · Plant Care Guide">
+<meta property="og:description" content="Month-by-month indoor houseplant care calendar for Northern and Southern Hemispheres covering watering, light, fertilising, repotting and pest alerts with a printable sheet.">
+<meta property="og:url" content="https://plant-care-guide.xyz/en-calendar.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Monthly plant care calendar · Plant Care Guide">
+<meta name="twitter:description" content="Month-by-month indoor houseplant care calendar for Northern and Southern Hemispheres covering watering, light, fertilising, repotting and pest alerts with a printable sheet.">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/hero.webp">
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/calendar.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-calendar.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-calendar.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/calendar.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://plant-care-guide.xyz/en-calendar.html#faq","mainEntity":[{"@type":"Question","name":"When should I start and stop fertilising indoor houseplants?","acceptedAnswer":{"@type":"Answer","text":"In the Northern Hemisphere, begin diluted feeding in March–April once you spot active new shoots and continue through September. Taper off in October and pause through November–February unless a plant is actively growing under strong supplemental grow lights."}},{"@type":"Question","name":"What are the best months to repot and propagate houseplants?","acceptedAnswer":{"@type":"Answer","text":"Spring (March–May in the Northern Hemisphere; September–November in the Southern Hemisphere) is the prime window for repotting, division, and stem cuttings because lengthening daylight speeds root recovery. Outside emergency root-rot rescue, avoid disturbing roots during peak summer heat or deep winter rest."}},{"@type":"Question","name":"How much does houseplant watering change between summer and winter?","acceptedAnswer":{"@type":"Answer","text":"Often by 1.5× to 3×. Shorter winter days sharply slow transpiration, stretching a pot’s drying cycle from 5–7 days in summer to 14–25 days in winter. Indoor heating dries room air quickly, yet deep soil still dries slowly—always check pot weight and deep moisture first."}},{"@type":"Question","name":"How does the monthly care calendar work in the Southern Hemisphere?","acceptedAnswer":{"@type":"Answer","text":"Switch Hemisphere to Southern Hemisphere above and every month automatically shifts by 6 seasonal months—for instance, January displays mid-summer heat and pest guidance, July shows deep-winter rest and chill protection, and October highlights spring repotting."}}]}</script>
+<meta name="theme-color" content="#184936"><link rel="icon" href="assets/sprig.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/editions.css"><link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body><a class="skip-link" href="#content">Skip to main content</a><header class="mast"><div><a class="wordmark" href="en-index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">Plant Care Guide</a><nav class="routes" aria-label="Main navigation"><a href="care-en.html">Plants</a><a href="en-articles.html">Guides</a><a href="en-tools.html">Tools</a><a href="en-pet-safety.html">Pet safety</a><a href="en-garden.html">My garden</a><a href="en-index.html#visual-check">Leaf check</a></nav><nav class="editions" aria-label="Language"><a lang="zh-CN" href="calendar.html">中文</a> · <a aria-current="page" lang="en" href="en-calendar.html">English</a> · <a lang="it" href="it-calendar.html">Italiano</a></nav></div></header>
+<div id="content" tabindex="-1"></div><main><h1>Monthly plant care calendar</h1><p class="hub-lead">Indoor watering, feeding, repotting, and pest risk shift dramatically across the year. Choose your hemisphere, month, and plant focus to see exactly what to do—and what to pause—right now, or print a clean monthly fridge checklist.</p>
+<form id="cal-form" class="wl-controls" aria-label="Select hemisphere, month and plant focus">
+  <div class="wl-grid-inputs">
+    <label for="cal-hemisphere">Hemisphere
+      <select id="cal-hemisphere">
+        <option value="north" selected>Northern Hemisphere (US / Europe / Asia)</option>
+        <option value="south">Southern Hemisphere (AU / NZ / South America — flipped)</option>
+      </select>
+    </label>
+    <label for="cal-month">Month
+      <select id="cal-month"><option value="1" selected>January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+    </label>
+    <label for="cal-focus">Plant focus
+      <select id="cal-focus">
+        <option value="all" selected>All houseplants (complete checklist)</option>
+        <option value="foliage">Tropical foliage &amp; floor trees</option>
+        <option value="succulent">Succulents, cacti &amp; drought-tolerant</option>
+        <option value="orchid">Orchids &amp; flowering bulbs</option>
+        <option value="pet">Pet-safe homes (cats &amp; dogs)</option>
+      </select>
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="cal-status" aria-live="polite">Automatically highlights the current month—switch any month or hemisphere anytime.</output>
+    <div class="wl-action-btns">
+      <button type="button" id="cal-print" class="pet-swap-btn">Print monthly sheet</button>
+      <button type="button" id="cal-copy" class="pet-swap-btn">Copy link</button>
+      <button type="button" id="cal-reset" class="clear-query" hidden>Back to current month</button>
+    </div>
+    <span id="cal-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="cal-spotlight" class="cal-spotlight" data-season="winter" aria-live="polite">
+  <h2>Low sun, slow drying: stretch watering and guard against cold glass</h2>
+  <p>Short days cut water use by half or more. Weigh pots, test deep soil, use room-temperature water, and empty saucers promptly.</p>
+</section>
+<section class="hub-section" id="cal-year-overview">
+  <h2>Full 12-month indoor plant care overview</h2>
+  <p>Listed by Northern Hemisphere month with the equivalent Southern Hemisphere month shown alongside—fully readable without JavaScript and ready to print.</p>
+  <div class="table-scroll">
+    <table class="cal-table">
+      <thead>
+        <tr>
+          <th scope="col">Month</th>
+          <th scope="col">Phase</th>
+          <th scope="col">Watering</th>
+          <th scope="col">Feeding</th>
+          <th scope="col">Key tasks</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr>
+        <th scope="row">January<small class="cal-south-sub">(South: July)</small></th>
+        <td>Mid-winter rest</td>
+        <td>Minimal watering (wait for deep dry)</td>
+        <td>Pause fertiliser</td>
+        <td>Dust leaves, guard from icy glass</td>
+      </tr>
+<tr>
+        <th scope="row">February<small class="cal-south-sub">(South: August)</small></th>
+        <td>Late-winter wake-up</td>
+        <td>Check weekly as light increases</td>
+        <td>Wait for visible new shoots</td>
+        <td>Check root-bound pots &amp; mix</td>
+      </tr>
+<tr>
+        <th scope="row">March<small class="cal-south-sub">(South: September)</small></th>
+        <td>Early spring growth</td>
+        <td>Drying speeds up; regular checks</td>
+        <td>Start half-strength on new shoots</td>
+        <td>First repots &amp; prune leggy stems</td>
+      </tr>
+<tr>
+        <th scope="row">April<small class="cal-south-sub">(South: October)</small></th>
+        <td>Mid-spring peak</td>
+        <td>Steady soak-and-drain routine</td>
+        <td>Regular diluted label feed</td>
+        <td>Main repotting &amp; propagation</td>
+      </tr>
+<tr>
+        <th scope="row">May<small class="cal-south-sub">(South: November)</small></th>
+        <td>Late spring surge</td>
+        <td>Check more often on warm days</td>
+        <td>Steady diluted feeding</td>
+        <td>Finish repots, scout leaf undersides</td>
+      </tr>
+<tr>
+        <th scope="row">June<small class="cal-south-sub">(South: December)</small></th>
+        <td>Early summer heat</td>
+        <td>Frequent checks; morning watering</td>
+        <td>Light feed active growers; pause resting</td>
+        <td>Shade west glass, plan holiday care</td>
+      </tr>
+<tr>
+        <th scope="row">July<small class="cal-south-sub">(South: January)</small></th>
+        <td>Mid-summer peak heat</td>
+        <td>Check tropicals often; rest succulents</td>
+        <td>Pause fertiliser above 32°C</td>
+        <td>Boost airflow, check mites &amp; shade</td>
+      </tr>
+<tr>
+        <th scope="row">August<small class="cal-south-sub">(South: February)</small></th>
+        <td>Late summer transition</td>
+        <td>Stay alert during late heat waves</td>
+        <td>Light feed as heat eases</td>
+        <td>Flush salt buildup, order bulbs</td>
+      </tr>
+<tr>
+        <th scope="row">September<small class="cal-south-sub">(South: March)</small></th>
+        <td>Early autumn balance</td>
+        <td>Drying slows slightly; re-check</td>
+        <td>Final half-strength feedings</td>
+        <td>Quarantine patio pots, final repots</td>
+      </tr>
+<tr>
+        <th scope="row">October<small class="cal-south-sub">(South: April)</small></th>
+        <td>Mid-autumn slowdown</td>
+        <td>Cut back; avoid cold soggy bottoms</td>
+        <td>Stop feeding (except lit growers)</td>
+        <td>Start bulb chilling, clean windows</td>
+      </tr>
+<tr>
+        <th scope="row">November<small class="cal-south-sub">(South: May)</small></th>
+        <td>Late autumn prep</td>
+        <td>Stretch intervals 1.5–2× longer</td>
+        <td>Pause fertiliser</td>
+        <td>Move from heaters, steady humidity</td>
+      </tr>
+<tr>
+        <th scope="row">December<small class="cal-south-sub">(South: June)</small></th>
+        <td>Early winter solstice</td>
+        <td>Lowest of the year; err dry</td>
+        <td>No fertiliser</td>
+        <td>Block window chill, holiday prep</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="hub-section hub-note" id="cal-more-tools">
+  <h2>Turn monthly guidance into per-pot reminders</h2>
+  <p><a href="en-garden.html">My Garden (.ics reminders &amp; sitter sheet) →</a> · <a href="en-diagnose.html">Symptom diagnosis wizard →</a> · <a href="en-window-light.html">Window-light matcher →</a> · <a href="en-tools.html">All free plant tools →</a></p>
+</section>
+<section class="faq-section" id="cal-faq">
+  <h2>Seasonal care FAQ</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">When should I start and stop fertilising indoor houseplants?</summary><div class="faq__a"><p>In the Northern Hemisphere, begin diluted feeding in March–April once you spot active new shoots and continue through September. Taper off in October and pause through November–February unless a plant is actively growing under strong supplemental grow lights.</p></div></details>
+<details class="faq"><summary class="faq__q">What are the best months to repot and propagate houseplants?</summary><div class="faq__a"><p>Spring (March–May in the Northern Hemisphere; September–November in the Southern Hemisphere) is the prime window for repotting, division, and stem cuttings because lengthening daylight speeds root recovery. Outside emergency root-rot rescue, avoid disturbing roots during peak summer heat or deep winter rest.</p></div></details>
+<details class="faq"><summary class="faq__q">How much does houseplant watering change between summer and winter?</summary><div class="faq__a"><p>Often by 1.5× to 3×. Shorter winter days sharply slow transpiration, stretching a pot’s drying cycle from 5–7 days in summer to 14–25 days in winter. Indoor heating dries room air quickly, yet deep soil still dries slowly—always check pot weight and deep moisture first.</p></div></details>
+<details class="faq"><summary class="faq__q">How does the monthly care calendar work in the Southern Hemisphere?</summary><div class="faq__a"><p>Switch Hemisphere to Southern Hemisphere above and every month automatically shifts by 6 seasonal months—for instance, January displays mid-summer heat and pest guidance, July shows deep-winter rest and chill protection, and October highlights spring repotting.</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="calendar-data">{"months":["January","February","March","April","May","June","July","August","September","October","November","December"],"seasons":[{"seasonKey":"winter","seasonLabel":"Mid-winter rest","headline":"Low sun, slow drying: stretch watering and guard against cold glass","shortWater":"Minimal watering (wait for deep dry)","shortFeed":"Pause fertiliser","shortAction":"Dust leaves, guard from icy glass","water":"Short days cut water use by half or more. Weigh pots, test deep soil, use room-temperature water, and empty saucers promptly.","light":"Wipe dust off broad leaves to boost winter light, move dim-corner pots closer to glass, and keep leaves off icy panes behind night curtains.","feedRepot":"Hold off feeding and routine repotting for dormant plants (outside emergency root-rot rescue) until spring shoots appear.","watch":"Indoor heating drops humidity sharply—watch calatheas and ferns for crispy tips and inspect undersides for spider mites.","focus":{"foliage":"Stretch watering for pothos, monstera, and ficus; keep floor trees stationary to prevent stress leaf drop.","succulent":"Keep snake plants, succulents, and desert cacti nearly dry above 10°C in the sunniest window.","orchid":"Keep blooming moth orchids away from night chill and fruit bowls; check inner moss before watering.","pet":"With pets indoors longer, keep winter bulbs (hyacinth, paperwhites) and toxic foliage well out of chewing reach."},"tools":[{"href":"en-watering-guide.html#waterLog","label":"Log slower winter intervals"},{"href":"en-orchid-buds.html#orchid-buds-check","label":"Winter orchid bud-blast check"},{"href":"en-window-light.html","label":"Re-check low winter window light"}]},{"seasonKey":"winter","seasonLabel":"Late-winter wake-up","headline":"Days lengthen: inspect root-bound pots and plan spring repotting","shortWater":"Check weekly as light increases","shortFeed":"Wait for visible new shoots","shortAction":"Check root-bound pots & mix","water":"Lengthening daylight gradually speeds drying on sunny sills, yet nights remain cool—stay guided by pot weight.","light":"Rotate upright plants 90° every two weeks for even growth and move winter-weary plants toward brighter glass.","feedRepot":"Inspect drainage holes for circling roots and calculate how many litres of fresh mix you will need for spring repotting.","watch":"Late cold snaps still chill windowsills at night; inspect soil surfaces and stems early for fungus gnats or scale.","focus":{"foliage":"Trim winter-yellowed lower leaves and check moss poles or stakes ahead of spring growth.","succulent":"Stay conservative with water; gradually reintroduce stronger morning sun over 1–2 weeks.","orchid":"As orchid spikes finish blooming, assess root health before deciding whether to keep or cut the spike.","pet":"Before spring plant shopping, shortlist ASPCA non-toxic picks suited to each window."},"tools":[{"href":"en-repotting-guide.html#soil-volume","label":"Estimate spring potting mix litres"},{"href":"en-repotting-guide.html#pot-fit","label":"Check repotting pot clearance"},{"href":"en-pet-safety.html","label":"Shortlist pet-safe plants"}]},{"seasonKey":"spring","seasonLabel":"Early spring growth","headline":"New shoots appear: begin repotting and light spring feeding","shortWater":"Drying speeds up; regular checks","shortFeed":"Start half-strength on new shoots","shortAction":"First repots & prune leggy stems","water":"Warmer days and brighter light speed evaporation—resume regular soil-depth and pot-weight checks.","light":"Rising sun angles brighten south/west sills—pull delicate ferns and calatheas slightly back or behind a sheer curtain.","feedRepot":"Start diluted half-strength fertiliser only on plants pushing active growth, and repot root-bound plants one pot size up (2–4 cm wider).","watch":"Skip feeding for 2–4 weeks after repotting into fresh pre-charged mix, and avoid drenching mildly drooping newly repotted roots.","focus":{"foliage":"Trim winter-leggy pothos and spider-plant vines and root healthy node cuttings in clean water.","succulent":"Succulents re-enter active growth—gradually restore deeper watering and airy gritty repots.","orchid":"Repot finished moth orchids whose old moss has broken down into fresh bark or airy sphagnum.","pet":"Sweep up spilled perlite, slow-release pellets, and trimmed toxic stems promptly during repotting."},"tools":[{"href":"en-fertilizer-guide.html#dose","label":"Calculate half-strength liquid feed"},{"href":"en-propagation-guide.html#propagation-check","label":"Spring propagation check"},{"href":"en-repotting-guide.html#soil-volume","label":"Potting mix volume calculator"}]},{"seasonKey":"spring","seasonLabel":"Mid-spring peak","headline":"Prime month for repotting, division, cuttings & steady feeding","shortWater":"Steady soak-and-drain routine","shortFeed":"Regular diluted label feed","shortAction":"Main repotting & propagation","water":"Expanding leaves draw water faster—water thoroughly until runoff appears and discard saucer water to prevent salt buildup.","light":"Bright spring daylight fuels fenestrated monstera leaves and hoya buds—position slow growers in prime bright indirect light.","feedRepot":"Best month all year to repot floor trees, divide crowded snake plants or calatheas, and feed actively growing plants every 2–4 weeks.","watch":"Open windows can bring aphids or thrips indoors; quarantine any newly bought plants for 2 weeks before grouping them.","focus":{"foliage":"Tie climbing aroids gently by the main stem (never petioles) and plan floor-plant spacing.","succulent":"Prime colour and growth season for succulents—soak when fully dry and root crisp stem cuttings.","orchid":"Feed orchids lightly once green root tips appear; after bulbs fade, remove spent flowers but keep green foliage to recharge.","pet":"Upgrading a floor corner? Choose ASPCA pet-safe money tree or areca palm instead of toxic ficus or monstera."},"tools":[{"href":"en-araceae-guide.html#araceae-check","label":"Aroid staking & support check"},{"href":"en-garden.html#mix","label":"Potting mix ratio calculator"},{"href":"en-large-plant-guide.html#space-fit","label":"Large floor-plant space calculator"}]},{"seasonKey":"spring","seasonLabel":"Late spring surge","headline":"Fast growth: match watering pace, prep summer shade & scout pests","shortWater":"Check more often on warm days","shortFeed":"Steady diluted feeding","shortAction":"Finish repots, scout leaf undersides","water":"Small and terracotta pots dry quickly now—group thirsty plants separately from drought-tolerant pots so you don’t overwater the latter.","light":"If moving indoor plants onto a shaded patio for summer, acclimatise them in bright shade for 7–10 days first—direct sun scorches indoor leaves fast.","feedRepot":"Wrap up remaining repotting before high summer heat hits; keep liquid feed diluted and avoid doubling up on slow-release granules.","watch":"Scout undersides of ivy, calatheas, and palms weekly before hot weather accelerates spider-mite breeding.","focus":{"foliage":"Log real drying cycles for fast-growing foliage now so summer holiday care is effortless.","succulent":"Prepare summer shade cloth and rain shelter for succulents; skip watering ahead of humid rainstorms.","orchid":"Shield orchids from midday glare, water in the morning, and blot any water out of the leaf crown.","pet":"When shifting pots onto balconies or bright patios, double-check pet access around toxic ficus and lilies."},"tools":[{"href":"en-leaf-specks.html#specks-check","label":"Early spider-mite & thrips check"},{"href":"en-succulent-summer.html#summer-check","label":"Summer succulent prep check"},{"href":"en-window-light.html","label":"Check bright summer window bands"}]},{"seasonKey":"summer","seasonLabel":"Early summer heat","headline":"Beat rising heat: prevent sun scorch, humid rot & plan travel care","shortWater":"Frequent checks; morning watering","shortFeed":"Light feed active growers; pause resting","shortAction":"Shade west glass, plan holiday care","water":"Water in the morning so roots hydrate before midday heat; pots near AC airflow dry differently from still corners.","light":"West and south panes heat up rapidly in the afternoon—pull thin-leaved plants back 0.5–1 m or filter glare with a sheer curtain.","feedRepot":"Keep feeding thriving tropicals lightly, but stop fertilising heat-resting succulents and defer routine repotting.","watch":"The first bright sunny day after overcast rain is prime scorch and rot weather; keep AC blasts off ficus and calatheas.","focus":{"foliage":"Warm bright rooms breed algae in hydroponic jars—slip clear glass into an opaque sleeve and refresh water weekly.","succulent":"Above 30°C, shade succulents and water sparingly along the rim only on breezy evenings.","orchid":"Prioritise gentle airflow to prevent bacterial soft rot and never leave water sitting in leaf crowns.","pet":"If treating summer pests with insecticidal soap or horticultural oil, keep pets out until foliage dries completely."},"tools":[{"href":"en-travel-water.html#travel-check","label":"Holiday watering group planner"},{"href":"en-water-cloudy.html#water-cloudy-check","label":"Summer cloudy-jar check"},{"href":"en-garden.html","label":"Print plant-sitter care sheet"}]},{"seasonKey":"summer","seasonLabel":"Mid-summer peak heat","headline":"Peak heat survival: airflow, spider-mite vigilance & succulent restraint","shortWater":"Check tropicals often; rest succulents","shortFeed":"Pause fertiliser above 32°C","shortAction":"Boost airflow, check mites & shade","water":"Tropical foliage hits peak thirst—check deep mix frequently and drain well—while heat-dormant succulents stay far safer dry.","light":"Filter harsh noon–4 pm glare with sheer curtains without plunging the whole room into dark stale shade.","feedRepot":"Pause fertiliser and repotting whenever indoor temperatures stay above 32°C to avoid scorching heat-stressed roots.","watch":"Peak month for spider mites, thrips, and succulent collapse—run the white-paper tap test at the first sign of stippling.","focus":{"foliage":"Stabilise humidity for ferns and calatheas away from direct AC streams to prevent curled brown edges.","succulent":"Run gentle fan airflow in humid rooms; isolate immediately if even 1–2 leaves turn translucent.","orchid":"Summer is leaf-and-root building season for Phalaenopsis—keep airy media and bright shade, not flower forcing.","pet":"Heading away? Print the sitter handbook from My Garden with clear per-pot watering and pet-safety notes."},"tools":[{"href":"en-diagnose.html","label":"Open Symptom Diagnosis Wizard"},{"href":"en-succulent-collapse.html#succulent-check","label":"Succulent collapse emergency check"},{"href":"en-travel-water.html#travel-check","label":"Holiday watering check"}]},{"seasonKey":"summer","seasonLabel":"Late summer transition","headline":"Guard against late heat waves while planning autumn bulbs & tidy-ups","shortWater":"Stay alert during late heat waves","shortFeed":"Light feed as heat eases","shortAction":"Flush salt buildup, order bulbs","water":"After months of summer watering and feeding, flush well-draining pots with plain water on a regular watering day if white mineral rings appear.","light":"Days shorten slightly yet late-summer afternoon glare stays strong—keep sheer protection until heat truly breaks.","feedRepot":"Once indoor heat drops below 28°C, resume light feeding briefly—and use the Bulb Bloom Planner now if you want winter indoor hyacinths or tulips.","watch":"Late summer is high pest season—check hanging baskets and inspect outdoor-summered pots carefully before bringing them back inside.","focus":{"foliage":"Trim unruly summer vines and give sturdy broad-leaved plants a gentle lukewarm dust rinse.","succulent":"Resist heavy watering during early cool nights—wait until daytime heat also eases before soaking.","orchid":"Check moss for salt crust and ensure strong roots ahead of autumn’s cool-night spike trigger.","pet":"Ordering autumn bulbs (tulip, hyacinth, daffodil)? All are toxic to cats and dogs—store and chill in sealed labelled containers."},"tools":[{"href":"en-soil-crust.html#soil-crust-check","label":"Mineral salt crust check"},{"href":"en-bulb-flower-guide.html#bulb-planner","label":"Bulb bloom backwards planner"},{"href":"en-pest-article.html#compare","label":"Late-summer pest treatment guide"}]},{"seasonKey":"autumn","seasonLabel":"Early autumn balance","headline":"Gentle second wind: bring patio pots inside, last repots & orchid spike prep","shortWater":"Drying slows slightly; re-check","shortFeed":"Final half-strength feedings","shortAction":"Quarantine patio pots, final repots","water":"Shorter days and cooler air slow drying—drop peak-summer watering habits and rely on pot weight again.","light":"As sun softens, shift indoor plants closer to windows so they bank energy before winter.","feedRepot":"Last gentle window for needed repots before winter dormancy; give active growers their final half-strength feed of the year.","watch":"Bring outdoor-summered tropicals inside before night lows dip below 12–15°C; rinse foliage, inspect drain holes, and quarantine 2 weeks.","focus":{"foliage":"Place returning patio ficus and monstera in your brightest indirect window to soften indoor transition drop.","succulent":"Crisp early-autumn light and cool nights revive succulents—resume full soak-and-dry cycles.","orchid":"Giving moth orchids 2–4 weeks of cooler nights (14–16°C vs 22–25°C days) triggers new flower spikes.","pet":"As patio pots return indoors, verify toxic plants go straight back onto pet-inaccessible shelves."},"tools":[{"href":"en-window-light.html","label":"Pick brightest indoor return spot"},{"href":"en-phalaenopsis-care.html#phalaenopsis-check","label":"Orchid spike & root check"},{"href":"en-pest-article.html#compare","label":"Pre-indoor pest quarantine guide"}]},{"seasonKey":"autumn","seasonLabel":"Mid-autumn slowdown","headline":"Shift toward winter: stop feeding, start bulb chilling & adjust light","shortWater":"Cut back; avoid cold soggy bottoms","shortFeed":"Stop feeding (except lit growers)","shortAction":"Start bulb chilling, clean windows","water":"Watering intervals often stretch 50%+ longer now—cool, soggy soil is the fastest route to autumn root rot.","light":"Clean both window glass and dusty leaves to reclaim 15–20% daylight, and set up timed LED grow lights for dim corners.","feedRepot":"Stop feeding and routine repotting; begin 4–9°C cold-chilling hyacinth, tulip, and daffodil bulbs for winter blooms.","watch":"Before turning heaters on, move pots at least 1 metre away from radiators and vents so dry heat doesn’t crisp leaves overnight.","focus":{"foliage":"A few yellowing lowest leaves are normal autumn shedding; widespread upper yellowing signals overwatering.","succulent":"Stretch succulent watering further and move frost-tender pots indoors before nights fall below 5–8°C.","orchid":"Watch leaf axils for smooth, mitten-tipped orchid flower spikes (distinct from round-tipped aerial roots).","pet":"Chill bulbs in sealed labelled bags away from ripening apples/bananas (ethylene ruins buds) and out of pet reach."},"tools":[{"href":"en-bulb-flower-guide.html#bulb-planner","label":"Calculate bulb chilling & forcing dates"},{"href":"en-lighting-guide.html#lighting-check","label":"Autumn daylight & grow-light check"},{"href":"en-watering-guide.html#waterLog","label":"Update autumn watering log"}]},{"seasonKey":"autumn","seasonLabel":"Late autumn prep","headline":"Cold-weather setup: balance heater dryness, cut water & block draughts","shortWater":"Stretch intervals 1.5–2× longer","shortFeed":"Pause fertiliser","shortAction":"Move from heaters, steady humidity","water":"Dimmer days and cooler rooms cut water demand sharply—test deeper into the pot before pouring.","light":"Days are near their shortest—put LED grow lights on an 8–10 hour daily timer and always leave a dark night rest.","feedRepot":"Stay off fertiliser and repotting; export a JSON backup from My Garden to keep your pre-winter plant notes safe.","watch":"Two classic heating-season traps: radiator scorch and watering dormant damp soil simply because room air feels dry.","focus":{"foliage":"Cluster humidity-loving calatheas and ferns together to raise local humidity more steadily than misting.","succulent":"Desert cacti rest dry and bright, while holiday/Christmas cacti set buds now and need light even moisture.","orchid":"Clip emerging orchid spikes gently to stakes and stop rotating the pot once buds form.","pet":"Before buying festive winter plants (ivy, poinsettia, holly), check pet toxicity carefully."},"tools":[{"href":"en-cactus-guide.html#cactus-check","label":"Desert vs holiday cactus check"},{"href":"en-diagnose.html","label":"Autumn yellow-leaf diagnosis"},{"href":"en-garden.html","label":"Back up My Garden JSON"}]},{"seasonKey":"winter","seasonLabel":"Early winter solstice","headline":"Shortest days of the year: minimal watering, protect blooms & festive pet safety","shortWater":"Lowest of the year; err dry","shortFeed":"No fertiliser","shortAction":"Block window chill, holiday prep","water":"Around solstice, indoor daylight hits its annual low. Use room-temperature water sparingly and drain every drop from saucers.","light":"Keep tropicals inside night curtains away from freezing glass, and shield foliage when airing out rooms in cold air.","feedRepot":"Skip feeding and repotting; bring properly chilled, rooted hyacinth or paperwhite bulbs into warm bright rooms per your bloom schedule.","watch":"Travelling for holidays? In winter most pots last far longer than you think—never give an “extra insurance soak” right before leaving.","focus":{"foliage":"Snake plants, ZZ plants, and money trees rot quickly in cold damp mix—slightly dry is safest over holidays.","succulent":"Keep succulents bright and nearly dry; slip cardboard between pots and frosty window panes on freezing nights.","orchid":"Keep blooming orchids and paperwhites clear of heaters and holiday fruit bowls to prevent bud blast.","pet":"Received holiday gift plants or bouquets? Check every species on our Pet-Safety Checker (especially lilies around cats)."},"tools":[{"href":"en-travel-water.html#travel-check","label":"Holiday travel watering check"},{"href":"en-pet-safety.html","label":"Holiday gift pet-safety check"},{"href":"en-bulb-flower-guide.html#bulb-planner","label":"Check bulb forcing milestone"}]}],"labels":{"southNote":"Southern Hemisphere active: {m} follows the {s} care cycle.","northNote":"Northern Hemisphere · {m} · {s}","waterTitle":"Watering & humidity","lightTitle":"Light & temperature","feedTitle":"Feeding, repotting & propagation","watchTitle":"Monthly watch-out","focusTitles":{"all":"Highlights by plant type this month","foliage":"Tropical foliage & floor trees focus","succulent":"Succulents, cacti & drought-tolerant focus","orchid":"Orchids & flowering bulbs focus","pet":"Pet-safe household focus (cats & dogs)"},"focusLabels":{"foliage":"Foliage & trees","succulent":"Succulents","orchid":"Orchids & bulbs","pet":"Pet-safe homes"},"toolsTitle":"Best tools & guides for this month:","copied":"Calendar link copied","statusFmt":"Viewing: {hem} · {m} ({s})","hemNorth":"Northern Hemisphere","hemSouth":"Southern Hemisphere"}}</script>
+<script defer src="js/calendar-guide.js"></script></main>
+<footer><small class="art-note">AI-generated plant and care illustrations are for reference only.</small><div class="endmark"><a class="wordmark" href="en-index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">Plant Care Guide</a><a class="directory-link" href="en-index.html#directory">Care directory</a></div><a href="en-tools.html">Free plant tools</a> · <a href="en-diagnose.html">Symptom diagnosis wizard</a> · <a href="en-calendar.html">Monthly plant care calendar</a> · <a href="en-window-light.html">Window-light plant matcher</a> · <a href="en-pet-safety.html">Pet-safe plant checker</a> · <a href="en-about.html">About</a> · <a href="en-privacy.html">Privacy</a> · <a href="en-credits.html">Credits</a> · <a href="en-contact.html">Contact</a></footer></body></html>

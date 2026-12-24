@@ -40,6 +40,8 @@ https://plant-care-guide.xyz/water-cloudy.html
 https://plant-care-guide.xyz/tools.html
 https://plant-care-guide.xyz/pet-safety.html
 https://plant-care-guide.xyz/window-light.html
+https://plant-care-guide.xyz/diagnose.html
+https://plant-care-guide.xyz/calendar.html
 https://plant-care-guide.xyz/plant-pothos.html
 https://plant-care-guide.xyz/plant-snake.html
 https://plant-care-guide.xyz/plant-monstera.html
@@ -117,8 +119,10 @@ https://plant-care-guide.xyz/en-bathroom-light.html
 https://plant-care-guide.xyz/en-bulb-flower-guide.html
 https://plant-care-guide.xyz/en-cactus-guide.html
 https://plant-care-guide.xyz/en-calathea-care.html
+https://plant-care-guide.xyz/en-calendar.html
 https://plant-care-guide.xyz/en-contact.html
 https://plant-care-guide.xyz/en-credits.html
+https://plant-care-guide.xyz/en-diagnose.html
 https://plant-care-guide.xyz/care-en.html
 https://plant-care-guide.xyz/en-fern-care-guide.html
 https://plant-care-guide.xyz/en-fertilizer-guide.html
@@ -226,8 +230,10 @@ https://plant-care-guide.xyz/it-bathroom-light.html
 https://plant-care-guide.xyz/it-bulb-flower-guide.html
 https://plant-care-guide.xyz/it-cactus-guide.html
 https://plant-care-guide.xyz/it-calathea-care.html
+https://plant-care-guide.xyz/it-calendar.html
 https://plant-care-guide.xyz/it-contact.html
 https://plant-care-guide.xyz/it-credits.html
+https://plant-care-guide.xyz/it-diagnose.html
 https://plant-care-guide.xyz/care-it.html
 https://plant-care-guide.xyz/it-fern-care-guide.html
 https://plant-care-guide.xyz/it-fertilizer-guide.html

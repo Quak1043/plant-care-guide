@@ -1037,6 +1037,155 @@ for (const lang of ['zh-CN', 'en', 'it']) {
   assert.equal(wHem.value, 'north');
   assert.equal(wDir.value, 'south');
   assert.equal(new URL(wWin.location.href).search, '');
+
+  // Symptom diagnosis wizard (cause ranking, invalid param fallback, URL sync, reset)
+  const dRoot = new MockElement('main');
+  const dForm = new MockElement('form', { id: 'diag-form' });
+  const dGroup = new MockElement('select', { id: 'diag-group', value: 'any' });
+  const dSym = new MockElement('select', { id: 'diag-symptom', value: 'yellow' });
+  const dSoil = new MockElement('select', { id: 'diag-soil', value: 'unsure' });
+  const dSum = new MockElement('output', { id: 'diag-summary' });
+  const dCopy = new MockElement('button', { id: 'diag-copy' });
+  const dReset = new MockElement('button', { id: 'diag-reset', hidden: true });
+  const dCopyStatus = new MockElement('span', { id: 'diag-copy-status' });
+  dForm.append(dGroup, dSym, dSoil, dSum, dCopy, dReset, dCopyStatus);
+  const dResult = new MockElement('section', { id: 'diag-result' });
+  const makeCause = (title) => ({ title, summary: 'sum', check: 'chk', avoid: 'avd', links: [{ href: 'en-tools.html', label: 'Tools' }] });
+  const dData = new MockElement('script', {
+    id: 'diagnose-data',
+    textContent: JSON.stringify({
+      causes: {
+        overwater_rot: makeCause('Overwatering'),
+        underwater_dry: makeCause('Underwatering'),
+        check_soil_first: makeCause('Check soil'),
+        succulent_rot: makeCause('Succulent rot'),
+        hydro_cloudy: makeCause('Hydro cloudy'),
+        humidity_water_scorch: makeCause('Dry air'),
+        airplant_care: makeCause('Airplant'),
+        pests_mites_thrips: makeCause('Mites & thrips'),
+        soil_crust_mould: makeCause('Soil crust'),
+        env_shock_drop: makeCause('Env shock'),
+        low_light_stretch: makeCause('Low light'),
+      },
+      labels: { rank1: 'Primary', rank2: 'Also', checkTitle: 'Check: ', avoidTitle: 'Avoid: ', linksTitle: 'Links:', copied: 'Copied', summaryFmt: 'Top {n}' },
+    }),
+  });
+  dRoot.append(dForm, dResult, dData);
+
+  const { context: dCtx, win: dWin } = makeSandbox(lang, dRoot, {
+    url: 'https://plant-care-guide.xyz/en-diagnose.html?group=bogus&symptom=nope&soil=bad',
+  });
+  runScript('js/diagnose.js', dCtx);
+  assert.equal(dResult.dataset.primary, 'check_soil_first', `Invalid diagnose params must fall back safely (${lang})`);
+
+  dGroup.value = 'aroid';
+  dSoil.value = 'wet';
+  dSoil.dispatchEvent(new MockEvent('change'));
+  assert.equal(dResult.dataset.primary, 'overwater_rot', `Aroid + yellow + wet must rank overwater_rot first (${lang})`);
+  assert.equal(new URL(dWin.location.href).searchParams.get('group'), 'aroid');
+  assert.equal(new URL(dWin.location.href).searchParams.get('soil'), 'wet');
+
+  dGroup.value = 'succulent';
+  dSym.value = 'mushy';
+  dSym.dispatchEvent(new MockEvent('change'));
+  assert.equal(dResult.dataset.primary, 'succulent_rot', `Succulent + mushy must rank succulent_rot first (${lang})`);
+
+  dGroup.value = 'any';
+  dSym.value = 'pests';
+  dSoil.value = 'unsure';
+  dSym.dispatchEvent(new MockEvent('change'));
+  assert.equal(dResult.dataset.primary, 'pests_mites_thrips', `Pests symptom must rank pests_mites_thrips first (${lang})`);
+
+  dGroup.value = 'water';
+  dSym.value = 'yellow';
+  dSoil.value = 'waterjar';
+  dSoil.dispatchEvent(new MockEvent('change'));
+  assert.equal(dResult.dataset.primary, 'hydro_cloudy', `Waterjar clue must rank hydro_cloudy first (${lang})`);
+
+  dReset.click();
+  assert.equal(dGroup.value, 'any');
+  assert.equal(dSym.value, 'yellow');
+  assert.equal(new URL(dWin.location.href).search, '');
+
+  // 12-month seasonal care calendar (hemisphere flip, focus filter, print, invalid param fallback, reset)
+  const cRoot = new MockElement('main');
+  const cForm = new MockElement('form', { id: 'cal-form' });
+  const cHem = new MockElement('select', { id: 'cal-hemisphere', value: 'north' });
+  const cMonth = new MockElement('select', { id: 'cal-month', value: '1' });
+  const cFocus = new MockElement('select', { id: 'cal-focus', value: 'all' });
+  const cStatus = new MockElement('output', { id: 'cal-status' });
+  const cPrint = new MockElement('button', { id: 'cal-print' });
+  const cCopy = new MockElement('button', { id: 'cal-copy' });
+  const cReset = new MockElement('button', { id: 'cal-reset', hidden: true });
+  const cCopyStatus = new MockElement('span', { id: 'cal-copy-status' });
+  cForm.append(cHem, cMonth, cFocus, cStatus, cPrint, cCopy, cReset, cCopyStatus);
+  const cSpot = new MockElement('section', { id: 'cal-spotlight' });
+  const seasonKeys = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'];
+  const cData = new MockElement('script', {
+    id: 'calendar-data',
+    textContent: JSON.stringify({
+      months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      seasons: seasonKeys.map((sk, idx) => ({
+        seasonKey: sk,
+        seasonLabel: sk + '-' + idx,
+        headline: 'Headline ' + idx,
+        water: 'Water ' + idx,
+        light: 'Light ' + idx,
+        feedRepot: 'Feed ' + idx,
+        watch: 'Watch ' + idx,
+        focus: { foliage: 'F' + idx, succulent: 'S' + idx, orchid: 'O' + idx, pet: 'PetNote-' + idx },
+        tools: [{ href: 'en-tools.html', label: 'Tools' }],
+      })),
+      labels: {
+        southNote: 'South {m} {s}',
+        northNote: 'North {m} {s}',
+        waterTitle: 'Water',
+        lightTitle: 'Light',
+        feedTitle: 'Feed',
+        watchTitle: 'Watch',
+        focusTitles: { all: 'All', foliage: 'Foliage', succulent: 'Succulent', orchid: 'Orchid', pet: 'Pet' },
+        focusLabels: { foliage: 'Foliage', succulent: 'Succulent', orchid: 'Orchid', pet: 'Pet' },
+        toolsTitle: 'Tools:',
+        copied: 'Copied',
+        statusFmt: '{hem} {m} {s}',
+        hemNorth: 'North',
+        hemSouth: 'South',
+      },
+    }),
+  });
+  cRoot.append(cForm, cSpot, cData);
+
+  const { context: cCtx, win: cWin } = makeSandbox(lang, cRoot, {
+    url: 'https://plant-care-guide.xyz/en-calendar.html?hem=mars&month=99&focus=bogus',
+  });
+  let calPrintCalls = 0;
+  cWin.print = () => { calPrintCalls += 1; };
+  runScript('js/calendar-guide.js', cCtx);
+  assert.equal(cHem.value, 'north', `Invalid hemisphere param must fall back to north (${lang})`);
+  assert.equal(cFocus.value, 'all', `Invalid focus param must fall back to all (${lang})`);
+
+  // January in North = winter; January in South = summer!
+  cMonth.value = '1';
+  cMonth.dispatchEvent(new MockEvent('change'));
+  assert.equal(cSpot.dataset.season, 'winter', `Northern Jan must be winter (${lang})`);
+
+  cHem.value = 'south';
+  cHem.dispatchEvent(new MockEvent('change'));
+  assert.equal(cSpot.dataset.season, 'summer', `Southern Jan must flip to summer (${lang})`);
+  assert.equal(new URL(cWin.location.href).searchParams.get('hem'), 'south');
+
+  cFocus.value = 'pet';
+  cFocus.dispatchEvent(new MockEvent('change'));
+  assert.equal(new URL(cWin.location.href).searchParams.get('focus'), 'pet');
+  assert.ok(cSpot.querySelector('.cal-focus-box').querySelectorAll('p').some((p) => p.textContent.includes('PetNote-6')));
+
+  cPrint.click();
+  assert.equal(calPrintCalls, 1, `Calendar print button must invoke window.print() (${lang})`);
+
+  cReset.click();
+  assert.equal(cHem.value, 'north');
+  assert.equal(cFocus.value, 'all');
+  assert.equal(new URL(cWin.location.href).search, '');
 }
 
 /* ----------------------------------------------- 8. Test js/care-check.js */
@@ -1330,5 +1479,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety & window-light verified.'
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose & calendar-guide verified.'
 );

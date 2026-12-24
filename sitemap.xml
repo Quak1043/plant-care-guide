@@ -252,6 +252,12 @@
     <loc>https://plant-care-guide.xyz/window-light.html</loc>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/diagnose.html</loc>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/calendar.html</loc>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/plant-pothos.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pothos.webp</image:loc></image:image>
@@ -702,10 +708,16 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/calathea-care-step-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/en-calendar.html</loc>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/en-contact.html</loc>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/en-credits.html</loc>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/en-diagnose.html</loc>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/care-en.html</loc>
@@ -1341,10 +1353,16 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/calathea-care-step-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/it-calendar.html</loc>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/it-contact.html</loc>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/it-credits.html</loc>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/it-diagnose.html</loc>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/care-it.html</loc>

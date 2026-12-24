@@ -28,6 +28,8 @@
         "links": [
           { "label": "首页", "href": "index.html" },
           { "label": "免费工具箱", "href": "tools.html" },
+          { "label": "症状综合诊断", "href": "diagnose.html" },
+          { "label": "月度养护日历", "href": "calendar.html" },
           { "label": "窗向光照匹配", "href": "window-light.html" },
           { "label": "宠物安全自查", "href": "pet-safety.html" },
           { "label": "我的花园", "href": "garden.html" },

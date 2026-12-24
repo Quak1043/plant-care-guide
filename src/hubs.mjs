@@ -193,6 +193,26 @@ export function renderToolsHub(i, url, t) {
 
   const planners = [
     {
+      href: url('diagnose'),
+      badge: t('综合诊断', 'Triage wizard', 'Diagnosi guidata'),
+      title: t('室内植物症状与虫害综合诊断向导', 'Interactive symptom & pest diagnosis wizard', 'Diagnosi guidata sintomi e parassiti'),
+      desc: t(
+        '组合植物类别、黄叶/焦边/化水/白点症状与深层盆土线索，实时排序原因、给出 60 秒验证法并直达对应自查工具。',
+        'Combine plant group, visible symptom, and deep soil clue to get ranked causes, a 60-second check, and direct tool links.',
+        'Combina tipo di pianta, sintomo e stato del terriccio per ottenere cause ordinate, verifica in 60 secondi e link diretti.'
+      ),
+    },
+    {
+      href: url('calendar'),
+      badge: t('全年 12 月', '12-month guide', '12 mesi'),
+      title: t('室内植物 12 个月季节养护日历', '12-month seasonal houseplant care calendar', 'Calendario cure mensili piante da interno'),
+      desc: t(
+        '支持南北半球自动切换、按品类筛选每月浇水/施肥/换盆/防虫重点，并可一键打印成冰箱贴月度检查单。',
+        'Hemisphere-aware monthly watering, feeding, repotting, and pest tasks by plant group, with a one-click printable sheet.',
+        'Guida mese per mese per entrambi gli emisferi su acqua, concime, rinvaso e parassiti, con scheda mensile stampabile.'
+      ),
+    },
+    {
       href: url('window-light'),
       badge: t('窗向测光', 'Window matcher', 'Luce finestra'),
       title: t('窗向光照与房间选植匹配器', 'Window-light & room plant matcher', 'Abbinamento luce finestra e piante'),
@@ -277,7 +297,7 @@ export function renderToolsHub(i, url, t) {
   )}</p>
 <div class="hub-stats" aria-label="${esc(t('工具数量概览', 'Tool overview', 'Panoramica strumenti'))}">
   <div><strong>6</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
-  <div><strong>6</strong><span>${esc(t('套筛选与记录工具', 'Matchers, logs & printables', 'Filtri, diari e stampe'))}</span></div>
+  <div><strong>8</strong><span>${esc(t('套向导、匹配与日历工具', 'Wizards, matchers & calendars', 'Guide interattive e calendari'))}</span></div>
   <div><strong>${checks.length}</strong><span>${esc(t('项症状诊断自查', 'Symptom decision checks', 'Verifiche guidate'))}</span></div>
 </div>
 <section class="hub-section" id="calculators">
@@ -285,7 +305,7 @@ export function renderToolsHub(i, url, t) {
   ${renderCards(calculators)}
 </section>
 <section class="hub-section" id="planners">
-  <h2>${esc(t('窗向测光、宠物安全与日常记录（6 套）', 'Matchers, pet safety & printables (6)', 'Luce, sicurezza animali e diario (6)'))}</h2>
+  <h2>${esc(t('诊断向导、月度日历、窗向测光与宠物安全（8 套）', 'Wizards, calendar, light matcher & pet safety (8)', 'Diagnosi, calendario, luce e sicurezza animali (8)'))}</h2>
   ${renderCards(planners)}
 </section>
 <section class="hub-section" id="symptom-checks">

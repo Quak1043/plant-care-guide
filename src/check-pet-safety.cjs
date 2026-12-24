@@ -27,7 +27,7 @@ const { chromium } = require('playwright-core');
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
       assert.equal(await page.locator('#calculators .hub-card').count(), 6);
-      assert.equal(await page.locator('#planners .hub-card').count(), 6);
+      assert.equal(await page.locator('#planners .hub-card').count(), 8);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
 
       // 2. Pet-safety checker & safe-swap finder
@@ -113,9 +113,48 @@ const { chromium } = require('playwright-core');
       await page.locator('#guide-faq details.faq summary').first().click();
       assert.equal(await page.locator('#guide-faq details.faq').first().evaluate((el) => el.open), true);
 
+      // 6. Interactive Symptom & Pest Diagnosis Wizard at 320px
+      await page.goto(`http://localhost/${prefix}diagnose.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} diagnose overflow`);
+      assert.equal(await page.locator('#diag-result').getAttribute('data-primary'), 'check_soil_first');
+      await page.locator('#diag-group').selectOption('aroid');
+      await page.locator('#diag-soil').selectOption('wet');
+      assert.equal(await page.locator('#diag-result').getAttribute('data-primary'), 'overwater_rot');
+      assert.equal(await page.locator('#diag-result .diag-card').count(), 2);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} diagnose result overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#diag-group').inputValue(), 'aroid');
+      assert.equal(await page.locator('#diag-soil').inputValue(), 'wet');
+      assert.equal(await page.locator('#diag-result').getAttribute('data-primary'), 'overwater_rot');
+      await page.locator('#diag-symptom').selectOption('pests');
+      assert.equal(await page.locator('#diag-result').getAttribute('data-primary'), 'pests_mites_thrips');
+      await page.locator('#diag-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#diag-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#diag-faq details.faq').first().evaluate((el) => el.open), true);
+
+      // 7. 12-Month Seasonal Care Calendar at 320px (hemisphere flip, focus, reload, reset)
+      await page.goto(`http://localhost/${prefix}calendar.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} calendar overflow`);
+      await page.locator('#cal-month').selectOption('1');
+      assert.equal(await page.locator('#cal-spotlight').getAttribute('data-season'), 'winter');
+      await page.locator('#cal-hemisphere').selectOption('south');
+      assert.equal(await page.locator('#cal-spotlight').getAttribute('data-season'), 'summer');
+      await page.locator('#cal-focus').selectOption('pet');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} calendar spotlight overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#cal-hemisphere').inputValue(), 'south');
+      assert.equal(await page.locator('#cal-month').inputValue(), '1');
+      assert.equal(await page.locator('#cal-focus').inputValue(), 'pet');
+      assert.equal(await page.locator('#cal-spotlight').getAttribute('data-season'), 'summer');
+      await page.locator('#cal-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#cal-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#cal-faq details.faq').first().evaluate((el) => el.open), true);
+
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
       await context.close();
-      console.log(`${prefix || 'zh'} tools hub & pet-safety checker passed`);
+      console.log(`${prefix || 'zh'} tools hub, diagnose, calendar & pet-safety passed`);
     }));
   } finally {
     await browser.close();

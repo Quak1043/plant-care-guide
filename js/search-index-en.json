@@ -499,9 +499,23 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 6 calculators, 26 checks & printables",
+    "sub": "Tool hub · 6 calculators, 8 wizards & 26 checks",
     "url": "en-tools.html",
     "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space"
+  },
+  {
+    "kind": "tool",
+    "title": "Interactive symptom & pest diagnosis wizard",
+    "sub": "Tool · Rank causes from leaf, soil & pest clues",
+    "url": "en-diagnose.html",
+    "keywords": "diagnose wizard yellow leaves brown tips drooping root rot mushy spider mites thrips mould bud drop"
+  },
+  {
+    "kind": "tool",
+    "title": "12-month seasonal houseplant care calendar",
+    "sub": "Tool · Northern & Southern Hemisphere monthly tasks",
+    "url": "en-calendar.html",
+    "keywords": "calendar monthly seasonal schedule spring summer autumn winter hemisphere repotting fertilising print"
   },
   {
     "kind": "tool",

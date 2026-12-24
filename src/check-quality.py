@@ -391,6 +391,8 @@ def main() -> int:
             "tools.html",
             "pet-safety.html",
             "window-light.html",
+            "diagnose.html",
+            "calendar.html",
             "repotting-guide.html#soil-volume",
             "fertilizer-guide.html#dose",
             "watering-guide.html#waterLog",
@@ -535,6 +537,14 @@ def main() -> int:
         wl_html = (ROOT / f"{prefix}window-light.html").read_text("utf8")
         if 'id="window-light-data"' not in wl_html or 'src="js/window-light.js"' not in wl_html or '"FAQPage"' not in wl_html:
             fail("hubs", f"{prefix}window-light.html missing window-light-data, script or FAQPage JSON-LD")
+        diag_html = (ROOT / f"{prefix}diagnose.html").read_text("utf8")
+        diag_faqs = diag_html.count('class="faq"')
+        if 'id="diagnose-data"' not in diag_html or 'src="js/diagnose.js"' not in diag_html or '"FAQPage"' not in diag_html or diag_faqs < 4:
+            fail("hubs", f"{prefix}diagnose.html missing diagnose-data, script, FAQPage JSON-LD or 4 visible FAQs")
+        cal_html = (ROOT / f"{prefix}calendar.html").read_text("utf8")
+        cal_faqs = cal_html.count('class="faq"')
+        if 'id="calendar-data"' not in cal_html or 'src="js/calendar-guide.js"' not in cal_html or '"FAQPage"' not in cal_html or 'class="cal-table"' not in cal_html or cal_faqs < 4:
+            fail("hubs", f"{prefix}calendar.html missing calendar-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
 
     check_labels = set()
     # Verify interactive decision tools are rendered on all three editions
@@ -588,7 +598,7 @@ def main() -> int:
             fail("privacy-backup", f"{prefix}privacy.html: garden section does not disclose JSON backup export/import")
 
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'"):
+    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'diagnose'", "'calendar-guide'"):
         if tracked not in indexnow_src:
             fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 
