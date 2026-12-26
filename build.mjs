@@ -833,6 +833,7 @@ function renderShortcodes(html, ctx) {
         (p) => p.light
       )
     )
+    .replace(/\{\{growLightHub\}\}/g, () => renderGrowLightHub(0, (k) => `${k}.html`, (zh) => zh))
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
 
   out = fill(out, {
@@ -907,6 +908,8 @@ import { renderSoilMixHub, soilMixFaqs } from './src/soil-mix.mjs';
 import { renderWateringCalcHub, wateringCalcFaqs } from './src/watering-calc.mjs';
 import { renderCompareHub, compareFaqs } from './src/compare.mjs';
 import { renderQuizHub, quizFaqs } from './src/quiz.mjs';
+import { renderGrowLightHub, growLightFaqs } from './src/grow-light.mjs';
+import { writeLlmsTxt } from './src/llms.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
   const pages = await readJSON(join(SRC, 'data', 'pages.json'));
@@ -959,6 +962,7 @@ async function main() {
     if (merged.id === 'watering-calc') merged.faq = wateringCalcFaqs(0);
     if (merged.id === 'compare') merged.faq = compareFaqs(0);
     if (merged.id === 'quiz') merged.faq = quizFaqs(0);
+    if (merged.id === 'grow-light') merged.faq = growLightFaqs(0);
 
     const canonical = merged.id === 'home' ? `${site.url}/` : `${site.url}/${merged.file}`;
     const ogImageKey = merged.image || 'hero';
@@ -1394,8 +1398,11 @@ async function main() {
     'utf8'
   );
 
+  await writeLlmsTxt(ROOT, site, plants, pages);
+
   if (existsSync(join(ROOT, 'CNAME'))) console.log('  ✓ CNAME / ads.txt 保持不变');
   const totalSitemap = locations.length;
+  console.log(`  ✓ llms.txt                     已更新（AI 搜索信源索引）`);
   console.log(`  ✓ sitemap.xml                  ${totalSitemap} 条`);
   console.log('  ✓ robots.txt                   已移除对 /css/ 与 /js/ 的屏蔽');
 

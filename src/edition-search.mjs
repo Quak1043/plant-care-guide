@@ -98,9 +98,15 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 8 calculators, 10 wizards & 26 checks', 'Raccolta strumenti · 8 calcolatori, 10 guide e 26 verifiche'),
+        sub: t('Tool hub · 9 calculators, 10 wizards & 26 checks', 'Raccolta strumenti · 9 calcolatori, 10 guide e 26 verifiche'),
         url: url('tools'),
-        keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio'),
+        keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space grow light embed', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio lampada led'),
+      },
+      {
+        title: t('Indoor LED grow-light height & daily hours calculator', 'Calcolatore altezza e ore lampada LED per piante'),
+        sub: t('Tool · PPFD, timer hours, scorch height & monthly kWh', 'Strumento · PPFD, ore timer, distanza e kWh mensili'),
+        url: url('grow-light'),
+        keywords: t('grow light led lamp ppfd dli hours distance height wattage electricity winter dark room bathroom timer', 'lampada led piante luce artificiale ppfd ore timer distanza altezza watt consumo inverno stanza buia'),
       },
       {
         title: t('5-step houseplant finder quiz', 'Test: quale pianta da interno scegliere'),

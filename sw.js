@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plant-care-v9';
+const CACHE_VERSION = 'plant-care-v10';
 const CORE_SHELL = [
   './',
   'en-index.html',
@@ -18,6 +18,9 @@ const CORE_SHELL = [
   'window-light.html',
   'en-window-light.html',
   'it-window-light.html',
+  'grow-light.html',
+  'en-grow-light.html',
+  'it-grow-light.html',
   'diagnose.html',
   'en-diagnose.html',
   'it-diagnose.html',
@@ -47,6 +50,9 @@ const CORE_SHELL = [
   'js/calculators.js',
   'js/pet-safety.js',
   'js/window-light.js',
+  'js/grow-light.js',
+  'js/tools-embed.js',
+  'js/share-card.js',
   'js/diagnose.js',
   'js/calendar-guide.js',
   'js/soil-mix.js',

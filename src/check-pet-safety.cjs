@@ -23,12 +23,16 @@ const { chromium } = require('playwright-core');
         return route.fulfill({ path: file });
       });
 
-      // 1. Free tools hub: layout, counts, same-language links, 320px overflow
+      // 1. Free tools hub: layout, counts, embed widget, same-language links, 320px overflow
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
-      assert.equal(await page.locator('#calculators .hub-card').count(), 8);
+      assert.equal(await page.locator('#calculators .hub-card').count(), 9);
       assert.equal(await page.locator('#planners .hub-card').count(), 10);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
+      await page.locator('#embed-tool').selectOption('pet-safety');
+      const embedVal = await page.locator('#embed-code').inputValue();
+      assert.ok(embedVal.includes(`${prefix}pet-safety.html`) && !embedVal.includes('<script'), `${prefix || 'zh'} embed snippet invalid`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} embed widget overflow`);
 
       // 2. Pet-safety checker & safe-swap finder
       await page.goto(`http://localhost/${prefix}pet-safety.html`);
@@ -169,6 +173,9 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.locator('#sm-preset').inputValue(), 'succulent');
       assert.equal(await page.locator('#sm-volume').inputValue(), '12');
       assert.equal(await page.locator('#sm-climate').inputValue(), 'humid');
+      await page.locator('#sm-png').click();
+      const smPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(smPng.startsWith('data:image/png;base64,') && smPng.length > 5000, `${prefix || 'zh'} soil-mix PNG export failed`);
       await page.locator('#sm-reset').click();
       assert.equal(new URL(page.url()).search, '');
       await page.locator('#sm-faq details.faq summary').first().click();
@@ -190,6 +197,9 @@ const { chromium } = require('playwright-core');
       await page.locator('#wc-ics').click();
       const icsText = await page.evaluate(() => window.lastWateringIcs || '');
       assert.ok(icsText.includes('BEGIN:VCALENDAR') && icsText.includes('RRULE:FREQ=DAILY;INTERVAL='), `${prefix || 'zh'} watering-calc .ics generation failed`);
+      await page.locator('#wc-png').click();
+      const wcPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(wcPng.startsWith('data:image/png;base64,') && wcPng.length > 5000, `${prefix || 'zh'} watering-calc PNG export failed`);
       await page.locator('#wc-reset').click();
       assert.equal(new URL(page.url()).search, '');
       await page.locator('#wc-faq details.faq summary').first().click();
@@ -229,10 +239,30 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.locator('#qz-light').inputValue(), 'low');
       const cmpHref = await page.locator('.qz-compare-cta a').getAttribute('href');
       assert.ok(cmpHref && cmpHref.startsWith(`${prefix}compare.html?a=plant-parlor-palm&b=`), `${prefix || 'zh'} unexpected compare CTA: ${cmpHref}`);
+      await page.locator('#qz-png').click();
+      const qzPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(qzPng.startsWith('data:image/png;base64,') && qzPng.length > 5000, `${prefix || 'zh'} quiz PNG export failed`);
       await page.locator('#qz-reset').click();
       assert.equal(new URL(page.url()).search, '');
       await page.locator('#qz-faq details.faq summary').first().click();
       assert.equal(await page.locator('#qz-faq details.faq').first().evaluate((el) => el.open), true);
+
+      // 11b. LED Grow-Light Distance & Daily Hours Calculator at 320px
+      await page.goto(`http://localhost/${prefix}grow-light.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} grow-light overflow`);
+      assert.equal(await page.locator('#gl-result').getAttribute('data-status'), 'optimal');
+      await page.locator('#gl-plant').selectOption('low');
+      await page.locator('#gl-lamp').selectOption('panel');
+      await page.locator('#gl-dist').fill('15');
+      assert.equal(await page.locator('#gl-result').getAttribute('data-status'), 'too-close');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} grow-light result overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#gl-lamp').inputValue(), 'panel');
+      assert.equal(await page.locator('#gl-dist').inputValue(), '15');
+      await page.locator('#gl-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#gl-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#gl-faq details.faq').first().evaluate((el) => el.open), true);
 
       // 12. Category depth guide + trust pages at 320px (zero thin pages & zero overflow)
       await page.goto(`http://localhost/${prefix}category-air-plant.html`);

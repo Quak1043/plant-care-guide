@@ -1519,6 +1519,115 @@ for (const lang of ['zh-CN', 'en', 'it']) {
     assert.equal(qzLight.value, 'indirect');
     assert.equal(new URL(qzWin.location.href).search, '');
   }
+
+  // Grow-light height & daily hours calculator (scorch risk, weak light, wattage sync, invalid params, reset)
+  {
+    const glRoot = new MockElement('main');
+    const glForm = new MockElement('form', { id: 'gl-form' });
+    const glPlant = new MockElement('select', { id: 'gl-plant', value: 'indirect' });
+    const glLamp = new MockElement('select', { id: 'gl-lamp', value: 'bulb' });
+    const glDist = new MockElement('input', { id: 'gl-dist', type: 'number', value: '30' });
+    const glAmb = new MockElement('select', { id: 'gl-ambient', value: 'dim' });
+    const glWatts = new MockElement('input', { id: 'gl-watts', type: 'number', value: '18' });
+    const glStatus = new MockElement('output', { id: 'gl-status' });
+    const glCopy = new MockElement('button', { id: 'gl-copy' });
+    const glReset = new MockElement('button', { id: 'gl-reset', hidden: true });
+    const glCopyStatus = new MockElement('span', { id: 'gl-copy-status' });
+    glForm.append(glPlant, glLamp, glDist, glAmb, glWatts, glStatus, glCopy, glReset, glCopyStatus);
+    const glResult = new MockElement('section', { id: 'gl-result' });
+    const glData = new MockElement('script', {
+      id: 'grow-light-data',
+      textContent: JSON.stringify({
+        groups: [
+          { id: 'low', short: 'Low', minPpfd: 40, maxPpfd: 120, targetDli: 3.0, maxSafePpfd: 220 },
+          { id: 'indirect', short: 'Indirect', minPpfd: 100, maxPpfd: 240, targetDli: 6.5, maxSafePpfd: 360 },
+          { id: 'succulent', short: 'Succulent', minPpfd: 300, maxPpfd: 620, targetDli: 15.5, maxSafePpfd: 850 },
+        ],
+        lamps: [
+          { id: 'usb', defaultWatts: 12, ppfd30: 45, minSafeCm: 12 },
+          { id: 'bulb', defaultWatts: 18, ppfd30: 125, minSafeCm: 20 },
+          { id: 'panel', defaultWatts: 75, ppfd30: 440, minSafeCm: 30 },
+        ],
+        ambient: [
+          { id: 'none', dli: 0 },
+          { id: 'dim', dli: 1.5 },
+          { id: 'indirect', dli: 4.5 },
+        ],
+        labels: {
+          statusOptimal: 'Opt', statusClose: 'Close', statusFar: 'Far', statusSufficient: 'Suff',
+          runTimer: '{min}-{max}h', runShort: '{min}-{max}h', raiseTo: 'Raise {cm} {min}-{max}h', lowerTo: 'Lower {cm} {min}-{max}h',
+          intensityTitle: 'PPFD', intensityBody: '{ppfd} {dist} {minP}-{maxP} {dli}',
+          heightTitle: 'Height', heightOptimal: '{dist} {recMin}-{recMax}', heightClose: '{dist} {plant} {maxSafe} {recMin}-{recMax}', heightFar: '{dist} {recMin}-{recMax}',
+          powerTitle: 'Power', powerBody: '{watts}W {avgH}h {kwh}kWh',
+          linksTitle: 'Links', links: [{ href: 'en-window-light.html', label: 'Window' }],
+          copied: 'Copied', statusFmt: '{plant} {dist} {ppfd} {headline}',
+        },
+      }),
+    });
+    glRoot.append(glForm, glResult, glData);
+
+    const { context: glCtx, win: glWin } = makeSandbox(lang, glRoot, {
+      url: 'https://plant-care-guide.xyz/en-grow-light.html?plant=bogus&lamp=mars&dist=999',
+    });
+    runScript('js/grow-light.js', glCtx);
+    assert.equal(glPlant.value, 'indirect', `Invalid grow-light plant must fall back (${lang})`);
+    assert.equal(glResult.dataset.status, 'optimal');
+    assert.ok(Number(glResult.dataset.hours) >= 10 && Number(glResult.dataset.hours) <= 14, `Default DLI timer hours must be realistic (${lang}): ${glResult.dataset.hours}`);
+
+    // Quantum panel at 15cm over low-light foliage must flag scorch risk ('too-close')
+    glPlant.value = 'low';
+    glLamp.value = 'panel';
+    glLamp.dispatchEvent(new MockEvent('change'));
+    assert.equal(glWatts.value, '75', `Changing fixture must sync default wattage (${lang})`);
+    glDist.value = '15';
+    glDist.dispatchEvent(new MockEvent('input'));
+    assert.equal(glResult.dataset.status, 'too-close', `Quantum panel at 15cm over low-light must warn too-close (${lang})`);
+    assert.equal(new URL(glWin.location.href).searchParams.get('lamp'), 'panel');
+
+    // Weak USB lamp at 60cm over succulents in windowless room must flag 'too-far'
+    glPlant.value = 'succulent';
+    glLamp.value = 'usb';
+    glLamp.dispatchEvent(new MockEvent('change'));
+    glAmb.value = 'none';
+    glDist.value = '60';
+    glDist.dispatchEvent(new MockEvent('input'));
+    assert.equal(glResult.dataset.status, 'too-far', `USB lamp at 60cm over succulents must warn too-far (${lang})`);
+
+    glReset.click();
+    assert.equal(glPlant.value, 'indirect');
+    assert.equal(glLamp.value, 'bulb');
+    assert.equal(glWatts.value, '18');
+    assert.equal(new URL(glWin.location.href).search, '');
+  }
+
+  // Club embed citation card widget (js/tools-embed.js)
+  {
+    const emRoot = new MockElement('main');
+    const emSel = new MockElement('select', { id: 'embed-tool', value: 'tools' });
+    const emCode = new MockElement('textarea', { id: 'embed-code' });
+    const emPrev = new MockElement('div', { id: 'embed-preview' });
+    const emCopy = new MockElement('button', { id: 'embed-copy' });
+    const emStatus = new MockElement('span', { id: 'embed-status' });
+    const emData = new MockElement('script', {
+      id: 'embed-widget-data',
+      textContent: JSON.stringify({
+        items: [
+          { id: 'tools', title: 'Tools Hub', desc: '45 free tools', url: 'https://plant-care-guide.xyz/en-tools.html' },
+          { id: 'pet-safety', title: 'Pet Safety', desc: 'ASPCA checker', url: 'https://plant-care-guide.xyz/en-pet-safety.html' },
+        ],
+        labels: { openCta: 'Open', cardNote: 'Free', copied: 'Copied HTML' },
+      }),
+    });
+    emRoot.append(emSel, emCode, emPrev, emCopy, emStatus, emData);
+
+    const { context: emCtx } = makeSandbox(lang, emRoot);
+    runScript('js/tools-embed.js', emCtx);
+    assert.ok(emCode.value.includes('https://plant-care-guide.xyz/en-tools.html'), `Embed snippet must render initial URL (${lang})`);
+    emSel.value = 'pet-safety';
+    emSel.dispatchEvent(new MockEvent('change'));
+    assert.ok(emCode.value.includes('https://plant-care-guide.xyz/en-pet-safety.html'), `Changing embed tool must update snippet (${lang})`);
+    assert.ok(!emCode.value.includes('<script'), `Embed snippet must remain zero-script (${lang})`);
+  }
 }
 
 /* ----------------------------------------------- 8. Test js/care-check.js */
@@ -1812,5 +1921,5 @@ for (const [rule, expectedFn] of Object.entries(decisionMatrix)) {
 
 console.log(
   `JS checks passed: ${jsCount} client scripts + ${mjsCount} build modules + sw.js syntax-checked; ` +
-    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, diagnose, calendar-guide, soil-mix, watering-calc, compare & quiz verified.'
+    'pot-fit, pothos-check (27x3), care-check (25 tools x 27x3), dose (3-lang), garden-store + editions + garden-quick, water-log, list-filter, edition-search, reader, calculators, pet-safety, window-light, grow-light, tools-embed, diagnose, calendar-guide, soil-mix, watering-calc, compare & quiz verified.'
 );

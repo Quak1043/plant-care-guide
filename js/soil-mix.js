@@ -3,6 +3,7 @@
   const form = document.getElementById('sm-form');
   const resultBox = document.getElementById('sm-result');
   const statusOut = document.getElementById('sm-status');
+  const pngBtn = document.getElementById('sm-png');
   const copyListBtn = document.getElementById('sm-copy-list');
   const copyLinkBtn = document.getElementById('sm-copy-link');
   const copyStatus = document.getElementById('sm-copy-status');
@@ -29,6 +30,7 @@
   const validClimates = new Set(['balanced', 'humid', 'dry']);
   const defaults = { preset: 'aroid', vol: 5, climate: 'balanced' };
   let lastPlainText = '';
+  let lastRender = null;
 
   function clampVol(raw) {
     const n = Number(raw);
@@ -188,6 +190,7 @@
       grid.append(card);
     }
     lastPlainText = plainLines.filter(Boolean).join('\n');
+    lastRender = { st, recipe, items, totalText: totalLine.textContent };
 
     const notesGrid = document.createElement('div');
     notesGrid.className = 'cal-grid';
@@ -287,6 +290,30 @@
       // fallback below
     }
     if (copyStatus) copyStatus.textContent = text;
+  }
+
+  if (pngBtn) {
+    pngBtn.addEventListener('click', () => {
+      if (!lastRender || typeof window === 'undefined' || !window.plantShareCard) return;
+      const { st, recipe, items, totalText } = lastRender;
+      const ok = window.plantShareCard.download({
+        filename: `potting-mix-${recipe.id}-${fmtNum(st.vol, 1)}L.png`,
+        eyebrow: labels.pngEyebrow || 'POTTING MIX RECIPE',
+        title: recipe.shortLabel,
+        subtitle: totalText,
+        segments: items.map((x) => ({ pct: x.pct, color: x.color })),
+        items: items.map((x) => {
+          const litres = (st.vol * x.pct) / 100;
+          const cups = litres / 0.236588;
+          const amountTxt = (labels.amountFmt || '{l} L (~{cups} cups)')
+            .replace('{l}', fmtNum(litres, 2))
+            .replace('{cups}', fmtNum(cups, 1));
+          return { tag: `${x.pct}% · ${amountTxt}`, label: x.name, detail: x.swap };
+        }),
+        footerNote: labels.pngFooter || '',
+      });
+      if (ok && copyStatus) copyStatus.textContent = labels.pngDone || 'PNG saved';
+    });
   }
 
   if (copyListBtn) {

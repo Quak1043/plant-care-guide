@@ -38,6 +38,7 @@ https://plant-care-guide.xyz/soil-crust.html
 https://plant-care-guide.xyz/leaf-specks.html
 https://plant-care-guide.xyz/water-cloudy.html
 https://plant-care-guide.xyz/tools.html
+https://plant-care-guide.xyz/grow-light.html
 https://plant-care-guide.xyz/pet-safety.html
 https://plant-care-guide.xyz/window-light.html
 https://plant-care-guide.xyz/diagnose.html
@@ -133,6 +134,7 @@ https://plant-care-guide.xyz/en-fern-care-guide.html
 https://plant-care-guide.xyz/en-fertilizer-guide.html
 https://plant-care-guide.xyz/en-fiddle-leaf-fig-care.html
 https://plant-care-guide.xyz/en-garden.html
+https://plant-care-guide.xyz/en-grow-light.html
 https://plant-care-guide.xyz/en-hydroponic-guide.html
 https://plant-care-guide.xyz/en-index.html
 https://plant-care-guide.xyz/en-large-plant-guide.html
@@ -248,6 +250,7 @@ https://plant-care-guide.xyz/it-fern-care-guide.html
 https://plant-care-guide.xyz/it-fertilizer-guide.html
 https://plant-care-guide.xyz/it-fiddle-leaf-fig-care.html
 https://plant-care-guide.xyz/it-garden.html
+https://plant-care-guide.xyz/it-grow-light.html
 https://plant-care-guide.xyz/it-hydroponic-guide.html
 https://plant-care-guide.xyz/it-index.html
 https://plant-care-guide.xyz/it-large-plant-guide.html

@@ -128,6 +128,9 @@ export function renderQuizHub(i, url, t, plants, name, lightText) {
         foliage: t('叶片舒展大气、四季常绿', 'Lush year-round foliage presence', 'Fogliame rigoglioso tutto l’anno'),
       },
       copied: t('已复制你的选植测试结果链接', 'Quiz result link copied', 'Link risultato test copiato'),
+      pngDone: t('已生成并下载 4:5 选植推荐分享图 (.png)', 'Saved 4:5 share card (.png)', 'Scheda condivisibile salvata (.png)'),
+      pngEyebrow: t('5 步室内选植测试结果', '5-STEP HOUSEPLANT QUIZ', 'TEST SCELTA PIANTA'),
+      pngFooter: t('免费三语室内植物养护工具 · 40 种图鉴与 ASPCA 宠物安全核查', 'Free trilingual houseplant tools · Zero ads · ASPCA pet safety', 'Strumenti gratuiti senza pubblicità · Verifica sicurezza ASPCA'),
       statusFmt: t('已为你从 40 种植物中筛选出前 {n} 名（首选：{top}）', 'Ranked top {n} from 40 species (Top pick: {top})', 'Selezionate le prime {n} su 40 specie (Scelta #1: {top})'),
     },
   };
@@ -237,6 +240,7 @@ export function renderQuizHub(i, url, t, plants, name, lightText) {
       t('调整上方 5 个问题，即时为你算出最匹配的 Top 3 室内植物。', 'Adjust any of the 5 answers above to rank your top 3 houseplant matches.', 'Modifica le 5 risposte sopra per calcolare le tue 3 piante ideali.')
     )}</output>
     <div class="wl-action-btns">
+      <button type="button" id="qz-png" class="pet-swap-btn">${esc(t('保存分享图 (.png)', 'Save share card (.png)', 'Salva scheda (.png)'))}</button>
       <button type="button" id="qz-copy" class="pet-swap-btn">${esc(t('复制测试结果链接', 'Copy result link', 'Copia link risultato'))}</button>
       <button type="button" id="qz-reset" class="clear-query" hidden>${esc(t('重新测试', 'Start over', 'Ricomincia'))}</button>
     </div>
@@ -281,5 +285,6 @@ ${faqs}
   </div>
 </section>
 <script type="application/json" id="quiz-data">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
+<script defer src="js/share-card.js"></script>
 <script defer src="js/quiz.js"></script>`;
 }

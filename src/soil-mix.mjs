@@ -346,6 +346,9 @@ export function renderSoilMixHub(i, url, t) {
       linksTitle: t('配套计算器与植物档案：', 'Related calculators & plant guides:', 'Calcolatori e schede collegate:'),
       copiedList: t('已复制配土购物与混合清单', 'Mixing recipe copied to clipboard', 'Ricetta copiata negli appunti'),
       copiedLink: t('已复制当前配方分享链接', 'Recipe link copied', 'Link ricetta copiato'),
+      pngDone: t('已生成并下载 4:5 配土配方分享图 (.png)', 'Saved 4:5 potting mix card (.png)', 'Scheda substrato salvata (.png)'),
+      pngEyebrow: t('室内植物配土配方卡', 'POTTING MIX RECIPE CARD', 'RICETTA SUBSTRATO'),
+      pngFooter: t('免费三语室内植物配土工具 · 8 套科属配方按湿度微调', 'Free trilingual potting mix generator · 8 recipes by humidity', 'Generatore gratuito ricette substrato · 8 formule'),
       listHeader: t('【室内植物配土清单】', 'Houseplant Potting Mix Recipe', 'Ricetta substrato piante da interno'),
       statusFmt: t('{name} · 总量 {vol} L · {note}', '{name} · {vol} L · {note}', '{name} · {vol} L · {note}'),
     },
@@ -419,6 +422,7 @@ export function renderSoilMixHub(i, url, t) {
       t('已按 5 L 天南星科标准配比换算，随时调整上方条件实时更新。', 'Calculated for 5 L chunky aroid mix—adjust any field above to recalculate.', 'Calcolato per 5 L di substrato per aracee: modifica i campi sopra per aggiornare.')
     )}</output>
     <div class="wl-action-btns">
+      <button type="button" id="sm-png" class="pet-swap-btn">${esc(t('保存配方图 (.png)', 'Save recipe card (.png)', 'Salva scheda (.png)'))}</button>
       <button type="button" id="sm-copy-list" class="pet-swap-btn">${esc(t('复制配土清单', 'Copy mixing list', 'Copia lista ingredienti'))}</button>
       <button type="button" id="sm-copy-link" class="pet-swap-btn">${esc(t('复制配方链接', 'Copy recipe link', 'Copia link ricetta'))}</button>
       <button type="button" id="sm-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>
@@ -465,5 +469,6 @@ ${faqs}
   </div>
 </section>
 <script type="application/json" id="soil-mix-data">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
+<script defer src="js/share-card.js"></script>
 <script defer src="js/soil-mix.js"></script>`;
 }

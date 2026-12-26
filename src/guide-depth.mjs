@@ -19,10 +19,16 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
 
   const hasExistingFaq = !i && html.includes('"@type": "FAQPage"');
   const checksHtml = entry.checklist.map((row) => `<li>${esc(row[i])}</li>`).join('');
-  const toolCta = ['lighting-guide', 'bathroom-light'].includes(id)
-    ? `<p class="depth-swaps"><a href="${url('window-light')}">${esc(
-        t('用窗向光照匹配器测算你家窗位 →', 'Test your exact window in the Window-Light Plant Matcher →', 'Calcola la tua finestra con lo strumento Luce finestra →')
+  const toolCta = id === 'bathroom-light'
+    ? `<p class="depth-swaps"><a href="${url('grow-light')}">${esc(
+        t('无窗或暗房间要装灯？用补光灯高度与时长计算器测算 →', 'Adding a lamp? Use the LED Grow-Light Height & Hours Calculator →', 'Vuoi aggiungere una lampada? Usa il Calcolatore lampada LED →')
       )}</a></p>`
+    : id === 'lighting-guide'
+      ? `<p class="depth-swaps"><a href="${url('window-light')}">${esc(
+          t('用窗向光照匹配器测算你家窗位 →', 'Test your exact window in the Window-Light Plant Matcher →', 'Calcola la tua finestra con lo strumento Luce finestra →')
+        )}</a> · <a href="${url('grow-light')}">${esc(
+          t('补光灯高度与时长计算器 →', 'LED Grow-Light Calculator →', 'Calcolatore lampada LED →')
+        )}</a></p>`
     : ['repotting-guide', 'succulent-summer', 'cactus-guide', 'phalaenopsis-care', 'araceae-guide'].includes(id)
       ? `<p class="depth-swaps"><a href="${url('soil-mix')}">${esc(
           t('用室内植物配土配方生成器按升数算出精准基质比例 →', 'Generate exact potting mix litres & ratios by plant group →', 'Calcola le proporzioni esatte del substrato in litri →')

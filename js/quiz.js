@@ -3,6 +3,7 @@
   const form = document.getElementById('qz-form');
   const resultBox = document.getElementById('qz-result');
   const statusOut = document.getElementById('qz-status');
+  const pngBtn = document.getElementById('qz-png');
   const copyBtn = document.getElementById('qz-copy');
   const copyStatus = document.getElementById('qz-copy-status');
   const resetBtn = document.getElementById('qz-reset');
@@ -33,6 +34,7 @@
     goal: new Set(['beginner', 'foliage', 'bloom', 'unique']),
   };
   const defaults = { pet: 'any', light: 'indirect', water: 'medium', size: 'any', goal: 'beginner' };
+  let lastPicks = [];
 
   function readState() {
     return {
@@ -154,6 +156,7 @@
   function render(updateUrl = true) {
     const st = readState();
     const picks = scorePlants(st);
+    lastPicks = picks;
     const rankLabels = [labels.rank1, labels.rank2, labels.rank3];
 
     resultBox.dataset.top = picks[0] ? picks[0].plant.id : '';
@@ -262,6 +265,26 @@
     resetBtn.addEventListener('click', () => {
       applyState(defaults);
       render(true);
+    });
+  }
+
+  if (pngBtn) {
+    pngBtn.addEventListener('click', () => {
+      if (!lastPicks.length || typeof window === 'undefined' || !window.plantShareCard) return;
+      const rankLabels = [labels.rank1, labels.rank2, labels.rank3];
+      const ok = window.plantShareCard.download({
+        filename: 'houseplant-quiz-matches.png',
+        eyebrow: labels.pngEyebrow || 'HOUSEPLANT QUIZ',
+        title: (labels.topTitle || 'Top {n}').replace('{n}', String(lastPicks.length)),
+        subtitle: statusOut ? statusOut.textContent : '',
+        items: lastPicks.map(({ plant, pct, reasons }, idx) => ({
+          tag: `${rankLabels[idx] || `#${idx + 1}`} · ${(labels.matchFmt || '{pct}%').replace('{pct}', String(pct))} · ${plant.petLabel}`,
+          label: `${plant.name} (${plant.latin})`,
+          detail: `${plant.lightLabel} · ${plant.droughtLabel} · ${reasons.join(' · ')}`,
+        })),
+        footerNote: labels.pngFooter || '',
+      });
+      if (ok && copyStatus) copyStatus.textContent = labels.pngDone || 'PNG saved';
     });
   }
 

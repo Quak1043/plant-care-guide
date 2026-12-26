@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grow-light calculator · Plant Care Guide</title><meta name="description" content="Calculate LED grow-light distance above foliage, daily timer hours, estimated PPFD, leaf-scorch safety height and monthly electricity (kWh) for 5 houseplant groups.">
+<link rel="canonical" href="https://plant-care-guide.xyz/en-grow-light.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plant Care Guide">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Grow-light calculator · Plant Care Guide">
+<meta property="og:description" content="Calculate LED grow-light distance above foliage, daily timer hours, estimated PPFD, leaf-scorch safety height and monthly electricity (kWh) for 5 houseplant groups.">
+<meta property="og:url" content="https://plant-care-guide.xyz/en-grow-light.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grow-light calculator · Plant Care Guide">
+<meta name="twitter:description" content="Calculate LED grow-light distance above foliage, daily timer hours, estimated PPFD, leaf-scorch safety height and monthly electricity (kWh) for 5 houseplant groups.">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/hero.webp">
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/grow-light.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-grow-light.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-grow-light.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/grow-light.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://plant-care-guide.xyz/en-grow-light.html#faq","mainEntity":[{"@type":"Question","name":"How many hours a day should I run a houseplant grow light—can I leave it on 24/7?","acceptedAnswer":{"@type":"Answer","text":"Never run grow lights 24 hours a day. Houseplants need at least 8 hours of uninterrupted darkness for cellular respiration and healthy growth. Put your lamp on a simple plug-in timer for 8–12 hours daily for foliage plants or 10–14 hours for sun-loving succulents and cacti."}},{"@type":"Question","name":"Can a regular white LED desk bulb replace a full-spectrum grow light?","acceptedAnswer":{"@type":"Answer","text":"Ceiling lights sit too far away to help plants, but a bright 4000K–6500K household LED bulb (10–15 W+ with a directional reflector) positioned 20–30 cm above low-light pothos or parlour palms can support modest maintenance growth. For monsteras, flowering plants, or succulents, choose a dedicated full-spectrum LED bulb or bar with verified wattage."}},{"@type":"Question","name":"Can LED grow lights still scorch leaves even if they feel cool to the touch?","acceptedAnswer":{"@type":"Answer","text":"Yes. Even cool-running LEDs can cause photo-bleaching and crispy edges when hung too close—especially over calatheas, ferns, Haworthia, or fresh cuttings. If top leaves directly under the beam turn pale, bleached, reddish, or curl away, raise the lamp 10–15 cm or cut runtime by 2 hours."}},{"@type":"Question","name":"Why do cheap “100W equivalent” clip-on USB grow lights still let succulents stretch?","acceptedAnswer":{"@type":"Answer","text":"Many USB gooseneck lamps advertise incandescent-equivalent numbers while drawing only 5–12 actual watts—delivering under 50 µmol/m²/s at 30 cm. That is barely enough for low-light foliage and nowhere near the 300+ µmol/m²/s succulents need to stay compact. Always check actual draw wattage or published PPFD charts at 30 cm."}}]}</script>
+<meta name="theme-color" content="#184936"><link rel="icon" href="assets/sprig.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/editions.css"><link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body><a class="skip-link" href="#content">Skip to main content</a><header class="mast"><div><a class="wordmark" href="en-index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">Plant Care Guide</a><nav class="routes" aria-label="Main navigation"><a href="care-en.html">Plants</a><a href="en-articles.html">Guides</a><a href="en-tools.html">Tools</a><a href="en-pet-safety.html">Pet safety</a><a href="en-garden.html">My garden</a><a href="en-index.html#visual-check">Leaf check</a></nav><nav class="editions" aria-label="Language"><a lang="zh-CN" href="grow-light.html">中文</a> · <a aria-current="page" lang="en" href="en-grow-light.html">English</a> · <a lang="it" href="it-grow-light.html">Italiano</a></nav></div></header>
+<div id="content" tabindex="-1"></div><main><h1>Grow-light calculator</h1><p class="hub-lead">Not sure how high to hang an LED grow light or how many hours to set your timer during dark winter months? Pick your plant group, fixture type, height above the canopy, and ambient window light to estimate PPFD, daily timer hours, scorch-safe distance, and monthly kWh.</p>
+<form id="gl-form" class="wl-controls" aria-label="Calculate grow-light height and daily timer hours">
+  <div class="wl-grid-inputs">
+    <label for="gl-plant">1. Plant light group
+      <select id="gl-plant"><option value="low">Low-light foliage &amp; ferns (Pothos, snake, ZZ, parlour palm, ferns)</option><option value="indirect" selected>Bright indirect tropicals &amp; orchids (Monstera, calathea, peperomia, Phalaenopsis)</option><option value="bright">Bright floor trees &amp; flowering plants (Fiddle-leaf fig, bird of paradise, jasmine)</option><option value="succulent">Sun-loving succulents, cacti &amp; flytraps (Echeveria, aloe, golden barrel, Lithops)</option><option value="cutting">Cuttings, seedlings &amp; newly repotted plants (gentle root recovery)</option></select>
+    </label>
+    <label for="gl-lamp">2. LED grow-light fixture
+      <select id="gl-lamp"><option value="usb">Clip-on gooseneck USB LED (10–15 W actual draw)</option><option value="bulb" selected>Full-spectrum E26/E27 LED grow bulb (15–24 W)</option><option value="bar">High-output LED bar or 36 W grow bulb (30–40 W)</option><option value="panel">Quantum board / high-output LED panel (60–100 W)</option></select>
+    </label>
+    <label for="gl-dist">3. Lamp distance above top leaves (cm)
+      <input id="gl-dist" type="number" min="10" max="90" step="5" value="30" required>
+    </label>
+    <label for="gl-ambient">4. Ambient natural daylight
+      <select id="gl-ambient"><option value="none">Windowless room / dark bathroom / deep corner</option><option value="dim" selected>North window or &gt; 2 m from glass (dim daylight)</option><option value="winter">Short cloudy winter window (supplemental boost)</option><option value="indirect">Bright east/south indirect window (light top-up)</option></select>
+    </label>
+    <label for="gl-watts">5. Actual draw wattage (W, for kWh)
+      <input id="gl-watts" type="number" min="5" max="300" step="1" value="18" required>
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="gl-status" aria-live="polite">Adjust any of the 5 fields above to calculate safe height, daily timer hours, and kWh.</output>
+    <div class="wl-action-btns">
+      <button type="button" id="gl-copy" class="pet-swap-btn">Copy setup link</button>
+      <button type="button" id="gl-reset" class="clear-query" hidden>Reset</button>
+    </div>
+    <span id="gl-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="gl-result" class="cal-spotlight" data-status="optimal" aria-live="polite">
+  <h2>Bright indirect tropicals: ~10–12 hours/day at 30 cm</h2>
+  <p>With JavaScript enabled, live PPFD, timer hours, scorch-safe height, and monthly electricity update here—or use the 5-group indoor grow-light table below.</p>
+</section>
+<section class="hub-section" id="gl-table-section">
+  <h2>Indoor grow-light PPFD, height &amp; daily hours reference table</h2>
+  <div class="table-scroll">
+    <table class="cal-table gl-table">
+      <thead>
+        <tr>
+          <th scope="col">Plant group</th>
+          <th scope="col">Target PPFD</th>
+          <th scope="col">Typical 18–36W height</th>
+          <th scope="col">Daily timer</th>
+          <th scope="col">Examples</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr><th scope="row">Low-light foliage &amp; ferns</th><td>40–120 µmol/m²/s</td><td>30–50 cm</td><td>8–10 h</td><td>Pothos, snake plant, ZZ plant, parlour palm, corn plant, Boston fern</td></tr>
+<tr><th scope="row">Bright indirect &amp; orchids</th><td>100–240 µmol/m²/s</td><td>25–40 cm</td><td>9–12 h</td><td>Monstera, peacock calathea, peperomia, moth orchid, money tree, spider plant, air plant</td></tr>
+<tr><th scope="row">Bright trees &amp; bloomers</th><td>200–420 µmol/m²/s</td><td>20–35 cm</td><td>10–13 h</td><td>Fiddle-leaf fig, rubber plant, bird of paradise, yucca, Arabian jasmine, gardenia</td></tr>
+<tr><th scope="row">Succulents, cacti &amp; flytraps</th><td>300–620 µmol/m²/s</td><td>15–25 cm</td><td>12–14 h</td><td>Echeveria, Graptopetalum, bear paw, aloe, golden barrel, Lithops, Venus flytrap</td></tr>
+<tr><th scope="row">Cuttings &amp; recovery</th><td>80–170 µmol/m²/s</td><td>30–45 cm</td><td>10–12 h</td><td>Pothos/Monstera stem cuttings, succulent leaf props, spiderettes, recovering roots</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="hub-section hub-note" id="gl-more-tools">
+  <h2>Combine natural daylight with grow lights</h2>
+  <p><a href="en-window-light.html">Measure your window light first →</a> · <a href="en-watering-calc.html">Recalculate watering under brighter light →</a> · <a href="en-tools.html">All 45 free tools →</a></p>
+</section>
+<section class="faq-section" id="gl-faq">
+  <h2>Indoor grow-light FAQ</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">How many hours a day should I run a houseplant grow light—can I leave it on 24/7?</summary><div class="faq__a"><p>Never run grow lights 24 hours a day. Houseplants need at least 8 hours of uninterrupted darkness for cellular respiration and healthy growth. Put your lamp on a simple plug-in timer for 8–12 hours daily for foliage plants or 10–14 hours for sun-loving succulents and cacti.</p></div></details>
+<details class="faq"><summary class="faq__q">Can a regular white LED desk bulb replace a full-spectrum grow light?</summary><div class="faq__a"><p>Ceiling lights sit too far away to help plants, but a bright 4000K–6500K household LED bulb (10–15 W+ with a directional reflector) positioned 20–30 cm above low-light pothos or parlour palms can support modest maintenance growth. For monsteras, flowering plants, or succulents, choose a dedicated full-spectrum LED bulb or bar with verified wattage.</p></div></details>
+<details class="faq"><summary class="faq__q">Can LED grow lights still scorch leaves even if they feel cool to the touch?</summary><div class="faq__a"><p>Yes. Even cool-running LEDs can cause photo-bleaching and crispy edges when hung too close—especially over calatheas, ferns, Haworthia, or fresh cuttings. If top leaves directly under the beam turn pale, bleached, reddish, or curl away, raise the lamp 10–15 cm or cut runtime by 2 hours.</p></div></details>
+<details class="faq"><summary class="faq__q">Why do cheap “100W equivalent” clip-on USB grow lights still let succulents stretch?</summary><div class="faq__a"><p>Many USB gooseneck lamps advertise incandescent-equivalent numbers while drawing only 5–12 actual watts—delivering under 50 µmol/m²/s at 30 cm. That is barely enough for low-light foliage and nowhere near the 300+ µmol/m²/s succulents need to stay compact. Always check actual draw wattage or published PPFD charts at 30 cm.</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="grow-light-data">{"groups":[{"id":"low","label":"Low-light foliage & ferns (Pothos, snake, ZZ, parlour palm, ferns)","short":"Low-light foliage & ferns","minPpfd":40,"maxPpfd":120,"targetDli":3,"maxSafePpfd":220,"examples":"Pothos, snake plant, ZZ plant, parlour palm, corn plant, Boston fern","heightHint":"30–50 cm","hoursHint":"8–10 h"},{"id":"indirect","label":"Bright indirect tropicals & orchids (Monstera, calathea, peperomia, Phalaenopsis)","short":"Bright indirect & orchids","minPpfd":100,"maxPpfd":240,"targetDli":6.5,"maxSafePpfd":360,"examples":"Monstera, peacock calathea, peperomia, moth orchid, money tree, spider plant, air plant","heightHint":"25–40 cm","hoursHint":"9–12 h"},{"id":"bright","label":"Bright floor trees & flowering plants (Fiddle-leaf fig, bird of paradise, jasmine)","short":"Bright trees & bloomers","minPpfd":200,"maxPpfd":420,"targetDli":11,"maxSafePpfd":600,"examples":"Fiddle-leaf fig, rubber plant, bird of paradise, yucca, Arabian jasmine, gardenia","heightHint":"20–35 cm","hoursHint":"10–13 h"},{"id":"succulent","label":"Sun-loving succulents, cacti & flytraps (Echeveria, aloe, golden barrel, Lithops)","short":"Succulents, cacti & flytraps","minPpfd":300,"maxPpfd":620,"targetDli":15.5,"maxSafePpfd":850,"examples":"Echeveria, Graptopetalum, bear paw, aloe, golden barrel, Lithops, Venus flytrap","heightHint":"15–25 cm","hoursHint":"12–14 h"},{"id":"cutting","label":"Cuttings, seedlings & newly repotted plants (gentle root recovery)","short":"Cuttings & recovery","minPpfd":80,"maxPpfd":170,"targetDli":5,"maxSafePpfd":240,"examples":"Pothos/Monstera stem cuttings, succulent leaf props, spiderettes, recovering roots","heightHint":"30–45 cm","hoursHint":"10–12 h"}],"lamps":[{"id":"usb","label":"Clip-on gooseneck USB LED (10–15 W actual draw)","defaultWatts":12,"ppfd30":45,"minSafeCm":12},{"id":"bulb","label":"Full-spectrum E26/E27 LED grow bulb (15–24 W)","defaultWatts":18,"ppfd30":125,"minSafeCm":20},{"id":"bar","label":"High-output LED bar or 36 W grow bulb (30–40 W)","defaultWatts":36,"ppfd30":225,"minSafeCm":22},{"id":"panel","label":"Quantum board / high-output LED panel (60–100 W)","defaultWatts":75,"ppfd30":440,"minSafeCm":30}],"ambient":[{"id":"none","dli":0,"label":"Windowless room / dark bathroom / deep corner"},{"id":"dim","dli":1.5,"label":"North window or > 2 m from glass (dim daylight)"},{"id":"winter","dli":2.5,"label":"Short cloudy winter window (supplemental boost)"},{"id":"indirect","dli":4.5,"label":"Bright east/south indirect window (light top-up)"}],"labels":{"statusOptimal":"Ideal intensity & height","statusClose":"Too close: leaf-scorch risk!","statusFar":"Too far: light too weak for this plant","statusSufficient":"Window light covers most needs","runTimer":"Run timer {min}–{max} hours / day","runShort":"Daylight is strong: run {min}–{max} h on dull days","raiseTo":"Raise lamp to ~{cm} cm first, then run {min}–{max} h/day","lowerTo":"Lower to ~{cm} cm (or upgrade fixture) and run {min}–{max} h/day","intensityTitle":"Estimated PPFD & daily light (DLI)","intensityBody":"~{ppfd} µmol/m²/s at {dist} cm above foliage (target {minP}–{maxP} for this group), reaching ~{dli} mol/m²/d total DLI with ambient light.","heightTitle":"Safe hanging height & scorch guard","heightOptimal":"{dist} cm sits safely in the sweet spot for this fixture (recommended {recMin}–{recMax} cm). Raise 5–10 cm if top blades ever pale or curl.","heightClose":"{dist} cm exceeds the safe intensity ceiling ({maxSafe} µmol/m²/s) for {plant}, risking bleached or crispy top leaves. Raise immediately to {recMin}–{recMax} cm.","heightFar":"At {dist} cm the beam spreads too thin and stems will stretch. Lower to {recMin}–{recMax} cm—or step up to a 24–36 W full-spectrum bulb/bar if growing succulents.","powerTitle":"Timer schedule & monthly electricity","powerBody":"At {watts} W for ~{avgH} h/day, power use is ~{kwh} kWh/month. Use a plug-in timer for consistent cycles and always guarantee 8+ hours of dark night rest.","linksTitle":"Companion lighting tools & guides:","links":[{"href":"en-window-light.html","label":"Measure natural window light first"},{"href":"en-lighting-guide.html","label":"Indoor lighting guide"},{"href":"en-bathroom-light.html","label":"Windowless bathroom light check"},{"href":"en-quiz.html","label":"5-step houseplant quiz"}],"copied":"Grow-light setup link copied","statusFmt":"{plant} · {dist} cm · ~{ppfd} µmol/m²/s · {headline}"}}</script>
+<script defer src="js/grow-light.js"></script></main>
+<footer><small class="art-note">AI-generated plant and care illustrations are for reference only.</small><div class="endmark"><a class="wordmark" href="en-index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">Plant Care Guide</a><a class="directory-link" href="en-index.html#directory">Care directory</a></div><a href="en-tools.html">Free plant tools</a> · <a href="en-quiz.html">Houseplant finder quiz</a> · <a href="en-compare.html">Houseplant comparison tool</a> · <a href="en-watering-calc.html">Houseplant watering calculator</a> · <a href="en-soil-mix.html">Potting mix recipe generator</a> · <a href="en-grow-light.html">Grow-light calculator</a> · <a href="en-diagnose.html">Symptom diagnosis wizard</a> · <a href="en-calendar.html">Monthly plant care calendar</a> · <a href="en-window-light.html">Window-light plant matcher</a> · <a href="en-pet-safety.html">Pet-safe plant checker</a> · <a href="en-about.html">About</a> · <a href="en-privacy.html">Privacy</a> · <a href="en-credits.html">Credits</a> · <a href="en-contact.html">Contact</a></footer></body></html>

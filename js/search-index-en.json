@@ -499,9 +499,16 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 8 calculators, 10 wizards & 26 checks",
+    "sub": "Tool hub · 9 calculators, 10 wizards & 26 checks",
     "url": "en-tools.html",
-    "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space"
+    "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space grow light embed"
+  },
+  {
+    "kind": "tool",
+    "title": "Indoor LED grow-light height & daily hours calculator",
+    "sub": "Tool · PPFD, timer hours, scorch height & monthly kWh",
+    "url": "en-grow-light.html",
+    "keywords": "grow light led lamp ppfd dli hours distance height wattage electricity winter dark room bathroom timer"
   },
   {
     "kind": "tool",

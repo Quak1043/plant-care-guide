@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolatore lampada LED · Guida alle piante</title><meta name="description" content="Calcola distanza della lampada LED dalle foglie, ore giornaliere del timer, PPFD stimato, altezza anti-scottature e consumo mensile (kWh) per 5 gruppi di piante.">
+<link rel="canonical" href="https://plant-care-guide.xyz/it-grow-light.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Guida alle piante">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Calcolatore lampada LED · Guida alle piante">
+<meta property="og:description" content="Calcola distanza della lampada LED dalle foglie, ore giornaliere del timer, PPFD stimato, altezza anti-scottature e consumo mensile (kWh) per 5 gruppi di piante.">
+<meta property="og:url" content="https://plant-care-guide.xyz/it-grow-light.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calcolatore lampada LED · Guida alle piante">
+<meta name="twitter:description" content="Calcola distanza della lampada LED dalle foglie, ore giornaliere del timer, PPFD stimato, altezza anti-scottature e consumo mensile (kWh) per 5 gruppi di piante.">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/hero.webp">
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/grow-light.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-grow-light.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-grow-light.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/grow-light.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://plant-care-guide.xyz/it-grow-light.html#faq","mainEntity":[{"@type":"Question","name":"Per quante ore al giorno tenere accesa una lampada per piante? Si può lasciare accesa 24 ore?","acceptedAnswer":{"@type":"Answer","text":"Mai 24 ore su 24: le piante hanno bisogno di almeno 8 ore di buio continuo per respirare e rigenerarsi. Usa un semplice timer da presa per 8–12 ore al giorno con piante da foglia o 10–14 ore con succulente e cactus."}},{"@type":"Question","name":"Una normale lampadina LED bianca può sostituire una lampada da coltivazione?","acceptedAnswer":{"@type":"Answer","text":"Le luci a soffitto sono troppo lontane per aiutare le piante, ma una lampadina LED bianca fredda/neutra (4000K–6500K, almeno 10–15 W direzionale) a 20–30 cm sopra piante da poca luce come pothos o palma da salotto offre un discreto supporto. Per monstera, fiori o succulente serve invece una lampada LED a spettro completo dedicata."}},{"@type":"Question","name":"Le lampade LED possono bruciare le foglie anche se non scaldano molto?","acceptedAnswer":{"@type":"Answer","text":"Sì: anche un LED poco caldo può causare sbiancamento fotografico e bordi secchi se è troppo vicino, soprattutto su calatee, felci, Haworthia o talee giovani. Se le foglie superiori scoloriscono o si arricciano, alza la lampada di 10–15 cm o riduci di 2 ore il timer."}},{"@type":"Question","name":"Perché le lampade USB economiche dichiarate “100W equivalenti” fanno comunque filare le succulente?","acceptedAnswer":{"@type":"Answer","text":"Molte lampade USB indicano un valore equivalente ma consumano in realtà solo 5–12 W, erogando meno di 50 µmol/m²/s a 30 cm: abbastanza per mantenere in vita un pothos, ma molto al di sotto dei 300+ µmol/m²/s necessari alle succulente. Controlla sempre i watt reali assorbiti o i valori PPFD a 30 cm."}}]}</script>
+<meta name="theme-color" content="#184936"><link rel="icon" href="assets/sprig.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/editions.css"><link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body><a class="skip-link" href="#content">Vai al contenuto principale</a><header class="mast"><div><a class="wordmark" href="it-index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">Guida alle piante</a><nav class="routes" aria-label="Navigazione principale"><a href="care-it.html">Piante</a><a href="it-articles.html">Guide</a><a href="it-tools.html">Strumenti</a><a href="it-pet-safety.html">Animali</a><a href="it-garden.html">Il mio giardino</a><a href="it-index.html#visual-check">Diagnosi</a></nav><nav class="editions" aria-label="Language"><a lang="zh-CN" href="grow-light.html">中文</a> · <a lang="en" href="en-grow-light.html">English</a> · <a aria-current="page" lang="it" href="it-grow-light.html">Italiano</a></nav></div></header>
+<div id="content" tabindex="-1"></div><main><h1>Calcolatore lampada LED</h1><p class="hub-lead">Non sai a che altezza appendere una lampada LED per piante o per quante ore impostare il timer in inverno? Scegli tipo di pianta, lampada, distanza dalle foglie e luce naturale per stimare PPFD, ore giornaliere, distanza sicura e kWh mensili.</p>
+<form id="gl-form" class="wl-controls" aria-label="Calcola altezza e ore lampada per piante">
+  <div class="wl-grid-inputs">
+    <label for="gl-plant">1. Gruppo di piante
+      <select id="gl-plant"><option value="low">Fogliame da poca luce e felci (Pothos, sansevieria, ZZ, palma, felci)</option><option value="indirect" selected>Tropicali da luce diffusa e orchidee (Monstera, calatea, peperomia, Phalaenopsis)</option><option value="bright">Grandi piante da luce intensa e fiori (Ficus lyrata, strelitzia, gelsomino)</option><option value="succulent">Succulente da pieno sole, cactus e dionea (Echeveria, aloe, cactus, Lithops)</option><option value="cutting">Talee, semenzali e piante appena rinvasate (luce delicata)</option></select>
+    </label>
+    <label for="gl-lamp">2. Tipo di lampada LED
+      <select id="gl-lamp"><option value="usb">Lampada LED USB a collo d’oca (10–15 W reali)</option><option value="bulb" selected>Lampadina LED a spettro completo E27 (15–24 W)</option><option value="bar">Barra LED potente o lampadina 36 W (30–40 W)</option><option value="panel">Pannello LED ad alta potenza / quantum board (60–100 W)</option></select>
+    </label>
+    <label for="gl-dist">3. Distanza dalla cima delle foglie (cm)
+      <input id="gl-dist" type="number" min="10" max="90" step="5" value="30" required>
+    </label>
+    <label for="gl-ambient">4. Luce naturale già presente
+      <select id="gl-ambient"><option value="none">Stanza senza finestra / bagno cieco / angolo buio</option><option value="dim" selected>Finestra a nord o oltre 2 m dal vetro (luce debole)</option><option value="winter">Finestra invernale con giornate corte e nuvolose</option><option value="indirect">Finestra luminosa a est/sud (integrazione leggera)</option></select>
+    </label>
+    <label for="gl-watts">5. Potenza reale assorbita (W, per kWh)
+      <input id="gl-watts" type="number" min="5" max="300" step="1" value="18" required>
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="gl-status" aria-live="polite">Modifica i 5 campi sopra per calcolare altezza sicura, ore al giorno e consumo.</output>
+    <div class="wl-action-btns">
+      <button type="button" id="gl-copy" class="pet-swap-btn">Copia link</button>
+      <button type="button" id="gl-reset" class="clear-query" hidden>Ripristina</button>
+    </div>
+    <span id="gl-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="gl-result" class="cal-spotlight" data-status="optimal" aria-live="polite">
+  <h2>Luce diffusa e orchidee: ~10–12 ore al giorno a 30 cm</h2>
+  <p>Con JavaScript attivo qui si aggiornano in tempo reale PPFD, ore consigliate, altezza sicura e kWh; in basso trovi la tabella di riferimento per tutti i gruppi.</p>
+</section>
+<section class="hub-section" id="gl-table-section">
+  <h2>Tabella PPFD, altezza e ore per 5 gruppi di piante</h2>
+  <div class="table-scroll">
+    <table class="cal-table gl-table">
+      <thead>
+        <tr>
+          <th scope="col">Gruppo</th>
+          <th scope="col">PPFD ideale</th>
+          <th scope="col">Altezza 18–36W</th>
+          <th scope="col">Timer giornaliero</th>
+          <th scope="col">Esempi</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr><th scope="row">Fogliame da poca luce e felci</th><td>40–120 µmol/m²/s</td><td>30–50 cm</td><td>8–10 h</td><td>Pothos, sansevieria, zamioculcas, palma da salotto, dracena, felci</td></tr>
+<tr><th scope="row">Luce diffusa e orchidee</th><td>100–240 µmol/m²/s</td><td>25–40 cm</td><td>9–12 h</td><td>Monstera, calatea pavone, peperomia, Phalaenopsis, pachira, falangio, Tillandsia</td></tr>
+<tr><th scope="row">Grandi piante e fiorite</th><td>200–420 µmol/m²/s</td><td>20–35 cm</td><td>10–13 h</td><td>Ficus lyrata, Ficus elastica, strelitzia, yucca, gelsomino, gardenia</td></tr>
+<tr><th scope="row">Succulente, cactus e dionea</th><td>300–620 µmol/m²/s</td><td>15–25 cm</td><td>12–14 h</td><td>Echeveria, Graptopetalum, aloe, cuscino della suocera, Lithops, dionea</td></tr>
+<tr><th scope="row">Talee e ripresa</th><td>80–170 µmol/m²/s</td><td>30–45 cm</td><td>10–12 h</td><td>Talee di pothos e monstera, foglie succulente, stoloni di falangio</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="hub-section hub-note" id="gl-more-tools">
+  <h2>Abbina luce naturale e lampade</h2>
+  <p><a href="it-window-light.html">Calcola la luce della finestra →</a> · <a href="it-watering-calc.html">Ricalcola le annaffiature con più luce →</a> · <a href="it-tools.html">Tutti i 45 strumenti gratuiti →</a></p>
+</section>
+<section class="faq-section" id="gl-faq">
+  <h2>Domande frequenti sulle lampade per piante</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">Per quante ore al giorno tenere accesa una lampada per piante? Si può lasciare accesa 24 ore?</summary><div class="faq__a"><p>Mai 24 ore su 24: le piante hanno bisogno di almeno 8 ore di buio continuo per respirare e rigenerarsi. Usa un semplice timer da presa per 8–12 ore al giorno con piante da foglia o 10–14 ore con succulente e cactus.</p></div></details>
+<details class="faq"><summary class="faq__q">Una normale lampadina LED bianca può sostituire una lampada da coltivazione?</summary><div class="faq__a"><p>Le luci a soffitto sono troppo lontane per aiutare le piante, ma una lampadina LED bianca fredda/neutra (4000K–6500K, almeno 10–15 W direzionale) a 20–30 cm sopra piante da poca luce come pothos o palma da salotto offre un discreto supporto. Per monstera, fiori o succulente serve invece una lampada LED a spettro completo dedicata.</p></div></details>
+<details class="faq"><summary class="faq__q">Le lampade LED possono bruciare le foglie anche se non scaldano molto?</summary><div class="faq__a"><p>Sì: anche un LED poco caldo può causare sbiancamento fotografico e bordi secchi se è troppo vicino, soprattutto su calatee, felci, Haworthia o talee giovani. Se le foglie superiori scoloriscono o si arricciano, alza la lampada di 10–15 cm o riduci di 2 ore il timer.</p></div></details>
+<details class="faq"><summary class="faq__q">Perché le lampade USB economiche dichiarate “100W equivalenti” fanno comunque filare le succulente?</summary><div class="faq__a"><p>Molte lampade USB indicano un valore equivalente ma consumano in realtà solo 5–12 W, erogando meno di 50 µmol/m²/s a 30 cm: abbastanza per mantenere in vita un pothos, ma molto al di sotto dei 300+ µmol/m²/s necessari alle succulente. Controlla sempre i watt reali assorbiti o i valori PPFD a 30 cm.</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="grow-light-data">{"groups":[{"id":"low","label":"Fogliame da poca luce e felci (Pothos, sansevieria, ZZ, palma, felci)","short":"Fogliame da poca luce e felci","minPpfd":40,"maxPpfd":120,"targetDli":3,"maxSafePpfd":220,"examples":"Pothos, sansevieria, zamioculcas, palma da salotto, dracena, felci","heightHint":"30–50 cm","hoursHint":"8–10 h"},{"id":"indirect","label":"Tropicali da luce diffusa e orchidee (Monstera, calatea, peperomia, Phalaenopsis)","short":"Luce diffusa e orchidee","minPpfd":100,"maxPpfd":240,"targetDli":6.5,"maxSafePpfd":360,"examples":"Monstera, calatea pavone, peperomia, Phalaenopsis, pachira, falangio, Tillandsia","heightHint":"25–40 cm","hoursHint":"9–12 h"},{"id":"bright","label":"Grandi piante da luce intensa e fiori (Ficus lyrata, strelitzia, gelsomino)","short":"Grandi piante e fiorite","minPpfd":200,"maxPpfd":420,"targetDli":11,"maxSafePpfd":600,"examples":"Ficus lyrata, Ficus elastica, strelitzia, yucca, gelsomino, gardenia","heightHint":"20–35 cm","hoursHint":"10–13 h"},{"id":"succulent","label":"Succulente da pieno sole, cactus e dionea (Echeveria, aloe, cactus, Lithops)","short":"Succulente, cactus e dionea","minPpfd":300,"maxPpfd":620,"targetDli":15.5,"maxSafePpfd":850,"examples":"Echeveria, Graptopetalum, aloe, cuscino della suocera, Lithops, dionea","heightHint":"15–25 cm","hoursHint":"12–14 h"},{"id":"cutting","label":"Talee, semenzali e piante appena rinvasate (luce delicata)","short":"Talee e ripresa","minPpfd":80,"maxPpfd":170,"targetDli":5,"maxSafePpfd":240,"examples":"Talee di pothos e monstera, foglie succulente, stoloni di falangio","heightHint":"30–45 cm","hoursHint":"10–12 h"}],"lamps":[{"id":"usb","label":"Lampada LED USB a collo d’oca (10–15 W reali)","defaultWatts":12,"ppfd30":45,"minSafeCm":12},{"id":"bulb","label":"Lampadina LED a spettro completo E27 (15–24 W)","defaultWatts":18,"ppfd30":125,"minSafeCm":20},{"id":"bar","label":"Barra LED potente o lampadina 36 W (30–40 W)","defaultWatts":36,"ppfd30":225,"minSafeCm":22},{"id":"panel","label":"Pannello LED ad alta potenza / quantum board (60–100 W)","defaultWatts":75,"ppfd30":440,"minSafeCm":30}],"ambient":[{"id":"none","dli":0,"label":"Stanza senza finestra / bagno cieco / angolo buio"},{"id":"dim","dli":1.5,"label":"Finestra a nord o oltre 2 m dal vetro (luce debole)"},{"id":"winter","dli":2.5,"label":"Finestra invernale con giornate corte e nuvolose"},{"id":"indirect","dli":4.5,"label":"Finestra luminosa a est/sud (integrazione leggera)"}],"labels":{"statusOptimal":"Intensità e distanza ideali","statusClose":"Troppo vicina: rischio scottature!","statusFar":"Troppo lontana: luce insufficiente","statusSufficient":"La luce della finestra è quasi sufficiente","runTimer":"Imposta il timer per {min}–{max} ore al giorno","runShort":"Luce naturale già buona: basta {min}–{max} ore nei giorni nuvolosi","raiseTo":"Alza prima la lampada a ~{cm} cm, poi usa {min}–{max} ore/giorno","lowerTo":"Avvicina a ~{cm} cm (o usa una lampada più potente) per {min}–{max} ore/giorno","intensityTitle":"PPFD stimato e luce giornaliera (DLI)","intensityBody":"Circa {ppfd} µmol/m²/s a {dist} cm dalle foglie (obiettivo {minP}–{maxP}), per un DLI totale di ~{dli} mol/m²/d con la luce ambiente.","heightTitle":"Distanza sicura e prevenzione scottature","heightOptimal":"{dist} cm rientra nella fascia ottimale per questa lampada ({recMin}–{recMax} cm consigliati). Alza di 5–10 cm se le foglie superiori sbiadiscono.","heightClose":"{dist} cm supera la soglia sicura ({maxSafe} µmol/m²/s) per {plant}, con rischio di bruciature. Alza subito a {recMin}–{recMax} cm.","heightFar":"A {dist} cm la luce è troppo debole e i fusti fileranno. Avvicina a {recMin}–{recMax} cm oppure passa a una lampada LED da 24–36 W se coltivi succulente.","powerTitle":"Timer giornaliero e consumo mensile","powerBody":"Con {watts} W per ~{avgH} ore/giorno il consumo è di ~{kwh} kWh/mese. Usa un timer fisso e garantisci sempre almeno 8 ore di buio notturno.","linksTitle":"Strumenti e guide collegati:","links":[{"href":"it-window-light.html","label":"Calcola prima la luce della finestra"},{"href":"it-lighting-guide.html","label":"Guida completa alla luce"},{"href":"it-bathroom-light.html","label":"Verifica bagno senza finestra"},{"href":"it-quiz.html","label":"Test scelta pianta"}],"copied":"Link configurazione lampada copiato","statusFmt":"{plant} · {dist} cm · ~{ppfd} µmol/m²/s · {headline}"}}</script>
+<script defer src="js/grow-light.js"></script></main>
+<footer><small class="art-note">Le immagini di piante e cure sono generate con IA e hanno scopo illustrativo.</small><div class="endmark"><a class="wordmark" href="it-index.html"><img src="assets/sprig.svg" width="38" height="42" alt="">Guida alle piante</a><a class="directory-link" href="it-index.html#directory">Indice di consultazione</a></div><a href="it-tools.html">Strumenti gratuiti</a> · <a href="it-quiz.html">Test: quale pianta scegliere</a> · <a href="it-compare.html">Confronto tra piante da interno</a> · <a href="it-watering-calc.html">Calcolatore annaffiature piante</a> · <a href="it-soil-mix.html">Generatore ricette substrato</a> · <a href="it-grow-light.html">Calcolatore lampada LED</a> · <a href="it-diagnose.html">Diagnosi guidata sintomi</a> · <a href="it-calendar.html">Calendario cure mensili</a> · <a href="it-window-light.html">Abbinamento luce finestra</a> · <a href="it-pet-safety.html">Piante sicure per animali</a> · <a href="it-about.html">Chi siamo</a> · <a href="it-privacy.html">Privacy</a> · <a href="it-credits.html">Crediti</a> · <a href="it-contact.html">Contatti</a></footer></body></html>

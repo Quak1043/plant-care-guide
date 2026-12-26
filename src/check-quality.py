@@ -416,6 +416,7 @@ def main() -> int:
             "tools.html",
             "pet-safety.html",
             "window-light.html",
+            "grow-light.html",
             "diagnose.html",
             "calendar.html",
             "soil-mix.html",
@@ -555,8 +556,12 @@ def main() -> int:
         if 'id="space-fit"' not in large_html or 'id="space-fit-data"' not in large_html or 'src="js/calculators.js"' not in large_html:
             fail("calculators", f"{prefix}large-plant-guide.html missing #space-fit or js/calculators.js")
         tools_html = (ROOT / f"{prefix}tools.html").read_text("utf8")
-        if 'id="calculators"' not in tools_html or 'id="symptom-checks"' not in tools_html:
-            fail("hubs", f"{prefix}tools.html missing calculators or symptom-checks section")
+        if 'id="calculators"' not in tools_html or 'id="symptom-checks"' not in tools_html or 'id="embed-widget"' not in tools_html or 'src="js/tools-embed.js"' not in tools_html:
+            fail("hubs", f"{prefix}tools.html missing calculators, symptom-checks, or embed-widget section")
+        gl_html = (ROOT / f"{prefix}grow-light.html").read_text("utf8")
+        gl_faqs = gl_html.count('class="faq"')
+        if 'id="grow-light-data"' not in gl_html or 'src="js/grow-light.js"' not in gl_html or '"FAQPage"' not in gl_html or 'class="cal-table gl-table"' not in gl_html or gl_faqs < 4:
+            fail("hubs", f"{prefix}grow-light.html missing grow-light-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
         pet_html = (ROOT / f"{prefix}pet-safety.html").read_text("utf8")
         if 'id="pet-safety-data"' not in pet_html or 'src="js/pet-safety.js"' not in pet_html or '"FAQPage"' not in pet_html or "aspca.org" not in pet_html:
             fail("hubs", f"{prefix}pet-safety.html missing pet-safety-data, script, FAQPage JSON-LD or ASPCA reference")
@@ -642,8 +647,17 @@ def main() -> int:
         if not re.search(r'<a href="' + re.escape(f"{prefix}garden.html") + r'">[^<]+</a>[^<]{0,220}JSON', privacy):
             fail("privacy-backup", f"{prefix}privacy.html: garden section does not disclose JSON backup export/import")
 
+    llms_path = ROOT / "llms.txt"
+    if not llms_path.is_file():
+        fail("llms", "missing root llms.txt")
+    else:
+        llms_txt = llms_path.read_text("utf8")
+        for needle in ("https://plant-care-guide.xyz/en-tools.html", "https://plant-care-guide.xyz/en-grow-light.html", "ASPCA"):
+            if needle not in llms_txt:
+                fail("llms", f"llms.txt missing expected entry: {needle}")
+
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
+    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'grow-light'", "'tools-embed'", "'share-card'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
         if tracked not in indexnow_src:
             fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 

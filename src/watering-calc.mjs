@@ -261,6 +261,9 @@ export function renderWateringCalcHub(i, url, t, plants, name) {
       icsDesc: t('由 Plant Care Guide 生成：先掂盆重并摸深层土，达到「{cue}」再浇水。', 'From Plant Care Guide: weigh pot and check deep mix first ({cue}).', 'Da Guida alle Piante: controlla peso e substrato prima di bagnare ({cue}).'),
       icsDone: t('已生成并下载 .ics 循环检查日历文件', 'Downloaded recurring .ics check reminder', 'File calendario .ics scaricato'),
       copied: t('已复制当前浇水测算分享链接', 'Watering schedule link copied', 'Link calendario annaffiature copiato'),
+      pngDone: t('已生成并下载 4:5 浇水周期分享图 (.png)', 'Saved 4:5 watering schedule card (.png)', 'Scheda annaffiature salvata (.png)'),
+      pngEyebrow: t('室内植物浇水周期卡', 'HOUSEPLANT WATERING CARD', 'SCHEDA ANNAFFIATURE'),
+      pngFooter: t('免费三语室内植物浇水周期工具 · 40 种植物按盆与季节测算', 'Free trilingual watering estimator · 40 species by pot & season', 'Calcolatore gratuito annaffiature · 40 specie'),
       statusFmt: t('{name}：{range}', '{name}: {range}', '{name}: {range}'),
     },
   };
@@ -352,6 +355,7 @@ export function renderWateringCalcHub(i, url, t, plants, name) {
     )}</output>
     <div class="wl-action-btns">
       <button type="button" id="wc-ics" class="pet-swap-btn">${esc(t('下载 .ics 循环检查提醒', 'Download .ics check reminder', 'Scarica promemoria .ics'))}</button>
+      <button type="button" id="wc-png" class="pet-swap-btn">${esc(t('保存周期卡 (.png)', 'Save card (.png)', 'Salva scheda (.png)'))}</button>
       <button type="button" id="wc-copy" class="pet-swap-btn">${esc(t('复制测算链接', 'Copy schedule link', 'Copia link'))}</button>
       <button type="button" id="wc-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>
     </div>
@@ -398,5 +402,6 @@ ${faqs}
   </div>
 </section>
 <script type="application/json" id="watering-calc-data">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
+<script defer src="js/share-card.js"></script>
 <script defer src="js/watering-calc.js"></script>`;
 }

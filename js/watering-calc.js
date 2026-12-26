@@ -4,6 +4,7 @@
   const resultBox = document.getElementById('wc-result');
   const statusOut = document.getElementById('wc-status');
   const icsBtn = document.getElementById('wc-ics');
+  const pngBtn = document.getElementById('wc-png');
   const copyBtn = document.getElementById('wc-copy');
   const copyStatus = document.getElementById('wc-copy-status');
   const resetBtn = document.getElementById('wc-reset');
@@ -196,6 +197,7 @@
     const rangeText = (calc.headlineTpl || '{min}–{max}')
       .replace('{min}', String(calc.min))
       .replace('{max}', String(calc.max));
+    lastCalc = { plant, cue, calc, st, rangeText };
 
     resultBox.dataset.plant = plant.id;
     resultBox.dataset.minDays = String(calc.min);
@@ -315,6 +317,33 @@
         // non-browser environment fallback
       }
       if (copyStatus) copyStatus.textContent = labels.icsDone || 'ICS ready';
+    });
+  }
+
+  if (pngBtn) {
+    pngBtn.addEventListener('click', () => {
+      if (!lastCalc || typeof window === 'undefined' || !window.plantShareCard) return;
+      const { plant, cue, st, rangeText, calc } = lastCalc;
+      const factorText = calc.special
+        ? labels.factorSpecial || ''
+        : (labels.factorSoil || '')
+            .replace('{size}', (labels.sizeLabels && labels.sizeLabels[st.size]) || st.size)
+            .replace('{mat}', (labels.matLabels && labels.matLabels[st.mat]) || st.mat)
+            .replace('{light}', (labels.lightLabels && labels.lightLabels[st.light]) || st.light)
+            .replace('{season}', (labels.seasonLabels && labels.seasonLabels[st.season]) || st.season);
+      const ok = window.plantShareCard.download({
+        filename: `${plant.id}-watering-card.png`,
+        eyebrow: labels.pngEyebrow || 'WATERING SCHEDULE',
+        title: `${plant.name} (${plant.latin})`,
+        subtitle: rangeText,
+        items: [
+          { tag: labels.triggerTitle || 'When to water', label: rangeText, detail: cue.trigger },
+          { tag: labels.methodTitle || 'How to water', label: plant.name, detail: cue.method },
+          { tag: labels.factorsTitle || 'Your pot setup', label: plant.latin, detail: factorText },
+        ],
+        footerNote: labels.pngFooter || '',
+      });
+      if (ok && copyStatus) copyStatus.textContent = labels.pngDone || 'PNG saved';
     });
   }
 

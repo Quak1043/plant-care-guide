@@ -150,6 +150,16 @@ export function renderToolsHub(i, url, t) {
       ),
     },
     {
+      href: url('grow-light'),
+      badge: t('PPFD + 耗电', 'PPFD + kWh', 'PPFD + kWh'),
+      title: t('室内植物补光灯高度与时长计算器', 'LED grow-light height & daily hours calculator', 'Calcolatore altezza e ore lampada LED'),
+      desc: t(
+        '按植物光需、LED 灯型与功率、灯距叶面厘米数和窗光情况，实时算出预估 PPFD、每日定时小时、防晒伤灯距与月耗电量。',
+        'Estimate PPFD, daily timer hours, leaf-scorch safety height, and monthly kWh from your plant group, LED wattage, height, and ambient window light.',
+        'Stima PPFD, ore del timer, altezza anti-scottature e kWh mensili in base a tipo di pianta, lampada LED, distanza e luce naturale.'
+      ),
+    },
+    {
       href: `${url('repotting-guide')}#soil-volume`,
       badge: t('可分享链接', 'Shareable link', 'Link condivisibile'),
       title: t('换盆用土量估算器（圆台花盆）', 'Potting mix & soil volume calculator', 'Calcolatore del terriccio per rinvaso'),
@@ -328,6 +338,90 @@ export function renderToolsHub(i, url, t) {
     .map((c) => `<li><a href="${c.url}">${esc(c.title)}</a></li>`)
     .join('');
 
+  const absUrl = (k) => `https://plant-care-guide.xyz/${url(k)}`;
+  const embedPayload = {
+    items: [
+      {
+        id: 'tools',
+        title: t('绿植养护指南 · 45 款免费室内植物工具箱', 'Plant Care Guide · 45 Free Houseplant Tools', 'Guida alle Piante · 45 Strumenti Gratuiti'),
+        desc: t(
+          '免费无注册的室内植物配土配方、40 种浇水周期、补光灯测算、ASPCA 宠物安全与 26 项症状自查工具。',
+          'Free, ad-free houseplant calculators (potting mix, 40-plant watering, LED grow light), ASPCA pet-safety lookup & 26 symptom checks.',
+          'Calcolatori gratuiti senza pubblicità (substrato, annaffiature 40 piante, lampada LED), verifica sicurezza animali ASPCA e 26 diagnosi.'
+        ),
+        url: absUrl('tools'),
+      },
+      {
+        id: 'pet-safety',
+        title: t('猫狗宠物安全植物自查表（ASPCA 参考）', 'Cat & Dog Pet-Safety Plant Checker (ASPCA)', 'Verifica Piante Sicure per Cani e Gatti (ASPCA)'),
+        desc: t(
+          '一键核查 40 种常见室内植物对猫狗的安全性，并自动匹配同光照无毒替代品种与应急指引。',
+          'Check 40 common houseplants against ASPCA toxicity records and instantly get same-light non-toxic swaps.',
+          'Controlla 40 piante da appartamento secondo i dati ASPCA e scopri subito alternative non tossiche adatte alla stessa luce.'
+        ),
+        url: absUrl('pet-safety'),
+      },
+      {
+        id: 'watering-calc',
+        title: t('40 种室内植物浇水周期计算器（含 .ics 提醒）', '40-Plant Watering Schedule Calculator (.ics)', 'Calcolatore Annaffiature 40 Piante (.ics)'),
+        desc: t(
+          '结合植物品种、花盆大小与材质、窗边光照与冬夏季节算出真实检查周期并下载 .ics 循环提醒。',
+          'Estimate soil-check intervals by species, pot size, terracotta vs. plastic, light & season with recurring .ics reminders.',
+          'Stima il ritmo realistico di controllo per specie, vaso, terracotta o plastica, luce e stagione con promemoria .ics.'
+        ),
+        url: absUrl('watering-calc'),
+      },
+      {
+        id: 'soil-mix',
+        title: t('室内植物配土配方生成器（8 套科属配方）', 'Houseplant Potting Mix Recipe Generator', 'Generatore Ricette Substrato per Piante'),
+        desc: t(
+          '按龟背竹、多肉、蝴蝶兰、蕨类与客厅大盆等 8 套配方换算精准升数与杯数，随湿度自动微调。',
+          'Generate custom drainage & aeration ratios in litres and cups across 8 plant groups adjusted for home humidity.',
+          'Genera proporzioni in litri e tazze per 8 gruppi di piante, adattate al clima e all’umidità di casa.'
+        ),
+        url: absUrl('soil-mix'),
+      },
+      {
+        id: 'grow-light',
+        title: t('室内植物补光灯高度与每日时长计算器', 'Indoor LED Grow-Light Height & Hours Calculator', 'Calcolatore Lampada LED per Piante da Interno'),
+        desc: t(
+          '测算 LED 补光灯预估 PPFD、每日定时小时、防晒伤安全灯距与月度耗电量。',
+          'Estimate LED PPFD, daily timer hours, scorch-safe canopy height & monthly kWh for 5 houseplant groups.',
+          'Stima PPFD, ore giornaliere del timer, altezza anti-scottature e kWh mensili per 5 gruppi di piante.'
+        ),
+        url: absUrl('grow-light'),
+      },
+      {
+        id: 'calendar',
+        title: t('室内植物 12 个月季节养护日历（可打印）', '12-Month Printable Houseplant Care Calendar', 'Calendario Mensile Cure Piante (Stampabile)'),
+        desc: t(
+          '支持南北半球切换的月度浇水、施肥、换盆与防虫重点，一键打印成月度检查单。',
+          'Hemisphere-aware monthly watering, feeding, repotting & pest alerts with a clean one-click printable sheet.',
+          'Guida mese per mese per entrambi gli emisferi su acqua, concime, rinvaso e parassiti, pronta da stampare.'
+        ),
+        url: absUrl('calendar'),
+      },
+      {
+        id: 'quiz',
+        title: t('5 步选植小测试：哪盆室内植物最适合你？', '5-Step Houseplant Finder Quiz', 'Test in 5 Passi: Quale Pianta Fa per Te?'),
+        desc: t(
+          '按猫狗安全、采光、浇水习惯、空间与风格 30 秒匹配最适合你家的 Top 3 室内植物。',
+          'Match your top 3 houseplants from 40 species by pet safety, window light, watering habit, space & vibe.',
+          'Trova le 3 piante ideali tra 40 specie per sicurezza animali, luce, annaffiature, spazio e stile.'
+        ),
+        url: absUrl('quiz'),
+      },
+    ],
+    labels: {
+      openCta: t('免费使用该工具', 'Open free tool', 'Apri strumento gratuito'),
+      cardNote: t('来自 Plant Care Guide · 免费免登录 · 支持离线使用', 'From Plant Care Guide · Free · Zero ads · Works offline', 'Da Guida alle Piante · Gratuito · Senza pubblicità · Offline'),
+      copied: t('已复制 HTML 卡片代码，可直接粘贴到网站或公众号文章页', 'HTML card snippet copied—ready to paste into WordPress, Wix or any web page', 'Codice HTML copiato: pronto da incollare sul tuo sito o blog'),
+    },
+  };
+  const embedOptions = embedPayload.items
+    .map((item, idx) => `<option value="${item.id}"${idx === 0 ? ' selected' : ''}>${esc(item.title)}</option>`)
+    .join('');
+
   return `<p class="hub-lead">${esc(
     t(
       '全站所有室内植物计算器、宠物安全核查表、花园排程工具与症状自查均免费开放，无需注册登录；数据仅保存在你的浏览器本地，支持离线访问与结果链接分享。',
@@ -336,12 +430,12 @@ export function renderToolsHub(i, url, t) {
     )
   )}</p>
 <div class="hub-stats" aria-label="${esc(t('工具数量概览', 'Tool overview', 'Panoramica strumenti'))}">
-  <div><strong>8</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
-  <div><strong>10</strong><span>${esc(t('套测试、对比、向导与日历', 'Quizzes, comparators & wizards', 'Test, confronti, guide e calendari'))}</span></div>
+  <div><strong>${calculators.length}</strong><span>${esc(t('款交互计算器', 'Interactive calculators', 'Calcolatori interattivi'))}</span></div>
+  <div><strong>${planners.length}</strong><span>${esc(t('套测试、对比、向导与日历', 'Quizzes, comparators & wizards', 'Test, confronti, guide e calendari'))}</span></div>
   <div><strong>${checks.length}</strong><span>${esc(t('项症状诊断自查', 'Symptom decision checks', 'Verifiche guidate'))}</span></div>
 </div>
 <section class="hub-section" id="calculators">
-  <h2>${esc(t('计算器与配方换算（8 款）', 'Shareable calculators & recipes (8)', 'Calcolatori e ricette condivisibili (8)'))}</h2>
+  <h2>${esc(t(`计算器与配方换算（${calculators.length} 款）`, `Shareable calculators & recipes (${calculators.length})`, `Calcolatori e ricette condivisibili (${calculators.length})`))}</h2>
   ${renderCards(calculators)}
 </section>
 <section class="hub-section" id="planners">
@@ -359,6 +453,33 @@ export function renderToolsHub(i, url, t) {
   )}</p>
   <ul class="hub-checks">${checkList}</ul>
 </section>
+<section class="hub-section hub-embed" id="embed-widget">
+  <h2>${esc(t('园艺俱乐部与博主免费引用卡片（零脚本 HTML）', 'Free resource-card snippet for garden clubs & blogs', 'Scheda gratuita da inserire su siti di club e blog'))}</h2>
+  <p>${esc(
+    t(
+      '公益园艺社团、社区资源页与园艺博主可免费复制下方纯 HTML 卡片代码，将任意免费工具挂到自己的“实用链接”页——不含任何外部脚本、追踪器或广告。',
+      'Non-profit garden clubs, Master Gardener resource pages, and educators are welcome to paste this clean, zero-script HTML resource card onto any Useful Links page—no tracking pixels, no third-party JavaScript, and no permission required.',
+      'Club di giardinaggio, scuole e blog possono copiare liberamente questa scheda HTML pulita e senza script esterni per la propria pagina di Link Utili, senza tracciamento né pubblicità.'
+    )
+  )}</p>
+  <div class="embed-grid">
+    <div class="embed-controls">
+      <label for="embed-tool">${esc(t('选择要引用的免费工具', 'Choose a free tool to feature', 'Scegli lo strumento gratuito da citare'))}
+        <select id="embed-tool">${embedOptions}</select>
+      </label>
+      <div id="embed-preview" class="embed-preview" aria-live="polite"></div>
+    </div>
+    <div class="embed-code-wrap">
+      <label for="embed-code">${esc(t('复制干净 HTML 代码', 'Copy clean HTML snippet', 'Copia codice HTML'))}
+        <textarea id="embed-code" rows="6" readonly></textarea>
+      </label>
+      <div class="wl-action-btns">
+        <button type="button" id="embed-copy" class="pet-swap-btn">${esc(t('一键复制卡片代码', 'Copy HTML card snippet', 'Copia codice scheda'))}</button>
+        <span id="embed-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="hub-section hub-note" id="tools-privacy">
   <h2>${esc(t('隐私、离线使用与转载引用', 'Privacy, offline access & sharing', 'Privacy, uso offline e condivisione'))}</h2>
   <p>${esc(
@@ -368,7 +489,9 @@ export function renderToolsHub(i, url, t) {
       'Il tuo giardino e il diario delle annaffiature restano sul dispositivo con backup JSON; i link condivisi dei calcolatori includono solo i numeri o le date inserite. Club di giardinaggio e lettori possono linkare liberamente qualsiasi strumento.'
     )
   )} <a href="${url('privacy')}">${esc(t('查看隐私说明 →', 'Read privacy details →', 'Leggi la privacy →'))}</a> · <a href="${url('contact')}">${esc(t('反馈工具建议 →', 'Suggest a tool →', 'Segnala un miglioramento →'))}</a></p>
-</section>`;
+</section>
+<script type="application/json" id="embed-widget-data">${JSON.stringify(embedPayload).replace(/</g, '\\u003c')}</script>
+<script defer src="js/tools-embed.js"></script>`;
 }
 
 export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
