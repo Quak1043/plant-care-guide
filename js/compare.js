@@ -5,9 +5,11 @@
   const statusOut = document.getElementById('cmp-status');
   const swapBtn = document.getElementById('cmp-swap');
   const copyBtn = document.getElementById('cmp-copy');
+  const pngBtn = document.getElementById('cmp-png');
   const copyStatus = document.getElementById('cmp-copy-status');
   const resetBtn = document.getElementById('cmp-reset');
   if (!dataEl || !form || !resultBox) return;
+  let lastCardSpec = null;
 
   let payload;
   try {
@@ -221,6 +223,20 @@
       resetBtn.hidden = !changed;
     }
 
+    lastCardSpec = {
+      filename: `compare-${pa.id.replace('plant-', '')}-vs-${pb.id.replace('plant-', '')}.png`,
+      eyebrow: labels.pngEyebrow || 'PLANT CARE GUIDE · COMPARISON CARD',
+      title: `${pa.name} vs ${pb.name}`,
+      subtitle: `${pa.latin} · ${pb.latin}`,
+      items: [
+        { tag: labels.rowLight || 'Light', label: `${pa.lightLabel}  /  ${pb.lightLabel}`, detail: `${labels.rowSize || 'Size'}: ${pa.sizeLabel} · ${pb.sizeLabel}` },
+        { tag: labels.rowPet || 'Pet safety', label: `${pa.petLabel}  /  ${pb.petLabel}`, detail: `${labels.rowDrought || 'Drought'}: ${pa.droughtLabel} · ${pb.droughtLabel}` },
+        { tag: pa.name, label: (labels.pickTitleFmt || 'Choose {name}').replace('{name}', pa.name), detail: buildReasons(pa, pb).join(' ') },
+        { tag: pb.name, label: (labels.pickTitleFmt || 'Choose {name}').replace('{name}', pb.name), detail: buildReasons(pb, pa).join(' ') },
+      ],
+      footerNote: labels.pngFooter || 'plant-care-guide.xyz',
+    };
+
     if (copyStatus) copyStatus.textContent = '';
     if (updateUrl) syncUrl(st);
   }
@@ -272,6 +288,14 @@
         // fallback below
       }
       if (copyStatus) copyStatus.textContent = link;
+    });
+  }
+
+  if (pngBtn) {
+    pngBtn.addEventListener('click', () => {
+      if (lastCardSpec && window.plantShareCard && window.plantShareCard.download(lastCardSpec)) {
+        if (copyStatus) copyStatus.textContent = labels.pngSaved || 'PNG saved';
+      }
     });
   }
 

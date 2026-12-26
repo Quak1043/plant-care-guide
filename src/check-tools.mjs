@@ -1600,6 +1600,93 @@ for (const lang of ['zh-CN', 'en', 'it']) {
     assert.equal(new URL(glWin.location.href).search, '');
   }
 
+  // Indoor Humidity & VPD Calculator (js/humidity.js)
+  {
+    const hmRoot = new MockElement('main');
+    const hmForm = new MockElement('form', { id: 'hm-form' });
+    const hmGroup = new MockElement('select', { id: 'hm-group', value: 'tropical' });
+    const hmTemp = new MockElement('input', { id: 'hm-temp', value: '22' });
+    const hmUnit = new MockElement('select', { id: 'hm-unit', value: 'c' });
+    const hmRh = new MockElement('input', { id: 'hm-rh', value: '40' });
+    const hmAir = new MockElement('select', { id: 'hm-air', value: 'calm' });
+    const hmStatus = new MockElement('output', { id: 'hm-status' });
+    const hmCopy = new MockElement('button', { id: 'hm-copy' });
+    const hmPng = new MockElement('button', { id: 'hm-png' });
+    const hmCopyStatus = new MockElement('span', { id: 'hm-copy-status' });
+    const hmReset = new MockElement('button', { id: 'hm-reset', hidden: true });
+    const hmResult = new MockElement('section', { id: 'hm-result' });
+    const hmData = new MockElement('script', {
+      id: 'humidity-data',
+      textContent: JSON.stringify({
+        groups: [
+          { id: 'ferns', short: 'Ferns', minRh: 55, maxRh: 75, minVpd: 0.45, maxVpd: 1.0, idealText: '55-75%' },
+          { id: 'tropical', short: 'Tropical', minRh: 45, maxRh: 65, minVpd: 0.6, maxVpd: 1.3, idealText: '45-65%' },
+          { id: 'succulent', short: 'Succulent', minRh: 20, maxRh: 48, minVpd: 1.0, maxVpd: 2.3, idealText: '20-48%' },
+        ],
+        airModes: [
+          { id: 'calm', rhDelta: 0, tempDelta: 0 },
+          { id: 'radiator', rhDelta: -10, tempDelta: 2.5 },
+          { id: 'cluster', rhDelta: 5, tempDelta: 0 },
+        ],
+        recommendations: {
+          veryDry: [{ id: 'plant-snake', name: 'Snake plant', href: 'en-plant-snake.html' }],
+          moderateDry: [{ id: 'plant-pothos', name: 'Pothos', href: 'en-plant-pothos.html' }],
+          balanced: [{ id: 'plant-monstera', name: 'Monstera', href: 'en-plant-monstera.html' }],
+          humid: [{ id: 'plant-prayer-plant', name: 'Prayer plant', href: 'en-plant-prayer-plant.html' }],
+        },
+        labels: {
+          statusOptimal: 'Optimal',
+          statusDry: 'Dry',
+          statusCriticalDry: 'Critical',
+          statusHumid: 'Humid',
+          headlineOptimal: '{group} {rh}% {vpd}',
+          headlineDry: '{group} {rh}% {vpd}',
+          headlineCritical: '{group} {rh}% {vpd}',
+          headlineHumid: '{group} {rh}% {vpd}',
+          links: [],
+        },
+      }),
+    });
+    hmForm.append(hmGroup, hmTemp, hmUnit, hmRh, hmAir, hmStatus, hmCopy, hmPng, hmCopyStatus, hmReset);
+    hmRoot.append(hmForm, hmResult, hmData);
+
+    const { context: hmCtx, win: hmWin } = makeSandbox(lang, hmRoot, {
+      url: 'https://plant-care-guide.xyz/en-humidity.html?group=bogus&rh=999&temp=999',
+    });
+    runScript('js/humidity.js', hmCtx);
+    assert.equal(hmGroup.value, 'tropical', `Invalid humidity group must fall back (${lang})`);
+    assert.equal(hmRh.value, '40', `Invalid RH must fall back (${lang})`);
+    // 22°C, 40% RH -> SVP ≈ 2.64 kPa, VPD ≈ 1.59 kPa -> dry for tropical
+    assert.equal(hmResult.dataset.status, 'dry');
+    assert.ok(Number(hmResult.dataset.vpd) > 1.5 && Number(hmResult.dataset.vpd) < 1.7);
+
+    // Radiator mode over ferns at 35% -> effective 25% RH -> critical-dry
+    hmGroup.value = 'ferns';
+    hmRh.value = '35';
+    hmAir.value = 'radiator';
+    hmAir.dispatchEvent(new MockEvent('change'));
+    assert.equal(hmResult.dataset.rh, '25');
+    assert.equal(hmResult.dataset.status, 'critical-dry');
+
+    // Switching C -> F converts 22°C -> 72°F cleanly
+    hmUnit.value = 'f';
+    hmUnit.dispatchEvent(new MockEvent('change'));
+    assert.equal(hmTemp.value, '72');
+
+    // Succulents at 80% RH -> too humid
+    hmGroup.value = 'succulent';
+    hmAir.value = 'calm';
+    hmRh.value = '80';
+    hmRh.dispatchEvent(new MockEvent('input'));
+    assert.equal(hmResult.dataset.status, 'humid');
+
+    hmReset.click();
+    assert.equal(hmGroup.value, 'tropical');
+    assert.equal(hmUnit.value, 'c');
+    assert.equal(hmTemp.value, '22');
+    assert.equal(new URL(hmWin.location.href).search, '');
+  }
+
   // Club embed citation card widget (js/tools-embed.js)
   {
     const emRoot = new MockElement('main');

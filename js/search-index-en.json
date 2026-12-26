@@ -315,6 +315,20 @@
     "keywords": "Curio rowleyanus string of pearls Bright light toxic poisonous keep away from cats dogs pets drought tolerant low maintenance travel medium shelf hanging tabletop Why is string of pearls rotting at the crown?"
   },
   {
+    "kind": "plant",
+    "title": "Heartleaf philodendron",
+    "sub": "Plant · Low light · Toxic to pets",
+    "url": "en-plant-heartleaf-philodendron.html",
+    "keywords": "Philodendron hederaceum heartleaf philodendron Low light toxic poisonous keep away from cats dogs pets medium shelf hanging tabletop Why is heartleaf philodendron yellowing or getting leggy?"
+  },
+  {
+    "kind": "plant",
+    "title": "Prayer plant",
+    "sub": "Plant · Indirect light · Pet-safe",
+    "url": "en-plant-prayer-plant.html",
+    "keywords": "Maranta leuconeura prayer plant Indirect light pet-safe non-toxic cat dog safe pets compact small desk windowsill Why are prayer plant tips browning or not folding at night?"
+  },
+  {
     "kind": "guide",
     "title": "When does this pot need water?",
     "sub": "Care guide",
@@ -534,9 +548,9 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 9 calculators, 10 wizards & 26 checks",
+    "sub": "Tool hub · 10 calculators, 10 wizards & 26 checks",
     "url": "en-tools.html",
-    "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space grow light embed"
+    "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space grow light humidity vpd embed"
   },
   {
     "kind": "tool",
@@ -544,6 +558,13 @@
     "sub": "Tool · PPFD, timer hours, scorch height & monthly kWh",
     "url": "en-grow-light.html",
     "keywords": "grow light led lamp ppfd dli hours distance height wattage electricity winter dark room bathroom timer"
+  },
+  {
+    "kind": "tool",
+    "title": "Indoor humidity, VPD & dry-air risk calculator",
+    "sub": "Tool · Leaf VPD (kPa), brown-tip risk, misting myth & matching plants",
+    "url": "en-humidity.html",
+    "keywords": "humidity vpd vapor pressure deficit dry air winter heating radiator brown tips crispy edges spider mites misting pebble tray humidifier calathea fern prayer plant"
   },
   {
     "kind": "tool",
@@ -555,13 +576,13 @@
   {
     "kind": "tool",
     "title": "Side-by-side houseplant comparison tool",
-    "sub": "Tool · Compare 45 species on light, pet safety & care",
+    "sub": "Tool · Compare 47 species on light, pet safety & care",
     "url": "en-compare.html",
-    "keywords": "compare vs versus monstera pothos snake zz plant areca parlor palm fiddle leaf fig rubber plant peace lily pilea jade christmas cactus string of pearls which easier"
+    "keywords": "compare vs versus monstera pothos philodendron prayer plant maranta snake zz plant areca parlor palm fiddle leaf fig rubber plant peace lily pilea jade christmas cactus string of pearls which easier"
   },
   {
     "kind": "tool",
-    "title": "45-plant watering schedule calculator",
+    "title": "47-plant watering schedule calculator",
     "sub": "Tool · Pot size, terracotta vs plastic, light & .ics reminder",
     "url": "en-watering-calc.html",
     "keywords": "how often to water houseplant watering schedule frequency calculator terracotta plastic winter summer ics reminder"

@@ -995,5 +995,49 @@
       "Light the top surface of the pot as brightly as the hanging strands, and hang strictly above jumping reach of cats and dogs.",
       "Illumina la sommità del vaso con la stessa intensità dei fili ricadenti e appendi la pianta ben oltre la portata di cani e gatti."
     ]
+  },
+  "plant-heartleaf-philodendron": {
+    "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/",
+    "related": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-houseplants",
+    "sections": [
+      [
+        "Yellow lower leaves, papery sheaths, and thinning vines",
+        "Foglie basse gialle, guaine secche e tralci spogli"
+      ],
+      [
+        "Heartleaf philodendron sheds thin bronze cataphyll husks every time a fresh leaf unfurls—these crispy scraps beside the stem node are completely normal and do not indicate rot or pests. When several older heart-shaped leaves yellow near the crown while vines grow bare, lift the pot to check whether shaded soil has stayed cold and wet for over a week.",
+        "Il filodendro scandente lascia cadere sottili guaine cartacee color bronzo ogni volta che si apre una foglia nuova: sono normali e non indicano malattie. Se invece più foglie basali ingialliscono mentre i tralci si allungano spogli, controlla sollevando il vaso se il terriccio in ombra resta freddo e zuppo per oltre una settimana."
+      ],
+      [
+        "Wait until the top three centimetres feel dry before soaking and draining thoroughly, and slide the pot closer to bright indirect light so new blades stay large and closely spaced. Snip two or three healthy trailing tips right below a root node, root them in a jar of water for two weeks, and plant them back into the top of the pot.",
+        "Attendi che i primi tre centimetri asciughino prima di bagnare e scolare bene, poi avvicina il vaso a una luce diffusa più luminosa per ottenere foglie più grandi e fitte. Taglia due o tre punte sane sotto un nodo, falle radicare in acqua per due settimane e ripiantale alla base del vaso."
+      ]
+    ],
+    "setting": [
+      "Place heartleaf philodendron on a bright or medium-light shelf where trailing vines stay clear of cats and dogs.",
+      "Posiziona il filodendro scandente su una mensola in luce diffusa o media, tenendo i tralci fuori portata di cani e gatti."
+    ]
+  },
+  "plant-prayer-plant": {
+    "url": "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/",
+    "related": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-houseplants",
+    "sections": [
+      [
+        "Crispy leaf margins and leaves that stop praying at night",
+        "Punte secche e foglie che non si sollevano più la sera"
+      ],
+      [
+        "Healthy Maranta leaves fold upward every evening and flatten out in soft morning light, so a plant that stays limp or curled around the clock is giving an early warning. Check whether the soil has dried completely through, whether direct midday sun is bleaching the vivid red veins, or whether a nearby heating vent is pulling humidity below forty-five percent.",
+        "Una Maranta sana solleva le foglie ogni sera e le distende al mattino: se resta ferma o arrotolata segnala subito uno stress. Verifica se il terriccio si è asciugato del tutto, se il sole diretto sbiadisce le venature rosse oppure se un termosifone vicino abbassa l’umidità sotto il quarantacinque per cento."
+      ],
+      [
+        "Move the pot out of direct glare and away from warm radiator streams into bright filtered light, then water thoroughly with filtered or rainwater whenever the very top feels just barely dry. Once warmth and steady humidity return above fifty percent, nightly leaf movement usually resumes within a few days and fresh unblemished leaves unfurl cleanly.",
+        "Sposta il vaso lontano dal sole diretto e dai getti di calore in luce morbida filtrata, poi bagna in modo uniforme con acqua filtrata o piovana appena la superficie inizia ad asciugare. Con temperature stabili e umidità sopra il cinquanta per cento il movimento serale riprende spesso in pochi giorni."
+      ]
+    ],
+    "setting": [
+      "Give prayer plant soft indirect light, steady warmth, and higher humidity—an ideal colourful non-toxic pick for pet households.",
+      "Offri alla maranta luce filtrata morbida, calore costante e buona umidità: una scelta colorata e sicura per case con cani e gatti."
+    ]
   }
 }

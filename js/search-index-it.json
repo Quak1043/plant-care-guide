@@ -315,6 +315,20 @@
     "keywords": "Curio rowleyanus string of pearls Luce intensa tossica velenosa tenere lontano da cani gatti animali tollera siccita poca acqua vacanza viaggi media mensola ricadente Perché la pianta del rosario marcisce in cima?"
   },
   {
+    "kind": "plant",
+    "title": "Filodendro scandente",
+    "sub": "Pianta · Poca luce · Tossica per animali",
+    "url": "it-plant-heartleaf-philodendron.html",
+    "keywords": "Philodendron hederaceum heartleaf philodendron Poca luce tossica velenosa tenere lontano da cani gatti animali media mensola ricadente Perché il filodendro scandente ingiallisce o si spoglia?"
+  },
+  {
+    "kind": "plant",
+    "title": "Maranta leuconeura",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-prayer-plant.html",
+    "keywords": "Maranta leuconeura prayer plant Luce diffusa sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale Perché la maranta ha punte secche o non chiude le foglie?"
+  },
+  {
     "kind": "guide",
     "title": "Quando bagnare questa pianta?",
     "sub": "Guida alla cura",
@@ -534,9 +548,9 @@
   {
     "kind": "tool",
     "title": "Strumenti e calcolatori gratuiti",
-    "sub": "Raccolta strumenti · 9 calcolatori, 10 guide e 26 verifiche",
+    "sub": "Raccolta strumenti · 10 calcolatori, 10 guide e 26 verifiche",
     "url": "it-tools.html",
-    "keywords": "strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio lampada led"
+    "keywords": "strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd"
   },
   {
     "kind": "tool",
@@ -544,6 +558,13 @@
     "sub": "Strumento · PPFD, ore timer, distanza e kWh mensili",
     "url": "it-grow-light.html",
     "keywords": "lampada led piante luce artificiale ppfd ore timer distanza altezza watt consumo inverno stanza buia"
+  },
+  {
+    "kind": "tool",
+    "title": "Calcolatore umidità, VPD e rischio aria secca",
+    "sub": "Strumento · VPD (kPa), punte secche, termosifoni e piante adatte",
+    "url": "it-humidity.html",
+    "keywords": "umidita vpd aria secca termosifoni riscaldamento punte secche ragnetto rosso nebulizzare sottovaso umidificatore calatea felce maranta"
   },
   {
     "kind": "tool",
@@ -555,13 +576,13 @@
   {
     "kind": "tool",
     "title": "Confronto tra due piante da interno",
-    "sub": "Strumento · Confronta 45 specie su luce, animali e cure",
+    "sub": "Strumento · Confronta 47 specie su luce, animali e cure",
     "url": "it-compare.html",
-    "keywords": "confronto vs monstera pothos sansevieria zamioculcas palma areca ficus lyrata elastica spatifillo pilea giada cactus di natale quale scegliere"
+    "keywords": "confronto vs monstera pothos filodendro maranta sansevieria zamioculcas palma areca ficus lyrata elastica spatifillo pilea giada cactus di natale quale scegliere"
   },
   {
     "kind": "tool",
-    "title": "Calcolatore frequenza annaffiature (45 piante)",
+    "title": "Calcolatore frequenza annaffiature (47 piante)",
     "sub": "Strumento · Vaso, terracotta o plastica, luce e promemoria .ics",
     "url": "it-watering-calc.html",
     "keywords": "ogni quanto annaffiare frequenza annaffiature calcolatore terracotta plastica estate inverno promemoria ics"

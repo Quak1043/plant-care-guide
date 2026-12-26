@@ -1615,5 +1615,47 @@
       "320": "assets/encyclopedia/plant-string-of-pearls-320.jpg",
       "640": "assets/encyclopedia/plant-string-of-pearls-640.jpg"
     }
+  },
+  "encyclopedia/plant-heartleaf-philodendron": {
+    "base": "encyclopedia/plant-heartleaf-philodendron",
+    "intrinsic": {
+      "width": 1216,
+      "height": 868
+    },
+    "ratio": 1.4009,
+    "source": "plant-heartleaf-philodendron.jpg",
+    "avif": {
+      "320": "assets/encyclopedia/plant-heartleaf-philodendron-320.avif",
+      "640": "assets/encyclopedia/plant-heartleaf-philodendron-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-heartleaf-philodendron-320.webp",
+      "640": "assets/encyclopedia/plant-heartleaf-philodendron-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-heartleaf-philodendron-320.jpg",
+      "640": "assets/encyclopedia/plant-heartleaf-philodendron-640.jpg"
+    }
+  },
+  "encyclopedia/plant-prayer-plant": {
+    "base": "encyclopedia/plant-prayer-plant",
+    "intrinsic": {
+      "width": 1216,
+      "height": 868
+    },
+    "ratio": 1.4009,
+    "source": "plant-prayer-plant.jpg",
+    "avif": {
+      "320": "assets/encyclopedia/plant-prayer-plant-320.avif",
+      "640": "assets/encyclopedia/plant-prayer-plant-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-prayer-plant-320.webp",
+      "640": "assets/encyclopedia/plant-prayer-plant-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-prayer-plant-320.jpg",
+      "640": "assets/encyclopedia/plant-prayer-plant-640.jpg"
+    }
   }
 }

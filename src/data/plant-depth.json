@@ -2473,5 +2473,115 @@
         ]
       }
     ]
+  },
+  "plant-heartleaf-philodendron": {
+    "season": [
+      "春夏季（18–28°C）生长迅速，放明亮散射光处，表土干下 3 cm 即浇透，每 3–4 周施一次半浓度观叶液肥；秋冬日照缩短后显著减少浇水频次、停肥，并远离冷风窗缝（保持 13°C 以上）。",
+      "During warm spring and summer (18–28°C), vines elongate fast in bright indirect light—water when the top 3 cm dry and feed monthly at half strength. In cool dark winter, stretch watering intervals noticeably, pause fertiliser, and keep away from chilly drafts below 13°C.",
+      "In primavera-estate (18–28°C) cresce rapidamente in luce diffusa: bagna quando asciugano i primi 3 cm e concima una volta al mese a metà dose. In inverno dirada le annaffiature, sospendi il concime e proteggi da correnti sotto i 13°C."
+    ],
+    "propagation": [
+      "春夏水插成功率几乎 100%：选健壮藤条，在带褐色气生根凸起的茎节下方 1 cm 剪取 2–3 节枝段，摘除底部浸泡叶片，把节位浸入室温清水中放明亮散射光处，每周换水一次，约 2 周长出 3–5 cm 白根即可转入疏松配土。",
+      "Water propagation in spring or summer is nearly effortless: snip a 2–3 node vine tip 1 cm below a brown aerial root nub, strip the lowest leaf, submerge the bare node in room-temperature water in bright indirect light, refresh weekly, and pot into airy mix once roots reach 3–5 cm.",
+      "La talea in acqua in primavera-estate è semplicissima: taglia un tralcio di 2–3 nodi 1 cm sotto un nodo con abbozzo radicale, togli la foglia basale, immergi il nodo in acqua a temperatura ambiente in luce diffusa e rinvasa quando le radici raggiungono 3–5 cm."
+    ],
+    "pet": [
+      "心叶蔓绿绒（Philodendron hederaceum）按 ASPCA 毒理清单含不溶性草酸钙结晶，对猫狗有毒，啃咬可引起口腔灼痛、流口水与呕吐，务必高挂或放进封闭书柜。需要外观相近的垂吊无毒替代，可选吊兰、球兰或爱之蔓/椒草类。",
+      "Heartleaf philodendron (Philodendron hederaceum) contains insoluble calcium oxalates and is toxic to cats and dogs per ASPCA records, causing oral irritation, drooling, and vomiting. Hang out of jumping reach or swap for non-toxic spider plant, hoya, or peperomia.",
+      "Il filodendro scandente (Philodendron hederaceum) contiene ossalati di calcio insolubili ed è tossico per cani e gatti secondo ASPCA (irritazione orale, salivazione e vomito). Appendilo fuori portata oppure sostituiscilo con falangio, hoya o peperomia sicuri."
+    ],
+    "faq": [
+      {
+        "q": [
+          "心叶蔓绿绒和普通绿萝怎么一眼区分？哪个更好养？",
+          "How do I tell heartleaf philodendron apart from pothos, and which is easier?",
+          "Come distinguere il filodendro scandente dal pothos e quale è più facile?"
+        ],
+        "a": [
+          "看三点一眼认出：心叶蔓绿绒叶片呈标准尖尾爱心形、叶面偏哑光丝绒且更薄，最关键的是每个新叶展开时都有一层淡褐色纸质护芽鞘；绿萝叶片偏厚实带蜡光、无干皮芽鞘。两者都极耐阴好养，心叶蔓绿绒在偏弱光下叶型保持更匀称。",
+          "Check three quick clues: heartleaf philodendron has thinner matte-gloss true heart-shaped blades with pointed tips and papery bronze sheaths at every new leaf node, whereas pothos has thicker waxy leaves with grooved petioles and no papery sheaths. Both are ultra-forgiving beginners’ vines.",
+          "Osserva tre dettagli: il filodendro ha foglie più sottili a forma di cuore netto e sottili guaine cartacee bronzee a ogni nodo, mentre il pothos ha foglie più spesse e cerose senza guaine. Entrambi sono facilissimi e tollerano bene poca luce."
+        ]
+      },
+      {
+        "q": [
+          "心叶蔓绿绒爬柱养叶子会变大吗，还是只能当吊盆垂吊？",
+          "Will heartleaf philodendron grow larger leaves on a moss pole, or is it only a hanging plant?",
+          "Il filodendro scandente fa foglie più grandi su un tutore o cresce solo ricadente?"
+        ],
+        "a": [
+          "给它立一根微润苔藓柱或棕榈攀爬柱，气生根附着向上攀爬后，新长出的心形叶面积往往能比垂吊株大 1.5–2 倍；若更喜欢瀑布垂帘造型，定期修剪过长光秃藤梢即可促发分枝让盆顶更饱满。",
+          "Yes—when aerial roots grip a damp moss pole or coir totem and climb upward, leaf size frequently doubles compared to hanging vines. If you prefer a trailing cascade, simply pinch or trim bare tips periodically to trigger fuller branching at the crown.",
+          "Sì: arrampicandosi su un tutore in muschio umido le foglie diventano spesso molto più grandi rispetto ai tralci ricadenti. Se preferisci l’effetto cascata, accorcia ogni tanto le punte per stimolare nuovi getti alla base."
+        ]
+      },
+      {
+        "q": [
+          "心叶蔓绿绒新抽出的叶片发红发铜色正常吗？",
+          "Is it normal for new heartleaf philodendron leaves to emerge bronze or reddish?",
+          "È normale che le nuove foglie del filodendro nascano bronzee o rossastre?"
+        ],
+        "a": [
+          "完全正常！心叶蔓绿绒在明亮散射光下新展开的嫩叶天然带有淡红铜色光泽，这是幼叶自我防晒的天然色素，随着叶片成熟变硬，1–2 周内就会逐渐转为深翠绿色。",
+          "Completely normal. Emerging heartleaf philodendron blades naturally unfurl with a soft bronze-copper blush in bright indirect light before hardening off into deep emerald green over 1–2 weeks.",
+          "Del tutto normale: le foglie giovani nascono spesso con sfumature bronzo-ramate in buona luce diffusa per poi virare al verde smeraldo intenso nel giro di 1–2 settimane."
+        ]
+      }
+    ]
+  },
+  "plant-prayer-plant": {
+    "season": [
+      "春夏季（18–27°C）保持柔和散射光、盆土均匀微润与 50%–65% 相对湿度，每 3–4 周施一次低浓度均衡肥；秋冬季减少施肥、注意远离暖气出风口并防止夜间室温跌破 15°C，以免叶片卷缩或停止昼夜开合。",
+      "In spring and summer (18–27°C), provide soft indirect light, evenly moist (never soggy) soil, 50–65% humidity, and monthly diluted fertiliser. In winter, pause feeding, keep well clear of dry heating vents, and maintain night temperatures above 15°C.",
+      "In primavera-estate (18–27°C) garantisci luce diffusa morbida, terriccio sempre leggermente umido, 50–65% di umidità e concime diluito una volta al mese. In inverno sospendi il concime, allontana dai termosifoni e mantieni oltre 15°C."
+    ],
+    "propagation": [
+      "豹纹竹芋既可春季换盆分株，也极适合茎节水插：在饱满膨大的茎节下方 1–2 cm 处剪下带 2–3 片叶的枝条，插进过滤清水瓶中放温暖散射光处，约 2–3 周即可生根，长至 4 cm 左右转土培。",
+      "Propagate in spring either by gently dividing rooted clumps during repotting or by stem cuttings: cut 1–2 cm below a swollen node carrying 2–3 leaves, root in filtered water in warm indirect light for 2–3 weeks, and pot into fluffy coir-perlite mix once roots reach 4 cm.",
+      "Si propaga in primavera dividendo i cespi durante il rinvaso oppure per talea di nodo: taglia 1–2 cm sotto un nodo ingrossato con 2–3 foglie, fai radicare in acqua filtrata per 2–3 settimane e invasa in substrato soffice."
+    ],
+    "pet": [
+      "豹纹竹芋（Maranta leuconeura）经 ASPCA 毒理数据库确认为对猫狗完全无毒，叶片柔软无刺，色彩又极具观赏性，是养宠家庭替代毒绿萝或彩叶芋的绝佳窗台选择。",
+      "Prayer plant (Maranta leuconeura) is confirmed non-toxic to cats and dogs by the ASPCA, with soft thornless patterned foliage—making it one of the best colourful pet-safe houseplants for bright indirect rooms.",
+      "La maranta (Maranta leuconeura) è confermata non tossica per cani e gatti dall’ASPCA, con foglie morbide e decorative prive di spine: un’ottima scelta sicura per case con animali domestici."
+    ],
+    "faq": [
+      {
+        "q": [
+          "豹纹竹芋（Maranta）和孔雀竹芋（Calathea/Goeppertia）哪个更容易养？",
+          "Is a prayer plant (Maranta) easier to care for than a Calathea?",
+          "La maranta è più facile da coltivare rispetto alla calatea?"
+        ],
+        "a": [
+          "多数家庭环境下豹纹竹芋（Maranta）比绝大多数孔雀竹芋（Calathea）略耐折腾一些：它更耐室内中等散射光、能水插繁殖，只要改用过滤水浇灌且远离暖气片，比薄叶竹芋更少大面积干枯。",
+          "Usually yes. Maranta prayer plants tolerate slightly lower indoor light than many Goeppertia/Calathea species and can even be propagated from stem nodes in water, provided you use filtered water and avoid blasting heating vents.",
+          "Di solito sì: la Maranta tollera luce leggermente più morbida rispetto a molte calatee e si propaga anche per talea di nodo in acqua, purché si usi acqua filtrata lontano dai termosifoni."
+        ]
+      },
+      {
+        "q": [
+          "豹纹竹芋晚上怎么不“合十祈祷”了？是不是生病了？",
+          "Why did my prayer plant stop folding its leaves up at night?",
+          "Perché la mia maranta non solleva più le foglie la sera?"
+        ],
+        "a": [
+          "先查四个常见环境原因：① 盆土太干导致叶片失去膨压；② 房间光照太强（正午直晒）或太暗；③ 夜间温度低于 16°C；④ 刚经历换盆缓苗或长了红蜘蛛。逐一改善水分、温度和柔和光照后，通常几天内就会恢复昼夜律动。",
+          "Check four common triggers: dry soil reducing leaf turgor, overly harsh direct sun or very dim light, chilly night air below 16°C, or spider mites under the leaves. Correct moisture and soft daylight and nightly movement normally returns within days.",
+          "Verifica quattro cause frequenti: terriccio troppo asciutto, sole diretto eccessivo o buio profondo, notti fredde sotto 16°C oppure ragnetto rosso sotto le foglie. Correggendo acqua e luce il movimento riprende in pochi giorni."
+        ]
+      },
+      {
+        "q": [
+          "用纯净水、过滤水还是晾过的自来水浇豹纹竹芋最好？",
+          "What kind of water prevents brown leaf tips on prayer plants?",
+          "Che tipo di acqua evita le punte secche sulla maranta?"
+        ],
+        "a": [
+          "优先用雨水、蒸馏水或经过反渗透/滤水壶过滤的软水。注意把自来水静置晾一夜虽然能挥发部分余氯，但无法去除引发竹芋焦边的氟化物和钙镁硬水矿盐；若家里水质偏硬，直接用过滤水改善最明显。",
+          "Rainwater, distilled water, or reverse-osmosis/filtered water works best. Leaving tap water out overnight dissipates some chlorine but does not remove fluoride or dissolved hardness minerals that accumulate in prayer-plant leaf tips.",
+          "Acqua piovana, distillata o filtrata è la scelta migliore. Lasciare decantare l’acqua del rubinetto non elimina calcare e fluoruri che causano le punte marroni sulla maranta."
+        ]
+      }
+    ]
   }
 }

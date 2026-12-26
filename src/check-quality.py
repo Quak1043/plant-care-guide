@@ -435,8 +435,8 @@ def main() -> int:
                 fail("search-index", f"js/search-index.json missing tool entry {req_url}")
 
     garden_data = json.loads((ROOT / "js/garden.json").read_text("utf8"))
-    if not isinstance(garden_data, list) or len(garden_data) != 45:
-        fail("garden-json", f"expected 45 plants in js/garden.json, found {len(garden_data) if isinstance(garden_data, list) else type(garden_data).__name__}")
+    if not isinstance(garden_data, list) or len(garden_data) != 47:
+        fail("garden-json", f"expected 47 plants in js/garden.json, found {len(garden_data) if isinstance(garden_data, list) else type(garden_data).__name__}")
     else:
         for entry in garden_data:
             pid = entry.get("id", "")
@@ -455,6 +455,7 @@ def main() -> int:
         "plant-rubber-plant", "plant-bear-paw", "plant-turtle-back",
         "plant-aloe", "plant-hyacinth", "plant-gardenia", "plant-yucca",
         "plant-peace-lily", "plant-jade", "plant-string-of-pearls",
+        "plant-heartleaf-philodendron",
     }
     for plant in plants_src:
         pid = plant["id"]
@@ -505,7 +506,7 @@ def main() -> int:
                 fail("edition-search", f"{idx_path.name}: invalid or cross-lang url {u!r}")
             elif parts.fragment and f'id="{parts.fragment}"' not in (ROOT / target).read_text("utf8"):
                 fail("edition-search", f"{idx_path.name}: missing anchor #{parts.fragment} in {target}")
-        if kinds["plant"] != 45 or kinds["guide"] != 31 or kinds["tool"] < 26 or kinds["category"] != 27:
+        if kinds["plant"] != 47 or kinds["guide"] != 31 or kinds["tool"] < 26 or kinds["category"] != 27:
             fail("edition-search", f"{idx_path.name}: unexpected kind counts {dict(kinds)}")
         home_html = (ROOT / f"{lang}-index.html").read_text("utf8")
         if 'src="js/edition-search.js"' not in home_html:
@@ -563,12 +564,20 @@ def main() -> int:
         gl_faqs = gl_html.count('class="faq"')
         if 'id="grow-light-data"' not in gl_html or 'src="js/grow-light.js"' not in gl_html or '"FAQPage"' not in gl_html or 'class="cal-table gl-table"' not in gl_html or gl_faqs < 4:
             fail("hubs", f"{prefix}grow-light.html missing grow-light-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
+        hm_html = (ROOT / f"{prefix}humidity.html").read_text("utf8")
+        hm_faqs = hm_html.count('class="faq"')
+        if 'id="humidity-data"' not in hm_html or 'src="js/humidity.js"' not in hm_html or '"FAQPage"' not in hm_html or 'class="cal-table hm-table"' not in hm_html or hm_faqs < 4:
+            fail("hubs", f"{prefix}humidity.html missing humidity-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
+        for app_slug in ("tools", "pet-safety", "window-light", "grow-light", "humidity", "diagnose", "calendar", "soil-mix", "watering-calc", "compare", "quiz", "garden"):
+            app_html = (ROOT / f"{prefix}{app_slug}.html").read_text("utf8")
+            if '"WebApplication"' not in app_html:
+                fail("webapp-schema", f"{prefix}{app_slug}.html missing WebApplication JSON-LD")
         pet_html = (ROOT / f"{prefix}pet-safety.html").read_text("utf8")
         if 'id="pet-safety-data"' not in pet_html or 'src="js/pet-safety.js"' not in pet_html or '"FAQPage"' not in pet_html or "aspca.org" not in pet_html:
             fail("hubs", f"{prefix}pet-safety.html missing pet-safety-data, script, FAQPage JSON-LD or ASPCA reference")
         pet_cards = pet_html.count('class="pet-card"')
-        if pet_cards != 45:
-            fail("hubs", f"{prefix}pet-safety.html expected 45 pet cards, found {pet_cards}")
+        if pet_cards != 47:
+            fail("hubs", f"{prefix}pet-safety.html expected 47 pet cards, found {pet_cards}")
         wl_html = (ROOT / f"{prefix}window-light.html").read_text("utf8")
         if 'id="window-light-data"' not in wl_html or 'src="js/window-light.js"' not in wl_html or '"FAQPage"' not in wl_html:
             fail("hubs", f"{prefix}window-light.html missing window-light-data, script or FAQPage JSON-LD")
@@ -653,12 +662,12 @@ def main() -> int:
         fail("llms", "missing root llms.txt")
     else:
         llms_txt = llms_path.read_text("utf8")
-        for needle in ("https://plant-care-guide.xyz/en-tools.html", "https://plant-care-guide.xyz/en-grow-light.html", "ASPCA"):
+        for needle in ("https://plant-care-guide.xyz/en-tools.html", "https://plant-care-guide.xyz/en-grow-light.html", "https://plant-care-guide.xyz/en-humidity.html", "ASPCA"):
             if needle not in llms_txt:
                 fail("llms", f"llms.txt missing expected entry: {needle}")
 
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'grow-light'", "'tools-embed'", "'share-card'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
+    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'grow-light'", "'humidity'", "'tools-embed'", "'share-card'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
         if tracked not in indexnow_src:
             fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 

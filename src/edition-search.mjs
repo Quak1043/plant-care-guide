@@ -98,15 +98,21 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 9 calculators, 10 wizards & 26 checks', 'Raccolta strumenti · 9 calcolatori, 10 guide e 26 verifiche'),
+        sub: t('Tool hub · 10 calculators, 10 wizards & 26 checks', 'Raccolta strumenti · 10 calcolatori, 10 guide e 26 verifiche'),
         url: url('tools'),
-        keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space grow light embed', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio lampada led'),
+        keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space grow light humidity vpd embed', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd'),
       },
       {
         title: t('Indoor LED grow-light height & daily hours calculator', 'Calcolatore altezza e ore lampada LED per piante'),
         sub: t('Tool · PPFD, timer hours, scorch height & monthly kWh', 'Strumento · PPFD, ore timer, distanza e kWh mensili'),
         url: url('grow-light'),
         keywords: t('grow light led lamp ppfd dli hours distance height wattage electricity winter dark room bathroom timer', 'lampada led piante luce artificiale ppfd ore timer distanza altezza watt consumo inverno stanza buia'),
+      },
+      {
+        title: t('Indoor humidity, VPD & dry-air risk calculator', 'Calcolatore umidità, VPD e rischio aria secca'),
+        sub: t('Tool · Leaf VPD (kPa), brown-tip risk, misting myth & matching plants', 'Strumento · VPD (kPa), punte secche, termosifoni e piante adatte'),
+        url: url('humidity'),
+        keywords: t('humidity vpd vapor pressure deficit dry air winter heating radiator brown tips crispy edges spider mites misting pebble tray humidifier calathea fern prayer plant', 'umidita vpd aria secca termosifoni riscaldamento punte secche ragnetto rosso nebulizzare sottovaso umidificatore calatea felce maranta'),
       },
       {
         title: t('5-step houseplant finder quiz', 'Test: quale pianta da interno scegliere'),
@@ -116,12 +122,12 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
       },
       {
         title: t('Side-by-side houseplant comparison tool', 'Confronto tra due piante da interno'),
-        sub: t('Tool · Compare 45 species on light, pet safety & care', 'Strumento · Confronta 45 specie su luce, animali e cure'),
+        sub: t('Tool · Compare 47 species on light, pet safety & care', 'Strumento · Confronta 47 specie su luce, animali e cure'),
         url: url('compare'),
-        keywords: t('compare vs versus monstera pothos snake zz plant areca parlor palm fiddle leaf fig rubber plant peace lily pilea jade christmas cactus string of pearls which easier', 'confronto vs monstera pothos sansevieria zamioculcas palma areca ficus lyrata elastica spatifillo pilea giada cactus di natale quale scegliere'),
+        keywords: t('compare vs versus monstera pothos philodendron prayer plant maranta snake zz plant areca parlor palm fiddle leaf fig rubber plant peace lily pilea jade christmas cactus string of pearls which easier', 'confronto vs monstera pothos filodendro maranta sansevieria zamioculcas palma areca ficus lyrata elastica spatifillo pilea giada cactus di natale quale scegliere'),
       },
       {
-        title: t('45-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (45 piante)'),
+        title: t('47-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (47 piante)'),
         sub: t('Tool · Pot size, terracotta vs plastic, light & .ics reminder', 'Strumento · Vaso, terracotta o plastica, luce e promemoria .ics'),
         url: url('watering-calc'),
         keywords: t('how often to water houseplant watering schedule frequency calculator terracotta plastic winter summer ics reminder', 'ogni quanto annaffiare frequenza annaffiature calcolatore terracotta plastica estate inverno promemoria ics'),

@@ -189,6 +189,13 @@ export function renderGrowLightHub(i, url, t) {
         { href: url('quiz'), label: t('5 步选植小测试', '5-step houseplant quiz', 'Test scelta pianta') },
       ],
       copied: t('已复制当前补光灯测算链接', 'Grow-light setup link copied', 'Link configurazione lampada copiato'),
+      pngSaved: t('已导出 4:5 高清补光灯配置卡（PNG）', 'Saved 4:5 Grow-Light PNG card', 'Scheda lampada LED PNG 4:5 salvata'),
+      pngEyebrow: t('绿植养护指南 · 补光灯配置卡', 'PLANT CARE GUIDE · LED GROW-LIGHT CARD', 'GUIDA ALLE PIANTE · SCHEDA LAMPADA LED'),
+      pngStatPpfd: t('预估光强 PPFD', 'Est. PPFD', 'PPFD stimato'),
+      pngStatHours: t('每日定时', 'Daily timer', 'Timer giornaliero'),
+      pngStatHeight: t('安全灯距', 'Safe height', 'Altezza sicura'),
+      pngStatPower: t('月度耗电', 'Est. power', 'Consumo mensile'),
+      pngFooter: t('plant-care-guide.xyz/grow-light.html · 免费免登录', 'plant-care-guide.xyz/en-grow-light.html · Free & offline', 'plant-care-guide.xyz/it-grow-light.html · Gratuito'),
       statusFmt: t('{plant} · {dist} cm · 约 {ppfd} µmol/m²/s · {headline}', '{plant} · {dist} cm · ~{ppfd} µmol/m²/s · {headline}', '{plant} · {dist} cm · ~{ppfd} µmol/m²/s · {headline}'),
     },
   };
@@ -250,6 +257,7 @@ export function renderGrowLightHub(i, url, t) {
     )}</output>
     <div class="wl-action-btns">
       <button type="button" id="gl-copy" class="pet-swap-btn">${esc(t('复制配置链接', 'Copy setup link', 'Copia link'))}</button>
+      <button type="button" id="gl-png" class="pet-swap-btn">${esc(t('保存 4:5 补光卡 (PNG)', 'Save 4:5 card (PNG)', 'Salva scheda PNG'))}</button>
       <button type="button" id="gl-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>
     </div>
     <span id="gl-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
@@ -286,7 +294,7 @@ ${tableRows}
 </section>
 <section class="hub-section hub-note" id="gl-more-tools">
   <h2>${esc(t('自然光与补光搭配使用', 'Combine natural daylight with grow lights', 'Abbina luce naturale e lampade'))}</h2>
-  <p><a href="${url('window-light')}">${esc(t('先用窗向光照匹配器测房间自然光 →', 'Measure your window light first →', 'Calcola la luce della finestra →'))}</a> · <a href="${url('watering-calc')}">${esc(t('开补光灯后盆土干得更快？重算浇水周期 →', 'Recalculate watering under brighter light →', 'Ricalcola le annaffiature con più luce →'))}</a> · <a href="${url('tools')}">${esc(t('全部免费工具箱 →', 'All 45 free tools →', 'Tutti i 45 strumenti gratuiti →'))}</a></p>
+  <p><a href="${url('window-light')}">${esc(t('先用窗向光照匹配器测房间自然光 →', 'Measure your window light first →', 'Calcola la luce della finestra →'))}</a> · <a href="${url('humidity')}">${esc(t('冬季暖气房湿度与 VPD 测算 →', 'Check winter humidity & VPD →', 'Calcola umidità e VPD invernali →'))}</a> · <a href="${url('watering-calc')}">${esc(t('开补光灯后盆土干得更快？重算浇水周期 →', 'Recalculate watering under brighter light →', 'Ricalcola le annaffiature con più luce →'))}</a> · <a href="${url('tools')}">${esc(t('全部免费工具箱 →', 'All 46 free tools →', 'Tutti i 46 strumenti gratuiti →'))}</a></p>
 </section>
 <section class="faq-section" id="gl-faq">
   <h2>${esc(t('植物补光灯常见问题', 'Indoor grow-light FAQ', 'Domande frequenti sulle lampade per piante'))}</h2>
@@ -295,5 +303,6 @@ ${faqs}
   </div>
 </section>
 <script type="application/json" id="grow-light-data">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
+<script defer src="js/share-card.js"></script>
 <script defer src="js/grow-light.js"></script>`;
 }

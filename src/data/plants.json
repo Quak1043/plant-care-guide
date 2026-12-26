@@ -1723,5 +1723,85 @@
       "humidity": "low",
       "size": "medium"
     }
+  },
+  {
+    "id": "plant-heartleaf-philodendron",
+    "slug": "heartleaf-philodendron",
+    "nameZh": "心叶蔓绿绒",
+    "nameLa": "Philodendron hederaceum",
+    "aliases": [
+      "心叶蔓绿绒",
+      "心叶喜林芋",
+      "绿心蔓绿绒",
+      "心叶藤"
+    ],
+    "icon": "leaf",
+    "image": "assets/encyclopedia/plant-heartleaf-philodendron",
+    "light": "耐阴",
+    "difficulty": "新手",
+    "function": "观赏",
+    "summary": "丝绒质感的深绿心形叶片沿藤优雅垂坠，比普通绿萝更耐室内偏弱光线，新叶抽出时带淡铜色纸质芽鞘，是书架与吊盆长青主力。",
+    "care": {
+      "光照": "柔和散射光最佳，耐室内偏弱北窗光",
+      "温度": "18-28°C，冬季忌低于12°C",
+      "浇水": "表土干下3厘米浇透，宁干勿涝",
+      "土壤": "疏松透气天南星科树皮珍珠岩土"
+    },
+    "faq": "心叶蔓绿绒与绿萝极易混淆：心叶蔓绿绒叶片呈标准尖尾心形且每个新芽外都有一层干枯后自然脱落的薄纸状“芽鞘”，茎较纤细；养护同样简单，但对猫狗有毒。",
+    "tips": "新芽旁发褐卷曲的薄皮是正常护芽鞘而非虫害，不必硬撕；藤蔓拉长光秃时剪下带气生根芽点的茎段水插，2 周即可生根回填盆顶。",
+    "categories": [
+      "foliage",
+      "araceae",
+      "vining-foliage",
+      "beginner",
+      "low-light",
+      "office"
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "plant-prayer-plant",
+    "slug": "prayer-plant",
+    "nameZh": "豹纹竹芋",
+    "nameLa": "Maranta leuconeura",
+    "aliases": [
+      "豹纹竹芋",
+      "红脉竹芋",
+      "祈祷花",
+      "兔脚竹芋"
+    ],
+    "icon": "leaf",
+    "image": "assets/encyclopedia/plant-prayer-plant",
+    "light": "散射光",
+    "difficulty": "进阶",
+    "function": "观赏",
+    "summary": "天鹅绒般翠绿椭圆形叶片饰以醒目红色鱼骨叶脉，白天舒展受光、入夜自动合拢如双手合十祈祷，且经 ASPCA 确认对猫狗完全安全。",
+    "care": {
+      "光照": "柔和散射光，忌直射强光褪色",
+      "温度": "18-27°C，怕冷风直吹与15°C以下低温",
+      "浇水": "表土刚转干即用过滤水或凉白开浇匀",
+      "土壤": "保水透气泥炭椰糠+珍珠岩疏松土"
+    },
+    "faq": "豹纹竹芋晚上不立叶合拢，常见原因有三：夜晚室温过低、光线过强导致叶片疲劳，或盆土过干失水；叶尖焦褐多与暖气低湿或自来水氟氯盐分有关。",
+    "tips": "换用过滤水或静置晾晒水浇灌、远离暖气片并保持 50% 以上相对湿度，就能大幅减少焦边；茎节饱满处剪下水培极易发根。",
+    "categories": [
+      "foliage",
+      "calathea",
+      "pet-safe",
+      "desktop-small",
+      "internet-famous",
+      "advanced"
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "low",
+      "humidity": "high",
+      "size": "compact"
+    }
   }
 ]

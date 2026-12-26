@@ -101,3 +101,5 @@ category-semi-aquatic|water-cloudy|浅盘水位和绿膜怎么管理？|Water le
 category-ornamental-fern|fern-care-guide|新芽发黑还是老叶焦边？|Black new curls or dry older fronds?|Germogli neri o fronde secche?
 category-air-plant|air-plant-guide|浇水后什么时候放回支架？|When to remount after watering|Quando rimettere la pianta sul supporto
 category-moss-mini|lighting-guide|小型植物适合共用生态瓶吗？|Can these plants share a terrarium?|Possono stare nello stesso terrario?
+plant-heartleaf-philodendron|araceae-guide|心叶蔓绿绒什么时候该剪藤复壮？|When to trim and root leggy heartleaf vines|Quando potare e radicare i tralci spogli del filodendro
+plant-prayer-plant|calathea-care|怎么判断豹纹竹芋卷叶是缺水还是空气太干？|Tell underwatered vs dry-air curling on prayer plants|Distinguere sete e aria secca sulle foglie della maranta

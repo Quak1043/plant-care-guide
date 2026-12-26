@@ -666,6 +666,21 @@ function buildJsonLd({ meta, page, site, canonical, manifest }) {
     graph.push({'@type':'WebPage',url:canonical,name:page.title,description:page.description,
       inLanguage:'zh-CN',isPartOf:{'@id':site.url+'/#website'},about:{'@type':'Thing',name:page.crumb}});
   }
+  if (meta.kind === 'tools') {
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${canonical}#app`,
+      name: meta.title,
+      description: meta.description,
+      url: canonical,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Any',
+      inLanguage: site.lang,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+      publisher: { '@id': `${site.url}/#organization` },
+    });
+  }
   if (meta.faq) {
     graph.push({
       '@type': 'FAQPage',
@@ -834,6 +849,15 @@ function renderShortcodes(html, ctx) {
       )
     )
     .replace(/\{\{growLightHub\}\}/g, () => renderGrowLightHub(0, (k) => `${k}.html`, (zh) => zh))
+    .replace(/\{\{humidityHub\}\}/g, () =>
+      renderHumidityHub(
+        0,
+        (k) => `${k}.html`,
+        (zh) => zh,
+        plants,
+        (id) => plants.find((p) => p.id === id)?.nameZh || id
+      )
+    )
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
 
   out = fill(out, {
@@ -909,6 +933,7 @@ import { renderWateringCalcHub, wateringCalcFaqs } from './src/watering-calc.mjs
 import { renderCompareHub, compareFaqs } from './src/compare.mjs';
 import { renderQuizHub, quizFaqs } from './src/quiz.mjs';
 import { renderGrowLightHub, growLightFaqs } from './src/grow-light.mjs';
+import { renderHumidityHub, humidityFaqs } from './src/humidity.mjs';
 import { writeLlmsTxt } from './src/llms.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
@@ -963,6 +988,7 @@ async function main() {
     if (merged.id === 'compare') merged.faq = compareFaqs(0);
     if (merged.id === 'quiz') merged.faq = quizFaqs(0);
     if (merged.id === 'grow-light') merged.faq = growLightFaqs(0);
+    if (merged.id === 'humidity') merged.faq = humidityFaqs(0);
 
     const canonical = merged.id === 'home' ? `${site.url}/` : `${site.url}/${merged.file}`;
     const ogImageKey = merged.image || 'hero';

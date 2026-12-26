@@ -39,6 +39,7 @@ https://plant-care-guide.xyz/leaf-specks.html
 https://plant-care-guide.xyz/water-cloudy.html
 https://plant-care-guide.xyz/tools.html
 https://plant-care-guide.xyz/grow-light.html
+https://plant-care-guide.xyz/humidity.html
 https://plant-care-guide.xyz/pet-safety.html
 https://plant-care-guide.xyz/window-light.html
 https://plant-care-guide.xyz/diagnose.html
@@ -92,6 +93,8 @@ https://plant-care-guide.xyz/plant-christmas-cactus.html
 https://plant-care-guide.xyz/plant-pilea.html
 https://plant-care-guide.xyz/plant-jade.html
 https://plant-care-guide.xyz/plant-string-of-pearls.html
+https://plant-care-guide.xyz/plant-heartleaf-philodendron.html
+https://plant-care-guide.xyz/plant-prayer-plant.html
 https://plant-care-guide.xyz/category-foliage.html
 https://plant-care-guide.xyz/category-succulent.html
 https://plant-care-guide.xyz/category-flowering.html
@@ -140,6 +143,7 @@ https://plant-care-guide.xyz/en-fertilizer-guide.html
 https://plant-care-guide.xyz/en-fiddle-leaf-fig-care.html
 https://plant-care-guide.xyz/en-garden.html
 https://plant-care-guide.xyz/en-grow-light.html
+https://plant-care-guide.xyz/en-humidity.html
 https://plant-care-guide.xyz/en-hydroponic-guide.html
 https://plant-care-guide.xyz/en-index.html
 https://plant-care-guide.xyz/en-large-plant-guide.html
@@ -166,6 +170,7 @@ https://plant-care-guide.xyz/en-plant-fortune.html
 https://plant-care-guide.xyz/en-plant-gardenia.html
 https://plant-care-guide.xyz/en-plant-golden-barrel.html
 https://plant-care-guide.xyz/en-plant-haworthia.html
+https://plant-care-guide.xyz/en-plant-heartleaf-philodendron.html
 https://plant-care-guide.xyz/en-plant-hoya.html
 https://plant-care-guide.xyz/en-plant-hyacinth.html
 https://plant-care-guide.xyz/en-plant-jade.html
@@ -183,6 +188,7 @@ https://plant-care-guide.xyz/en-plant-pennywort.html
 https://plant-care-guide.xyz/en-plant-phalaenopsis.html
 https://plant-care-guide.xyz/en-plant-pilea.html
 https://plant-care-guide.xyz/en-plant-pothos.html
+https://plant-care-guide.xyz/en-plant-prayer-plant.html
 https://plant-care-guide.xyz/en-plant-rubber-plant.html
 https://plant-care-guide.xyz/en-plant-snake.html
 https://plant-care-guide.xyz/en-plant-spider.html
@@ -261,6 +267,7 @@ https://plant-care-guide.xyz/it-fertilizer-guide.html
 https://plant-care-guide.xyz/it-fiddle-leaf-fig-care.html
 https://plant-care-guide.xyz/it-garden.html
 https://plant-care-guide.xyz/it-grow-light.html
+https://plant-care-guide.xyz/it-humidity.html
 https://plant-care-guide.xyz/it-hydroponic-guide.html
 https://plant-care-guide.xyz/it-index.html
 https://plant-care-guide.xyz/it-large-plant-guide.html
@@ -287,6 +294,7 @@ https://plant-care-guide.xyz/it-plant-fortune.html
 https://plant-care-guide.xyz/it-plant-gardenia.html
 https://plant-care-guide.xyz/it-plant-golden-barrel.html
 https://plant-care-guide.xyz/it-plant-haworthia.html
+https://plant-care-guide.xyz/it-plant-heartleaf-philodendron.html
 https://plant-care-guide.xyz/it-plant-hoya.html
 https://plant-care-guide.xyz/it-plant-hyacinth.html
 https://plant-care-guide.xyz/it-plant-jade.html
@@ -304,6 +312,7 @@ https://plant-care-guide.xyz/it-plant-pennywort.html
 https://plant-care-guide.xyz/it-plant-phalaenopsis.html
 https://plant-care-guide.xyz/it-plant-pilea.html
 https://plant-care-guide.xyz/it-plant-pothos.html
+https://plant-care-guide.xyz/it-plant-prayer-plant.html
 https://plant-care-guide.xyz/it-plant-rubber-plant.html
 https://plant-care-guide.xyz/it-plant-snake.html
 https://plant-care-guide.xyz/it-plant-spider.html

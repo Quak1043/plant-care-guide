@@ -4,9 +4,11 @@
   const resultBox = document.getElementById('gl-result');
   const statusOut = document.getElementById('gl-status');
   const copyBtn = document.getElementById('gl-copy');
+  const pngBtn = document.getElementById('gl-png');
   const copyStatus = document.getElementById('gl-copy-status');
   const resetBtn = document.getElementById('gl-reset');
   if (!dataEl || !form || !resultBox) return;
+  let lastCardSpec = null;
 
   let payload;
   try {
@@ -250,6 +252,19 @@
       resetBtn.hidden = !changed;
     }
 
+    lastCardSpec = {
+      filename: `grow-light-${group.id}-${st.dist}cm.png`,
+      eyebrow: labels.pngEyebrow || 'PLANT CARE GUIDE · GROW-LIGHT CARD',
+      title: group.short,
+      subtitle: headline,
+      items: [
+        { tag: labels.pngStatPpfd || 'Est. PPFD', label: `${ppfd} µmol/m²/s · ${st.dist} cm`, detail: `${labels.pngStatHours || 'Daily timer'}: ${minH}–${maxH} h · DLI ${totalDli} mol/m²/d` },
+        { tag: labels.pngStatHeight || 'Safe height', label: `${recMin}–${recMax} cm`, detail: heightMsg },
+        { tag: labels.pngStatPower || 'Est. power', label: `${kwhMonth} kWh / mo (${st.watts} W)`, detail: `${badgeText}` },
+      ],
+      footerNote: labels.pngFooter || 'plant-care-guide.xyz',
+    };
+
     if (copyStatus) copyStatus.textContent = '';
     if (updateUrl) syncUrl(st);
   }
@@ -298,6 +313,14 @@
         // fallback
       }
       if (copyStatus) copyStatus.textContent = link;
+    });
+  }
+
+  if (pngBtn) {
+    pngBtn.addEventListener('click', () => {
+      if (lastCardSpec && window.plantShareCard && window.plantShareCard.download(lastCardSpec)) {
+        if (copyStatus) copyStatus.textContent = labels.pngSaved || 'PNG saved';
+      }
     });
   }
 

@@ -39,9 +39,13 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
           )}</a></p>`
         : id === 'watering-guide'
           ? `<p class="depth-swaps"><a href="${url('watering-calc')}">${esc(
-              t('用 45 种室内植物浇水周期计算器按花盆材质与季节测算检查间隔 →', 'Estimate your pot’s exact check interval in the 45-Plant Watering Calculator →', 'Calcola il ritmo di controllo con il Calcolatore annaffiature (45 piante) →')
+              t('用 47 种室内植物浇水周期计算器按花盆材质与季节测算检查间隔 →', 'Estimate your pot’s exact check interval in the 47-Plant Watering Calculator →', 'Calcola il ritmo di controllo con il Calcolatore annaffiature (47 piante) →')
             )}</a></p>`
-          : ['fertilizer-guide', 'travel-water'].includes(id)
+          : ['calathea-care', 'fern-care-guide'].includes(id)
+            ? `<p class="depth-swaps"><a href="${url('humidity')}">${esc(
+                t('用室内植物湿度与 VPD 计算器测暖气/空调房焦边风险 →', 'Check your room’s brown-tip risk in the Humidity & VPD Calculator →', 'Verifica il rischio punte secche con il Calcolatore umidità e VPD →')
+              )}</a></p>`
+            : ['fertilizer-guide', 'travel-water'].includes(id)
             ? `<p class="depth-swaps"><a href="${url('calendar')}">${esc(
                 t('按当前月份与南北半球查看 12 个月养护日历 →', 'Check this month’s seasonal watering & feeding calendar →', 'Consulta il calendario mensile di annaffiature e concimi →')
               )}</a></p>`

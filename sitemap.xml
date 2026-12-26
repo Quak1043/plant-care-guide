@@ -249,6 +249,9 @@
     <loc>https://plant-care-guide.xyz/grow-light.html</loc>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/humidity.html</loc>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/pet-safety.html</loc>
   </url>
   <url>
@@ -583,6 +586,18 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/plant-heartleaf-philodendron.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-heartleaf-philodendron.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-heartleaf-philodendron-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-heartleaf-philodendron-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/plant-prayer-plant.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/category-foliage.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
@@ -798,6 +813,9 @@
     <loc>https://plant-care-guide.xyz/en-grow-light.html</loc>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/en-humidity.html</loc>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/en-hydroponic-guide.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/hydroponic-guide.webp</image:loc></image:image>
@@ -972,6 +990,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-haworthia-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/en-plant-heartleaf-philodendron.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-heartleaf-philodendron.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-heartleaf-philodendron-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-heartleaf-philodendron-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/en-plant-hoya.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-hoya.webp</image:loc></image:image>
@@ -1086,6 +1110,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pothos.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pothos-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pothos-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/en-plant-prayer-plant.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/en-plant-rubber-plant.html</loc>
@@ -1488,6 +1518,9 @@
     <loc>https://plant-care-guide.xyz/it-grow-light.html</loc>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/it-humidity.html</loc>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/it-hydroponic-guide.html</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/hydroponic-guide.webp</image:loc></image:image>
@@ -1662,6 +1695,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-haworthia-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/it-plant-heartleaf-philodendron.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-heartleaf-philodendron.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-heartleaf-philodendron-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-heartleaf-philodendron-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/it-plant-hoya.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-hoya.webp</image:loc></image:image>
@@ -1776,6 +1815,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pothos.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pothos-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pothos-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/it-plant-prayer-plant.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/it-plant-rubber-plant.html</loc>

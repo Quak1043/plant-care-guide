@@ -55,6 +55,25 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://plant-care-guide.xyz/grow-light.html#app",
+      "name": "室内植物补光灯高度与时长计算器 · PPFD、防晒伤与月耗电测算",
+      "description": "按植物品类、LED 补光灯类型与功率、灯距叶面厘米数及房间自然光，实时测算预估 PPFD 光强、每日定时小时数、防晒伤安全灯距与月度耗电量。",
+      "url": "https://plant-care-guide.xyz/grow-light.html",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "publisher": {
+        "@id": "https://plant-care-guide.xyz/#organization"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://plant-care-guide.xyz/grow-light.html#faq",
       "mainEntity": [
@@ -227,6 +246,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
     <output id="gl-status" aria-live="polite">调整上方 5 项参数，实时算出安全灯距、每日开灯小时与月度耗电量。</output>
     <div class="wl-action-btns">
       <button type="button" id="gl-copy" class="pet-swap-btn">复制配置链接</button>
+      <button type="button" id="gl-png" class="pet-swap-btn">保存 4:5 补光卡 (PNG)</button>
       <button type="button" id="gl-reset" class="clear-query" hidden>恢复默认</button>
     </div>
     <span id="gl-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
@@ -261,7 +281,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 </section>
 <section class="hub-section hub-note" id="gl-more-tools">
   <h2>自然光与补光搭配使用</h2>
-  <p><a href="window-light.html">先用窗向光照匹配器测房间自然光 →</a> · <a href="watering-calc.html">开补光灯后盆土干得更快？重算浇水周期 →</a> · <a href="tools.html">全部免费工具箱 →</a></p>
+  <p><a href="window-light.html">先用窗向光照匹配器测房间自然光 →</a> · <a href="humidity.html">冬季暖气房湿度与 VPD 测算 →</a> · <a href="watering-calc.html">开补光灯后盆土干得更快？重算浇水周期 →</a> · <a href="tools.html">全部免费工具箱 →</a></p>
 </section>
 <section class="faq-section" id="gl-faq">
   <h2>植物补光灯常见问题</h2>
@@ -272,7 +292,8 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <details class="faq"><summary class="faq__q">为什么宣传“100W 等效”的廉价夹子 USB 植物灯，多肉照了还是徒长？</summary><div class="faq__a"><p>很多 USB 鹅颈灯标注的是“等效卤素灯瓦数”，实际插电功耗只有 5–12 W，在离叶 30 cm 处有效光强往往低于 50 µmol/m²/s，勉强够耐阴绿萝保命，远远达不到多肉和仙人掌所需的 300+ µmol/m²/s。买灯务必看“实际消耗功率（Actual Wattage）”或灯厂公布的 30 cm PPFD 实测图。</p></div></details>
   </div>
 </section>
-<script type="application/json" id="grow-light-data">{"groups":[{"id":"low","label":"耐阴观叶与蕨类（绿萝 / 虎皮兰 / 金钱树 / 袖珍椰子 / 蕨类）","short":"耐阴观叶与蕨类","minPpfd":40,"maxPpfd":120,"targetDli":3,"maxSafePpfd":220,"examples":"绿萝、虎皮兰、金钱树、袖珍椰子、巴西铁树、波士顿蕨","heightHint":"30–50 cm","hoursHint":"8–10 h"},{"id":"indirect","label":"明亮散射光观叶与兰花（龟背竹 / 孔雀竹芋 / 椒草 / 蝴蝶兰 / 吊兰）","short":"散射光观叶与兰花","minPpfd":100,"maxPpfd":240,"targetDli":6.5,"maxSafePpfd":360,"examples":"龟背竹、孔雀竹芋、西瓜皮椒草、蝴蝶兰、发财树、吊兰、空气凤梨","heightHint":"25–40 cm","hoursHint":"9–12 h"},{"id":"bright","label":"喜强光大树与开花花卉（琴叶榕 / 天堂鸟 / 橡皮树 / 茉莉 / 栀子）","short":"强光大树与开花花","minPpfd":200,"maxPpfd":420,"targetDli":11,"maxSafePpfd":600,"examples":"琴叶榕、橡皮树、天堂鸟、荷兰铁、茉莉花、栀子花、铜钱草","heightHint":"20–35 cm","hoursHint":"10–13 h"},{"id":"succulent","label":"全日照多肉、仙人掌与食虫植物（桃蛋 / 熊童子 / 芦荟 / 金琥 / 捕蝇草）","short":"多肉与沙漠仙人掌","minPpfd":300,"maxPpfd":620,"targetDli":15.5,"maxSafePpfd":850,"examples":"景天多肉、桃蛋、熊童子、芦荟、金琥、量天尺、生石花、捕蝇草","heightHint":"15–25 cm","hoursHint":"12–14 h"},{"id":"cutting","label":"水培插穗、幼苗与刚换盆缓苗植株（温和防灼伤）","short":"扦插与缓苗幼苗","minPpfd":80,"maxPpfd":170,"targetDli":5,"maxSafePpfd":240,"examples":"绿萝/龟背竹水插、多肉叶插、吊兰小苗、刚修根缓苗株","heightHint":"30–45 cm","hoursHint":"10–12 h"}],"lamps":[{"id":"usb","label":"USB 鹅颈夹子 LED 植物灯（实测约 10–15 W）","defaultWatts":12,"ppfd30":45,"minSafeCm":12},{"id":"bulb","label":"全光谱 E27 球泡植物灯（15–24 W，如陶瓷灯杯）","defaultWatts":18,"ppfd30":125,"minSafeCm":20},{"id":"bar","label":"高亮全光谱灯条 / 36 W 强光球泡（30–40 W）","defaultWatts":36,"ppfd30":225,"minSafeCm":22},{"id":"panel","label":"高功率量子板 / 悬吊 LED 植物灯板（60–100 W）","defaultWatts":75,"ppfd30":440,"minSafeCm":30}],"ambient":[{"id":"none","dli":0,"label":"无窗暗室 / 卫生间 / 深角落（几乎无自然光）"},{"id":"dim","dli":1.5,"label":"朝北窗或离窗 2 米以上（微弱散射光）"},{"id":"winter","dli":2.5,"label":"冬季短日照 / 阴天较多的窗边（补充日长）"},{"id":"indirect","dli":4.5,"label":"明亮东/南窗散射光（仅作锦上添花）"}],"labels":{"statusOptimal":"光强与灯距刚好匹配","statusClose":"灯距偏近：小心灼伤漂白！","statusFar":"当前灯距偏远：光强不足","statusSufficient":"窗光已基本够用（可短时补光）","runTimer":"建议每天定时开灯 {min}–{max} 小时","runShort":"自然光已很足：阴天每天补开 {min}–{max} 小时即可","raiseTo":"建议先把灯抬高到约 {cm} cm，每天开 {min}–{max} 小时","lowerTo":"建议拉近到约 {cm} cm（或换更高功率灯具），每天开 {min}–{max} 小时","intensityTitle":"预估叶面光强（PPFD）与日积分","intensityBody":"距顶叶 {dist} cm 处约 {ppfd} µmol/m²/s（本类植物目标 {minP}–{maxP}）；叠加自然光后可达目标日照总量 {dli} mol/m²/d。","heightTitle":"安全灯距与防晒伤建议","heightOptimal":"当前 {dist} cm 处于本灯具安全区间（推荐 {recMin}–{recMax} cm）。若新叶发白或叶缘卷红，再抬高 5–10 cm。","heightClose":"当前 {dist} cm 对{plant}偏强（已超过 {maxSafe} µmol/m²/s 安全上限），极易晒出白斑或焦边！请立刻把灯抬高至 {recMin}–{recMax} cm。","heightFar":"当前 {dist} cm 有效光强偏弱，植物容易徒长拉长或停止长新叶。请拉近至约 {recMin}–{recMax} cm；若是 USB 小夹灯养多肉，建议升级到 24–36 W 全光谱灯泡或灯条。","powerTitle":"定时插座与月度耗电估算","powerBody":"按 {watts} W 每天运行 {avgH} 小时计算，每月耗电约 {kwh} 度（kWh）。务必搭配机械/智能定时插座固定开关灯，并保证夜间至少 8 小时连续黑暗。","linksTitle":"配套工具与指南：","links":[{"href":"window-light.html","label":"先测算你家窗向自然光位"},{"href":"lighting-guide.html","label":"室内光照判断完整指南"},{"href":"bathroom-light.html","label":"无窗卫生间养植自查"},{"href":"quiz.html","label":"5 步选植小测试"}],"copied":"已复制当前补光灯测算链接","statusFmt":"{plant} · {dist} cm · 约 {ppfd} µmol/m²/s · {headline}"}}</script>
+<script type="application/json" id="grow-light-data">{"groups":[{"id":"low","label":"耐阴观叶与蕨类（绿萝 / 虎皮兰 / 金钱树 / 袖珍椰子 / 蕨类）","short":"耐阴观叶与蕨类","minPpfd":40,"maxPpfd":120,"targetDli":3,"maxSafePpfd":220,"examples":"绿萝、虎皮兰、金钱树、袖珍椰子、巴西铁树、波士顿蕨","heightHint":"30–50 cm","hoursHint":"8–10 h"},{"id":"indirect","label":"明亮散射光观叶与兰花（龟背竹 / 孔雀竹芋 / 椒草 / 蝴蝶兰 / 吊兰）","short":"散射光观叶与兰花","minPpfd":100,"maxPpfd":240,"targetDli":6.5,"maxSafePpfd":360,"examples":"龟背竹、孔雀竹芋、西瓜皮椒草、蝴蝶兰、发财树、吊兰、空气凤梨","heightHint":"25–40 cm","hoursHint":"9–12 h"},{"id":"bright","label":"喜强光大树与开花花卉（琴叶榕 / 天堂鸟 / 橡皮树 / 茉莉 / 栀子）","short":"强光大树与开花花","minPpfd":200,"maxPpfd":420,"targetDli":11,"maxSafePpfd":600,"examples":"琴叶榕、橡皮树、天堂鸟、荷兰铁、茉莉花、栀子花、铜钱草","heightHint":"20–35 cm","hoursHint":"10–13 h"},{"id":"succulent","label":"全日照多肉、仙人掌与食虫植物（桃蛋 / 熊童子 / 芦荟 / 金琥 / 捕蝇草）","short":"多肉与沙漠仙人掌","minPpfd":300,"maxPpfd":620,"targetDli":15.5,"maxSafePpfd":850,"examples":"景天多肉、桃蛋、熊童子、芦荟、金琥、量天尺、生石花、捕蝇草","heightHint":"15–25 cm","hoursHint":"12–14 h"},{"id":"cutting","label":"水培插穗、幼苗与刚换盆缓苗植株（温和防灼伤）","short":"扦插与缓苗幼苗","minPpfd":80,"maxPpfd":170,"targetDli":5,"maxSafePpfd":240,"examples":"绿萝/龟背竹水插、多肉叶插、吊兰小苗、刚修根缓苗株","heightHint":"30–45 cm","hoursHint":"10–12 h"}],"lamps":[{"id":"usb","label":"USB 鹅颈夹子 LED 植物灯（实测约 10–15 W）","defaultWatts":12,"ppfd30":45,"minSafeCm":12},{"id":"bulb","label":"全光谱 E27 球泡植物灯（15–24 W，如陶瓷灯杯）","defaultWatts":18,"ppfd30":125,"minSafeCm":20},{"id":"bar","label":"高亮全光谱灯条 / 36 W 强光球泡（30–40 W）","defaultWatts":36,"ppfd30":225,"minSafeCm":22},{"id":"panel","label":"高功率量子板 / 悬吊 LED 植物灯板（60–100 W）","defaultWatts":75,"ppfd30":440,"minSafeCm":30}],"ambient":[{"id":"none","dli":0,"label":"无窗暗室 / 卫生间 / 深角落（几乎无自然光）"},{"id":"dim","dli":1.5,"label":"朝北窗或离窗 2 米以上（微弱散射光）"},{"id":"winter","dli":2.5,"label":"冬季短日照 / 阴天较多的窗边（补充日长）"},{"id":"indirect","dli":4.5,"label":"明亮东/南窗散射光（仅作锦上添花）"}],"labels":{"statusOptimal":"光强与灯距刚好匹配","statusClose":"灯距偏近：小心灼伤漂白！","statusFar":"当前灯距偏远：光强不足","statusSufficient":"窗光已基本够用（可短时补光）","runTimer":"建议每天定时开灯 {min}–{max} 小时","runShort":"自然光已很足：阴天每天补开 {min}–{max} 小时即可","raiseTo":"建议先把灯抬高到约 {cm} cm，每天开 {min}–{max} 小时","lowerTo":"建议拉近到约 {cm} cm（或换更高功率灯具），每天开 {min}–{max} 小时","intensityTitle":"预估叶面光强（PPFD）与日积分","intensityBody":"距顶叶 {dist} cm 处约 {ppfd} µmol/m²/s（本类植物目标 {minP}–{maxP}）；叠加自然光后可达目标日照总量 {dli} mol/m²/d。","heightTitle":"安全灯距与防晒伤建议","heightOptimal":"当前 {dist} cm 处于本灯具安全区间（推荐 {recMin}–{recMax} cm）。若新叶发白或叶缘卷红，再抬高 5–10 cm。","heightClose":"当前 {dist} cm 对{plant}偏强（已超过 {maxSafe} µmol/m²/s 安全上限），极易晒出白斑或焦边！请立刻把灯抬高至 {recMin}–{recMax} cm。","heightFar":"当前 {dist} cm 有效光强偏弱，植物容易徒长拉长或停止长新叶。请拉近至约 {recMin}–{recMax} cm；若是 USB 小夹灯养多肉，建议升级到 24–36 W 全光谱灯泡或灯条。","powerTitle":"定时插座与月度耗电估算","powerBody":"按 {watts} W 每天运行 {avgH} 小时计算，每月耗电约 {kwh} 度（kWh）。务必搭配机械/智能定时插座固定开关灯，并保证夜间至少 8 小时连续黑暗。","linksTitle":"配套工具与指南：","links":[{"href":"window-light.html","label":"先测算你家窗向自然光位"},{"href":"lighting-guide.html","label":"室内光照判断完整指南"},{"href":"bathroom-light.html","label":"无窗卫生间养植自查"},{"href":"quiz.html","label":"5 步选植小测试"}],"copied":"已复制当前补光灯测算链接","pngSaved":"已导出 4:5 高清补光灯配置卡（PNG）","pngEyebrow":"绿植养护指南 · 补光灯配置卡","pngStatPpfd":"预估光强 PPFD","pngStatHours":"每日定时","pngStatHeight":"安全灯距","pngStatPower":"月度耗电","pngFooter":"plant-care-guide.xyz/grow-light.html · 免费免登录","statusFmt":"{plant} · {dist} cm · 约 {ppfd} µmol/m²/s · {headline}"}}</script>
+<script defer src="js/share-card.js"></script>
 <script defer src="js/grow-light.js"></script>
 </div>
 </main>
