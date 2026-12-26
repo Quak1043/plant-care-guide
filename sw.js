@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plant-care-v8';
+const CACHE_VERSION = 'plant-care-v9';
 const CORE_SHELL = [
   './',
   'en-index.html',

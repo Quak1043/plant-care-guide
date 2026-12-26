@@ -1,0 +1,1082 @@
+{
+  "foliage": {
+    "soilPreset": "general",
+    "diagGroup": "any",
+    "selection": [
+      "挑选观叶植物最稳妥的方法是先看房间真实光位，再挑叶型与耐旱度：北窗或离窗两米外的书房，优先选虎皮兰、金钱树、袖珍椰子和绿萝；东窗或南窗纱帘后的明亮散射光，则适合龟背竹、孔雀竹芋、西瓜皮椒草与橡皮树。买回前先用手机拍一张新叶尺寸，观察三周后新叶是否越长越小、叶柄是否拉长，这是比单掉一两片老叶更可靠的摆位信号。",
+      "Start your foliage pick by matching the room’s real window light before falling in love with leaf patterns. Dim north windows and interior desks suit snake plants, ZZ plants, parlour palms, and pothos, whereas bright indirect light near east or sheer-curtained south glass lets monstera, calathea, peperomia, and rubber plants build full leaves. Photograph the newest leaf beside a ruler after bringing a plant home: shrinking new blades or stretched petioles over three weeks reveal low light far more reliably than one yellowing older leaf.",
+      "Scegli le piante da foglia partendo dalla luce reale della stanza prima che dal disegno delle foglie. Davanzali a nord o scrivanie interne premiano sansevieria, zamioculcas, palma da salotto e pothos, mentre la luce diffusa vicino a finestre a est o a sud schermate fa crescere bene monstera, calatea, peperomia e ficus elastica. Fotografa la foglia più giovane accanto a un righello dopo l’acquisto: se le nuove foglie nascono più piccole o con piccioli allungati dopo tre settimane, serve più luce."
+    ],
+    "care": [
+      "观叶植物横跨喜湿与耐旱两大阵营，千万别用同一张浇水表照搬：孔雀竹芋和常春藤需要盆土保持微润、湿度偏高，绿萝和龟背竹适合土表干下两三厘米再浇透，而虎皮兰与金钱树必须等深层干透才补水。配土建议在通用泥炭或椰糠中混入至少三成珍珠岩与细松树皮以防烂根；养猫狗的家庭请注意，天南星科和龙血树属大多对宠物有毒，可直接改选吊兰、袖珍椰子、孔雀竹芋、西瓜皮椒草或球兰。",
+      "Foliage houseplants span both moisture lovers and drought specialists, so never water every pot on the same weekday. Peacock calathea and English ivy prefer evenly damp soil and higher humidity, pothos and monstera want the top 2–3 cm to dry first, and snake or ZZ plants need deep drying between soaks. Lighten bagged potting soil with at least 30% perlite and fine pine bark so roots stay oxygenated. For cat and dog homes, remember most aroids and dracaenas are ASPCA-toxic; safe swaps inside this group include spider plant, parlour palm, peacock calathea, watermelon peperomia, and hoya.",
+      "Le piante da foglia includono sia specie amanti dell’umidità sia specie resistenti alla siccità, quindi evita un calendario identico per tutti i vasi. Calatea ed edera chiedono terreno leggermente umido, pothos e monstera preferiscono asciugare nei primi 2–3 cm, mentre sansevieria e zamioculcas devono asciugarsi in profondità. Alleggerisci il terriccio con almeno il 30% di perlite e corteccia fine. Se hai cani o gatti, ricorda che aracee e dracene sono tossiche secondo ASPCA: scegli falangio, palma da salotto, calatea, peperomia o hoya."
+    ],
+    "faq": [
+      {
+        "q": [
+          "客厅光线偏暗，选哪几种观叶植物不容易徒长发黄？",
+          "Which foliage plants hold their shape best in lower indoor light?",
+          "Quali piante da foglia mantengono una bella forma anche con poca luce?"
+        ],
+        "a": [
+          "弱光区优先考虑耐阴且生长节奏较慢的虎皮兰、金钱树、袖珍椰子和普通绿叶绿萝。它们在弱光下蒸腾很慢，浇水间隔必须比亮窗处拉长一倍以上，并每两周转盆四分之一圈防止单侧歪长。",
+          "Snake plant, ZZ plant, parlour palm, and solid-green pothos cope best with dim corners because their slow metabolism avoids weak, leggy stems. In low light, stretch watering intervals much further than near sunny glass and rotate pots a quarter turn every fortnight.",
+          "Sansevieria, zamioculcas, palma da salotto e pothos verde tollerano meglio gli angoli poco illuminati perché crescono lentamente senza filare subito. Con poca luce dirada molto le annaffiature e ruota il vaso di un quarto di giro ogni due settimane."
+        ]
+      },
+      {
+        "q": [
+          "观叶植物定期擦拭叶面真的有用吗？该怎么擦？",
+          "Does wiping dust off foliage leaves actually help, and how should I do it?",
+          "Pulire la polvere dalle foglie serve davvero e come farlo senza rovinarle?"
+        ],
+        "a": [
+          "非常有用。室内灰尘会遮挡光线并阻塞气孔，还会掩盖早期的红蜘蛛和介壳虫。对宽厚光滑的叶片可用微湿软布一手托叶背、一手由叶基向外轻擦；绒毛叶或细羽叶用软毛刷轻扫即可，避免涂抹油腻增亮剂。",
+          "Yes—household dust blocks light absorption and hides early spider mites or scale. Support broad glossy blades from underneath with one hand and wipe gently from base to tip with a lukewarm damp cloth; use a dry soft brush on fuzzy leaves and skip oily leaf-shine sprays.",
+          "Sì: la polvere riduce la fotosintesi e nasconde acari o cocciniglie all’inizio. Sostieni le foglie larghe da sotto con una mano e passa un panno umido tiepido dalla base alla punta; sulle foglie pelose usa un pennello morbido ed evita lucidanti oleosi."
+        ]
+      }
+    ]
+  },
+  "succulent": {
+    "soilPreset": "succulent",
+    "diagGroup": "succulent",
+    "selection": [
+      "把多肉和仙人掌统统挤在同一个南向窗台，往往一半晒伤、一半徒长。挑选前先分清日照需求：桃蛋、熊童子、金琥、量天尺、芦荟与生石花需要充足直射光才能紧凑上色；而玉露和龟甲龙更怕午后烈日直射，放在东窗或南窗纱帘后反而更透亮饱满。同盆拼盘只适合生长期一致的品种，冬型种龟甲龙、蜕皮期断水的生石花和普通景天务必分盆单养。",
+      "Grouping every succulent on one south sill often scorches half while stretching the rest. Separate sun lovers—Graptopetalum, bear paw, golden barrel, dragon-fruit cactus, aloe, and Lithops—from bright-indirect specialists like Haworthia and winter-growing Dioscorea caudex plants, which prefer sheer-curtained glass. Avoid mixed dish gardens that pair dormant winter growers or splitting Lithops with summer-active rosettes, because one shared watering easily rots the resting neighbour.",
+      "Mettere tutte le piante grasse sullo stesso davanzale a sud finisce spesso per bruciarne metà e farne filare altre. Separa le amanti del sole diretto—Graptopetalum, Cotyledon, cuscino della suocera, pitaya, aloe e Lithops—dalle specie da luce filtrata come Haworthia e caudex invernali come Dioscorea. Evita composizioni miste tra specie con periodi di riposo opposti: un’unica annaffiatura può far marcire la vicina in dormienza."
+    ],
+    "care": [
+      "多肉仙人掌真正致命的不是“忘了浇”，而是“湿土配闷热”。建议用含六至七成粗珍珠岩、浮石或火山岩的高颗粒土，花盆必须带底孔且尺寸略大于根团即可，切忌掺细建筑沙或蛭石。判断补水看两点：一是盆土彻底轻干，二是下层叶片轻捏略微发软起皱；夏季超过三十度与冬季低温期都要拉长间隔或断水。猫狗家庭可选玉露和生石花（ASPCA 无毒），芦荟、熊童子和龟甲龙有毒，金琥等带硬刺种也需放高处防误伤。",
+      "Overwatering in stagnant warmth kills far more succulents than neglect. Use a gritty mix of 60–70% pumice, coarse perlite, or lava rock in a snug pot with an open drainage hole, and skip fine play sand or vermiculite. Wait until the mix is bone dry and lower leaves soften slightly before soaking thoroughly, then cut back sharply during summer heatwaves or cold winter spells. Pet owners can choose ASPCA non-toxic Haworthia or Lithops, while aloe, bear paw, and Dioscorea are toxic and spiny cacti belong well out of paw reach.",
+      "Più che la siccità, a uccidere le succulente è l’acqua stagnante nel caldo afoso. Usa un substrato con il 60–70% di pomice, perlite grossa o lapillo in un vaso proporzionato con foro di scolo, evitando sabbia fine e vermiculite. Bagna solo quando la terra è asciutta e le foglie basali risultano leggermente morbide, riducendo drasticamente con il caldo estremo o il freddo invernale. Per chi ha animali, Haworthia e Lithops sono sicure secondo ASPCA, mentre aloe, Cotyledon e Dioscorea sono tossiche."
+    ],
+    "faq": [
+      {
+        "q": [
+          "多肉买回家没几周就变绿拉长，还能恢复紧凑吗？",
+          "My succulent turned green and stretched indoors—will it shrink back?",
+          "La mia succulenta è diventata verde e allungata: tornerà compatta?"
+        ],
+        "a": [
+          "已经拉长的茎节无法缩回，但只要逐步移到每天四小时以上直射光处或补足全光谱植物灯，顶端新长出的莲座就会恢复紧凑上色。等新头健壮后，可在春秋凉爽季砍头晾干切口重栽，旧桩往往还能爆侧芽。",
+          "Already stretched stem segments will not shrink back, but moving the pot gradually into 4+ hours of direct sun or under a full-spectrum grow light makes new crown growth tight again. In mild spring or autumn weather, you can behead the compact rosette, let the cut callous for several days, and re-root it.",
+          "I tratti di fusto già allungati non si accorciano, ma spostando gradualmente la pianta a oltre 4 ore di sole diretto o sotto una lampada LED da coltivazione la nuova rosetta crescerà compatta. In primavera o autunno potrai taleare l’apice dopo aver lasciato asciugare il taglio."
+        ]
+      },
+      {
+        "q": [
+          "多肉底层叶片发软，怎么分辨是缺水还是化水烂根？",
+          "Lower succulent leaves feel soft—is that thirst or root rot?",
+          "Le foglie basali sono morbide: è sete o marciume radicale?"
+        ],
+        "a": [
+          "缺水时叶片是干燥起皱、色泽依然正常，且盆土早已完全干透，浇水一两天后会恢复硬挺；化水烂根则是叶片呈半透明果冻状、轻碰就掉，同时盆土仍偏湿或茎基发黑，必须立刻脱盆晾根并切净腐烂组织。",
+          "Thirsty leaves look matte, thin, and wrinkled in bone-dry soil and plump back up within 48 hours of watering. Rotting leaves turn translucent, watery, or yellow and detach at a light touch while soil stays damp or the stem darkens—unpot immediately, cut away soft rot, and air-dry before repotting.",
+          "Con sete le foglie sono opache, sottili e grinzose in terra asciutta e tornano turgide entro 48 ore dall’annaffiatura. Con marciume diventano traslucide, acquose e si staccano appena toccate mentre il terriccio è umido o il fusto scurisce: svasa subito e recidi le parti molli."
+        ]
+      }
+    ]
+  },
+  "flowering": {
+    "soilPreset": "general",
+    "diagGroup": "orchid",
+    "selection": [
+      "选购室内开花植物别只挑满枝全开的盛花株，选已开一两朵确认花色、其余花苞饱满紧实的植株观赏期更长。先按家里环境挑对门类：光线明亮且能提供微弱昼夜温差的东/南窗适合蝴蝶兰与石斛兰；每天能晒四小时以上直射光的阳台更适合茉莉和春季球根风信子；若想兼顾藤蔓与复花，耐旱的球兰和耐散射光的蝴蝶兰最省心。买回家第一周尽量固定摆位，远离暖气出风口和冷风直吹。",
+      "Skip pots already in full bloom and pick plants with one or two open flowers plus plump, tight buds so the display lasts weeks longer. Match the flowering type to your window: bright indirect light with a mild night drop suits Phalaenopsis and Dendrobium orchids, 4+ hours of direct sun rewards Arabian jasmine and spring hyacinths, and bright shelves suit wax-plant hoyas. Keep newly bought budding plants in one steady spot away from radiator blasts and cold doorway drafts.",
+      "Evita i vasi già completamente fioriti e scegli piante con uno o due fiori aperti e molti boccioli sodi per goderti una fioritura più lunga. Abbina il gruppo alla finestra: luce intensa filtrata e lieve escursione termica notturna per Phalaenopsis e Dendrobium, almeno 4 ore di sole diretto per gelsomino e giacinti, mensole luminose per la hoya. Nella prima settimana tieni la pianta ferma lontano da termosifoni e correnti fredde."
+    ],
+    "care": [
+      "开花植物最容易犯的两个错，一是花苞刚到家就急着换盆和追浓肥，二是花谢后一把剪错位置。花期只需按基质类型稳定供水——附生兰花用纯树皮或疏松水苔透气，木本栀子和茉莉用疏松微酸性土，球根风信子保持颈口不积水。花谢后先辨认花梗：球兰的老花梗绝对别剪，蝴蝶兰可在健康绿梗的节位上方试剪或齐基剪除养叶，茉莉则需剪残花促新枝孕蕾。猫狗家庭推荐蝴蝶兰、石斛兰、茉莉与球兰（ASPCA 无毒），风信子球茎和栀子需放宠物够不到的位置。",
+      "Two habits ruin most indoor blooms: repotting or heavy fertilising while buds are opening, and pruning the wrong stem after flowers fade. Match substrate to root biology—airy pine bark or loose sphagnum for orchids, acidic fast-draining soil for gardenia and jasmine, and clean water below the basal plate for forced hyacinths. Never snip a hoya’s spent flower spur, trim jasmine to push new blooming shoots, and check orchid canes before cutting. For pet safety, Phalaenopsis, Dendrobium, Arabian jasmine, and hoya are ASPCA non-toxic, whereas hyacinth bulbs and gardenia are toxic.",
+      "Due errori compromettono spesso la fioritura: rinvasare o concimare molto con i boccioli appena arrivati e potare nel punto sbagliato a fine fiore. Usa il substrato adatto—corteccia o sfagno arioso per le orchidee, terreno acido drenante per gardenia e gelsomino, bulbo sopra l’acqua per i giacinti. Non tagliare mai i peduncoli sfioriti della hoya, cima il gelsomino per nuovi getti fioriferi e osserva gli steli delle orchidee. Per cani e gatti, Phalaenopsis, Dendrobium, gelsomino d’Arabia e hoya sono sicuri (ASPCA); giacinto e gardenia sono tossici."
+    ],
+    "faq": [
+      {
+        "q": [
+          "花苞买回来还没开就发黄干掉，是缺肥吗？",
+          "My buds yellowed and fell off before opening—does the plant need fertiliser?",
+          "I boccioli ingialliscono e cadono prima di aprirsi: manca concime?"
+        ],
+        "a": [
+          "几乎都不是缺肥，此时追肥反而容易烧根加剧掉苞。未开即落（消苞）多由搬运冷风冲击、暖气烘烤、盆土骤干骤湿或旁边摆放释放乙烯的成熟水果引起，先稳住温度与水分，等植株适应后再恢复薄肥。",
+          "Almost never—feeding during bud blast usually burns stressed roots and drops even more buds. Unopened bud drop typically follows cold transport drafts, heater blasts, sudden drought-to-soak swings, or ethylene gas from nearby ripening fruit. Stabilise temperature and moisture first.",
+          "Quasi mai: concimare durante la caduta dei boccioli rischia di bruciare le radici e peggiorare il problema. Di solito la causa è uno sbalzo termico, aria secca da termosifone, irrigazioni irregolari o etilene emesso da frutta matura vicina. Stabilizza prima ambiente e acqua."
+        ]
+      },
+      {
+        "q": [
+          "为什么室内开花植物长叶很旺，第二年却总不开花？",
+          "Why does my flowering houseplant grow lush leaves but refuse to rebloom?",
+          "Perché la mia pianta da fiore fa tante foglie ma non rifiorisce l’anno dopo?"
+        ],
+        "a": [
+          "常见原因有三个：光照总量不够、氮肥偏多导致只长叶，或缺少必要的春化温差信号。核对品种需求——蝴蝶兰与石斛兰需要秋冬阶段凉爽夜温触发花芽，茉莉需要直射日照和修剪新枝，风信子则依赖持续低温春化。",
+          "Three triggers explain most non-bloomers: insufficient total light, excess nitrogen favouring foliage over buds, or a missing seasonal cue. Check your species: moth and Dendrobium orchids need a cool autumn night drop to spike, jasmine needs direct sun plus pruning, and hyacinths require a prolonged cold chill.",
+          "Tre cause spiegano quasi sempre la mancata rifioritura: poca luce complessiva, eccesso di azoto a favore delle foglie o assenza dello stimolo stagionale. Controlla la specie: orchidee come Phalaenopsis e Dendrobium richiedono notti più fresche in autunno, il gelsomino vuole sole diretto e potatura, i giacinti un periodo freddo."
+        ]
+      }
+    ]
+  },
+  "large-plants": {
+    "soilPreset": "ficus",
+    "diagGroup": "palm",
+    "selection": [
+      "买客厅大型绿植前，先在预留角落摆一把椅子模拟花盆，再打开附近的门窗和抽屉，确认展叶后不会反复被衣袖刮伤。按自然光分级选树最省心：光线偏弱的客厅深处或办公室角落，选耐阴的巴西铁树或散尾葵；靠近东窗、南窗侧面的明亮散射光，发财树和橡皮树最稳；只有贴近南向落地窗每天能见强光的位置，才推荐挑剔光照的琴叶榕、天堂鸟与荷兰铁。尽量避开空调和地暖直吹口。",
+      "Before buying a floor plant, set a chair in the target corner and swing nearby doors open to verify mature fronds or broad leaves will not brush walkways. Match species strictly to window reach: corn plant (Dracaena) handles dimmer interiors, money tree and areca palm thrive in bright indirect rooms, while fiddle-leaf fig, bird of paradise, rubber plant, and yucca need a prime bright spot close to unobstructed glass. Keep tall canopies clear of heating vents and air-conditioning drafts.",
+      "Prima di acquistare una pianta grande da pavimento, posiziona una sedia nell’angolo scelto e apri porte e finestre vicine per verificare lo spazio della chioma. Abbina la specie alla luce reale: il tronchetto della felicità tollera angoli più ombrosi, pachira e palma areca prosperano con luce diffusa intensa, mentre Ficus lyrata, strelitzia, Ficus elastica e yucca vogliono molta luce vicino al vetro. Evita getti diretti di condizionatori o termosifoni."
+    ],
+    "care": [
+      "大型落地盆最大的隐患是“上面早就干裂，底下二十厘米却一直积水发臭”。配土务必加入约两成半粗松树皮和两成粗珍珠岩或浮石撑开深层孔隙，且切忌一次性把小苗换进大两三号的深缸。每次浇水前用长竹签探到底部确认干湿，浇透后把托盘积水用吸管或抹布清干，并每隔两周顺时针转盆九十度防偏冠。养猫狗的家庭若想放客厅大树，请直接选 ASPCA 无毒的发财树或散尾葵；琴叶榕、橡皮树、天堂鸟、巴西铁树和荷兰铁均有毒性。",
+      "The biggest killer of tall floor plants is a bone-dry top crust hiding 20 cm of stagnant mud at the base. Blend 25% medium pine bark and 20% coarse perlite or pumice into floor-pot soil, and never jump up multiple pot sizes at once. Push a long wooden dowel deep into the root zone before watering, siphon saucer runoff promptly, and quarter-turn the planter every two weeks for balanced symmetry. For pet households, money tree and areca palm are ASPCA non-toxic floor choices, whereas Ficus species, bird of paradise, dracaena, and yucca are toxic.",
+      "Il pericolo principale nei vasi grandi è trovare la superficie secca mentre gli ultimi 20 cm sul fondo restano zuppi. Mescola almeno il 25% di corteccia media e il 20% di perlite grossa o pomice, senza passare subito a un vaso troppo largo. Usa un bastoncino lungo fino in fondo prima di bagnare, svuota sempre il sottovaso e ruota il vaso di 90 gradi ogni due settimane. Se vivi con cani o gatti, scegli pachira o palma areca (sicure secondo ASPCA); Ficus, strelitzia, dracena e yucca sono tossiche."
+    ],
+    "faq": [
+      {
+        "q": [
+          "大盆绿植搬不动，怎么检查盆底到底干没干？",
+          "My floor planter is too heavy to lift—how do I check deep soil moisture?",
+          "Il vaso da pavimento è troppo pesante da sollevare: come controllo l’umidità sul fondo?"
+        ],
+        "a": [
+          "准备一根削尖的长木签或细竹筷，避开主干慢慢插到盆底停留一分钟后拔出：如果签身带出深色湿泥或摸起来发凉发潮，就继续等；拔出干净干燥再慢浇透水。同时建议在花盆底配带刹车的万向滑轮托盘，方便转盆和排水。",
+          "Push a clean, unvarnished wooden dowel or long chopstick gently to the bottom away from the trunk, wait one minute, and pull it out: dark clinging crumbs or cool damp wood mean wait, while dry clean wood means water thoroughly. Setting heavy planters on a wheeled plant caddy also simplifies rotation and saucer checks.",
+          "Inserisci un bastoncino di legno grezzo fino al fondo lontano dal tronco, attendi un minuto ed estrailo: se esce scuro, freddo o con terra attaccata aspetta ancora; se è asciutto e pulito puoi annaffiare. Un sottovaso con rotelle rende anche facilissimo ruotare la pianta."
+        ]
+      },
+      {
+        "q": [
+          "客厅大树买回来没几天就掉底叶，需要立刻换盆吗？",
+          "My new floor tree started dropping lower leaves—should I repot it right away?",
+          "La mia nuova pianta grande perde foglie in basso: devo rinvasarla subito?"
+        ],
+        "a": [
+          "不要急着换盆。温室到客厅的光照落差巨大，大树常会自然淘汰一部分靠墙背光的老叶来适应新环境。先确认花盆没有底部积水和严重烂根，把盆移到更接近窗边的固定位置，耐心等两三周看顶芽是否萌动。",
+          "Hold off on repotting. Moving from a bright nursery greenhouse into a living room triggers natural acclimation drop on shaded lower leaves, and repotting adds root shock on top. Verify the bottom isn’t waterlogged, place the tree in a steady bright spot, and watch the crown for fresh buds over 2–3 weeks.",
+          "Meglio aspettare prima di rinvasare. Il passaggio da una serra luminosissima al salotto provoca spesso una caduta di adattamento delle foglie basali in ombra, e il rinvaso aggiungerebbe altro stress. Verifica solo che non ci sia ristagno, stabilizza la posizione luminosa e osserva i nuovi getti in cima."
+        ]
+      }
+    ]
+  },
+  "hydroponic": {
+    "soilPreset": null,
+    "diagGroup": "water",
+    "selection": [
+      "水培、水生与半水栖看着都沾水，其实对容器几何形状和光照的要求完全不同：富贵竹属于室内水培观叶，选瓶口略宽、能整团取出洗根的玻璃瓶放在明亮散射光处即可；睡莲是真正的强光水生花卉，需要宽水面、足够水深和每天六小时以上直射阳光；铜钱草则是半水半土最易爆盆，用不透底的浅盆下铺塘泥或营养土、上蓄浅水最稳妥。选容器前先确认能不能轻松换水、清洗绿苔且不折断嫩根。",
+      "Water-grown plants look similar at first glance, yet each subgroup demands a completely different container geometry and light level. Lucky bamboo is an indoor hydroponic stem plant best kept in bright indirect light inside a wide-mouthed vase you can easily clean; water lilies require broad outdoor or sun-drenched water surfaces with 6+ hours of direct sun; and pennywort thrives best as a marginal plant rooted in shallow wet soil topped with water. Always check that you can lift the root mass cleanly out of the vessel for rinsing.",
+      "Le piante coltivate in acqua sembrano simili, ma ogni sottogruppo richiede luce e contenitori molto diversi. Il lucky bamboo è un’idrocoltura da interno a luce diffusa, comoda in un vaso a bocca larga facile da pulire; la ninfea è una vera acquatica da pieno sole (almeno 6 ore) con ampio specchio d’acqua; la soldinella cresce meglio come palustre con terra sul fondo e un velo d’acqua sopra. Verifica sempre di poter estrarre le radici per lavare il contenitore."
+    ],
+    "care": [
+      "水培和水生养护的核心是“清澈含氧、水位准确、远离氯盐”。富贵竹水位只需浸没根部三至五厘米，不要让叶片泡进水里腐烂，每周换一次晾晒二十四小时的自来水或过滤水，并把瓶壁黏滑生物膜刷净；铜钱草高温天蒸发极快，每天留意别晒干露泥；睡莲则看种植篮生长点到水面的实际深度，并在泥下埋专用缓释肥而非把肥直接倒进水里爆藻。猫狗家庭请注意，富贵竹（龙血树属）对猫狗有毒，水缸也需避免宠物直接饮用含肥水。",
+      "Clean, oxygenated water and accurate depth separate thriving water gardens from slimy jars. Keep lucky bamboo water 3–5 cm deep—covering roots only, never foliage—refresh weekly with filtered or 24-hour rested tap water, and scrub slippery biofilm from the glass. Top up shallow pennywort trays daily in warm weather so roots never bake dry, and tuck slow-release tablets under water-lily soil rather than dosing open water where algae bloom. Remember lucky bamboo (Dracaena sanderiana) is toxic to cats and dogs, and keep pets from drinking fertilised basins.",
+      "Acqua pulita, ben ossigenata e al livello corretto è il segreto dell’idrocoltura. Per il lucky bamboo mantieni 3–5 cm d’acqua solo sulle radici (mai sulle foglie), cambiala ogni settimana con acqua filtrata o decantata 24 ore e spazzola il vetro. Rabbocca spesso la soldinella nei giorni caldi e inserisci pastiglie di concime nel fango della ninfea invece che nell’acqua libera per evitare alghe. Ricorda che il lucky bamboo (Dracaena sanderiana) è tossico per cani e gatti."
+    ],
+    "faq": [
+      {
+        "q": [
+          "水培瓶没几天就发绿长青苔、水质浑浊怎么办？",
+          "Why does my hydroponic jar turn green with algae or cloudy so quickly?",
+          "Perché l’acqua del vaso idroponico diventa verde o torbida in pochi giorni?"
+        ],
+        "a": [
+          "透明玻璃瓶受直射光照射加之水里养分偏高，极易爆绿藻；浑浊发臭则多因水线以下残留烂叶或烂根。解决很直接：彻底洗瓶并剪除发黏黑根，停用浓营养液，换不透光瓷瓶或给玻璃瓶加一层防晒套筒，并把摆位退到散射光处。",
+          "Direct sunlight through clear glass plus excess fertiliser triggers green algae, while milky, smelly water signals rotting submerged leaves or roots. Scrub the vessel, trim mushy roots, skip strong liquid feeds, and switch to an opaque container or slip a light-blocking sleeve around the glass.",
+          "Il sole diretto attraverso il vetro trasparente e troppo concime fanno esplodere le alghe, mentre l’acqua torbida e maleodorante indica foglie o radici marce. Lava bene il vaso, elimina le radici molli, riduci i fertilizzanti e schermalo dalla luce diretta o usa un vaso opaco."
+        ]
+      },
+      {
+        "q": [
+          "水培绿植需要每次换水都滴很多营养液吗？",
+          "Should I add liquid hydroponic fertiliser every time I change the water?",
+          "Devo aggiungere concime liquido a ogni cambio d’acqua?"
+        ],
+        "a": [
+          "不需要，过量营养液反而最容易烧根和诱发绿藻。室内水培富贵竹等观叶植物在春夏生长期每三到四周滴极稀的专用水培营养液即可，冬季低温直接用清水养护，保持根系洁白硬挺比追肥重要得多。",
+          "No—over-feeding burns water roots and fuels algae faster than anything else. For indoor foliage in water, add only a very weak hydroponic dose once every 3–4 weeks during active spring–summer growth, and stick to plain clean water in cool winter months.",
+          "No: l’eccesso di nutrienti brucia le radici acquatiche e favorisce le alghe. In primavera ed estate basta una dose molto diluita di concime idroponico ogni 3–4 settimane; in inverno usa solo acqua pulita e concentrati su radici chiare e sode."
+        ]
+      }
+    ]
+  },
+  "fern-special": {
+    "soilPreset": "fern",
+    "diagGroup": "fern",
+    "selection": [
+      "这一大类汇聚了室内容易“看颜值买错环境”的特色植物，下手前务必先分清它们的吸水器官与微气候：波士顿蕨、铁线蕨等观赏蕨类靠细密盆根吸水，喜欢明亮北窗或高湿浴室；空气凤梨完全无土、靠叶片鳞片吸水，绝不能闷在潮湿不透气的闭口玻璃里；白发藓喜阴凉高湿微景观，而捕蝇草却需要极强直射光和矿物质极低的纯净水。只要别把这几类强行混养在同一个容器里，每一种都非常有观赏乐趣。",
+      "This collection gathers specialist houseplants that fail only when treated alike. Identify how each species drinks before choosing its spot: true ferns absorb steady moisture through fine pot roots and excel in bright north rooms or humid bathrooms; air plants drink through leaf trichomes and rot inside damp sealed globes; cushion moss prefers cool shade and misted enclosures; while Venus flytraps demand fierce direct sun and mineral-free water. Never combine flytraps and shade moss in the same closed jar.",
+      "Questa raccolta unisce piante particolari che soffrono solo se coltivate tutte allo stesso modo. Verifica come assorbono l’acqua prima di scegliere il posto: le felci vere bevono dalle radici sottili e amano bagni luminosi o finestre a nord; le Tillandsia assorbono dalle foglie e marciscono in bocce chiuse umide; il muschio ama fresco e ombra; la dionea pretende pieno sole e acqua priva di sali. Non mescolare mai dionea e muschio nello stesso barattolo chiuso."
+    ],
+    "care": [
+      "水质与空气流通是养好本类植物的分水岭。蕨类盆土需要椰糠或腐殖土掺入三成珍珠岩与细树皮，保持如拧干湿海绵般的微润度；空气凤梨每周浸泡十至十五分钟后务必倒挂彻底沥干叶心；白发藓与捕蝇草对自来水中的钙镁氯离子极度敏感，强烈建议使用雨水、蒸馏水或纯水机过滤水。好消息是这一整组对养宠家庭非常友好：空气凤梨、白发藓、捕蝇草以及真正的波士顿蕨和铁线蕨均属于 ASPCA 猫狗无毒（选购蕨类时仅需确认不是误称“文竹蕨”的 Asparagus 属即可）。",
+      "Water purity and airflow make or break this specialist group. Pot true ferns in airy coco coir or peat with 30% perlite and fine bark kept evenly like a wrung-out sponge; soak air plants 10–15 minutes weekly and dry them upside down until zero droplets remain in the crown; and give cushion moss and Venus flytraps strictly rainwater, distilled, or reverse-osmosis water. The bonus for pet homes is strong safety: Tillandsia, pincushion moss, Venus flytrap, and true Boston/maidenhair ferns are non-toxic to cats and dogs (just verify a fern isn’t a toxic Asparagus fern).",
+      "Qualità dell’acqua e ricambio d’aria fanno la differenza in questo gruppo. Le felci vogliono un substrato umido ma arioso (con 30% di perlite e corteccia fine); le Tillandsia vanno immerse 10–15 minuti a settimana e asciugate capovolte; muschio e dionea richiedono rigorosamente acqua piovana, distillata o da osmosi. Ottima notizia per chi ha animali: Tillandsia, muschio, dionea e vere felci (Nephrolepis, Adiantum) sono sicure per cani e gatti—verifica solo che non si tratti di un Asparagus sprengeri."
+    ],
+    "faq": [
+      {
+        "q": [
+          "家里没有加湿器，卫生间能养好观赏蕨类或空气凤梨吗？",
+          "Can a bathroom keep ferns or air plants happy without a humidifier?",
+          "Un bagno può mantenere sane felci o Tillandsia senza umidificatore?"
+        ],
+        "a": [
+          "前提是卫生间必须有自然采光窗或定时补光灯。洗浴蒸汽能天然拉高湿度，非常利于蕨类舒展嫩叶；但若卫生间完全无窗，植物仍会迅速黄枯。空气凤梨放在浴室则要确认排风扇通风良好，别让叶心整天潮湿不干。",
+          "Yes—provided the bathroom has a real window or a timed grow light. Shower steam naturally softens dry indoor air for ferns, whereas a windowless bathroom will slowly starve any plant of light. For bathroom air plants, confirm the exhaust fan dries leaf bases completely within a few hours.",
+          "Sì, a patto che il bagno abbia una finestra vera o una lampada da coltivazione con timer. Il vapore della doccia aiuta molto le felci, mentre un bagno cieco finirebbe per farle deperire. Per le Tillandsia in bagno assicurati però che l’aria circoli e asciughi bene le foglie."
+        ]
+      },
+      {
+        "q": [
+          "为什么捕蝇草和苔藓用自来水浇没多久就发黑枯萎？",
+          "Why do Venus flytraps and moss turn brown quickly when watered from the tap?",
+          "Perché la dionea e il muschio anneriscono rapidamente con l’acqua del rubinetto?"
+        ],
+        "a": [
+          "它们原生在极贫瘠的酸沼或淋溶基质中，几乎无法耐受自来水里累积的矿物质与钙盐。用自来水浇几次后，盐分会在根际和表面浓缩灼伤组织；改用总溶解固体低于 50 ppm 的纯净水、蒸馏水或雨水就能避免。",
+          "Both evolved in nutrient-poor bogs or rain-washed surfaces and cannot tolerate dissolved lime and mineral salts in tap water. Those minerals build up fast in small pots or jars and burn delicate tissues; switching to rainwater, distilled, or reverse-osmosis water below 50 ppm solves it.",
+          "Entrambe vivono in ambienti poverissimi di sali e non tollerano calcare e minerali dell’acqua di rubinetto, che si accumulano in fretta bruciando radici e tessuti. Passare ad acqua piovana, distillata o da osmosi risolve il problema alla radice."
+        ]
+      }
+    ]
+  },
+  "araceae": {
+    "soilPreset": "aroid",
+    "diagGroup": "aroid",
+    "selection": [
+      "龟背竹、绿萝和万年青都来自天南星科，但在家里的“站姿”完全不同。买之前先想好你想要的空间形态：想让枝条沿书架自然垂吊或攀爬墙角，绿萝适应面最广、耐阴最好；想在客厅打造大气的裂叶焦点，选带苔藓柱或椰棕柱的龟背竹，并预留明亮散射光促进新叶开背；喜欢直立挺拔、花纹对比强烈的桌面或地面中盆，则选万年青。所有攀爬类天南星科植物在幼苗期就沿气生根一侧立好支架，后期株型会工整得多。",
+      "Monstera, pothos, and Dieffenbachia share the Araceae family yet occupy rooms in completely different ways. Choose pothos for forgiving trailing shelves or dim corners, pick monstera when you have bright indirect light and room for a moss pole to unlock split adult leaves, and choose Dieffenbachia for an upright, variegated statement cane. For climbing aroids, position the support stake on the stem side producing aerial roots early on—tying the internode rather than leaf petioles keeps growth upright and sturdy.",
+      "Monstera, pothos e Dieffenbachia appartengono alle Aracee ma occupano lo spazio in modo diverso. Scegli il pothos per mensole o angoli meno luminosi, la monstera se hai luce diffusa intensa e spazio per un tutore che favorisca foglie grandi e incise, e la Dieffenbachia per un portamento eretto e variegato. Per le rampicanti posiziona subito il tutore sul lato delle radici aeree, legando il fusto tra un nodo e l’altro e lasciando liberi i piccioli."
+    ],
+    "care": [
+      "天南星科在热带雨林多为半附生植物，肉质白根既需要稳定水分又极其怕闷，最经典的配土是约四成基础土搭配两成半发酵松树皮、两成半粗珍珠岩和一成蚯蚓粪。每次等土表往下两到三厘米变干再彻底浇透，并把托盘积水倒空；夏季生长季可每两至四周施一次稀释观叶肥，冬季减半或停肥。务必牢记：整个天南星科植物体内均含不溶性草酸钙针晶，对猫狗（及误食汁液的儿童）具有明显刺激毒性，修剪换盆建议戴手套，宠物家庭请放高处隔离或改选无毒替代品。",
+      "Rainforest aroids grow chunky fleshy roots that demand air alongside moisture. Pot them in an open chunky mix—roughly 40% peat-free soil or coco coir, 25% medium pine bark, 25% coarse perlite, and 10% worm castings—and water thoroughly once the top 2–3 cm feel dry, always emptying saucer runoff. Feed weakly every 2–4 weeks in spring and summer, pausing in winter. Crucial safety note: all aroids in this group contain insoluble calcium oxalate crystals that irritate mouths and throats of cats, dogs, and humans—wear gloves when pruning and keep out of pet reach.",
+      "Le aracee tropicali sviluppano radici carnose che hanno bisogno di molta aria oltre che di acqua. Preparale un substrato arioso—circa 40% terriccio o cocco, 25% corteccia media, 25% perlite grossa e 10% humus—e bagna bene quando i primi 2–3 cm sono asciutti, svuotando il sottovaso. Nota fondamentale di sicurezza: tutte le aracee di questo gruppo contengono ossalati di calcio insolubili, tossici per cani e gatti e irritanti per la pelle; indossa i guanti durante la potatura e tienile fuori dalla portata degli animali."
+    ],
+    "faq": [
+      {
+        "q": [
+          "天南星科长出的棕色气生根可以全部剪掉吗？",
+          "Should I cut off the brown aerial roots growing on my monstera or pothos?",
+          "Posso tagliare tutte le radici aeree marroni su monstera o pothos?"
+        ],
+        "a": [
+          "不建议全部剪光。气生根负责抓附支架、支撑沉重主茎并补充水分养分，把它们温柔引导进花盆土里或扎进湿润苔藓柱，能让新叶长得更大更健康；实在影响走道的小段气生根可用消毒剪刀修短，但切忌伤及主茎。",
+          "Leave them intact whenever possible. Aerial roots anchor climbing stems and pull in extra moisture and nutrients—guiding them back into the potting mix or into a damp moss pole fuels larger leaves. If one shoots awkwardly into a walkway, you may trim it cleanly with sterilised shears without harming the main stem.",
+          "Meglio lasciarle, quando possibile. Le radici aeree sostengono il fusto e assorbono ulteriore acqua e nutrienti: guidarle nel terriccio o in un tutore umido aiuta a produrre foglie più grandi. Solo quelle d’intralcio possono essere accorciate con forbici disinfettate senza intaccare il fusto."
+        ]
+      },
+      {
+        "q": [
+          "绿萝和龟背竹底叶突然变黄，先查浇水还是先查光照？",
+          "Lower leaves on my aroid suddenly turned yellow—should I check water or light first?",
+          "Le foglie basse della mia aracea ingialliscono: controllo prima acqua o luce?"
+        ],
+        "a": [
+          "先查盆土深层湿度。如果同时发黄两三片以上、摸着盆土潮重发凉，多半是浇水偏勤或土太密引发缺氧烂根；如果只有最底部一两片老叶慢慢变黄脱落，而顶端新叶依然油绿舒展，多属正常新陈代谢或光照略弱。",
+          "Check deep soil moisture first. Multiple leaves yellowing quickly in heavy, cool, wet mix almost always points to overwatering or compacted soil starving roots of oxygen. One single oldest basal leaf fading slowly while fresh top leaves open healthy is usually normal leaf turnover or mildly low light.",
+          "Controlla per prima cosa l’umidità in profondità. Se ingialliscono più foglie insieme con terriccio pesante e umido, la causa è quasi sempre eccesso d’acqua o substrato compatto. Una sola foglia vecchia che ingiallisce lentamente mentre in cima nascono nuovi getti sani è normale ricambio."
+        ]
+      }
+    ]
+  },
+  "calathea": {
+    "soilPreset": "fern",
+    "diagGroup": "fern",
+    "selection": [
+      "孔雀竹芋和西瓜皮椒草都以醒目的条纹叶片著称，但把它们按同一种方式照料往往一盆烂根、一盆焦边。挑选前先摸一下叶片厚度：孔雀竹芋叶片薄而柔韧、早晚会随光线自动抬合，需要较高的室内湿度和稳定的明亮散射光，适合愿意细心照料的花友；西瓜皮椒草叶片肉质偏厚、体型小巧，耐干能力强得多，是新手书桌与窗台的省心花叶首选。给两盆贴上不同的浇水提示签，能避免顺手一起浇错水。",
+      "Peacock calathea and watermelon peperomia both boast graphic striped foliage, yet treating them identically quickly rots one or crisps the other. Feel the leaves before choosing: peacock calathea has papery blades that fold upward each evening and needs steady humidity plus bright filtered light, rewarding attentive growers; watermelon peperomia has semi-succulent, compact leaves that tolerate missed waterings and suit beginners’ desks. If they share a shelf, label each pot’s drying rule so you never water both by habit.",
+      "Calatea pavone e peperomia anguria condividono foglie striate spettacolari, ma coltivarle nello stesso modo danneggia una delle due. Valuta lo spessore delle foglie: la calatea ha lamine sottili che si muovono tra giorno e notte e chiede umidità elevata e luce filtrata; la peperomia ha foglie carnose semi-succulente, compatte e molto più facili per chi inizia. Se condividono la stessa mensola, etichetta i vasi per non bagnarle con la stessa frequenza."
+    ],
+    "care": [
+      "浇水差异是本分类的核心：孔雀竹芋怕彻底干透也怕积水，土表略微转干时就用过滤水、雨水或晾晒过的水补润，并保持空气湿度在百分之五十以上防止焦边；西瓜皮椒草则要等上半盆明显变轻变干后再浇，盆器选小而透气、配土多加珍珠岩，最忌湿冷闷根。两者的光照都以明亮散射光为佳，直射强光会晒淡漂亮斑纹。对有毛孩子的家庭来说这是宝藏分类——孔雀竹芋和西瓜皮椒草均属于 ASPCA 认证的猫狗安全植物。",
+      "Watering rhythm splits this pair cleanly. Keep peacock calathea lightly damp—never soggy, never bone dry—using rainwater or filtered water to avoid fluoride tip burn, and maintain roughly 50%+ humidity. Let watermelon peperomia dry through the top half of a snug, airy pot before watering, as overwatering collapses its fleshy petioles fast. Give both bright indirect light so variegation stays sharp without bleaching. Best of all for animal lovers, both peacock calathea and watermelon peperomia are ASPCA non-toxic to cats and dogs.",
+      "La gestione dell’acqua distingue nettamente queste due specie. Mantieni la calatea leggermente umida con acqua piovana o filtrata per prevenire i bordi bruciati e punta almeno al 50% di umidità ambientale. Per la peperomia lascia asciugare bene la metà superiore del vaso piccolo e arioso, poiché i piccioli carnosi marciscono subito con i ristagni. Luce diffusa intensa per entrambe, evitando il sole diretto che sbiadisce le striature. Entrambe sono non tossiche per cani e gatti secondo ASPCA."
+    ],
+    "faq": [
+      {
+        "q": [
+          "孔雀竹芋一到晚上叶子就竖起来，是缺水还是生病了？",
+          "My peacock calathea lifts its leaves upright every night—is it thirsty?",
+          "La mia calatea alza le foglie ogni sera: ha sete o sta male?"
+        ],
+        "a": [
+          "这是完全健康正常的“睡眠运动（感夜性）”，竹芋白天摊平叶片迎光、入夜竖起合拢。观察状态应尽量固定在每天同一时段对比：如果白天在明亮散射光下依然卷成细筒状不展开，才需要排查缺水、空气太干或受热风吹袭。",
+          "That is completely healthy nyctinasty—prayer plants naturally spread flat by day and fold upright at dusk. Compare leaf posture at the same hour each day: only worry if blades stay curled tightly inward into cigars during bright daytime hours, which signals thirst, dry heat, or harsh sun.",
+          "È un comportamento del tutto sano (nictinastia): di giorno le foglie si aprono verso la luce e di sera si richiudono verso l’alto. Osservala sempre alla stessa ora: preoccupati solo se durante il giorno restano arrotolate strette, segnale di sete, aria troppo secca o luce eccessiva."
+        ]
+      },
+      {
+        "q": [
+          "西瓜皮椒草的新叶卷曲变形、花纹变淡是什么原因？",
+          "Why are new watermelon peperomia leaves curling or losing their silver stripes?",
+          "Perché le nuove foglie della peperomia anguria nascono arricciate o scolorite?"
+        ],
+        "a": [
+          "花纹变淡多因光线偏暗，移到明亮东窗或距南窗一两米散射光处，新叶条纹会重新分明；若新叶反复畸形皱缩，常见原因是浇水忽干忽湿、缺钙或叶背潜伏细小虫害，先稳定见干见湿节奏并在生长期补含微量元素的稀释均衡肥。",
+          "Faded silver markings usually mean dim light—moving the pot to bright indirect light restores crisp contrast on fresh leaves. Repeatedly cupped or distorted new leaves often stem from erratic wet–dry swings, mild calcium deficiency, or hidden pests under foliage; steady the watering cycle and use a balanced fertiliser with micronutrients in spring.",
+          "Striature sbiadite indicano spesso poca luce: spostandola in luce diffusa intensa le nuove foglie recuperano contrasto. Foglie deformi o arricciate dipendono invece da sbalzi idrici, lievi carenze di calcio o parassiti sul retro: regolarizza le annaffiature e usa un concime completo con microelementi."
+        ]
+      }
+    ]
+  },
+  "dracaena-foliage": {
+    "soilPreset": "snake",
+    "diagGroup": "succulent",
+    "selection": [
+      "虎皮兰和金钱树被公认为“出差族与弱光书房的最后防线”，选哪一盆主要看摆放宽度与视觉风格：过道、玄关或窄窗台挑垂直向上、不占宽度的虎皮兰；希望用饱满油亮的羽状复叶填满书柜边或客厅角落，金钱树自然舒展的拱形枝条更有层次。两者都极耐阴，但耐阴不等于零光照——放在离窗一两米或明亮办公灯下新芽更壮实。买回后如果连带无孔装饰套盆，务必确认内盆可以轻松提起沥水。",
+      "Snake plant and ZZ plant are the gold standard for dim offices and frequent travellers, differing mainly in footprint. Pick upright, sword-shaped snake plant for narrow sills, hallways, and tight corners, or choose arching, glossy ZZ plant where stems have room to fan out gracefully. Both tolerate low light without complaining, yet moderate indirect light produces sturdier new shoots. Whenever you place them inside a decorative cachepot, confirm you can lift the inner nursery pot out easily to check for trapped runoff.",
+      "Sansevieria e Zamioculcas sono la scelta ideale per uffici poco luminosi e chi viaggia spesso; la scelta dipende soprattutto dall’ingombro. La sansevieria cresce verticale ed è perfetta per passaggi stretti o davanzali sottili, mentre la Zamioculcas apre fusti lucidi ad arco dove c’è più larghezza. Tollerano la mezz’ombra ma con luce diffusa moderata producono germogli più robusti. Se usi un coprivaso, assicurati di poter sollevare facilmente il vaso interno per controllare eventuali ristagni."
+    ],
+    "care": [
+      "这一组植物几乎从来不是旱死的，九成失败都源于“套盆积水”和“按绿萝的频率浇水”。虎皮兰靠肥厚根茎储水，金钱树土下藏着饱满块茎，配土务必做到一半基础土加三成半粗珍珠岩和一成半细树皮，且宁用略紧的浅盆不用过深的大盆。每次浇水前必须确认整盆完全干透、盆身明显变轻，春秋通常两到四周浇一次，冬季室内低温甚至可隔四到六周。安全提醒：虎皮兰和金钱树对猫狗均有毒，养宠家庭可改选耐阴无毒的袖珍椰子。",
+      "Almost nobody kills a snake or ZZ plant by forgetting to water; nine out of ten failures come from hidden cachepot puddles or watering on a weekly tropical schedule. Both store water underground in rhizomes or fleshy tubers, so pot them snugly in a 50% soil / 35% perlite / 15% fine bark mix—shallow pots beat deep ones. Wait until the entire root zone feels dry and light (often every 2–4 weeks in warm months and 4–6 weeks in winter). Note that both species are ASPCA-toxic to cats and dogs; pet homes wanting low-light resilience can choose parlour palm instead.",
+      "Quasi nessuno fa morire sansevieria o Zamioculcas per sete: la maggior parte dei fallimenti nasce da acqua ferma nel coprivaso o annaffiature troppo frequenti. Entrambe accumulano riserve in rizomi o tuberi sotterranei, quindi usa vasi contenuti con 50% terriccio, 35% perlite e 15% corteccia fine. Bagna solo a substrato completamente asciutto e leggero (ogni 2–4 settimane nella bella stagione, fino a 4–6 in inverno). Entrambe sono tossiche per cani e gatti secondo ASPCA: in case con animali valuta la palma da salotto."
+    ],
+    "faq": [
+      {
+        "q": [
+          "虎皮兰或金钱树的茎叶突然发软倒伏，还能抢救吗？",
+          "A snake-plant leaf or ZZ stem turned soft and fell over—can it be saved?",
+          "Una foglia di sansevieria o uno stelo di Zamioculcas si sono afflosciati: si possono salvare?"
+        ],
+        "a": [
+          "只要发现及时就能保住健康部分。立刻脱盆抖落湿土，检查根茎或地下块茎：把发黑、发黏或带臭味的部分用消毒刀彻底切掉，伤口蘸草木灰或晾干两三天结痂，换干燥透气颗粒土重新上盆，一两周内先不浇水；切下的健康叶片也可以分段晾干叶插备份。",
+          "Yes, if you act quickly. Unpot and brush away wet soil to inspect the rhizomes or tubers, slice off every dark, mushy, or foul-smelling section with a clean blade, let cuts air-dry for 2–3 days, and repot into dry gritty mix—holding water for 1–2 weeks. Healthy upper leaf sections can also be dried and propagated as backups.",
+          "Sì, intervenendo subito. Svasa e libera le radici dal terriccio umido, elimina con una lama pulita tutte le parti nere o molli di rizomi e tuberi, lascia asciugare i tagli per 2–3 giorni e rinvasa in substrato asciutto e drenante senza bagnare per 1–2 settimane. Puoi anche fare talee dalle foglie sane."
+        ]
+      },
+      {
+        "q": [
+          "虎皮兰把塑料盆撑变形了，是不是一定要马上换大盆？",
+          "My snake plant is bulging its plastic pot—should I repot immediately?",
+          "La mia sansevieria sta deformando il vaso di plastica: devo rinvasarla subito?"
+        ],
+        "a": [
+          "不用惊慌，虎皮兰天生喜欢稍微拥挤的根部环境，略微涨盆反而更稳不易烂根。等到春季气温稳定回暖后，换一个只比原盆直径大两到三厘米的新盆即可，也可趁换盆把拥挤的侧芽分株成两盆。",
+          "Not immediately—snake plants actually prefer snug roots and rot less when slightly pot-bound. Wait until mild spring weather, then move up just 2–3 cm in pot diameter (or divide crowded pups into separate pots) rather than dropping the clump into an oversized planter.",
+          "Non è un’emergenza: la sansevieria preferisce radici raccolte e marcisce meno quando il vaso è aderente. Attendi la primavera, poi passa a un vaso più largo di soli 2–3 cm oppure dividi i polloni laterali in due vasi distinti."
+        ]
+      }
+    ]
+  },
+  "vining-foliage": {
+    "soilPreset": "general",
+    "diagGroup": "aroid",
+    "selection": [
+      "高柜、吊篮和书架顶最容易买错藤蔓植物的常见坑是“只顾垂下来的绿帘好看，盆顶却紧贴天花板常年晒不到光”，结果几个月后盆顶秃光、只剩底端几片叶。选种前先看浇水方不方便：经常懒得搬梯子取盆，选耐旱储水的球兰或皮实好养的绿萝；窗边明亮、希望满盆垂下小苗瀑布且对宠物安全，吊兰最省心；卧室或凉爽通风窗台适合常春藤，但暖气燥热房里常春藤极易招红蜘蛛，选摆位要格外留心通风。",
+      "The classic hanging-plant mistake is lighting only the trailing curtain while the pot crown sits dark near the ceiling, causing bald tops within months. Pick your vine around maintenance access: choose drought-tolerant hoya or forgiving pothos for high shelves, choose bright-window spider plants for safe cascading baby plantlets, and reserve English ivy for cool, airy rooms since hot dry radiator air invites spider mites. Test lifting an empty pot down from the hook before planting so watering never feels like an obstacle course.",
+      "L’errore più comune con le piante ricadenti è illuminare i rami pendenti lasciando la sommità del vaso al buio vicino al soffitto, così la parte alta si svuota in pochi mesi. Scegli la specie in base alla praticità: hoya e pothos sopportano qualche dimenticanza in alto, il falangio ama finestre luminose e regala stoloni ricadenti sicuri per gli animali, mentre l’edera preferisce stanze fresche e ventilate (il caldo secco attira il ragnetto rosso). Verifica prima quanto è comodo sganciare il vaso per bagnarlo."
+    ],
+    "care": [
+      "垂吊植物的浇水规律并不一致：常春藤喜凉润怕干透，吊兰和绿萝等土表干下两厘米浇透即可，而叶片厚如蜡质的球兰属于半多肉藤蔓，一定要等盆土彻底干透再补水。定期用干净剪刀修剪过长光秃的枝条不仅能促发盆顶分枝、让株型重新饱满，剪下的绿萝、常春藤茎节和吊兰走茎小苗直接插水就能轻松备份新盆。养猫狗的家庭请注意区分：吊兰与球兰属于 ASPCA 宠物安全植物，绿萝和常春藤对猫狗有毒，悬挂高度要确保垂条不被跳跃啃咬。",
+      "Watering differs sharply across trailers. Keep English ivy lightly moist in cool air, let pothos and spider plants dry 2 cm down between waterings, and treat waxy-leafed hoya like a semi-succulent by letting its airy mix dry almost completely. Periodic tip pruning thickens the crown and gives instant cuttings for water propagation, while spiderettes root effortlessly in soil or jars. For pet households, spider plant and hoya are ASPCA non-toxic; pothos and English ivy are toxic, so hang them well above climbing or jumping reach.",
+      "Le annaffiature cambiano molto tra le ricadenti: mantieni l’edera fresca e leggermente umida, lascia asciugare i primi 2 cm per pothos e falangio, e tratta la hoya come una semi-succulenta lasciandola asciugare quasi del tutto. Potare gli apici rinfoltisce la base e fornisce talee facilissime da radicare in acqua. Per cani e gatti, falangio e hoya sono sicuri (ASPCA), mentre pothos ed edera sono tossici: appendili fuori dalla portata di salti o zampate."
+    ],
+    "faq": [
+      {
+        "q": [
+          "垂吊绿萝和常春藤盆顶越长越秃，怎么让上面重新爆满？",
+          "Why is my hanging pothos or ivy going bald at the top of the pot, and how do I fix it?",
+          "Perché il mio pothos o la mia edera si svuotano in cima al vaso e come rimediare?"
+        ],
+        "a": [
+          "盆顶秃叶九成是因为花盆挂太高、顶部晒不到窗光，或藤条太长消耗养分。把吊钩降低到盆面能直接见到天空光线的位置，剪下几段带健康气生根节的枝条水培生根后插回盆顶，或者把一条长藤盘回土面用回形针轻轻固定压条生根。",
+          "Bald crowns almost always stem from hanging the pot above window level so the soil surface gets no sky view. Lower the hanger so the pot top sees bright light, prune long bare vines back by a third, and root the healthy stem cuttings to tuck straight back into the crown—or pin a trailing stem onto the soil surface to root.",
+          "La sommità spoglia dipende quasi sempre dal vaso appeso sopra il livello della finestra, al buio. Abbassa il supporto finché la base riceve luce, accorcia i rami lunghi di un terzo e fai radicare le talee per rinfoltire il vaso, oppure fissa un tralcio sulla superficie del terriccio."
+        ]
+      },
+      {
+        "q": [
+          "吊兰和球兰怎么修剪才不会把以后的花苞剪掉？",
+          "How should I prune spider plants and hoyas without ruining future blooms?",
+          "Come potare falangio e hoya senza compromettere le fioriture future?"
+        ],
+        "a": [
+          "吊兰的走茎可按美观需要随时修剪，剪下的小苗自带气根，土培水培都极易成活；球兰则必须牢记“留花梗”——花谢后那段短短的木质花序梗来年还会反复开花，只修剪枯黄枝或过长营养枝，千万别顺手剪掉旧花梗。",
+          "Spider-plant runners can be trimmed whenever you want neatness or new baby plants, as offsets root readily on their own. Hoya follows one strict rule: never cut off the woody flower spurs (peduncles) after blooms drop, because the plant re-blooms from the exact same spurs year after year.",
+          "Gli stoloni del falangio possono essere recisi quando vuoi per ordine o per ottenere nuove piantine. Per la hoya vale invece una regola d’oro: non tagliare mai i peduncoli legnosi sfioriti, perché la pianta rifiorirà dagli stessi punti anno dopo anno."
+        ]
+      }
+    ]
+  },
+  "ficus-palm": {
+    "soilPreset": "ficus",
+    "diagGroup": "palm",
+    "selection": [
+      "榕属和棕榈类都自带热带雕塑感，但生长逻辑与居家适配度截然不同：橡皮树叶片厚实革质、能通过打顶修剪控制分枝高度，适合明亮南窗或东窗；散尾葵与袖珍椰子属于单茎顶芽生长的丛生棕榈，不能像木本树那样截干发侧枝，因此买回时就要按成熟高度选对位置——书桌或光线偏暗的北向房间选袖珍椰子，宽敞明亮的客厅则适合羽叶飘逸的散尾葵。",
+      "Ficus and indoor palms both deliver lush tropical architecture, yet they grow in fundamentally different ways. Rubber plants have thick, glossy leaves and branch readily when pruned, thriving in bright east or south rooms. Palms—such as compact parlour palm and sweeping areca palm—grow solely from each cane’s central spear and will not branch if topped, so buy the right mature silhouette from the start: parlour palm for dim desks, areca palm for bright living-room floor space.",
+      "Ficus e palme da interno offrono entrambi un grande impatto tropicale, ma crescono con logiche opposte. Il Ficus elastica ha foglie spesse e può ramificare dopo la potatura, dando il meglio in stanze luminose; le palme come palma da salotto e areca crescono solo dall’apice centrale di ogni stelo e non ramificano se cimate, quindi scegli subito la taglia giusta: palma da salotto per scrivanie poco luminose, areca per soggiorni ampi e luminosi."
+    ],
+    "care": [
+      "配土上建议采用排水稳根的大盆配方：约五成基础营养土混合两成半松树皮和两成珍珠岩，确保深盆底部不积水。浇水时橡皮树耐干度略高于棕榈，待土下两三厘米发干再浇透；散尾葵和袖珍椰子对空气干燥与水中矿物质更敏感，冬春暖气季远离出风口、定期温水擦叶并检查叶背防红蜘蛛与介壳虫。对养猫狗家庭来说差别极大：散尾葵和袖珍椰子均是 ASPCA 宠物安全植物，而橡皮树的白色乳汁对猫狗和皮肤都有刺激毒性。",
+      "Pot both groups in an airy, structured blend—about 50% potting soil, 25% medium bark, and 20% perlite—so deep pots drain cleanly. Let rubber plants dry 2–3 cm down before soaking; keep palms evenly moist without standing water, shield fronds from heating vents, and use filtered or rested water if tips brown. Check leaf undersides monthly for spider mites and scale. Pet-safety contrast is sharp here: areca palm and parlour palm are ASPCA non-toxic for cats and dogs, whereas rubber-plant milky latex is toxic and irritating.",
+      "Usa un substrato strutturato e drenante—circa 50% terriccio, 25% corteccia media e 20% perlite—per evitare ristagni sul fondo. Il Ficus elastica preferisce asciugare nei primi 2–3 cm tra un’annaffiatura e l’altra; le palme gradiscono umidità più regolare, lontano da termosifoni, meglio con acqua filtrata per limitare le punte secche. Controlla spesso la pagina inferiore contro acari e cocciniglie. Netta differenza per gli animali: areca e palma da salotto sono sicure (ASPCA), mentre il lattice del Ficus elastica è tossico."
+    ],
+    "faq": [
+      {
+        "q": [
+          "散尾葵和袖珍椰子的棕色叶尖可以直接剪掉吗？",
+          "Can I trim brown tips off my areca or parlour palm fronds?",
+          "Posso tagliare le punte secche dalle fronde della palma areca o da salotto?"
+        ],
+        "a": [
+          "可以，但别剪到健康的绿色活组织。用消毒小剪刀沿着褐色干枯线外留约一毫米细边斜剪，既能恢复美观又不会刺激叶片继续往里回枯；若整根老叶已经全部发黄，再从贴近茎基处齐根剪除。",
+          "Yes—just avoid cutting into living green tissue. Use clean sharp scissors to snip the dead brown tip at a natural angle while leaving a paper-thin 1 mm brown margin so the cut does not trigger further dieback. Remove an entire frond at the base only once it turns completely yellow or brown.",
+          "Sì, evitando di tagliare il tessuto verde vivo. Con forbici pulite rifila la punta secca seguendo la forma della fogliolina e lasciando un bordino di 1 mm secco, così il taglio non avanza. Elimina l’intera fronda alla base solo quando è completamente gialla o secca."
+        ]
+      },
+      {
+        "q": [
+          "橡皮树单杆越长越高不分叉，怎么让它长出侧枝？",
+          "My rubber plant is growing as one tall pole—how do I encourage branching?",
+          "Il mio Ficus elastica cresce come un unico fusto alto: come farlo ramificare?"
+        ],
+        "a": [
+          "在春末夏初光照充足的生长期，戴手套在想要分枝的叶节上方一厘米处修剪顶芽（打顶），并用湿纸巾吸干渗出的白色乳汁。保持明亮光照，通常三到六周内下方叶腋就会萌发一到两个新侧芽，剪下的健壮顶枝还可以水培或土插繁殖。",
+          "During active late-spring or summer growth in bright light, put on gloves and prune the main stem 1 cm above a leaf node at your desired branching height, dabbing away white latex with a damp paper towel. With strong light, one or two side buds usually break within 3–6 weeks, and the pruned top can be rooted as a new plant.",
+          "In tarda primavera o estate, con molta luce, indossa i guanti e cima il fusto 1 cm sopra un nodo all’altezza desiderata, tamponando il lattice bianco con carta umida. Con buona luce spunteranno nuovi getti laterali in 3–6 settimane, e la punta tagliata può diventare una nuova talea."
+        ]
+      }
+    ]
+  },
+  "echeveria": {
+    "soilPreset": "succulent",
+    "diagGroup": "succulent",
+    "selection": [
+      "景天科和莲座型肉质多肉最迷人的是饱满叶色与粉霜质感，但室内养好它们的门槛非常明确——光照。把桃蛋、熊童子和各类莲座多肉放在每天能见至少四小时直射光的南阳台或补光灯下，叶间距才会紧凑、叶缘才会泛出粉红或红爪尖；如果窗台每天日照不足两小时，它们几周内就会摊大饼变绿徒长。摆盆时相邻花盆之间留出两三指空隙，既方便空气流通，也能避免浇水或查看底叶时蹭花桃蛋的珍贵白粉或碰落熊童子的胖叶子。",
+      "Rosette and plump-leafed succulents like Graptopetalum and bear paw reward strong light with tight forms, rosy tones, and crisp red paw tips. Indoors, place them on an unobstructed south sill delivering at least 4 hours of direct sun—or directly beneath a bright grow light—otherwise rosettes flatten, turn pale green, and stretch within weeks. Leave a couple of fingers of breathing room between pots so air circulates freely and you can inspect lower leaves without rubbing protective farina off moonstones or knocking fuzzy bear-paw leaves loose.",
+      "Rosette e succulente dalle foglie carnose come Graptopetalum e Cotyledon esprimono colori e forme compatte solo con tanta luce. In casa posizionale su un davanzale a sud con almeno 4 ore di sole diretto oppure sotto una lampada LED dedicata, altrimenti si allungano e perdono colore in poche settimane. Lascia qualche centimetro tra un vaso e l’altro per favorire il ricambio d’aria ed evitare di rimuovere la pruina protettiva o urtare le foglie pelose."
+    ],
+    "care": [
+      "高颗粒配土和精准控水是度夏活命的关键：建议用六成半以上浮石、粗珍珠岩或火山岩混合三成半泥炭或椰糠，花盆宜选透气红陶盆或带大底孔的矮盆，土面可铺一层薄麦饭石托住底叶防贴湿土腐烂。用尖嘴壶沿盆边慢浇，避免把水灌进莲座叶心或浸湿熊童子绒毛；春秋生长期干透浇透，夏季超过三十度高温闷热时移到散光通风处严格控水。养猫狗家庭请注意：熊童子（银波锦属）对猫狗有毒，市面混装多肉也常含毒性品种，务必放高架隔离。",
+      "High mineral grit and disciplined watering keep rosettes alive through humid summers. Blend at least 65% pumice, coarse perlite, or lava rock with 35% light potting mix in a breathable terracotta or shallow drained pot, adding a thin grit top-dressing so lower leaves never sit on wet soil. Use a narrow-spout bottle around the rim to keep water out of tight crowns and fuzzy leaves; soak deeply only when dry in spring and autumn, and shift to bright shade with minimal water above 30 °C. Note for pet homes: bear paw (Cotyledon tomentosa) is toxic to cats and dogs, and mixed succulent pots often contain toxic species.",
+      "Inerti abbondanti e irrigazioni mirate proteggono queste piante dal caldo umido estivo. Usa almeno il 65% di pomice, perlite grossa o lapillo con il 35% di terriccio leggero in vasi bassi o di terracotta con buon foro di scolo, aggiungendo uno strato superficiale di ghiaia fine sotto le foglie basali. Bagna sul bordo con un beccuccio stretto evitando il centro della rosetta e le foglie pelose; riduci drasticamente l’acqua sopra i 30 °C. Nota per gli animali: Cotyledon tomentosa è tossico per cani e gatti, e i mix generici vanno sempre verificati."
+    ],
+    "faq": [
+      {
+        "q": [
+          "桃蛋表面的白粉被手摸掉了，以后还能自己长回来吗？",
+          "I accidentally wiped the powdery white bloom off my succulent—will it grow back?",
+          "Ho tolto per sbaglio la patina bianca dalla mia succulenta: ricrescerà?"
+        ],
+        "a": [
+          "已经蹭掉的白粉（叶表蜡质粉霜）无法在同一片老叶上复原，所以搬盆和浇水时只碰花盆外壁不捏叶片。白粉能帮多肉防晒防水，只要后续光照通风良好，新长出的中心叶片仍会带着完整均匀的新粉霜。",
+          "No—farina (the protective powdery wax) does not regenerate on an already wiped leaf, so handle pots by the rim rather than touching blades. That coating shields leaves from sunburn and droplets; with strong light and airflow, every fresh leaf emerging from the crown will grow a pristine new coat.",
+          "No, la pruina cerosa non si rigenera sulle foglie già toccate, quindi sposta sempre il vaso dal bordo senza stringere le foglie. Questa patina protegge da sole e gocce d’acqua; con buona luce e aria, tutte le nuove foglie al centro nasceranno di nuovo ben coperte."
+        ]
+      },
+      {
+        "q": [
+          "熊童子和桃蛋掉下来的健康叶片，怎么叶插才容易出芽？",
+          "How do I propagate healthy fallen leaves from plump succulents?",
+          "Come far radicare le foglie sane cadute da queste succulente?"
+        ],
+        "a": [
+          "挑选完整带生长点、无黑斑和化水的饱满叶片，放在通风散射光处晾干切口两三天，再平铺在微潮的颗粒土表面即可，切忌埋进土里或暴晒。通常两到四周会先长粉红小根或小芽，出根后再偶尔沿土面轻喷水保湿；熊童子单叶叶插成功率较低，带一小段健康枝条扦插成活率高得多。",
+          "Pick firm, clean leaves with an intact base, dry them in bright shade for 2–3 days to callous, and lay them flat on barely damp gritty mix—never bury them or put them in harsh sun. Pink roots or tiny rosettes usually appear in 2–4 weeks, after which light misting helps. Note that bear paw roots much more reliably from stem cuttings than from single fallen leaves.",
+          "Scegli foglie sode con la base integra, lasciale cicatrizzare all’ombra luminosa per 2–3 giorni e appoggiale su substrato drenante appena umido senza interrarle né esporle al sole diretto. Radici o nuove rosette compaiono in 2–4 settimane. Nota: Cotyledon radica molto più facilmente da talea di fusto che da singola foglia."
+        ]
+      }
+    ]
+  },
+  "cactus": {
+    "soilPreset": "succulent",
+    "diagGroup": "succulent",
+    "selection": [
+      "选仙人掌最关键的一步是先分清“球形沙漠种”和“攀援柱状种”的空间与光照需求：金琥生长极慢、呈圆球形向外膨胀，一盆可以稳养十年以上，只要在全日照南窗留出拉窗帘和伸手不会扎到的安全半径即可；量天尺则是三棱柱状的强健攀援型仙人掌，每年能抽高几十厘米，挑选前必须确认你有稳固的高脚支架和足够向上生长的空间。带回家先用纸筒或旧毛巾包住球体再移盆，切忌徒手拿取。",
+      "Distinguish slow desert globes from vigorous climbing columns before bringing a cactus home. Golden barrel expands slowly into a spiny sphere that can thrive for a decade in a single sunny south window—just leave a hand-safe clearance zone around curtains and latches. Dragon-fruit cactus (Hylocereus) sends out heavy triangular climbing stems that add 30–50 cm a year and eventually need a solid vertical frame. Wrap pots in folded newspaper or tongs when handling so spines never embed in skin.",
+      "Prima di scegliere un cactus, distingui i globosi desertici lenti dai colonnari rampicanti vigorosi. Il cuscino della suocera cresce lento in larghezza e dura decenni su un davanzale molto soleggiato, purché abbia spazio di sicurezza attorno alle spine. La pitaya (Hylocereus) emette invece pesanti fusti triangolari che crescono 30–50 cm l’anno e chiedono un tutore robusto. Usa sempre carta ripiegata o pinze per maneggiarli in sicurezza."
+    ],
+    "care": [
+      "仙人掌最怕“缺光还勤浇水”与“冬季湿冷”。配土使用七成粗颗粒（浮石、火山岩、粗河沙）配三成营养土，确保浇水后水分能迅速穿透底孔排走。春夏季活跃生长期等整盆干透再浇透，金琥约三到四周一次，生长更快的量天尺在暖季约两周一次；入冬室温降到十度左右时彻底断水休眠，能安全度过低温并促进健康刺座。猫狗家庭虽无需担心剧毒中毒，但金琥和量天尺的刚硬尖刺极易扎伤宠物鼻爪或口腔，务必摆在高处或加装防护。",
+      "Dim light paired with frequent watering—or cold wet winter roots—destroys cacti fastest. Pot them in roughly 70% coarse mineral grit (pumice, lava rock, sharp horticultural grit) and 30% light soil so water rushes straight through. Soak deeply only when bone dry during warm spring–summer growth (about every 3–4 weeks for golden barrel, every 2 weeks for faster dragon fruit), then hold water almost completely through cool winter rest. Even though true toxicity is low, rigid spines easily injure curious cats and dogs, so place spiny cacti strictly out of pet reach.",
+      "Poca luce unita a troppe annaffiature e radici fredde e bagnate in inverno sono i nemici principali dei cactus. Usa un substrato composto per circa il 70% da inerti grossolani (pomice, lapillo, ghiaia orticola) e il 30% di terriccio leggero. Bagna a fondo solo a terra completamente asciutta in primavera-estate (ogni 3–4 settimane per il cuscino della suocera, ogni 2 per la pitaya) e sospendi quasi del tutto durante il riposo invernale fresco. Anche se non sono gravemente tossici, le spine rigide possono ferire cani e gatti: tienili in alto."
+    ],
+    "faq": [
+      {
+        "q": [
+          "仙人掌顶部越长越细尖，像戴了个绿帽子是怎么回事？",
+          "Why is the top of my cactus growing narrow and pointy like a pale cone?",
+          "Perché la cima del mio cactus cresce stretta e chiara come un cono?"
+        ],
+        "a": [
+          "这是典型的室内缺光徒长（黄化拉长），说明摆放处直射日照严重不足，却仍在温暖环境下持续浇水。立刻把盆逐步移到阳光最足的南窗或全光谱补光灯下，并在弱光冬季彻底断水休眠；变细的部分无法变粗，但光照足够后新生长部分会恢复圆润。",
+          "That pale, pinched tip is classic etiolation caused by growing in dim light while still receiving warmth and water. Move the cactus gradually to your brightest direct-sun window or a strong grow light, and withhold water during dark winter months so it rests instead of stretching.",
+          "Quell’apice sottile e pallido è eziolamento da scarsità di luce mentre la pianta riceve ancora calore e acqua. Sposta gradualmente il cactus nella finestra più soleggiata o sotto una lampada potente e sospendi l’acqua nei mesi invernali bui affinché riposi senza filare."
+        ]
+      },
+      {
+        "q": [
+          "给多刺的金琥换盆，怎样操作才既不扎手又不伤根？",
+          "How can I repot a spiny cactus like a golden barrel without getting stabbed?",
+          "Come rinvasare un cactus pieno di spine come il cuscino della suocera senza pungersi?"
+        ],
+        "a": [
+          "先等盆土完全干透再换盆，这样土团松散且不易烂根。把几张旧报纸对折成厚纸带绕在球体腰部当拎手（不要用布手套，刺会挂死在纤维里），轻轻托起放进新盆后填干燥颗粒土，换盆后先晾一周不浇水让微小的断根彻底愈合。",
+          "Always repot when the soil is bone dry so the root ball releases cleanly. Fold several sheets of newspaper into a sturdy strap wrapped around the cactus body like a sling (skip fabric gloves, which snag spines), lift it into the new pot, backfill with dry gritty mix, and wait a full week before watering so bruised roots heal.",
+          "Rinvasa sempre a terriccio completamente asciutto. Ripiega più fogli di giornale formando una fascia robusta da avvolgere intorno al corpo del cactus (evita guanti in tessuto dove le spine si impigliano), sollevalo nel nuovo vaso con substrato asciutto e attendi una settimana prima di bagnare."
+        ]
+      }
+    ]
+  },
+  "caudex": {
+    "soilPreset": "succulent",
+    "diagGroup": "succulent",
+    "selection": [
+      "以龟甲龙为代表的块根植物是典型的“看季节表情养的收藏型植物”，与普通春夏生长的观叶和多肉完全相反。挑选时先看块茎的质感与龟裂纹：健康块根表面干爽、按压坚硬如木头，底部没有潮湿软斑；再核对购买季节，龟甲龙是冬型种，秋冬春发藤长叶、夏季自然枯藤休眠，如果在夏天买到光秃秃的无叶块根完全正常，切忌误以为枯死而拼命浇水催芽。为它预留明亮散射光窗台和一只小型铁丝攀爬架，让心形小叶顺着藤架舒展。",
+      "Caudex collectors’ plants like Dioscorea elephantipes follow an inverted seasonal calendar that surprises growers used to summer houseplants. Inspect the woody caudex before buying: it should feel rock-hard and dry around the base with no soft dark spots. Remember that elephant’s foot is a winter grower—sprouting heart-shaped vines from autumn through spring and dropping them to sleep through summer—so a bare summer tuber is healthy dormancy, not death. Place it on a bright indirect sill with a small hoop trellis ready for its slender vine.",
+      "Le piante con caudice come Dioscorea elephantipes seguono un calendario opposto rispetto alle comuni piante estive. Al momento dell’acquisto verifica che il caudice sia asciutto e duro come legno, senza punti molli alla base. Ricorda che è una specie a crescita invernale: emette tralci con foglie a cuore da autunno a primavera e va in riposo nuda in estate, quindi un caudice senza foglie d’estate è del tutto normale. Offrile luce diffusa intensa e un piccolo sostegno per il tralcio."
+    ],
+    "care": [
+      "养活块根植物的全部秘诀可以浓缩成八个字：“见芽再给、枯藤即断”。配土必须以七至八成高颗粒（浮石、赤玉土、火山岩、粗珍珠岩）为主，把块茎本体稳稳坐落在透气盆面、不要埋进潮湿泥土里。秋凉看到顶端冒出绿色芽尖后，先沿盆边少量给水唤醒根系，待藤蔓展开再按干透浇透节奏补水，生长期每月可给极淡的平衡肥；一旦春末夏初叶片逐步发黄枯萎，立即逐步停水并移到阴凉通风处度夏，休眠期几乎完全断水。安全提醒：薯蓣属块茎对猫狗有毒，务必放在宠物接触不到的高架上。",
+      "Success with caudex plants hinges on following the vine rather than the calendar. Plant in 70–80% gritty mineral substrate (pumice, akadama, lava grit, coarse perlite) with the woody caudex seated above the soil line so moisture never sits against its skin. Hold water through summer dormancy in cool shade; once a green shoot appears in cool autumn, start with light sips around the rim and increase to deep dry-to-dry soakings once foliage opens. Stop watering again as leaves yellow in late spring. Safety note: Dioscorea species are toxic to cats and dogs—display out of reach.",
+      "Il successo con le piante con caudice dipende dall’osservazione del tralcio più che dal calendario. Usa un substrato con il 70–80% di inerti minerali (pomice, akadama, lapillo, perlite grossa) tenendo il caudice ben appoggiato sopra il livello del suolo. Lascialo all’asciutto in ombra fresca durante il riposo estivo; quando in autunno spunta il nuovo getto verde riprendi gradualmente con poche gocce sul bordo, passando a bagnature complete solo a foglie aperte. Attenzione: Dioscorea è tossica per cani e gatti."
+    ],
+    "faq": [
+      {
+        "q": [
+          "龟甲龙的藤蔓和叶子全黄枯了，需要立刻剪掉还是拔出来检查？",
+          "My caudex vine yellowed and dried completely—should I cut it off or unpot it?",
+          "Il tralcio del mio caudice si è ingiallito e seccato del tutto: lo taglio o svaso?"
+        ],
+        "a": [
+          "先轻按块茎确认是否依然硬实。如果块茎结实无异味，且正值春夏气温升高，这只是正常入夏休眠，等藤蔓完全干枯变脆后齐基部轻剪即可，别急着拔根折腾，移到阴凉通风处断水静待秋凉再发新芽；只有块茎局部发软渗液才需立刻脱盆排查烂根。",
+          "Press the caudex gently first. If the body stays firm and dry as weather warms into spring or summer, it is simply entering dormancy—wait until the vine turns papery dry, snip it cleanly at the base, keep the pot dry in cool bright shade, and do not disturb roots. Unpot only if the caudex feels spongy or smells sour.",
+          "Tasta delicatamente il caudice: se resta duro e asciutto mentre le temperature salgono verso l’estate, è normale riposo vegetativo. Attendi che il tralcio diventi secco e cartaceo per tagliarlo alla base, poi tieni il vaso all’asciutto al fresco senza disturbare le radici. Svasa solo se il caudice diventa molle."
+        ]
+      },
+      {
+        "q": [
+          "块根植物休眠期整整几个夏天完全不浇水，根系会干死吗？",
+          "Won’t the roots die if I keep a dormant caudex dry all summer?",
+          "Se tengo il caudice all’asciutto tutta l’estate, le radici non moriranno?"
+        ],
+        "a": [
+          "块茎本身就是巨大的储水器官，细根在休眠期本来就会部分自然干枯，入秋唤醒后会迅速抽发全新白根；反而是休眠期强行浇水最容易闷烂整颗块茎。只有在极其燥热的空调房里休眠数月后，才偶尔在凉爽傍晚沿盆底微润极少水雾防过度失水。",
+          "No—the swollen caudex stores abundant water reserves, and fine feeder roots naturally die back and regenerate quickly each autumn. Watering a sleeping caudex is far more likely to rot the whole plant than drought. Only in extremely dry heat should you ever offer a tiny rim splash in cool evening air.",
+          "No: il caudice ingrossato funge da serbatoio naturale e le radici fini si rigenerano velocemente in autunno. Bagnare un caudice addormentato rischia invece di farlo marcire del tutto; solo in ambienti caldissimi e secchissimi si può inumidire appena il bordo la sera."
+        ]
+      }
+    ]
+  },
+  "other-succulent": {
+    "soilPreset": "succulent",
+    "diagGroup": "succulent",
+    "selection": [
+      "玉露、芦荟和生石花虽然都归在特色多肉里，但在窗台上的站位与浇水纪律却截然相反：玉露带半透明“叶窗”，强光直晒反而会变灰发红失去水晶光泽，最适合东窗、明亮北窗或南窗纱帘后；芦荟和生石花则需要充足直射光才能长得厚实不倒伏。尤其注意生石花拥有独特的“蜕皮换叶期”，绝对不要把生石花、玉露和芦荟种在同一只拼盘里，分开小盆单养才能各自保持最佳状态。",
+      "Haworthia, aloe, and Lithops share the compact-succulent shelf yet demand three distinct light and watering rules. Translucent-windowed Haworthia turns dull or scorched in harsh midday sun and looks its jewel-like best behind a sheer curtain or on an east sill; aloe and Lithops crave strong direct sun to stay plump and upright. Never plant splitting Lithops in the same bowl as an aloe or Haworthia—separate small pots let you match each plant’s cycle without accidental rot.",
+      "Haworthia, aloe e Lithops condividono lo scaffale delle succulente compatte ma richiedono regole diverse. La Haworthia dalle finestre traslucide si spegne o si brucia al sole forte di mezzogiorno e rende al meglio su una finestra a est o dietro una tenda leggera; aloe e Lithops chiedono invece sole diretto intenso. Non piantare mai Lithops insieme ad aloe o Haworthia nella stessa ciotola: vasi piccoli separati evitano errori d’irrigazione."
+    ],
+    "care": [
+      "三者的配土都要求极强排水性，芦荟与玉露用六七成浮石珍珠岩配三四成营养土，生石花则建议用八至九成纯无机颗粒搭配略深的细高盆保护主根。浇水上：芦荟和玉露在春秋生长期等盆土彻底干透再浇透，生石花则必须盯紧蜕皮期——老叶从中间裂开撑出新叶时严格断水，直到外层老叶干成薄纸皮再恢复少量给水。宠物安全差异明显：玉露和生石花是 ASPCA 认证的猫狗安全多肉，而芦荟叶皮下的黄色乳汁（芦荟素）对猫狗有毒，养宠家庭务必隔离摆放。",
+      "Fast drainage unites all three, though grit ratios climb highest for Lithops: use 65–70% mineral grit for aloe and Haworthia, and 80–90% pure grit in a deep slender pot for Lithops’ taproot. Water aloe and Haworthia deeply once bone dry in active seasons, but stop watering Lithops completely whenever old leaves split to feed the new pair until the outer husks dry papery thin. Pet-safety contrast matters: Haworthia and Lithops are ASPCA non-toxic for cats and dogs, whereas Aloe vera’s yellow latex beneath the rind is toxic if chewed.",
+      "Un drenaggio rapido serve a tutte, al massimo livello per i Lithops: 65–70% di inerti per aloe e Haworthia, 80–90% di inerti puri in vaso profondo e stretto per la radice fittonante dei Lithops. Bagna aloe e Haworthia solo a terra asciutta, ma sospendi totalmente l’acqua ai Lithops durante la muta finché le foglie vecchie diventano secche come carta. Per gli animali, Haworthia e Lithops sono sicuri (ASPCA), mentre la linfa gialla dell’Aloe vera è tossica."
+    ],
+    "faq": [
+      {
+        "q": [
+          "生石花老叶皱巴巴的，是不是快渴死了该浇水？",
+          "My Lithops’ outer leaves are wrinkling—should I water it before it shrivels?",
+          "Le foglie esterne del mio Lithops sono grinzose: devo annaffiarlo subito?"
+        ],
+        "a": [
+          "先看中央裂口里是不是正在顶出新叶！在冬春蜕皮期，老叶本来就是要把水分全部回输给中间的新叶，此时浇水会让老叶不退、新叶撑裂化水。只有老叶彻底干成薄壳、且秋末生长季新叶侧面起皱时，才给一次透水。",
+          "Check the central fissure first! During winter–spring leaf replacement, outer leaves intentionally shrivel as they pump their stored water into the emerging inner pair—watering then traps moisture and splits or rots the plant. Only water when old skins are papery dry and active autumn leaves wrinkle at the sides.",
+          "Guarda prima la fessura centrale! Durante la muta tra inverno e primavera le foglie vecchie devono raggrinzirsi per nutrire la nuova coppia interna: bagnare ora fa marcire o spaccare la pianta. Dai acqua solo a muta completata, quando le nuove foglie mostrano rughe laterali in autunno."
+        ]
+      },
+      {
+        "q": [
+          "玉露窗面变干瘪、颜色发暗发棕，怎么养回晶莹剔透？",
+          "Why did my Haworthia turn dull brown and deflated instead of plump and translucent?",
+          "Perché la mia Haworthia è diventata scura e sgonfia invece che traslucida?"
+        ],
+        "a": [
+          "发棕发灰通常是因为光照太强晒过头或长期缺水。把玉露移到光线柔和的明亮散射光处（避开正午暴晒），检查一下根系是否干瘪或烂空；若根系完好，恢复春秋约每两周一次见干见湿浇透，几周后新叶和叶窗就会重新饱满透亮。",
+          "Dull brownish colour usually reflects too much direct sun or prolonged drought stress. Shift your Haworthia to bright indirect light away from hot midday rays and inspect its thick roots; if roots are firm and pale, resuming thorough watering every two weeks in mild weather restores plump glassy windows within weeks.",
+          "Un colore bruno opaco indica spesso troppo sole diretto o siccità prolungata. Sposta la Haworthia in luce diffusa lontana dal sole di mezzogiorno e controlla che le radici spesse siano sane; riprendendo irrigazioni regolari ogni due settimane nella stagione mite, le finestre torneranno gonfie e luminose."
+        ]
+      }
+    ]
+  },
+  "orchid": {
+    "soilPreset": "orchid",
+    "diagGroup": "orchid",
+    "selection": [
+      "蝴蝶兰与石斛兰是最适合家庭窗台的附生兰花，挑选前先看植株形态和室温条件：蝴蝶兰单茎宽叶、花期可长达两三个月，适合温暖稳定、带明亮散射光的客厅或东向窗台；石斛兰长有直立储存养分的假鳞茎（竹节状茎干），品种分需冬季凉爽春化的春石斛和短日照开花的秋石斛，如果家里阳台或靠窗冬季有十到十五度凉意，养石斛兰复花非常惊艳。选购时优先看透明盆壁里的根系是否饱满银绿，避开基部黑湿软烂或叶片发蔫的植株。",
+      "Phalaenopsis and Dendrobium are the easiest epiphytic orchids for home sills, yet they thrive under slightly different rhythms. Moth orchids carry broad leaves and hold blooms for 2–4 months in warm living rooms with bright filtered light; Dendrobium canes store reserves vertically and reward growers who can give cool winter rests (10–15 °C for nobile types) to trigger heavy spring blossoms. Before buying, inspect roots through a clear inner pot—look for plump silver-green roots and firm leaves rather than soggy dark media.",
+      "Phalaenopsis e Dendrobium sono le orchidee epifite più adatte alla casa, con ritmi leggermente diversi. La Phalaenopsis ha foglie larghe e fioriture di 2–4 mesi in ambienti caldi a luce filtrata; il Dendrobium forma canne erette che accumulano riserve e fioriscono abbondantemente se beneficiano di un periodo invernale più fresco (10–15 °C per i tipi nobile). Prima dell’acquisto osserva le radici nel vaso trasparente: devono essere sode e verde-argento, non molli o scure."
+    ],
+    "care": [
+      "附生兰花在原产地抓附在树皮上，根部包着海绵状根被，绝对不能种进普通泥炭土或园土里！经典无土配方是六成半中粗发酵松树皮、两成疏松长纤维水苔和一成半粗珍珠岩或园艺炭粒。浇水别只看盆边几条银白气生根，提起透明内盆掂重、看侧壁是否还有水汽，确认中心基质快干再浸盆或沿边慢浇，务必甩干叶心积水防软腐。生长期按“薄肥勤施”每两周浇四分之一浓度兰花肥，每四次清水淋洗冲盐。好消息是蝴蝶兰与石斛兰均属于 ASPCA 认证的猫狗安全植物。",
+      "Epiphytic orchids cling to tree bark in nature and suffocate within days in ordinary potting soil. Grow them in an airy soil-free blend of roughly 65% medium pine bark, 20% loose long-fibre sphagnum, and 15% chunky perlite or horticultural charcoal inside slotted clear pots. Judge watering by pot weight and inner-wall condensation rather than dry surface roots alone, and blot any water out of the leaf crown immediately to prevent crown rot. Feed weakly at quarter strength every two weeks in active growth, flushing monthly with plain water. Both Phalaenopsis and Dendrobium are ASPCA non-toxic to cats and dogs.",
+      "Le orchidee epifite vivono sugli alberi e soffocano in pochi giorni nel terriccio universale. Coltivale senza terra con circa 65% corteccia di pino media, 20% sfagno morbido e 15% perlite grossa o carbone in vasi trasparenti ben forati. Decidi quando bagnare dal peso del vaso e dalla condensa interna, asciugando subito eventuali gocce al centro delle foglie per prevenire il marciume del colletto. Concima a un quarto di dose ogni due settimane in crescita. Sia Phalaenopsis sia Dendrobium sono non tossiche per cani e gatti (ASPCA)."
+    ],
+    "faq": [
+      {
+        "q": [
+          "蝴蝶兰和石斛兰花谢之后，花茎和老茎要不要剪掉？",
+          "After orchid blooms fade, should I cut off the flower spike or old cane?",
+          "Dopo la fioritura delle orchidee devo tagliare lo stelo o le vecchie canne?"
+        ],
+        "a": [
+          "两者截然不同。蝴蝶兰若花梗干黄变褐就齐基部剪除，若仍翠绿健壮，既可留基部两三节上方促抽侧枝续花，也可齐基剪掉让植株集中养根抽全新粗壮花箭；石斛兰的直立老假鳞茎即使落叶也千万别剪，它既储存水分养分，很多品种还会继续在老茎节位复花。",
+          "Treat them differently. On Phalaenopsis, remove brown dried spikes at the base; a still-green spike can either be trimmed above node 2–3 for a possible secondary branch or cut completely so the plant stores energy for a stronger new spike. On Dendrobium, never cut healthy leafless canes—they store vital reserves and often bloom again from bare nodes.",
+          "Vanno gestite diversamente. Nella Phalaenopsis taglia alla base gli steli secchi; uno stelo ancora verde può essere accorciato sopra il 2°-3° nodo oppure tagliato alla base per rinforzare la pianta. Nel Dendrobium invece non tagliare mai le canne sane anche se senza foglie: conservano riserve e possono rifiorire."
+        ]
+      },
+      {
+        "q": [
+          "用冰块给蝴蝶兰浇水真的安全有效吗？",
+          "Is watering a moth orchid with ice cubes actually safe?",
+          "Annaffiare la Phalaenopsis con i cubetti di ghiaccio funziona davvero?"
+        ],
+        "a": [
+          "不推荐作为长期习惯。冰块法只是商业上防止新手一次灌水过多的权宜之计，但蝴蝶兰属于热带植物，冰水直接接触肉质根容易造成冷刺激，且化水量往往不足以冲走积盐。把透明内盆放进室温清水里浸泡五到十分钟、彻底沥干再放回套盆，更安全也更利于根系健康。",
+          "It is better skipped as a long-term routine. Ice cubes were marketed mainly to stop beginners from drowning moss, yet cold meltwater can chill tropical roots and never flushes accumulated fertiliser salts. Soaking the inner pot in tepid room-temperature water for 5–10 minutes and draining completely produces far healthier roots.",
+          "Meglio evitarlo come abitudine. I cubetti servono solo a limitare gli eccessi d’acqua dei principianti, ma il freddo stressa le radici tropicali e non lava via i sali minerali. Immergere il vaso interno in acqua a temperatura ambiente per 5–10 minuti e farlo scolare bene è molto più sano."
+        ]
+      }
+    ]
+  },
+  "bulb-flower": {
+    "soilPreset": "general",
+    "diagGroup": "orchid",
+    "selection": [
+      "风信子等室内春季球根花卉最省心之处在于鳞茎内部已经储存了当季开花的大部分养分，挑对球根和瓶器就成功了一大半。购买时务必确认是经过专业冷库低温处理的“五度球（预冷球）”还是需要自行放冰箱冷藏春化八到十二周的自然球；上手轻捏鳞茎应紧实沉手、外皮干燥无霉斑、底盘洁净无发软黑腐。水培务必挑颈口收窄、稳重不易头重脚轻倾倒的专用葫芦瓶，让球底刚好悬停在水面之上。",
+      "Spring forcing bulbs like hyacinths arrive pre-packed with almost all the energy required for one dramatic bloom, so picking the right bulb and vessel does most of the work. Confirm whether you are buying pre-chilled (prepared) bulbs ready to force right away or unchilled garden bulbs that need 8–12 weeks in a cool fridge before sprouting. Choose firm, heavy bulbs with clean basal plates and zero mould; for water forcing, pick a heavy-bottomed narrow-neck vase that suspends the bulb cleanly above the waterline and stays stable when tall flowers lean.",
+      "I bulbi forzati in casa come i giacinti racchiudono già quasi tutta l’energia per la fioritura, quindi la scelta iniziale conta moltissimo. Verifica se il bulbo è già pre-refrigerato e pronto all’uso oppure se richiede 8–12 settimane al freddo prima di germogliare. Scegli bulbi sodi, pesanti e privi di muffe; per l’idrocoltura usa un vaso stabile dal collo stretto che sostenga il bulbo appena sopra l’acqua senza ribaltarsi quando lo stelo fiorisce."
+    ],
+    "care": [
+      "球根室内促花有两条铁律：一是“先冷暗长根、再亮暖抽箭”，前期保持十到十五度凉爽暗处让白根扎满瓶底、花苞探出颈口四五厘米，再移到明亮窗台晒太阳，过早放暖气旁最易卡在叶心“夹箭”；二是严格守住水位线，水培时仅让根须触水、鳞茎底盘始终高出水面一两毫米，土培则把球顶三分之一露出土面并用疏松透气土防积水烂球。安全提醒：风信子鳞茎含刺激性草酸钙和生物碱，对猫狗有毒且接触汁液可能引起皮肤发痒，操作建议戴手套，务必放高处防宠物误食。",
+      "Two strict rules govern indoor bulb forcing: root cool and dark first, then brighten once the shoot emerges; and never submerge the bulb body. Keep newly set bulbs in a cool (10–15 °C), dim spot until dense white roots fill the jar and the bud clears the neck by 4–5 cm—rushing into a warm room causes flowers to jam low inside the leaves. In water, keep the basal plate 1–2 mm above the surface; in soil, leave the top third exposed in fast-draining mix. Safety warning: hyacinth bulbs are toxic to cats and dogs and their sap can irritate bare skin, so wear gloves and display out of pet reach.",
+      "Due regole guidano la forzatura in casa: radicazione al fresco e al buio prima della luce, e bulbo mai immerso. Tieni il bulbo a 10–15 °C al buio finché le radici riempiono il vaso e il germoglio emerge di 4–5 cm—il caldo precoce blocca lo stelo tra le foglie. In acqua lascia 1–2 mm d’aria sotto la base del bulbo; in terra lascia sporgere il terzo superiore in terriccio drenante. Attenzione: i bulbi di giacinto sono tossici per cani e gatti e possono irritare la pelle; usa i guanti e tienili lontani dagli animali."
+    ],
+    "faq": [
+      {
+        "q": [
+          "风信子花箭卡在叶子中间抽不出来（夹箭）怎么补救？",
+          "My hyacinth flower is stuck deep between the leaves—how can I help it stretch?",
+          "Lo stelo del mio giacinto resta bloccato tra le foglie: come aiutarlo ad allungarsi?"
+        ],
+        "a": [
+          "夹箭多因前期低温春化不足或太早搬到高温强光处导致。立刻把它移到稍凉爽（约十二到十五度）的位置，并用一只深色纸筒罩住植株几天，只留顶部微弱光线引导花茎向上拔高，同时保证根部不缺水，待花箭伸出叶鞘再撤掉纸筒见光。",
+          "Short, jammed spikes usually follow too brief a cold chill or moving the bulb into warm bright rooms too early. Shift it to a cooler spot (12–15 °C) and place an opaque paper cone over the shoot for several days—chasing light upward encourages the stem to elongate cleanly out of the leaf sheath.",
+          "Gli steli bloccati derivano di solito da poco freddo iniziale o da calore troppo precoce. Sposta il vaso in un punto più fresco (12–15 °C) e copri il germoglio con un cono di carta scura per qualche giorno: cercando la luce verso l’alto lo stelo si allungherà sopra le foglie."
+        ]
+      },
+      {
+        "q": [
+          "风信子开完花之后球根还有用吗？明年能再开花吗？",
+          "Can I save a forced indoor hyacinth bulb to bloom again next year?",
+          "Posso conservare un bulbo di giacinto forzato in casa per farlo rifiorire l’anno prossimo?"
+        ],
+        "a": [
+          "水培消耗养分大，来年室内二次水培通常花序偏小，但完全可以转入户外花园或深土盆复壮。花谢后只剪掉残花梗、保留绿叶继续晒太阳并薄肥养球，等夏初叶片自然黄枯后再挖出阴干储藏，秋季地栽经自然冬季低温后还能重新复花。",
+          "Water-forced bulbs rarely match their first indoor display if forced in water again, yet they can recover outdoors. Snip off only the spent flower stalk while keeping green leaves in bright sun, move the bulb into rich soil with light feeding until leaves die down naturally, and plant it outdoors in autumn for future spring blooms.",
+          "Un bulbo forzato in acqua raramente rifiorisce bene di nuovo in acqua, ma può recuperare in terra. Taglia solo lo stelo sfiorito lasciando le foglie verdi al sole, trasferiscilo in terriccio fertile fino all’ingiallimento naturale delle foglie e poi piantalo in giardino o vaso profondo in autunno."
+        ]
+      }
+    ]
+  },
+  "woody-flower": {
+    "soilPreset": "general",
+    "diagGroup": "any",
+    "selection": [
+      "茉莉和栀子花都是香气迷人的木本花卉，但挑选前先衡量自己家的阳光与水质条件：如果你有每天至少四到六小时直射阳光的南阳台或窗台、且希望勤剪勤开，耐热皮实的茉莉成功率高得多；如果家里是明亮散射光、湿润通风且你愿意花心思调节微酸性盆土和稳定湿度，洁白厚瓣的栀子花则更具古典韵味。挑苗时优先选枝干木质化扎实、叶片油绿无焦斑、带饱满青绿花苞的植株，避开刚从大棚催花、土球死沉发黏的劣质苗。",
+      "Arabian jasmine and gardenia both fill rooms with unforgettable fragrance, yet they demand very different growing spaces. Choose sun-hungry jasmine if you have a bright south sill or balcony offering 4–6+ hours of direct sun and want repeated summer flushes; pick gardenia only if you can combine bright filtered light, steady humidity, and acidic potting media without letting soil swing bone dry. Inspect nursery plants for glossy dark-green leaves without interveinal yellowing and tight green buds rather than heavy, waterlogged root balls.",
+      "Gelsomino d’Arabia e gardenia profumano la casa come poche altre piante, ma chiedono condizioni diverse. Scegli il gelsomino se hai una finestra a sud o un balcone con 4–6 ore di sole diretto e desideri più fioriture estive; scegli la gardenia solo se puoi offrire luce filtrata intensa, umidità costante e terreno acido. All’acquisto preferisci piante con foglie verde scuro lucide senza clorosi e boccioli verdi sodi, evitando zolle pesanti e zuppe."
+    ],
+    "care": [
+      "两者同属喜微酸性土壤的木本花，但在光照和水分上要分开对待：茉莉越晒花越旺，春夏生长期见干见湿、每轮花谢后及时把残花下剪两节促发新枝孕蕾，并按周薄施磷钾肥；栀子花最忌自来水偏碱与空气燥热，配土建议以酸性泥炭混合三成松树皮与珍珠岩，坚持用雨水、过滤水或定期微调酸度的水保持盆土均匀微润，花苞期不要挪盆喷冷水。宠物家庭请注意：茉莉（Jasminum sambac）属于 ASPCA 猫狗无毒，而栀子花（Gardenia jasminoides）对猫狗有毒，需放宠物够不到的位置。",
+      "Both shrubs thrive in slightly acidic, fast-draining soil—such as peat-based or acidic ericaceous mix lightened with 30% pine bark and perlite—yet their sun and moisture curves diverge. Give Arabian jasmine full sun, thorough dry-surface watering, post-bloom tip pruning to fuel fresh flowering shoots, and regular bloom fertiliser. Keep gardenia evenly damp with rainwater or low-lime water, add chelated iron if new leaves pale between green veins, and avoid moving pots while buds swell. Pet safety also splits them: Arabian jasmine is ASPCA non-toxic, whereas gardenia is toxic to cats and dogs.",
+      "Entrambi gli arbusti amano substrati leggermente acidi e drenanti—terriccio per acidofile alleggerito con 30% di corteccia e perlite—ma con luce e acqua diverse. Dai al gelsomino pieno sole, potature leggere dopo ogni fioritura per stimolare nuovi getti e concime da fiore regolare. Mantieni la gardenia uniformemente umida con acqua piovana o poco calcarea, integra ferro chelato se le foglie giovani ingialliscono tra le nervature e non spostarla con i boccioli. Per gli animali: il gelsomino d’Arabia è sicuro (ASPCA), la gardenia è tossica."
+    ],
+    "faq": [
+      {
+        "q": [
+          "栀子花和茉莉的新叶叶脉还是绿的、叶肉却变黄发白，怎么救？",
+          "New leaves on my gardenia or jasmine turned pale yellow with green veins—what causes that?",
+          "Le foglie nuove di gardenia o gelsomino sono gialle con nervature verdi: qual è la causa?"
+        ],
+        "a": [
+          "这是典型的“缺铁性黄化（碱化黄叶）”，多因长期浇偏硬的碱性自来水导致盆土 pH 升高、根系吸收不到铁元素。改用雨水或过滤水浇灌，并按说明书比例浇灌螯合铁或低浓度硫酸亚铁溶液；若同时伴有烂根，先修根换微酸透气土再补铁。",
+          "That pattern is classic iron chlorosis caused by alkaline tap water raising potting-mix pH so roots cannot absorb iron. Switch to rainwater or filtered water and apply chelated iron at label strength; if roots are also soggy or compacted, fix drainage with fresh acidic mix before feeding.",
+          "È la classica clorosi ferrica dovuta ad acqua calcarea che alza il pH del terriccio e blocca l’assorbimento del ferro. Passa ad acqua piovana o filtrata e somministra ferro chelato secondo le dosi in etichetta; se la terra è compatta o zuppa, correggi prima il drenaggio con substrato per acidofile."
+        ]
+      },
+      {
+        "q": [
+          "为什么茉莉花长了一大堆细长绿枝，却总是不长花苞？",
+          "My jasmine grows plenty of green stems every summer but refuses to bud—why?",
+          "Il mio gelsomino fa molti rami verdi ma pochi boccioli: perché?"
+        ],
+        "a": [
+          "茉莉是典型的强阳性新枝开花植物，只长叶不开花通常因为直射光少于四小时、氮肥偏重，或一直没舍得修剪导致徒长枝拉老。把盆搬到最向阳的窗台或阳台，剪短细弱徒长枝促发壮实新芽，并改用高磷钾开花肥，新枝很快就会顶出花蕾。",
+          "Arabian jasmine sets flowers strictly on fresh sun-baked growth. Too little direct sun (under 4 hours), nitrogen-heavy foliage fertiliser, or unpruned leggy shoots keep it vegetative. Move it to your sunniest sill, prune back weak shoots to stimulate fresh tips, and switch to a balanced or phosphorus-rich bloom feed.",
+          "Il gelsomino d’Arabia fiorisce sui getti nuovi ben esposti al sole. Meno di 4 ore di sole diretto, concimi troppo ricchi di azoto o rami non potati favoriscono solo le foglie. Spostalo al sole, accorcia i rami deboli per stimolare nuovi germogli e usa un concime per piante da fiore."
+        ]
+      }
+    ]
+  },
+  "ficus-tree": {
+    "soilPreset": "ficus",
+    "diagGroup": "palm",
+    "selection": [
+      "琴叶榕、橡皮树与发财树常被放在同一档客厅主景树里挑选，其实脾气和光线门槛差得很远：如果你是新手、家有猫狗或客厅只有稳定明亮散射光，首选皮实且 ASPCA 无毒的发财树；想要深色革质大叶且耐受偶发疏忽，选能随时打顶塑形的橡皮树；只有在南向或东向大窗边、能长期固定摆位不折腾的环境，再选对搬动和积水最敏感的琴叶榕。选购前先确认树冠顶部和低枝都能照到自然天光，别把下半树冠埋在沙发后面常年遮阴。",
+      "Fiddle-leaf fig, rubber plant, and money tree often compete for the same living-room corner, yet their temperaments differ widely. Pick money tree first for beginner resilience, moderate bright indirect light, or pet-safe homes; pick rubber plant for bold dark foliage that responds well to pruning; and save fiddle-leaf fig for a bright, draft-free window where the pot can stay permanently settled. Check that both the upper crown and lower branches receive natural light instead of hiding the lower trunk behind a tall sofa.",
+      "Ficus lyrata, Ficus elastica e pachira si contendono spesso lo stesso angolo del soggiorno, ma hanno esigenze molto diverse. Scegli la pachira se inizi ora, hai luce diffusa moderata o vivi con animali domestici; scegli il Ficus elastica per grandi foglie scure e potature facili; riserva il Ficus lyrata a una finestra molto luminosa, senza spifferi e dove possa restare fermo. Controlla che la luce raggiunga sia la cima sia i rami bassi."
+    ],
+    "care": [
+      "大盆木本树的护根核心在于“透气大颗粒土 + 深层测干 + 稳位转盆”。配土推荐五成基础土配两成半中颗粒松树皮、两成珍珠岩和少量有机缓释肥，切忌盆底铺鹅卵石或一次性换进大两号的深盆。浇水前把木签插到盆底确认干湿——发财树和橡皮树偏耐旱，宁干勿湿；琴叶榕喜规律浇透不积潮。每隔两周转盆四分之一圈让树冠均匀受光，并顺手用湿布擦叶防尘。安全区分非常清晰：发财树对猫狗完全安全，琴叶榕和橡皮树均含刺激性白色乳汁，对宠物有毒。",
+      "Keep indoor broadleaf trees thriving with chunky floor-pot soil (50% potting mix, 25% medium bark, 20% perlite, 5% compost), deep dowel checks, and steady placement. Avoid gravel drainage layers and oversized pots that trap wet pockets around woody roots. Money trees and rubber plants forgive slight drying far better than sogginess, while fiddle-leaf figs reward a steady, predictable soak-and-dry rhythm. Rotate pots 90 degrees fortnightly for straight trunks and wipe dust from broad blades. Pet safety draws a sharp line: money tree is ASPCA non-toxic, while Ficus lyrata and Ficus elastica sap is toxic.",
+      "Le grandi piante legnose da interno prosperano con un substrato arioso (50% terriccio, 25% corteccia media, 20% perlite, 5% humus), controllo profondo con bastoncino e posizione stabile. Evita strati di ghiaia sul fondo e vasi sproporzionati. Pachira e Ficus elastica tollerano meglio un giorno d’asciutto che i ristagni; il Ficus lyrata premia ritmi regolari. Ruota il vaso di 90 gradi ogni due settimane e pulisci le foglie dalla polvere. Per gli animali: la pachira è sicura (ASPCA), mentre la linfa di Ficus lyrata ed elastica è tossica."
+    ],
+    "faq": [
+      {
+        "q": [
+          "发财树编辫子的树干里有一根发软发空了，整盆还能救吗？",
+          "One braided trunk on my money tree feels soft and hollow—can the rest survive?",
+          "Uno dei tronchi intrecciati della mia pachira è diventato molle: posso salvare gli altri?"
+        ],
+        "a": [
+          "能救，关键是动作要快。先脱盆检查土下有没有商家捆扎树干的橡皮筋或电工胶带（勒根极易致死），把已经发软发黑的那一根彻底解开移除，避免腐烂传染旁边健壮的茎干；给剩余硬实的主干修掉烂根，换干燥透气土重栽并控水两周。",
+          "Yes—act quickly so rot does not spread. Unpot and check below the soil line for nursery rubber bands or electrical tape strangling the trunks (very common on braided trees), untwist and remove the mushy stem completely, trim dark soft roots on the firm trunks, and repot into dry chunky soil while holding water briefly.",
+          "Sì, agendo subito per fermare il marciume. Svasa e controlla sotto terra l’eventuale presenza di elastici o fascette che strozzano i tronchi, rimuovi completamente il fusto molle, pulisci le radici scure dei fusti sani e rinvasa in substrato arioso e asciutto limitando l’acqua per un paio di settimane."
+        ]
+      },
+      {
+        "q": [
+          "琴叶榕叶片上冒出红褐色小斑点，是病菌还是浇水问题？",
+          "Small reddish-brown spots appeared on my fiddle-leaf fig leaves—is that disease or watering?",
+          "Sono comparse macchioline rosso-brune sulle foglie del Ficus lyrata: è una malattia o acqua?"
+        ],
+        "a": [
+          "如果是新叶上分布均匀的细小红褐点，多为水分起伏导致细胞涨破的“水肿（Edema）”，只要把浇水节奏调稳，叶片长大变绿后斑点常会明显淡化；如果是边缘扩散、伴随黑褐色大块软斑且盆底长期潮重，则高度指向浇水过多引起的根腐，需立刻控水并查根。",
+          "Tiny uniform reddish speckles on brand-new leaves are usually harmless oedema caused by uneven watering bursts—stabilise moisture and they often fade as blades mature. Expanding dark-brown or black blotches starting on lower leaves in heavy wet soil point instead to root rot, requiring immediate drying and root inspection.",
+          "Puntini rosso-bruni uniformi sulle foglie nuove sono di solito edema da irrigazioni irregolari e spesso si attenuano maturando. Grandi macchie scure che si allargano sulle foglie basse con terriccio pesante e bagnato indicano invece marciume radicale e richiedono un controllo immediato delle radici."
+        ]
+      }
+    ]
+  },
+  "palm-tree": {
+    "soilPreset": "ficus",
+    "diagGroup": "palm",
+    "selection": [
+      "散尾葵和天堂鸟都能瞬间撑起客厅的度假感，但它们对光线、空间与养宠家庭的要求截然不同：天堂鸟需要贴近南向大窗的强直射光才能挺拔抽新叶，宽大芭蕉状叶片向外伸展极占肩高宽度，走廊狭窄极易蹭裂；散尾葵则更耐室内明亮散射光，柔软的羽状复叶轻盈通透，且对猫狗完全安全。买之前先在地面量好展叶半径，避开频繁开关的门扇和暖气直吹风口。",
+      "Areca palm and bird of paradise both bring effortless resort drama indoors, yet they suit different rooms and households. Bird of paradise demands hours of strong direct window sun and wide shoulder-height clearance so pedestrians do not tear its paddle-shaped blades; areca palm handles bright indirect rooms gracefully with feathery arching fronds and is completely safe around pets. Measure the full canopy width with nearby doors open before placing either floor specimen.",
+      "Palma areca e strelitzia trasformano subito il soggiorno, ma richiedono spazi e luce diversi. La strelitzia pretende molte ore di sole diretto e ampio margine all’altezza delle spalle per non rovinare le sue grandi foglie al passaggio; l’areca tollera meglio la luce diffusa intensa con fronde piumose ed è del tutto sicura per gli animali. Misura sempre il raggio della chioma con le porte aperte prima di posizionarle."
+    ],
+    "care": [
+      "两者都是需要透气稳根土的热带大盆植物：推荐五成基础土混两成半松树皮和两成珍珠岩，浇水前探土下两到三厘米确认偏干再慢浇透，切忌托盘长期泡水。空气干燥时散尾葵叶尖极易焦枯，也更容易招红蜘蛛，冬季供暖期保持湿度并每月用温水冲淋或擦拭叶背；天堂鸟春夏季需充足光照并按月施稀释均衡肥支持抽大叶。养宠家庭务必牢记：散尾葵是 ASPCA 认证的猫狗无毒大盆绿植，而天堂鸟（鹤望兰）对猫狗有毒，不可混淆。",
+      "Grow both in airy floor-plant mix (50% soil, 25% bark, 20% perlite) and water thoroughly once the top 2–3 cm dry, always draining saucer runoff. Dry winter heating quickly crisps areca palm tips and invites spider mites—keep fronds away from vents, mist or humidify nearby air, and wipe undersides monthly. Feed bird of paradise monthly in bright spring–summer growth to fuel large new leaves. Crucially for pet owners: areca palm is ASPCA non-toxic to cats and dogs, whereas bird of paradise (Strelitzia) is toxic.",
+      "Coltivale in substrato arioso da grandi vasi (50% terriccio, 25% corteccia, 20% perlite) bagnando bene quando i primi 2–3 cm asciugano e svuotando il sottovaso. Il riscaldamento secco fa seccare le punte dell’areca e favorisce il ragnetto rosso: tienila lontana dai termosifoni e pulisci regolarmente le fronde. Concima la strelitzia ogni mese in primavera-estate con buona luce. Nota fondamentale per gli animali: l’areca è sicura secondo ASPCA, mentre la strelitzia è tossica."
+    ],
+    "faq": [
+      {
+        "q": [
+          "天堂鸟的宽叶片裂成一条条的，是生病还是空气太干？",
+          "Why are my bird of paradise leaves splitting into ribbons—is it sick?",
+          "Le foglie della mia strelitzia si spaccano in strisce: è malata?"
+        ],
+        "a": [
+          "沿侧脉整齐裂开大多是天堂鸟正常的自然生理现象（在原产地用来卸风防折断），走动擦碰、干燥空气或风口吹拂也会加速开裂。裂开不影响健康，无需剪掉整片绿叶，只需把它挪离人行通道和空调风口、适度提高湿度即可。",
+          "Clean splits along lateral veins are completely normal in bird of paradise—in nature they let strong wind pass through without snapping stems—though brushing past furniture and dry indoor air accelerate tearing. Leave healthy green split blades intact and shift the pot clear of doorways and vents.",
+          "Le spaccature nette lungo le nervature laterali sono un fenomeno naturale della strelitzia (in natura lasciano passare il vento), accelerato da urti e aria secca. Non tagliare le foglie verdi sane: sposta semplicemente il vaso lontano da passaggi stretti e getti d’aria."
+        ]
+      },
+      {
+        "q": [
+          "散尾葵靠近盆面的一小丛细杆发黄干枯，整盆还有救吗？",
+          "A few small outer canes in my areca palm pot turned yellow and died—is the whole plant failing?",
+          "Alcuni fusti piccoli esterni della mia palma areca sono seccati: sta morendo tutta la pianta?"
+        ],
+        "a": [
+          "先别慌，商品散尾葵一盆里往往密植了十几二十根小苗，最外圈弱小茎秆随成长自然淘汰很常见。检查主干基部是否坚硬、盆土有无积水发臭、叶背有无细蛛网；剪除枯死细杆、改善通风并稳定见干见湿，健壮主茎会继续正常抽新叶。",
+          "Usually not—commercial areca planters crowd 15–20 seedlings together, and weaker outer canes naturally thin out over time. Check that the main stalks stay firm, the bottom isn’t soggy, and undersides are free of spider mites; snip dead stems cleanly at soil level to improve airflow.",
+          "Di solito no: i vasi commerciali riuniscono molti steli giovani e i più deboli tendono a seccare per competizione naturale. Verifica che i fusti principali siano sodi, senza ristagni né acari sul retro, e taglia alla base solo gli steli morti per migliorare l’aerazione."
+        ]
+      }
+    ]
+  },
+  "dracaena-tree": {
+    "soilPreset": "snake",
+    "diagGroup": "palm",
+    "selection": [
+      "巴西铁树（香龙血树）与荷兰铁（象脚丝兰）都以粗壮挺拔的木质树桩著称，极省空间且耐受偶尔忘记浇水，但选摆位时请按光线明确分工：光线偏暗的客厅角落、书房或办公室优先选极耐阴的巴西铁树；拥有每天数小时强光或南向明亮窗位的极简风空间，则选叶片硬挺如剑、更耐旱晒的荷兰铁。市售多头组合盆常把高、中、矮三根木桩栽在一起，买回家前轻晃确认每根木桩基部都扎稳无松动。",
+      "Corn plant (Dracaena fragrans) and spineless yucca both deliver sculptural cane trunks in a tight floor footprint, yet they split cleanly on light. Put corn plant in dimmer offices or shaded living-room corners where brighter trees struggle, and give sun-loving yucca a bright south or west window so its stiff sword leaves stay upright instead of floppy. Multi-cane planters often house three heights in one pot—gently test each trunk before buying to confirm every base sits firm and solid.",
+      "Tronchetto della felicità (Dracaena fragrans) e yucca offrono fusti scultorei in pochissimo spazio a terra, ma chiedono luce diversa. Colloca la dracena negli angoli più ombrosi o in ufficio, e assegna alla yucca una finestra luminosa a sud o ovest così le foglie a spada restano erette e vigorose. Nei vasi con più tronchi di altezze diverse, controlla delicatamente che ogni base sia stabile e ben radicata."
+    ],
+    "care": [
+      "粗干木桩自带强大的水分储备，配土应偏向耐旱透气配方——五成基础土加三成半粗珍珠岩和一成半树皮，切忌长期潮湿闷烂木桩基部。多头组合盆浇水时注意分别探测窗边和背窗处的土干湿，并绕盆面分区慢浇：巴西铁树土下两三厘米干再浇，荷兰铁等整盆近乎干透再浇（约两到三周一次）。巴西铁树对自来水中的氟和盐分很敏感，容易焦叶尖，改用过滤水或晾晒水效果立竿见影。安全提醒：巴西铁树与荷兰铁均含皂苷，对猫狗有毒，宠物家庭请改选无毒的发财树或散尾葵。",
+      "Thick woody canes store water internally, so treat this group with a drought-tolerant blend (50% soil, 35% perlite, 15% fine bark) and never let roots sit cold and wet. In multi-cane planters, test moisture on both the sunny and shaded sides before pouring evenly around all trunks: water corn plant when the top 2–3 cm dry, and let yucca dry almost completely (often every 2–3 weeks). Corn plant tips brown readily from tap-water fluoride, so filtered or rainwater helps visibly. Safety note: both Dracaena and Yucca contain saponins toxic to cats and dogs.",
+      "I fusti legnosi spessi immagazzinano acqua, quindi usa un substrato drenante (50% terriccio, 35% perlite, 15% corteccia) ed evita ristagni freddi. Nei vasi a più tronchi controlla l’umidità su entrambi i lati e distribuisci l’acqua attorno a tutte le basi: bagna la dracena quando asciugano i primi 2–3 cm e lascia asciugare quasi del tutto la yucca (ogni 2–3 settimane). Per la dracena usa acqua filtrata o piovana contro le punte secche da fluoro. Entrambe sono tossiche per cani e gatti (ASPCA)."
+    ],
+    "faq": [
+      {
+        "q": [
+          "多头巴西铁树或荷兰铁里有一根树桩发软起皱了，怎么处理？",
+          "One cane in my multi-trunk dracaena or yucca turned soft and wrinkled—what should I do?",
+          "Uno dei tronchi della mia dracena o yucca è diventato molle e grinzoso: cosa faccio?"
+        ],
+        "a": [
+          "立刻把发软的那一根单独挖出来隔离检查，避免烂根蔓延到同盆另外几根健康树桩。如果树桩上半段还坚硬、顶部绿芽新鲜，可在健康硬木处齐平锯断，晾干切口几天后插入干燥透气沙质土重新扦插发根；原盆剩余健康木桩则先控水通风观察。",
+          "Lift the soft cane out promptly so decay does not infect the healthy neighbouring trunks. If the upper stem and leafy crown remain firm, saw cleanly into solid pale wood above the rot, let the cut callous for several days, and re-root the top in barely damp gritty mix while keeping the remaining pot drier.",
+          "Estrai subito il tronco molle per non contagiare quelli sani nello stesso vaso. Se la parte alta con le foglie è ancora soda, taglia nettamente sul legno sano, lascia asciugare il taglio per alcuni giorni e fai radicare la cima in substrato drenante appena umido, tenendo più asciutto il vaso principale."
+        ]
+      },
+      {
+        "q": [
+          "巴西铁树叶尖总是发褐干枯，是空气太干还是水质问题？",
+          "Why do my corn plant’s leaf tips constantly turn brown and crispy?",
+          "Perché le punte delle foglie del tronchetto della felicità diventano sempre secche e marroni?"
+        ],
+        "a": [
+          "往往是“氟盐敏感 + 空气偏干”双重叠加，其中自来水中的氟化物和氯盐对龙血树属影响最明显。改用纯净水、雨水或过滤器水浇灌，并每隔几个月用大量清水透浇淋洗一次盆土积盐，同时远离空调暖气直吹，后续长出的新叶叶尖就会干净许多。",
+          "Usually both tap-water fluoride and dry air play a role, with fluoride sensitivity being especially strong in Dracaena species. Switch to rainwater, distilled, or filtered water, flush built-up salts from the pot every few months, and move foliage clear of heating vents so fresh leaves stay clean.",
+          "Spesso si sommano aria secca e sensibilità al fluoro dell’acqua di rubinetto, molto marcata nelle dracene. Passa ad acqua piovana, distillata o filtrata, lava i sali dal terriccio ogni qualche mese e allontana la pianta dai termosifoni: le nuove foglie nasceranno con punte pulite."
+        ]
+      }
+    ]
+  },
+  "hydroponic-foliage": {
+    "soilPreset": null,
+    "diagGroup": "water",
+    "selection": [
+      "以富贵竹为代表的水培观叶植物主打“干净无土、极简好打理”，挑好容器和摆位就已经赢了一半。选玻璃瓶时切忌贪图极细 bottleneck 小口瓶——一旦根团长旺，细口瓶既取不出植株刷洗瓶壁，也看不到茎基有没有发软腐烂。优先选瓶口宽敞、底座稳重的透明或磨砂花瓶，放在远离强日晒、空调直吹和门窗冷风的明亮散射光书桌或客厅边柜上。购买时看茎秆色泽翠绿紧实、顶端叶簇鲜亮无干边，底部切口干净不发黏。",
+      "Water-grown foliage like lucky bamboo offers clean, soil-free greenery when paired with the right vessel. Skip narrow bottleneck vases that trap expanding root masses and hide rotting stem bases—choose a sturdy, wide-mouthed glass or ceramic jar so you can lift the bundle out cleanly to scrub algae and inspect roots. Position it on a bright indirect desk or sideboard well away from direct sun, air-conditioner drafts, and cold window blasts. Pick firm, bright-green stalks with fresh leaf crowns and clean, non-slimy cut bases.",
+      "Le piante da foglia in acqua come il lucky bamboo offrono verde pulito e senza terra se scegli il contenitore giusto. Evita bottiglie dal collo troppo stretto che intrappolano le radici e impediscono di pulire il fondo: preferisci un vaso stabile a bocca larga da cui estrarre facilmente i fusti. Posizionalo in luce diffusa lontana dal sole diretto e da correnti d’aria calda o fredda, scegliendo steli sodi, verde vivo e con basi pulite."
+    ],
+    "care": [
+      "水培观叶的三条日常铁律是：低水位、软水质、勤洗瓶。加水只需保持三至五厘米没过根系即可，绝对不要让下方叶片泡在水里引发细菌浑水；自来水中的氯和氟极易让富贵竹黄叶，建议使用过滤水、纯净水或静置晾晒二十四小时以上的自来水，并每周换水时把瓶壁、彩石和根部黏液用流动清水冲刷干净。生长期每月只需滴极少量专用的稀释水培营养液，宁少勿多。宠物家庭务必注意：富贵竹虽带“竹”字，实为龙血树属（Dracaena sanderiana），对猫狗有毒，不可让宠物咬叶或饮用瓶水。",
+      "Three simple habits keep hydroponic foliage crisp: low water depth, low-fluoride water, and clean glass. Keep water 3–5 cm deep—just covering roots while keeping all leaves dry above the waterline. Because lucky bamboo is highly sensitive to chlorine and fluoride, use filtered, distilled, or 24-hour rested water, refreshing weekly and rinsing pebbles and slippery jar walls clean. Use only a tiny drop of diluted hydroponic feed once a month in warm growth. Pet safety warning: despite its name, lucky bamboo is a Dracaena (Dracaena sanderiana) and is toxic to cats and dogs—keep leaves and vase water out of reach.",
+      "Tre abitudini semplici mantengono sana l’idrocoltura: poca acqua, bassa salinità e vetro pulito. Tieni 3–5 cm d’acqua solo sulle radici, mai sulle foglie. Il lucky bamboo è molto sensibile a cloro e fluoro, quindi usa acqua filtrata, piovana o decantata 24 ore, cambiandola ogni settimana e lavando bene vaso e sassi. Usa pochissimo concime idroponico una volta al mese solo in stagione calda. Attenzione agli animali: nonostante il nome, il lucky bamboo è una Dracaena ed è tossico per cani e gatti."
+    ],
+    "faq": [
+      {
+        "q": [
+          "富贵竹有一根杆子发黄变软了，要立刻整束扔掉吗？",
+          "One lucky bamboo stalk turned yellow and mushy—will the whole bundle die?",
+          "Uno stelo del mio lucky bamboo è diventato giallo e molle: devo buttare tutto il mazzo?"
+        ],
+        "a": [
+          "不用整束扔，但必须立刻把发黄发软的那一根抽出来隔离，否则细菌很快会污染整瓶水连累其他绿杆。彻底用温肥皂水洗净花瓶和装饰石子，冲干净残液后换新水；如果发黄杆的顶端绿梢还坚硬，可在绿色健康节下剪断单独试插生根。",
+          "No—just pull the yellowing, mushy stalk out right away so bacteria do not spread to the healthy green canes. Wash the vase and any decorative pebbles thoroughly in warm soapy water, rinse completely, and refill with fresh filtered water. If the top green shoot of the damaged cane is still firm, cut cleanly into green tissue and try re-rooting it in a separate clean jar.",
+          "No, ma rimuovi subito lo stelo giallo e molle prima che i batteri contaminino tutta l’acqua. Lava accuratamente vaso e sassi con acqua tiepida e sapone, risciacqua bene e metti acqua nuova filtrata. Se la cima verde dello stelo colpito è ancora soda, puoi tagliarla nella parte sana e provare a radicarla a parte."
+        ]
+      },
+      {
+        "q": [
+          "水培富贵竹里放一根生锈铁钉真的能治黄叶吗？",
+          "Does dropping a rusty iron nail into a lucky bamboo vase really cure yellow leaves?",
+          "Mettere un chiodo arrugginito nel vaso del lucky bamboo cura davvero le foglie gialle?"
+        ],
+        "a": [
+          "这更多是流传很广的土方法，其实金属锈渣很难直接被根系高效吸收，还容易把瓶底和白根染得脏红。如果排除水质和烂茎后仍有新叶缺铁发黄，用正规液体螯合铁或极稀水培全营养液，效果比铁钉安全稳定得多。",
+          "That folk trick rarely solves the real cause—insoluble rust barely dissolves in a form roots can absorb and mainly stains pebbles orange. First rule out tap-water fluoride and stem rot; if new leaves still pale from iron deficiency, a tiny drop of chelated liquid hydroponic fertiliser works far more cleanly and reliably.",
+          "È un rimedio popolare poco efficace: la ruggine insolubile viene assorbita pochissimo dalle radici e sporca vetro e sassi. Escludi prima cloro, fluoro e marciumi; se manca davvero ferro, una goccia di concime idroponico completo con ferro chelato è molto più pulita ed efficace."
+        ]
+      }
+    ]
+  },
+  "aquatic": {
+    "soilPreset": null,
+    "diagGroup": "water",
+    "selection": [
+      "睡莲等真正的水生花卉是阳台水缸与庭院小池塘的灵魂，挑选前最要核实两件事：每天有没有至少六小时的直射强阳光，以及容器口径与水深是否匹配品种大小。微型碗莲和小型耐寒睡莲适合口径三十厘米以上的无孔荷花缸，而大型池塘睡莲需要更宽广的水面舒展浮叶。购买根茎前先量好种植篮土面到水面的实际垂直深度，刚上盆新叶还没够到水面时，可用砖块或稳固垫台先把种植篮抬高，等浮叶舒展后再逐步放深。",
+      "True aquatic bloomers like water lilies anchor sunny patio tubs and backyard ponds, provided two non-negotiables are met: at least 6 hours of direct sunlight daily and a container sized to the cultivar. Dwarf lilies fit wide non-draining bowls 30 cm or larger across, whereas vigorous pond varieties need broad open water for spreading pads. Measure from the planting basket’s soil surface to the waterline before setting it down—prop young baskets up on sturdy bricks until floating pads reach the surface, then lower them gradually.",
+      "Le vere piante acquatiche da fiore come le ninfee richiedono due condizioni imprescindibili: almeno 6 ore di sole diretto al giorno e un contenitore proporzionato alla varietà. Le ninfee nane si adattano a mastelli larghi almeno 30 cm senza fori, mentre le varietà grandi vogliono laghetti più ampi. Misura la profondità dalla terra del cestello alla superficie dell’acqua: all’inizio puoi sollevare il cestello su mattoni stabili finché le foglie raggiungono il pelo dell’acqua."
+    ],
+    "care": [
+      "水生植物最怕“拿普通轻质营养土下水漂浮浑汤”和“直接往水里倒液肥爆满缸绿藻”。定植务必选用沉重黏稠的塘泥、无肥河泥或专用水生重土，把根茎斜栽并让生长点微微露出泥面，表层压一层两厘米厚干净粗砂砾或鹅卵石防止搅浑水。生长期每隔三到四周把水生专用缓释肥棒直接深深按进泥土里，水面随蒸发及时补充晾晒水，并定期捞除发黄腐烂的老浮叶保持水质清澈。越冬时耐寒睡莲只要水下泥层不结冰即可休眠越冬，热带睡莲则需移入温暖室内保种；同时避免宠物饮用含肥水缸水。",
+      "Avoid two classic pond mistakes: using light floating potting soil that clouds the tub, and pouring liquid fertiliser into open water where algae explode. Anchor rhizomes in heavy clay pond loam or aquatic soil with the growing crown exposed, capping the basket with 2 cm of rinsed coarse gravel so water stays clear. Push slow-release aquatic fertiliser tabs deep into the mud every 3–4 weeks during warm growth, top off evaporation with rested water, and snip yellowing pads before they decay. Keep hardy lilies below the frost line in winter, bring tropical varieties indoors, and keep pets from drinking fertilised tub water.",
+      "Evita due errori tipici: usare terriccio leggero che galleggia intorbidendo l’acqua e versare concime liquido nell’acqua libera alimentando le alghe. Pianta i rizomi in terra pesante da stagno lasciando scoperto il punto di crescita e copri la superficie con 2 cm di ghiaia lavata. Inserisci pastiglie di concime acquatico direttamente nel fango ogni 3–4 settimane, rabbocca l’acqua evaporata e rimuovi le foglie gialle prima che marciscano. In inverno proteggi dal gelo le varietà tropicali ed evita che gli animali bevano l’acqua concimata."
+    ],
+    "faq": [
+      {
+        "q": [
+          "阳台水缸养睡莲，夏天老是招蚊子长孑孓怎么办？",
+          "How do I stop mosquitoes from breeding in a patio water-lily tub?",
+          "Come evitare le zanzare in una vasca da balcone con le ninfee?"
+        ],
+        "a": [
+          "有三种温和环保的办法：大一点的水缸可放两三条耐温的小型观赏鱼（如观背青鳉或孔雀鱼）专吃孑孓；不养鱼的缸可按说明投入对鱼、宠物和植物无害的苏云金杆菌（BTi）生物防蚊块，或加装小型太阳能流水泵让水面微微流动，蚊子就不愿产卵。",
+          "Three clean options work well: stock larger tubs with a few hardy mosquito-eating fish (such as medaka ricefish), drop in pet- and plant-safe BTi mosquito dunks according to label instructions, or add a small solar circulation bubbler since mosquitoes avoid moving water.",
+          "Tre soluzioni pulite funzionano bene: inserire nelle vasche più grandi pochi pesciolini rustici mangia-larve (come i medaka), usare compresse biologiche a base di BTi sicure per piante e animali, oppure aggiungere una piccola pompa solare per muovere la superficie."
+        ]
+      },
+      {
+        "q": [
+          "睡莲浮叶长满一整缸，为什么就是不开花？",
+          "My water lily produces plenty of floating pads every summer but no flowers—why?",
+          "La mia ninfea fa tantissime foglie galleggianti ma nessun fiore: perché?"
+        ],
+        "a": [
+          "最常见原因是直射光照时长不够（低于每天五六小时）、肥力耗尽，或叶片过密把水面遮严导致水温起不来。把水缸搬到阳光最足的位置，捞掉三成发黄拥挤的老叶，并在泥土里埋入含磷钾的水生缓释肥棒；如果根茎已经塞爆种植篮，春季分株重栽会立刻恢复花量。",
+          "Insufficient direct sun (under 5–6 hours), exhausted soil nutrients, or overcrowded pads shading the water are the top culprits. Move the tub into full sun, thin out yellowing older pads, and tuck a phosphorus-rich aquatic fertiliser tablet into the clay—or divide a cramped rhizome in spring.",
+          "Le cause principali sono meno di 5–6 ore di sole diretto, nutrienti esauriti o foglie troppo fitte che ombreggiano l’acqua. Sposta la vasca in pieno sole, dirada le foglie vecchie, inserisci pastiglie di concime nel fango e, se il rizoma è troppo stretto, dividilo in primavera."
+        ]
+      }
+    ]
+  },
+  "semi-aquatic": {
+    "soilPreset": "fern",
+    "diagGroup": "water",
+    "selection": [
+      "以铜钱草为代表的半水栖（湿地边缘）植物，既能纯水培也能土培，但叶片最圆润油亮、最易爆盆的方式永远是“半水半土”。选容器时挑一只不带底孔的敞口浅盆、釉面碗或宽口陶瓷盆，高度约十到十五厘米即可，太窄高的杯子反而限制匍匐茎横走爆满。摆位直接瞄准家里光线最足的南窗、东窗或露天阳台——铜钱草极度喜阳，光线越足叶柄越矮壮紧凑，一旦放进昏暗书桌，几天内就会抽成长细柔弱的倒伏高杆。",
+      "Marginal wetland plants like pennywort can survive in plain jars or soil pots, yet they grow biggest, glossiest, and lushest when planted half-soil, half-water. Pick a wide, shallow, non-draining glazed bowl or ceramic basin 10–15 cm deep so creeping runners can spread horizontally—tall narrow glasses stifle expansion. Place the bowl in your sunniest south window or outdoor balcony: strong light keeps petioles short and coin-shaped leaves bold, whereas dim desks make stems stretch and flop within a week.",
+      "Le piante palustri come la soldinella crescono sia in acqua sia in terra, ma danno il massimo nella coltivazione semi-acquatica (terra sotto, acqua sopra). Scegli una ciotola bassa e larga senza fori, alta 10–15 cm, così gli stoloni striscianti possono riempire tutta la superficie. Mettila nel punto più soleggiato possibile: tanta luce mantiene piccioli corti e foglie grandi e tonde, mentre l’ombra fa filare e piegare gli steli in pochi giorni."
+    ],
+    "care": [
+      "半水半土的配法非常简单：底部铺四到五厘米塘泥、赤玉土或腐殖土（可拌极少量缓释肥），把铜钱草带节根茎压稳，表层盖一层薄粗砂防泥浑水，再加水漫过土面一到两厘米并让叶片挺出水面。春夏季高温水分蒸发惊人，早晨标好水位线、傍晚看一眼，绝不能让浅盘晒干露泥导致全盆塌蔫；若发现叶色发黄，在水中点滴几滴极稀观叶肥并加强日照即可。入冬低温地上叶片发黄属正常休眠，剪去残叶控水保微湿即可在春季重新萌爆。宠物家庭建议放在高处，防止猫狗舔食肥水或误啃植物。",
+      "Setting up a semi-aquatic bowl takes five minutes: spread 4–5 cm of pond loam or rich soil (with a pinch of slow-release granules), press jointed rhizomes firmly in, cap with thin grit to keep water clear, and flood 1–2 cm above the soil while keeping leaves above the waterline. Check water depth morning and evening in hot weather—shallow bowls evaporate fast and wilt within hours if they run dry. Light thinning and spring division prevent tangled yellow mats, and winter dieback recovers vigorously once warmth returns. Keep fertilised bowls out of pet drinking reach.",
+      "Allestire una ciotola palustre è semplicissimo: stendi 4–5 cm di terra pesante o terriccio fertile, fissa bene i rizomi con i nodi, copri con un velo di ghiaia fine e aggiungi 1–2 cm d’acqua mantenendo le foglie emerse. Nei mesi caldi controlla il livello mattina e sera perché le vaschette evaporano in fretta. In primavera dividi i cespi troppo fitti; in inverno è normale che la parte aerea secchi per poi ripartire con il caldo. Tieni le ciotole concimate fuori dalla portata degli animali."
+    ],
+    "faq": [
+      {
+        "q": [
+          "铜钱草中午晒得整盆软塌塌的，是不是晒伤不能晒太阳了？",
+          "My pennywort goes completely limp by midday—is it getting too much sun?",
+          "La mia soldinella si affloscia tutta a mezzogiorno: prende troppo sole?"
+        ],
+        "a": [
+          "九成不是怕晒，而是浅盆里的水被蒸发干了或刚从阴暗花店搬到强光下还没适应。先摸一下盘里水位是不是已经露泥：及时补足清水，铜钱草通常一两小时内就能重新挺起来；如果每天中午都干底，说明容器太浅蓄水量太小，换大一号深一点的宽盆即可。",
+          "Usually it is thirsty rather than sunburned—shallow trays evaporate rapidly in direct sun, or a nursery-shaded plant just needs a few days to harden off. Check the water level first: refilling a dry basin perks stems back up within 1–2 hours. If it dries out every afternoon, upgrade to a slightly deeper bowl with a larger water reserve.",
+          "Quasi sempre ha sete, non è scottata: le ciotole basse evaporano velocemente al sole pieno. Controlla subito il livello dell’acqua: rabboccando, gli steli tornano dritti in 1–2 ore. Se si asciuga ogni pomeriggio, scegli una ciotola leggermente più profonda con maggiore riserva d’acqua."
+        ]
+      },
+      {
+        "q": [
+          "铜钱草长太密、底层一堆黄烂叶和细杆，怎么修剪翻新？",
+          "My pennywort bowl is overcrowded with yellowed lower leaves—how do I refresh it?",
+          "La mia soldinella è troppo fitta con tante foglie gialle sotto: come rinnovarla?"
+        ],
+        "a": [
+          "在春夏季晴朗天气可以直接“剃头翻新”：把发黄、倒伏和细长徒长的叶片齐土面修剪掉，顺手挖出一半挤满盆底的旧根茎分到新盆里，给留下的健壮白根添一点新塘泥或极稀液肥再放回充足阳光下，一两周内就会重新爆出一整盆又圆又壮的新叶。",
+          "During warm sunny weather, give it a clean haircut: snip yellowing, tangled, or leggy stems right down near the soil, divide out half of the crowded rhizome mat into a second bowl, refresh the remaining roots with a bit of fresh soil or weak feed, and set back in bright sun—a lush compact dome rebounds within 1–2 weeks.",
+          "Con il bel tempo puoi fare una potatura di rinnovo: taglia gli steli gialli o filati vicino alla base, dividi metà dei rizomi troppo fitti in una seconda ciotola, aggiungi un po’ di terra nuova o concime leggero e riporta al sole pieno: in 1–2 settimane rinascerà una cupola fitta e compatta."
+        ]
+      }
+    ]
+  },
+  "ornamental-fern": {
+    "soilPreset": "fern",
+    "diagGroup": "fern",
+    "selection": [
+      "波士顿蕨、铁线蕨等室内观赏蕨类是柔和北向窗台与有窗浴室的绝配，挑对品种和摆位能省去一大半焦边烦恼：波士顿蕨羽叶厚实舒展，对室内湿度起伏的包容度比娇嫩的铁线蕨高得多，更适合初次养蕨的新手；铁线蕨小叶轻盈如蕾丝，但只要漏浇一次水或被干热风吹到就会迅速脆枯，最适合放在有自然采光的浴室或靠近加湿器的散射光角。挂吊篮前务必试一下能否轻松取下来浇透沥水，且远离空调暖气直吹。",
+      "Ornamental ferns bring soft, feathery texture to bright north windows and windowed bathrooms—picking the right species saves half the crisp-frond headaches. Boston fern tolerates indoor humidity swings far better than delicate maidenhair fern, making it the smart starter choice; maidenhair fern rewards humid, draft-free bathrooms or tabletops near a humidifier. Before hanging any fern basket, check that you can lift it down effortlessly for thorough watering and keep fronds clear of heating vents.",
+      "Le felci ornamentali illuminano finestre a nord e bagni luminosi con fronde leggere; scegliere bene la specie evita metà dei problemi di punte secche. La felce di Boston sopporta molto meglio gli sbalzi di umidità domestica rispetto alla delicata capelvenere, ideale per iniziare; la capelvenere ama invece bagni con finestra o spazi vicini a un umidificatore. Prima di appendere un cestino verifica di poterlo abbassare facilmente per bagnarlo."
+    ],
+    "care": [
+      "养蕨类的核心是“土润不涝、气湿通风”。配土建议五成半椰糠或腐殖土混合两成珍珠岩、一成半细松树皮和一成蛭石，既能像海绵一样保持均匀微润，又不会浇几次后板结闷死细密须根。吊篮靠近窗边一侧往往比中心干得快，补水前分别摸一下边缘和盆心，必要时用底吸浸盆法确保整团根球均匀吃水。空气偏干时给盆下垫鹅卵石湿托盘（盆底别泡在水里）或开启加湿器，比偶尔喷两下水雾管用得多。安全提醒：真正的波士顿蕨和铁线蕨对猫狗均安全（ASPCA 无毒），买时只需认清不是有毒的文竹（Asparagus 属）。",
+      "Ferns want evenly moist, breathable soil—never dry dust and never airless mud. Blend 55% coco coir or peat-free soil with 20% perlite, 15% fine bark, and 10% vermiculite so fine roots stay moist yet oxygenated. Because window-facing basket rims dry faster than shaded centres, feel both zones before watering and bottom-soak occasionally to rehydrate evenly. Raising room humidity with a humidifier or pebble tray (pot resting above water) outperforms sporadic misting. True Boston and maidenhair ferns are ASPCA non-toxic to cats and dogs—just verify a store tag isn’t a toxic Asparagus fern.",
+      "Le felci amano un substrato umido ma arioso: 55% cocco o terriccio fine con 20% perlite, 15% corteccia fine e 10% vermiculite mantiene ossigenate le radici sottili. Poiché il bordo verso la finestra asciuga prima del centro, controlla entrambi i punti e usa ogni tanto l’immersione dal basso. Un umidificatore o un sottovaso con ciottoli (vaso sopra l’acqua) aiuta molto più di nebulizzazioni sporadiche. Le vere felci (Nephrolepis, Adiantum) sono sicure per cani e gatti secondo ASPCA—controlla solo che non siano Asparagus."
+    ],
+    "faq": [
+      {
+        "q": [
+          "铁线蕨或波士顿蕨忘了浇水，叶子全干脆枯黄了，还能救活吗？",
+          "My fern dried out completely and every frond turned crispy—is it dead?",
+          "La mia felce si è asciugata del tutto e tutte le fronde sono secche: è morta?"
+        ],
+        "a": [
+          "只要地下根茎还没彻底干死，往往还有机会重生！把已经脆枯发黄的枝叶齐土面全部剪干净，将花盆放进室温清水里浸泡十五分钟彻底润透干缩的泥炭球，沥干后放在温暖明亮散射光处（可套透明透气保湿袋），保持基质微润不积水，两到四周内常会从盆心冒出嫩绿新拳芽。",
+          "Not necessarily—if the underground rhizome is still alive, ferns often rebound dramatically. Snip all crispy dead fronds flush with the soil, soak the dried root ball in lukewarm water for 15 minutes to re-wet shrunken soil, drain well, and keep it warm and humid in bright indirect light; fresh green fiddleheads frequently unfurl within 2–4 weeks.",
+          "Non è detto: se il rizoma sotterraneo è ancora vivo, la felce può ripartire. Taglia tutte le fronde secche rasoterra, immergi il vaso in acqua tiepida per 15 minuti per reidratare bene la zolla, lascia scolare e mantieni caldo, luce diffusa e umidità alta: spesso spuntano nuovi germogli in 2–4 settimane."
+        ]
+      },
+      {
+        "q": [
+          "波士顿蕨叶片背面长出一排排整齐的小棕点，是介壳虫还是长虫卵了？",
+          "There are neat rows of tiny brown dots under my fern fronds—is that scale insects?",
+          "Ci sono file ordinate di puntini marroni sotto le fronde della felce: è cocciniglia?"
+        ],
+        "a": [
+          "如果排列非常对称整齐、沿着叶缘或叶脉成排分布且质地干爽不流黏液，那不是虫害，而是蕨类用来繁殖的正常“孢子囊群（Sori）”，千万别当成虫害乱喷药或刮伤叶片！真正需要处理的介壳虫分布杂乱无章，常聚集在叶柄和茎基并伴随发黏的蜜露。",
+          "If those brown dots line up in neat, symmetrical rows along leaflet edges or veins with zero sticky residue, they are completely normal spore structures (sori)—do not scrape or spray them! Real scale insects cluster irregularly along stems and undersides and often leave sticky honeydew behind.",
+          "Se i puntini marroni sono disposti in file geometriche e simmetriche senza sostanza appiccicosa, sono normalissimi sori (spore riproduttive): non grattarli e non trattarli! La vera cocciniglia si distribuisce in modo disordinato lungo fusti e nervature lasciando spesso melata appiccicosa."
+        ]
+      }
+    ]
+  },
+  "air-plant": {
+    "soilPreset": null,
+    "diagGroup": "fern",
+    "selection": [
+      "空气凤梨（铁兰属）是真正无需一粒泥土的附生植物，挑种和挑支架的核心原则只有两条：先看叶片毛绒颜色分辨光照与需水，再看支架能不能让空气三百六十度流通。银白色绒毛厚密的品种（如霸王、精灵银叶型）更耐强散射光和干旱；叶片偏绿、绒毛较薄的品种则喜稍柔的散射光和更频繁补水。搭配支架时优先选开放式金属线架、沉木或透气挂绳，避开密不透风的小口玻璃球，切忌用热熔胶直接封死植株底部或使用含铜金属丝（铜离子对空气凤梨有毒）。",
+      "Air plants (Tillandsia) thrive completely without soil when you match two details: trichome fuzz to light, and an open mount to airflow. Silvery, fuzzy xeric species handle brighter window light and longer dry spells, whereas greener, smoother mesic species prefer gentler indirect light and more frequent soaking. Choose open wire frames, driftwood, or airy macramé instead of damp closed glass terrariums—and never wrap air plants in copper wire or seal the base in glue, since copper is toxic to Tillandsia.",
+      "Le Tillandsia vivono senza terra se rispetti due dettagli: il colore delle foglie rispetto alla luce e un supporto ben ventilato. Le varietà argentate e pelose tollerano più luce e intervalli più asciutti, mentre quelle più verdi preferiscono luce morbida e bagnature più frequenti. Scegli supporti aperti in legno, filo d’alluminio o sospensioni ariose evitando sfere di vetro umide e chiuse, e non usare mai filo di rame perché è tossico per queste piante."
+    ],
+    "care": [
+      "养活空气凤梨只有一个决定生死的动作——“彻底泡透，然后倒挂四小时内彻底晾干”。每周在明亮早晨把植株放进室温雨水、过滤水或晾晒自来水里浸泡十到二十分钟（纯喷水往往不够补足内部水分），取出后轻轻甩净叶腋残水，倒扣放在通风明亮的毛巾或网架上晾干，确认叶心一滴积水不剩再放回支架；花期避开花朵只泡下半部绿叶，生长期每月泡水时加极稀的专用无尿素凤梨/兰花液肥即可。对养宠家庭来说它是满分桌面选择——整个铁兰属均属于 ASPCA 认证的猫狗安全植物。",
+      "One habit decides whether air plants live for years or rot in a week: soak deeply, then dry completely within four hours. Every 7–10 days in morning light, submerge plants for 10–20 minutes in room-temperature rainwater or rested tap water (misting alone rarely hydrates enough), shake out hidden droplets, and dry them upside down on a towel in moving air before returning them to holders. Keep flowers dry while blooming and add a tiny pinch of urea-free bromeliad/orchid feed monthly in warm seasons. For pet homes, Tillandsia is a worry-free winner—ASPCA non-toxic to cats and dogs.",
+      "Un solo gesto decide la salute delle Tillandsia: bagnare a fondo e asciugare completamente entro quattro ore. Ogni 7–10 giorni al mattino immergi la pianta per 10–20 minuti in acqua piovana o decantata a temperatura ambiente (la sola nebulizzazione spesso non basta), scuoti bene l’acqua dalle ascelle fogliari e lasciala asciugare capovolta in un punto ventilato prima di rimetterla sul supporto. Evita di bagnare il fiore durante la fioritura. Per cani e gatti è una scelta sicurissima: l’intero genere Tillandsia è non tossico (ASPCA)."
+    ],
+    "faq": [
+      {
+        "q": [
+          "怎么判断空气凤梨到底是缺水还是泡水过度烂心了？",
+          "How can I tell if my air plant is dehydrated or rotting from trapped water?",
+          "Come distinguere una Tillandsia disidratata da una marcita per acqua ristagnante?"
+        ],
+        "a": [
+          "缺水的空气凤梨叶片会明显向内卷成 U 形凹槽、叶尖发干发脆，且整体轻飘色灰，浸泡二十分钟后叶片会重新舒展硬挺；烂心则是基部变黑褐色发软，轻拉中心嫩叶整簇直接脱落，这通常源于浇水后没有倒挂沥干或长期闷在潮湿玻璃瓶里。",
+          "A thirsty air plant feels light, looks dull, and curls its leaves inward into deep U-shaped troughs with crispy tips—a 20-minute soak plumps it back up. Rot turns the base dark brown and mushy so central leaves pull straight out at a gentle tug, almost always caused by water trapped overnight in the leaf joints.",
+          "Una Tillandsia assetata è leggera, opaca e arrotola le foglie verso l’interno con punte secche, riprendendosi dopo un bagno di 20 minuti. Con marciume invece la base diventa bruno-nera e molle e le foglie centrali si sfilano al minimo tocco, quasi sempre per acqua rimasta intrappolata tra le foglie."
+        ]
+      },
+      {
+        "q": [
+          "空气凤梨开完花之后会死吗？侧芽什么时候可以掰下来？",
+          "Does an air plant die after blooming, and when can I separate its pups?",
+          "La Tillandsia muore dopo la fioritura e quando posso separare i polloni?"
+        ],
+        "a": [
+          "单株母本开花后会逐渐衰老，但它不会立刻枯死，而是会在接下来的半年到一年里持续为基部长出的一到数颗侧芽（小苗）输送养分。别急着把母株扔掉，等侧芽长到母株大小的三分之一到一半时再轻轻分离，或者任由它们聚生成壮观的群生大球。",
+          "The mother plant blooms once and then slowly declines over many months while channelling energy into one or more baby offsets (pups) at its base. Keep caring for the mother until pups reach one-third to one-half her size before gently twisting them off—or leave them attached to form an impressive clump.",
+          "La pianta madre fiorisce una sola volta ma continua a vivere per molti mesi nutrendo uno o più polloni alla base. Non gettarla: continua a curarla finché i piccoli raggiungono almeno un terzo o metà della sua dimensione prima di separarli, oppure lasciali insieme per formare un grande cespo."
+        ]
+      }
+    ]
+  },
+  "moss-mini": {
+    "soilPreset": null,
+    "diagGroup": "fern",
+    "selection": [
+      "白发藓和捕蝇草虽然同样袖珍迷人、常被摆在同一个微景观展台出售，却是生境需求完全相反的“死对头”——千万别把它们塞进同一个密封玻璃瓶！白发藓是喜凉爽、高湿与柔和散射光的林下地被，最适合半封闭或带通风口的生态瓶，放在离窗稍远的明亮桌面即可；捕蝇草则是原产湿地沼泽的强阳食虫植物，每天需要四到六小时以上直射阳光、开放式透气小盆和冬季凉爽休眠，塞进密封瓶晒太阳半小时就会活活闷熟。",
+      "Pincushion moss and Venus flytrap both sit on the miniature-plant counter yet require opposite habitats—never seal them together in one glass terrarium. Cushion moss is a cool, shade-tolerant woodland cushion that shines inside bright-indirect ventilated jars; Venus flytrap is an open-bog sun worshipper needing 4–6+ hours of direct sunlight, an airy open pot, and a cool winter dormancy. Putting a flytrap inside a sunny closed jar quickly cooks it.",
+      "Muschio cuscinetto e dionea acchiappamosche sono entrambi minuscoli ma richiedono habitat opposti: non chiuderli mai nello stesso terrario di vetro! Il muschio ama fresco, umidità alta e luce soffusa in vasetti ventilati; la dionea è una pianta carnivora di torbiera da pieno sole (4–6 ore dirette), vaso aperto e riposo invernale fresco. Chiudere una dionea al sole in un barattolo la cuoce in poche ore."
+    ],
+    "care": [
+      "两者的唯一共同铁律是“必须用低矿物质软水，绝不可用自来水或普通营养土”。浇水和喷雾均需使用雨水、蒸馏水或纯水机过滤水：捕蝇草种在纯无肥酸性泥炭配珍珠岩或长纤维水苔里，采用“腰水法”在托盘保持一两厘米纯净水，千万别给它施常规花肥或喂熟肉火腿；白发藓只需铺在透气轻石垫层上保持表面湿润，若玻璃内壁整天雾蒙蒙不散就开盖通风防发霉。值得开心的是，白发藓与捕蝇草对猫狗均安全（ASPCA 无毒），但需防好奇宠物打翻水盘或啃咬捕虫夹。",
+      "One iron rule unites both miniatures: use strictly mineral-free water—rainwater, distilled, or reverse-osmosis—and zero fertiliser. Pot Venus flytraps in nutrient-free acidic peat/perlite or pure sphagnum standing in a 1–2 cm tray of pure water, never feeding human food or ordinary plant fertiliser, and let them rest cool in winter. Keep pincushion moss cool and gently misted over a drainage layer, venting its jar whenever glass stays fogged all day. Good news for pet households: both Venus flytrap and pincushion moss are non-toxic to cats and dogs, though curious paws can easily tip tiny pots.",
+      "Una regola ferrea accomuna entrambe: solo acqua priva di sali (piovana, distillata o da osmosi) e zero concimi. Coltiva la dionea in torba acida non concimata con perlite o puro sfagno, tenendo 1–2 cm d’acqua pura nel sottovaso senza mai darle carne o fertilizzanti comuni, rispettando il riposo invernale fresco. Mantieni il muschio fresco e vaporizzato su strato drenante, arieggiando il barattolo se resta appannato tutto il giorno. Entrambe sono non tossiche per cani e gatti, ma tienile al sicuro dalle zampe curiose."
+    ],
+    "faq": [
+      {
+        "q": [
+          "捕蝇草的捕虫夹发黑枯萎了，是因为一直没喂虫子饿死了吗？",
+          "My Venus flytrap’s traps are turning black—is it starving because I haven’t fed it bugs?",
+          "Le trappole della mia dionea stanno annerendo: sta morendo di fame perché non le do insetti?"
+        ],
+        "a": [
+          "完全不是饿死的！捕蝇草主要靠强光光合作用维生，每个捕虫夹闭合三到五次后自然变黑脱落属正常寿命，用手频繁逗弄夹子、浇了含矿物质的自来水、光照不足或冬季自然休眠才是大面积黑夹的真正原因。只要盆心不断抽出健康新叶，用小剪刀剪除全黑枯叶即可。",
+          "Definitely not—flytraps make their core energy from strong sunlight, and each trap naturally blackens after closing 3–5 times. Widespread blackening comes from repeatedly triggering traps by hand, tap-water minerals, dim light, or normal winter dormancy. Snip completely black leaves cleanly as long as the central crown stays firm and green.",
+          "Assolutamente no: la dionea ricava energia soprattutto dal sole, e ogni trappola annerisce naturalmente dopo 3–5 chiusure. L’annerimento diffuso nasce invece dal toccare spesso le trappole per gioco, da acqua di rubinetto, poca luce o normale riposo invernale. Taglia le foglie completamente nere finché il centro resta sodo e verde."
+        ]
+      },
+      {
+        "q": [
+          "苔藓微景观瓶里长出白色棉絮状霉菌，或者苔藓变黄发干怎么办？",
+          "White fuzzy mould appeared in my moss terrarium—or my moss is yellowing. How do I fix it?",
+          "Nel mio terrario di muschio è comparsa muffa bianca oppure il muschio ingiallisce: cosa fare?"
+        ],
+        "a": [
+          "长白霉说明瓶内太湿且长时间密闭不通风：用镊子夹出腐烂枯叶和霉斑，敞开瓶盖在散射光通风处吹干一两天，直到玻璃壁只剩清晨轻微薄雾；苔藓变黄变脆则是日照太强被烤焦或喷了硬自来水，移回阴凉明亮处并用纯净水彻底润湿表面即可。",
+          "Fuzzy white mould signals soggy, stagnant air: tweezers out any decaying bits, leave the lid off for 24–48 hours in bright indirect airflow until condensation clears to a light morning mist, and cut back misting. Yellow crispy moss points to direct sun scorching or hard tap water—move to cool shade and mist with distilled or rainwater.",
+          "La muffa bianca indica aria stagnante e troppa acqua: rimuovi con una pinzetta eventuali residui marci e lascia il coperchio aperto per 24–48 ore finché la condensa si riduce. Il muschio giallo e secco segnala invece sole diretto o acqua calcarea: spostalo all’ombra fresca e vaporizza con acqua piovana o distillata."
+        ]
+      }
+    ]
+  }
+}

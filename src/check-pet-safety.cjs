@@ -234,6 +234,20 @@ const { chromium } = require('playwright-core');
       await page.locator('#qz-faq details.faq summary').first().click();
       assert.equal(await page.locator('#qz-faq details.faq').first().evaluate((el) => el.open), true);
 
+      // 12. Category depth guide + trust pages at 320px (zero thin pages & zero overflow)
+      await page.goto(`http://localhost/${prefix}category-air-plant.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} category-air-plant overflow`);
+      assert.equal(await page.locator('#cat-guide .depth-card').count(), 2);
+      assert.ok((await page.locator('#cat-guide .plant-tool-strip a').count()) >= 4, `${prefix || 'zh'} category tool strip missing links`);
+      assert.equal(await page.locator('#cat-faq details.faq').count(), 2);
+      await page.locator('#cat-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#cat-faq details.faq').first().evaluate((el) => el.open), true);
+
+      for (const trust of ['about.html', 'contact.html', 'credits.html', 'privacy.html']) {
+        await page.goto(`http://localhost/${prefix}${trust}`);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} ${trust} overflow`);
+      }
+
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);
       await context.close();
       console.log(`${prefix || 'zh'} tools hub, quiz, compare, watering-calc, soil-mix, diagnose, calendar & pet-safety passed`);

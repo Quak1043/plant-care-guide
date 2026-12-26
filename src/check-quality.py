@@ -48,7 +48,9 @@ class PageInspector(HTMLParser):
         self.metas = []
         self.in_script = False
         self.in_style = False
+        self.in_main = False
         self.text_chunks = []
+        self.main_text_chunks = []
         self.cjk_attrs = []
         self.blank_no_noopener = []
         self.template_leftovers = []
@@ -60,6 +62,7 @@ class PageInspector(HTMLParser):
             self.ids[d["id"]] += 1
         if tag == "main":
             self.mains += 1
+            self.in_main = True
         elif tag == "nav":
             self.navs_total += 1
             if not d.get("aria-label") and not d.get("aria-labelledby"):
@@ -111,6 +114,8 @@ class PageInspector(HTMLParser):
                 self.blank_no_noopener.append(href or "")
         elif tag == "meta":
             self.metas.append(d)
+        elif tag == "main":
+            self.in_main = False
         elif tag == "script":
             self.in_script = True
         elif tag == "style":
@@ -136,6 +141,8 @@ class PageInspector(HTMLParser):
             self._link["text"] = "".join(self._link_buf).strip()
             self.links.append(self._link)
             self._link = None
+        elif tag == "main":
+            self.in_main = False
         elif tag == "script":
             self.in_script = False
         elif tag == "style":
@@ -152,6 +159,8 @@ class PageInspector(HTMLParser):
             if "{{" in data and "}}" in data:
                 self.template_leftovers.append(data.strip()[:80])
             self.text_chunks.append(data)
+            if self.in_main:
+                self.main_text_chunks.append(data)
 
 
 def main() -> int:
@@ -337,6 +346,22 @@ def main() -> int:
                 fail("guide-depth", f"{fname}: guide page missing .guide-depth section or FAQPage JSON-LD")
             if raw.count('class="faq"') < 3:
                 fail("guide-depth", f"{fname}: guide page expected >= 3 visible FAQs")
+
+        if slug.startswith("category-"):
+            if 'class="cat-depth"' not in raw or 'id="cat-faq"' not in raw or '"FAQPage"' not in raw:
+                fail("cat-depth", f"{fname}: category page missing .cat-depth section, #cat-faq or FAQPage JSON-LD")
+            if raw.count('class="faq"') < 2:
+                fail("cat-depth", f"{fname}: category page expected >= 2 visible FAQs")
+
+        # Whole-site thin-content guard (prevents AdSense low-value-content regressions)
+        if lang in ("en", "it"):
+            main_words = len(re.findall(r"[A-Za-z0-9\u00c0-\u024f'-]+", " ".join(p.main_text_chunks)))
+            if main_words < 240:
+                fail("thin-content", f"{fname}: only {main_words} words in <main> (< 240)")
+        else:
+            main_chars = len(re.sub(r"\s+", "", "".join(p.main_text_chunks)))
+            if main_chars < 600:
+                fail("thin-content", f"{fname}: only {main_chars} visible chars in <main> (< 600)")
 
         # i18n checks on EN / IT pages
         if lang in ("en", "it"):
