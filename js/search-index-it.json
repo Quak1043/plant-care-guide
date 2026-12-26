@@ -280,6 +280,41 @@
     "keywords": "Leucobryum glaucum moss Poca luce sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale Perché il muschio si solleva nel terrario?"
   },
   {
+    "kind": "plant",
+    "title": "Spatifillo",
+    "sub": "Pianta · Poca luce · Tossica per animali",
+    "url": "it-plant-peace-lily.html",
+    "keywords": "Spathiphyllum wallisii peace lily Poca luce tossica velenosa tenere lontano da cani gatti animali media mensola ricadente Perché lo spatifillo si affloscia tutto?"
+  },
+  {
+    "kind": "plant",
+    "title": "Cactus di Natale",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-christmas-cactus.html",
+    "keywords": "Schlumbergera truncata christmas cactus Luce diffusa sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale Perché i segmenti del cactus di Natale sono molli?"
+  },
+  {
+    "kind": "plant",
+    "title": "Pilea peperomioides",
+    "sub": "Pianta · Luce diffusa · Sicura per animali",
+    "url": "it-plant-pilea.html",
+    "keywords": "Pilea peperomioides pilea Luce diffusa sicura per animali non tossica gatti cani animali domestici compatta piccola scrivania davanzale Perché le foglie di Pilea si incurvano?"
+  },
+  {
+    "kind": "plant",
+    "title": "Albero di giada",
+    "sub": "Pianta · Luce intensa · Tossica per animali",
+    "url": "it-plant-jade.html",
+    "keywords": "Crassula ovata jade Luce intensa tossica velenosa tenere lontano da cani gatti animali tollera siccita poca acqua vacanza viaggi media mensola ricadente Perché l’albero di giada ha foglie grinzose o puntini?"
+  },
+  {
+    "kind": "plant",
+    "title": "Pianta del rosario",
+    "sub": "Pianta · Luce intensa · Tossica per animali",
+    "url": "it-plant-string-of-pearls.html",
+    "keywords": "Curio rowleyanus string of pearls Luce intensa tossica velenosa tenere lontano da cani gatti animali tollera siccita poca acqua vacanza viaggi media mensola ricadente Perché la pianta del rosario marcisce in cima?"
+  },
+  {
     "kind": "guide",
     "title": "Quando bagnare questa pianta?",
     "sub": "Guida alla cura",
@@ -520,13 +555,13 @@
   {
     "kind": "tool",
     "title": "Confronto tra due piante da interno",
-    "sub": "Strumento · Confronta 40 specie su luce, animali e cure",
+    "sub": "Strumento · Confronta 45 specie su luce, animali e cure",
     "url": "it-compare.html",
-    "keywords": "confronto vs monstera pothos sansevieria zamioculcas palma areca ficus lyrata elastica quale scegliere"
+    "keywords": "confronto vs monstera pothos sansevieria zamioculcas palma areca ficus lyrata elastica spatifillo pilea giada cactus di natale quale scegliere"
   },
   {
     "kind": "tool",
-    "title": "Calcolatore frequenza annaffiature (40 piante)",
+    "title": "Calcolatore frequenza annaffiature (45 piante)",
     "sub": "Strumento · Vaso, terracotta o plastica, luce e promemoria .ics",
     "url": "it-watering-calc.html",
     "keywords": "ogni quanto annaffiare frequenza annaffiature calcolatore terracotta plastica estate inverno promemoria ics"

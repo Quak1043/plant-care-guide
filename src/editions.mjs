@@ -144,22 +144,22 @@ export async function editions(root,site,plants,pages,categories,built){
    about:t(
     'Plant Care Guide is an independent, zero-paywall trilingual reference (Chinese, English, and Italian) built to help indoor growers make practical decisions from real room light, pot weight, soil moisture, and new leaf growth rather than rigid calendar rules.</p>'+
     '<h2>Editorial Standards &amp; Sources</h2>'+
-    '<p>Our 40 species profiles, 31 troubleshooting guides, and 44 interactive tools are cross-checked against public horticultural extension publications—including University of Minnesota Extension, Penn State Extension, University of Florida IFAS, and the American Orchid Society—as well as the ASPCA Toxic and Non-Toxic Plants database for cat and dog safety ratings. Every plant profile separates observable physical clues from suggested follow-up checks so you can diagnose problems safely before watering, repotting, or pruning.</p>'+
+    '<p>Our 45 species profiles, 31 troubleshooting guides, and 45 interactive tools are cross-checked against public horticultural extension publications—including University of Minnesota Extension, Penn State Extension, University of Florida IFAS, and the American Orchid Society—as well as the ASPCA Toxic and Non-Toxic Plants database for cat and dog safety ratings. Every plant profile separates observable physical clues from suggested follow-up checks so you can diagnose problems safely before watering, repotting, or pruning.</p>'+
     '<h2>How Our Interactive Tools Work</h2>'+
-    '<p>All calculators and matchers run locally in your browser with transparent, inspectable formulas: tapered-pot soil volume uses truncated-cone geometry minus root-ball displacement; the Window-Light Matcher applies hemisphere sun orientation, distance-from-glass decay, and shade factors; the 40-Plant Watering Calculator adjusts species baselines by pot size, terracotta versus plastic drying rates, light, and season; and the Pet-Safety Checker filters ASPCA records to suggest same-light non-toxic swaps.</p>'+
+    '<p>All calculators and matchers run locally in your browser with transparent, inspectable formulas: tapered-pot soil volume uses truncated-cone geometry minus root-ball displacement; the Window-Light Matcher applies hemisphere sun orientation, distance-from-glass decay, and shade factors; the 45-Plant Watering Calculator adjusts species baselines by pot size, terracotta versus plastic drying rates, light, and season; and the Pet-Safety Checker filters ASPCA records to suggest same-light non-toxic swaps.</p>'+
     '<h2>Transparency &amp; Corrections</h2>'+
     '<p>We use AI tools to assist drafting, translation checks, and botanical illustration generation, combined with manual editing, factual cross-checking against institutional sources, and a 14-stage automated verification suite covering links, accessibility, and multi-language accuracy. If you spot a botanical inaccuracy, toxicity update, or calculation edge case, please send the page address, plant label, and growing setup via our contact page so we can review and update the guide promptly.</p>'+
     '<h2>Explore Key Resources</h2>'+
-    '<ul><li>'+a('tools')+' — browse all 44 free calculators, wizards, and symptom checks.</li><li>'+a('pet-safety')+' — audit 40 houseplants for cats and dogs with safe swaps.</li><li>'+a('quiz')+' — match your top 3 indoor plants in 5 quick questions.</li><li>'+a('privacy')+' &amp; '+a('credits')+' — read our local-data policy and source attributions.</li></ul><p>',
+    '<ul><li>'+a('tools')+' — browse all 45 free calculators, wizards, and symptom checks.</li><li>'+a('pet-safety')+' — audit 45 houseplants for cats and dogs with safe swaps.</li><li>'+a('quiz')+' — match your top 3 indoor plants in 5 quick questions.</li><li>'+a('privacy')+' &amp; '+a('credits')+' — read our local-data policy and source attributions.</li></ul><p>',
     'Guida alle Piante è un riferimento indipendente, gratuito e trilingue (cinese, inglese e italiano) progettato per aiutare chi coltiva piante da interno a decidere in base a luce reale della finestra, peso del vaso, umidità del substrato e nuova crescita invece di calendari rigidi.</p>'+
     '<h2>Metodo editoriale e fonti</h2>'+
-    '<p>Le nostre 40 schede botaniche, 31 guide pratiche e 44 strumenti interattivi sono verificati rispetto a pubblicazioni di istituzioni orticole e universitarie—tra cui University of Minnesota Extension, Penn State Extension, University of Florida IFAS e American Orchid Society—e alla banca dati ASPCA per la sicurezza di cani e gatti. Ogni scheda distingue gli indizi osservabili dai controlli consigliati per evitare errori comuni di annaffiatura o rinvaso.</p>'+
+    '<p>Le nostre 45 schede botaniche, 31 guide pratiche e 45 strumenti interattivi sono verificati rispetto a pubblicazioni di istituzioni orticole e universitarie—tra cui University of Minnesota Extension, Penn State Extension, University of Florida IFAS e American Orchid Society—e alla banca dati ASPCA per la sicurezza di cani e gatti. Ogni scheda distingue gli indizi osservabili dai controlli consigliati per evitare errori comuni di annaffiatura o rinvaso.</p>'+
     '<h2>Come funzionano gli strumenti interattivi</h2>'+
     '<p>Tutti i calcolatori lavorano localmente nel browser con formule trasparenti: il volume del terriccio calcola il tronco di cono del vaso sottraendo la zolla; lo strumento Luce finestra considera emisfero, esposizione, distanza dal vetro e ostacoli; il Calcolatore annaffiature adatta il ritmo per specie, misura e materiale del vaso (terracotta o plastica), luce e stagione; la Verifica sicurezza animali propone alternative non tossiche ASPCA adatte alla stessa luce.</p>'+
     '<h2>Trasparenza e correzioni</h2>'+
     '<p>Utilizziamo strumenti di intelligenza artificiale come supporto alla stesura, alla revisione multilingue e alle illustrazioni botaniche, affiancati da controllo editoriale umano, verifica su fonti istituzionali e una suite automatica di 14 controlli su link, accessibilità e qualità. Se noti un errore botanico o un caso particolare, segnalaci pagina, specie e condizioni tramite la pagina dei contatti.</p>'+
     '<h2>Risorse principali</h2>'+
-    '<ul><li>'+a('tools')+' — esplora tutti i 44 calcolatori, guide interattive e verifiche sintomi.</li><li>'+a('pet-safety')+' — controlla 40 piante per cani e gatti con alternative sicure.</li><li>'+a('quiz')+' — trova le 3 piante ideali per casa tua in 5 domande.</li><li>'+a('privacy')+' e '+a('credits')+' — consulta politica sui dati locali e fonti.</li></ul><p>'
+    '<ul><li>'+a('tools')+' — esplora tutti i 45 calcolatori, guide interattive e verifiche sintomi.</li><li>'+a('pet-safety')+' — controlla 45 piante per cani e gatti con alternative sicure.</li><li>'+a('quiz')+' — trova le 3 piante ideali per casa tua in 5 domande.</li><li>'+a('privacy')+' e '+a('credits')+' — consulta politica sui dati locali e fonti.</li></ul><p>'
    ),
    contact:t(
     'We welcome factual corrections, botanical taxonomy updates, pet-safety reports, tool suggestions, and enquiries from garden clubs or educators linking to our free resources.</p>'+
@@ -191,23 +191,23 @@ export async function editions(root,site,plants,pages,categories,built){
     'Plant Care Guide combines original structured care tables, interactive browser tools, institutional horticultural references, and custom botanical illustrations created specifically for this handbook.</p>'+
     '<h2>Horticultural &amp; Toxicology References</h2>'+
     '<p>Care recommendations, pest diagnostics, bulb forcing timelines, and pet toxicity ratings are cross-checked against public guidance from recognised institutions:</p>'+
-    '<ul><li><strong>ASPCA Animal Poison Control</strong> — Toxic and Non-Toxic Plants database used to classify all 40 species for cats and dogs on '+a('pet-safety')+'.</li>'+
+    '<ul><li><strong>ASPCA Animal Poison Control</strong> — Toxic and Non-Toxic Plants database used to classify all 45 species for cats and dogs on '+a('pet-safety')+'.</li>'+
     '<li><strong>University of Minnesota Extension</strong> — indoor watering, lighting, cacti and succulents, and houseplant troubleshooting references.</li>'+
     '<li><strong>Penn State Extension &amp; University of Florida IFAS</strong> — indoor pest identification (spider mites, scale, mealybugs, thrips), root diseases, and tropical foliage management.</li>'+
     '<li><strong>American Orchid Society (AOS)</strong> — Phalaenopsis and Dendrobium root health, bud blast causes, and post-bloom care.</li></ul>'+
     '<h2>Open Web Architecture &amp; Accessibility</h2>'+
-    '<p>Every page and interactive calculator is authored in lightweight, dependency-free HTML, CSS, and vanilla JavaScript so pages load cleanly on slow connections and continue working offline via Service Worker caching. Before every release, our 14-stage automated verification suite checks semantic landmarks, keyboard navigation, large-text reading mode, 320px mobile responsiveness, structured JSON-LD data, and strict trilingual isolation across all 345 pages.</p>'+
+    '<p>Every page and interactive calculator is authored in lightweight, dependency-free HTML, CSS, and vanilla JavaScript so pages load cleanly on slow connections and continue working offline via Service Worker caching. Before every release, our 14-stage automated verification suite checks semantic landmarks, keyboard navigation, large-text reading mode, 320px mobile responsiveness, structured JSON-LD data, and strict trilingual isolation across all 363 pages.</p>'+
     '<h2>Illustrations, Icons &amp; Reuse Policy</h2>'+
     '<p>Plant photographs, step-by-step care illustrations, and category headers on this site are custom AI-generated botanical illustrations maintained by the publisher rather than third-party stock photos. Interface icons are inline vector SVGs. Non-profit garden clubs, Master Gardener resource lists, and educators are welcome to link directly to any page or print individual care sheets and seasonal calendars for personal or classroom use. For commercial reuse or copyright enquiries, contact us with the exact page address via '+a('contact')+'.</p><p>',
     'Guida alle Piante unisce schede strutturate originali, strumenti interattivi nel browser, riferimenti istituzionali di orticoltura e illustrazioni botaniche realizzate appositamente per questo manuale.</p>'+
     '<h2>Fonti orticole e tossicologiche</h2>'+
     '<p>Le indicazioni su annaffiature, parassiti, forzatura dei bulbi e tossicità per animali domestici sono verificate rispetto a pubblicazioni pubbliche di enti riconosciuti:</p>'+
-    '<ul><li><strong>ASPCA Animal Poison Control</strong> — banca dati delle piante tossiche e non tossiche utilizzata per classificare tutte le 40 specie per cani e gatti su '+a('pet-safety')+'.</li>'+
+    '<ul><li><strong>ASPCA Animal Poison Control</strong> — banca dati delle piante tossiche e non tossiche utilizzata per classificare tutte le 45 specie per cani e gatti su '+a('pet-safety')+'.</li>'+
     '<li><strong>University of Minnesota Extension</strong> — linee guida su annaffiature, illuminazione interna, succulente e cactus.</li>'+
     '<li><strong>Penn State Extension e University of Florida IFAS</strong> — riconoscimento parassiti da interno (ragnetto rosso, cocciniglia, tripidi), marciumi radicali e cura delle piante tropicali.</li>'+
     '<li><strong>American Orchid Society (AOS)</strong> — cura di Phalaenopsis e Dendrobium, caduta dei boccioli e gestione post-fioritura.</li></ul>'+
     '<h2>Architettura web leggera e accessibilità</h2>'+
-    '<p>Tutte le pagine e i calcolatori interattivi sono realizzati in HTML, CSS e JavaScript standard senza librerie pesanti, così si aprono rapidamente anche su connessioni lente e restano utilizzabili offline tramite Service Worker. Prima di ogni pubblicazione, una suite automatica di 14 controlli verifica accessibilità da tastiera, lettura a caratteri grandi, visualizzazione mobile a 320 px, dati strutturati JSON-LD e separazione linguistica su tutte le 345 pagine.</p>'+
+    '<p>Tutte le pagine e i calcolatori interattivi sono realizzati in HTML, CSS e JavaScript standard senza librerie pesanti, così si aprono rapidamente anche su connessioni lente e restano utilizzabili offline tramite Service Worker. Prima di ogni pubblicazione, una suite automatica di 14 controlli verifica accessibilità da tastiera, lettura a caratteri grandi, visualizzazione mobile a 320 px, dati strutturati JSON-LD e separazione linguistica su tutte le 363 pagine.</p>'+
     '<h2>Illustrazioni, icone e riutilizzo</h2>'+
     '<p>Le immagini botaniche e le illustrazioni didattiche del sito sono generate appositamente con strumenti IA a cura dell’editore e non provengono da archivi fotografici di terzi; le icone dell’interfaccia sono vettoriali SVG. Club di giardinaggio, scuole e lettori possono linkare liberamente qualsiasi pagina e stampare le schede di cura o il calendario mensile per uso personale o didattico. Per segnalazioni su diritti o riutilizzo commerciale scrivi tramite '+a('contact')+'.</p><p>'
    ),
@@ -266,11 +266,11 @@ export async function editions(root,site,plants,pages,categories,built){
     body=renderToolsHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en);
    }
    else if(id==='pet-safety'){
-    desc=t('Check 40 common houseplants for cat and dog toxicity using ASPCA guidance, filter by window light and get instant non-toxic plant swaps plus emergency steps.','Verifica 40 piante da interno per cani e gatti secondo i dati ASPCA, filtra per luce e scopri subito alternative non tossiche con le istruzioni di emergenza.');
+    desc=t('Check 45 common houseplants for cat and dog toxicity using ASPCA guidance, filter by window light and get instant non-toxic plant swaps plus emergency steps.','Verifica 45 piante da interno per cani e gatti secondo i dati ASPCA, filtra per luce e scopri subito alternative non tossiche con le istruzioni di emergenza.');
     body=renderPetSafetyHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name,light);
    }
    else if(id==='window-light'){
-    desc=t('Calculate your real indoor window light band by hemisphere, direction, distance from glass and shade, then match 40 houseplants with optional pet-safe filtering.','Calcola la luce reale della finestra per emisfero, esposizione, distanza dal vetro e ostacoli, poi abbina 40 piante da interno anche con filtro sicurezza animali.');
+    desc=t('Calculate your real indoor window light band by hemisphere, direction, distance from glass and shade, then match 45 houseplants with optional pet-safe filtering.','Calcola la luce reale della finestra per emisfero, esposizione, distanza dal vetro e ostacoli, poi abbina 45 piante da interno anche con filtro sicurezza animali.');
     body=renderWindowLightHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name,light);
    }
    else if(id==='diagnose'){
@@ -286,15 +286,15 @@ export async function editions(root,site,plants,pages,categories,built){
     body=renderSoilMixHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en);
    }
    else if(id==='watering-calc'){
-    desc=t('Estimate realistic soil-check watering intervals for 40 common houseplants based on pot size, terracotta vs plastic material, window light and season, with .ics reminders.','Calcola il ritmo realistico di controllo annaffiature per 40 piante da interno in base a vaso, materiale, luce e stagione, con promemoria .ics scaricabile.');
+    desc=t('Estimate realistic soil-check watering intervals for 45 common houseplants based on pot size, terracotta vs plastic material, window light and season, with .ics reminders.','Calcola il ritmo realistico di controllo annaffiature per 45 piante da interno in base a vaso, materiale, luce e stagione, con promemoria .ics scaricabile.');
     body=renderWateringCalcHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name);
    }
    else if(id==='compare'){
-    desc=t('Compare any two of 40 houseplants side by side on window light, ASPCA cat & dog safety, drought tolerance, humidity, mature size and ideal potting mix with clear verdicts.','Confronta due delle 40 piante da interno su luce, sicurezza animali ASPCA, siccità, umidità, dimensione e substrato ideale con consigli chiari per la scelta.');
+    desc=t('Compare any two of 45 houseplants side by side on window light, ASPCA cat & dog safety, drought tolerance, humidity, mature size and ideal potting mix with clear verdicts.','Confronta due delle 45 piante da interno su luce, sicurezza animali ASPCA, siccità, umidità, dimensione e substrato ideale con consigli chiari per la scelta.');
     body=renderCompareHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name,light);
    }
    else if(id==='quiz'){
-    desc=t('Take a 5-question houseplant finder quiz covering pets (ASPCA safe filter), window light, watering habit, space and style to match your top 3 indoor plants from 40 species.','Fai il test in 5 domande su sicurezza animali (ASPCA), luce, annaffiature, spazio e stile per scoprire le 3 piante da appartamento migliori tra 40 specie.');
+    desc=t('Take a 5-question houseplant finder quiz covering pets (ASPCA safe filter), window light, watering habit, space and style to match your top 3 indoor plants from 45 species.','Fai il test in 5 domande su sicurezza animali (ASPCA), luce, annaffiature, spazio e stile per scoprire le 3 piante da appartamento migliori tra 45 specie.');
     body=renderQuizHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name,light);
    }
    else if(id==='grow-light'){

@@ -13,8 +13,8 @@ export function plantToolMeta(plant) {
   const cats = plant.categories || [];
 
   let soilPreset = 'general';
-  if (['plant-pothos', 'plant-monstera', 'plant-evergreen'].includes(id)) soilPreset = 'aroid';
-  else if (['plant-succulent', 'plant-pachyphytum', 'plant-bear-paw', 'plant-haworthia', 'plant-golden-barrel', 'plant-dragon-bone', 'plant-turtle-back', 'plant-aloe', 'plant-lithops'].includes(id)) soilPreset = 'succulent';
+  if (['plant-pothos', 'plant-monstera', 'plant-evergreen', 'plant-peace-lily', 'plant-christmas-cactus'].includes(id)) soilPreset = 'aroid';
+  else if (['plant-succulent', 'plant-pachyphytum', 'plant-bear-paw', 'plant-haworthia', 'plant-golden-barrel', 'plant-dragon-bone', 'plant-turtle-back', 'plant-aloe', 'plant-lithops', 'plant-jade', 'plant-string-of-pearls'].includes(id)) soilPreset = 'succulent';
   else if (['plant-snake', 'plant-zz', 'plant-dracaena', 'plant-yucca', 'plant-hoya'].includes(id)) soilPreset = 'snake';
   else if (['plant-fern', 'plant-peacock-calathea'].includes(id)) soilPreset = 'fern';
   else if (['plant-fiddle', 'plant-rubber-plant', 'plant-fortune', 'plant-areca-palm', 'plant-parlor-palm', 'plant-bird-of-paradise'].includes(id)) soilPreset = 'ficus';
@@ -239,9 +239,9 @@ export function renderCompareHub(i, url, t, plants, name, lightText) {
 
   return `<p class="hub-lead">${esc(
     t(
-      '纠结客厅买琴叶榕还是橡皮树？卧室选虎皮兰还是金钱树？从全站 40 种室内植物中任选两盆，同屏对比光照需求、ASPCA 猫狗宠物安全性、耐旱出差表现、湿度、成熟株型与推荐配土，并自动生成「选哪盆更适合你」建议。',
-      'Deciding between a Monstera and pothos, snake plant and ZZ, or fiddle-leaf fig and rubber plant? Compare any two of our 40 houseplants side by side on window light, ASPCA pet safety, drought tolerance, humidity, mature size, and ideal potting mix.',
-      'Indeciso tra Monstera e pothos, sansevieria e Zamioculcas, o Ficus lyrata e Ficus elastica? Confronta due delle nostre 40 piante da interno su luce, sicurezza animali ASPCA, siccità, umidità, dimensione e substrato ideale.'
+      '纠结客厅买琴叶榕还是橡皮树？卧室选虎皮兰还是金钱树？从全站 45 种室内植物中任选两盆，同屏对比光照需求、ASPCA 猫狗宠物安全性、耐旱出差表现、湿度、成熟株型与推荐配土，并自动生成「选哪盆更适合你」建议。',
+      'Deciding between a Monstera and pothos, snake plant and ZZ, or fiddle-leaf fig and rubber plant? Compare any two of our 45 houseplants side by side on window light, ASPCA pet safety, drought tolerance, humidity, mature size, and ideal potting mix.',
+      'Indeciso tra Monstera e pothos, sansevieria e Zamioculcas, o Ficus lyrata e Ficus elastica? Confronta due delle nostre 45 piante da interno su luce, sicurezza animali ASPCA, siccità, umidità, dimensione e substrato ideale.'
     )
   )}</p>
 <form id="cmp-form" class="wl-controls" aria-label="${esc(t('选择两盆室内植物进行对比', 'Choose two houseplants to compare', 'Scegli due piante da confrontare'))}">
@@ -271,7 +271,7 @@ export function renderCompareHub(i, url, t, plants, name, lightText) {
 </form>
 <section id="cmp-result" class="cal-spotlight" data-a="plant-monstera" data-b="plant-pothos" aria-live="polite">
   <h2>${esc(byId.get('plant-monstera').name)} vs ${esc(byId.get('plant-pothos').name)}</h2>
-  <p>${esc(t('启用 JavaScript 可自由对比全站 40 种植物的任意组合；也可直接查看下方 8 组热门植物对比速查表。', 'Compare any two of 40 houseplants interactively above, or scan the 8 most popular matchups below.', 'Confronta interattivamente 2 delle 40 piante qui sopra oppure consulta la tabella dei confronti più comuni.'))}</p>
+  <p>${esc(t('启用 JavaScript 可自由对比全站 45 种植物的任意组合；也可直接查看下方 8 组热门植物对比速查表。', 'Compare any two of 45 houseplants interactively above, or scan the 8 most popular matchups below.', 'Confronta interattivamente 2 delle 45 piante qui sopra oppure consulta la tabella dei confronti più comuni.'))}</p>
 </section>
 <section class="hub-section" id="cmp-popular-table">
   <h2>${esc(t('8 组最常见室内植物热门对决速查', '8 popular houseplant matchups at a glance', '8 confronti popolari a colpo d’occhio'))}</h2>
@@ -293,7 +293,7 @@ ${staticMatchupRows}
 </section>
 <section class="hub-section hub-note" id="cmp-more-tools">
   <h2>${esc(t('选完品种后继续规划', 'Next steps once you choose', 'Prossimi passi dopo la scelta'))}</h2>
-  <p><a href="${url('window-light')}">${esc(t('用窗向光照匹配器核对摆位 →', 'Verify your spot in Window-Light Matcher →', 'Verifica la finestra con Luce finestra →'))}</a> · <a href="${url('watering-calc')}">${esc(t('40 种植物浇水周期计算器 →', '40-Plant Watering Calculator →', 'Calcolatore annaffiature →'))}</a> · <a href="${url('soil-mix')}">${esc(t('配土配方生成器 →', 'Potting Mix Recipe Generator →', 'Generatore ricette substrato →'))}</a> · <a href="${url('pet-safety')}">${esc(t('猫狗安全自查表 →', 'Pet-Safety Checker →', 'Verifica sicurezza animali →'))}</a></p>
+  <p><a href="${url('window-light')}">${esc(t('用窗向光照匹配器核对摆位 →', 'Verify your spot in Window-Light Matcher →', 'Verifica la finestra con Luce finestra →'))}</a> · <a href="${url('watering-calc')}">${esc(t('45 种植物浇水周期计算器 →', '45-Plant Watering Calculator →', 'Calcolatore annaffiature →'))}</a> · <a href="${url('soil-mix')}">${esc(t('配土配方生成器 →', 'Potting Mix Recipe Generator →', 'Generatore ricette substrato →'))}</a> · <a href="${url('pet-safety')}">${esc(t('猫狗安全自查表 →', 'Pet-Safety Checker →', 'Verifica sicurezza animali →'))}</a></p>
 </section>
 <section class="faq-section" id="cmp-faq">
   <h2>${esc(t('室内植物选购对比常见问题', 'Houseplant comparison FAQ', 'Domande frequenti sul confronto piante'))}</h2>

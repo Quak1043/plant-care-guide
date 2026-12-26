@@ -19,11 +19,11 @@ export function quizFaqs(i) {
     ],
     [
       '家里有爱啃叶子的猫狗，做这个选植测试会完全避开有毒植物吗？',
-      '会的。只要在第 1 题选择“家里有会啃叶子的猫狗”，系统会严格按 ASPCA 猫狗毒理记录过滤，只从 15 种确认对猫狗无毒的室内植物里为你匹配结果，绝不混入绿萝、虎皮兰、龟背竹、芦荟或百合等有毒品种。',
+      '会的。只要在第 1 题选择“家里有会啃叶子的猫狗”，系统会严格按 ASPCA 猫狗毒理记录过滤，只从 17 种确认对猫狗无毒的室内植物里为你匹配结果，绝不混入绿萝、虎皮兰、龟背竹、白掌、芦荟或玉树等有毒品种。',
       'If I select “cats or dogs that nibble leaves”, does the quiz strictly exclude toxic plants?',
-      'Yes. Choosing the pet-safe option acts as a strict filter backed by ASPCA toxicity records: the quiz will only recommend from our 15 confirmed cat-and-dog-safe species (such as parlour palm, spider plant, money tree, areca palm, peacock calathea, and moth orchid) and never suggest toxic plants.',
+      'Yes. Choosing the pet-safe option acts as a strict filter backed by ASPCA toxicity records: the quiz will only recommend from our 17 confirmed cat-and-dog-safe species (such as parlour palm, spider plant, Pilea, Christmas cactus, money tree, areca palm, and moth orchid) and never suggest toxic plants.',
       'Se seleziono la presenza di cani o gatti, il test esclude rigorosamente le piante tossiche?',
-      'Sì. L’opzione sicurezza animali applica un filtro rigoroso basato sui dati ASPCA: il test propone solo le 15 specie confermate non tossiche per cani e gatti (come palma della fortuna, falangio, pachira, palma areca, calatea pavone e Phalaenopsis).',
+      'Sì. L’opzione sicurezza animali applica un filtro rigoroso basato sui dati ASPCA: il test propone solo le 17 specie confermate non tossiche per cani e gatti (come palma della fortuna, falangio, Pilea, cactus di Natale, pachira, palma areca e Phalaenopsis).',
     ],
     [
       '如果房间几乎没有阳光直射，应该选什么植物？',
@@ -130,8 +130,8 @@ export function renderQuizHub(i, url, t, plants, name, lightText) {
       copied: t('已复制你的选植测试结果链接', 'Quiz result link copied', 'Link risultato test copiato'),
       pngDone: t('已生成并下载 4:5 选植推荐分享图 (.png)', 'Saved 4:5 share card (.png)', 'Scheda condivisibile salvata (.png)'),
       pngEyebrow: t('5 步室内选植测试结果', '5-STEP HOUSEPLANT QUIZ', 'TEST SCELTA PIANTA'),
-      pngFooter: t('免费三语室内植物养护工具 · 40 种图鉴与 ASPCA 宠物安全核查', 'Free trilingual houseplant tools · Zero ads · ASPCA pet safety', 'Strumenti gratuiti senza pubblicità · Verifica sicurezza ASPCA'),
-      statusFmt: t('已为你从 40 种植物中筛选出前 {n} 名（首选：{top}）', 'Ranked top {n} from 40 species (Top pick: {top})', 'Selezionate le prime {n} su 40 specie (Scelta #1: {top})'),
+      pngFooter: t('免费三语室内植物养护工具 · 45 种图鉴与 ASPCA 宠物安全核查', 'Free trilingual houseplant tools · Zero ads · ASPCA pet safety', 'Strumenti gratuiti senza pubblicità · Verifica sicurezza ASPCA'),
+      statusFmt: t('已为你从 45 种植物中筛选出前 {n} 名（首选：{top}）', 'Ranked top {n} from 45 species (Top pick: {top})', 'Selezionate le prime {n} su 45 specie (Scelta #1: {top})'),
     },
   };
 
@@ -191,9 +191,9 @@ export function renderQuizHub(i, url, t, plants, name, lightText) {
 
   return `<p class="hub-lead">${esc(
     t(
-      '面对花市里几十种室内植物不知从哪一盆入手？回答下面 5 个日常居住问题（宠物安全、房间采光、浇水习惯、空间大小与喜好风格），30 秒从 40 种常见室内植物里算出最适合你家的 Top 3，并直接生成每盆的浇水周期与配土方案。',
-      'Not sure which houseplant will actually thrive in your home? Answer 5 quick questions about pets, window light, watering habits, space, and style to get your top 3 matches out of 40 houseplants—complete with pre-filled watering schedules and potting mix recipes.',
-      'Non sai quale pianta da appartamento sopravviverà davvero a casa tua? Rispondi a 5 domande rapide su animali, luce, abitudini di annaffiatura, spazio e stile per scoprire le 3 specie migliori tra 40 piante, con link pronti a calcolo acqua e substrato.'
+      '面对花市里几十种室内植物不知从哪一盆入手？回答下面 5 个日常居住问题（宠物安全、房间采光、浇水习惯、空间大小与喜好风格），30 秒从 45 种常见室内植物里算出最适合你家的 Top 3，并直接生成每盆的浇水周期与配土方案。',
+      'Not sure which houseplant will actually thrive in your home? Answer 5 quick questions about pets, window light, watering habits, space, and style to get your top 3 matches out of 45 houseplants—complete with pre-filled watering schedules and potting mix recipes.',
+      'Non sai quale pianta da appartamento sopravviverà davvero a casa tua? Rispondi a 5 domande rapide su animali, luce, abitudini di annaffiatura, spazio e stile per scoprire le 3 specie migliori tra 45 piante, con link pronti a calcolo acqua e substrato.'
     )
   )}</p>
 <form id="qz-form" class="wl-controls" aria-label="${esc(t('5 步选出最适合你家的室内植物', '5-question houseplant finder quiz', 'Test in 5 passi per scegliere la pianta ideale'))}">
@@ -251,7 +251,7 @@ export function renderQuizHub(i, url, t, plants, name, lightText) {
   <h2>${esc(t('新手明亮散射光推荐：吊兰、绿萝与袖珍椰子', 'Starter picks for bright indirect light', 'Scelte consigliate per luce diffusa'))}</h2>
   <p>${esc(
     t(
-      '启用 JavaScript 可根据你的 5 项条件从 40 种植物里精准打分排序；也可直接查看下方按场景整理的选植速查表。',
+      '启用 JavaScript 可根据你的 5 项条件从 45 种植物里精准打分排序；也可直接查看下方按场景整理的选植速查表。',
       'With JavaScript enabled, your top 3 ranked matches update live here—or jump straight into the lifestyle cheat sheet below.',
       'Con JavaScript attivo qui compaiono le tue 3 migliori scelte in tempo reale, oppure consulta subito la tabella rapida qui sotto.'
     )
@@ -276,7 +276,7 @@ ${cheatHtml}
 </section>
 <section class="hub-section hub-note" id="qz-more-tools">
   <h2>${esc(t('进一步精确选植与规划', 'Fine-tune your pick', 'Affina la tua scelta'))}</h2>
-  <p><a href="${url('window-light')}">${esc(t('按具体窗户朝向与距离测光 →', 'Measure exact window direction & distance →', 'Misura esposizione e distanza finestra →'))}</a> · <a href="${url('compare')}">${esc(t('40 种植物双株对比工具 →', 'Compare two plants side by side →', 'Confronta due piante →'))}</a> · <a href="${url('pet-safety')}">${esc(t('ASPCA 宠物安全全表 →', 'Full ASPCA pet-safety table →', 'Tabella sicurezza animali →'))}</a> · <a href="${url('tools')}">${esc(t('全部免费工具箱 →', 'All free plant tools →', 'Tutti gli strumenti gratuiti →'))}</a></p>
+  <p><a href="${url('window-light')}">${esc(t('按具体窗户朝向与距离测光 →', 'Measure exact window direction & distance →', 'Misura esposizione e distanza finestra →'))}</a> · <a href="${url('compare')}">${esc(t('45 种植物双株对比工具 →', 'Compare two plants side by side →', 'Confronta due piante →'))}</a> · <a href="${url('pet-safety')}">${esc(t('ASPCA 宠物安全全表 →', 'Full ASPCA pet-safety table →', 'Tabella sicurezza animali →'))}</a> · <a href="${url('tools')}">${esc(t('全部免费工具箱 →', 'All free plant tools →', 'Tutti gli strumenti gratuiti →'))}</a></p>
 </section>
 <section class="faq-section" id="qz-faq">
   <h2>${esc(t('新手选植常见问题', 'Houseplant finder FAQ', 'Domande frequenti sulla scelta delle piante'))}</h2>

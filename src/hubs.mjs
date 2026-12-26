@@ -131,12 +131,12 @@ export function renderToolsHub(i, url, t) {
   const calculators = [
     {
       href: url('watering-calc'),
-      badge: t('40 种 + .ics', '40 plants + .ics', '40 specie + .ics'),
-      title: t('40 种室内植物浇水周期计算器', '40-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (40 piante)'),
+      badge: t('45 种 + .ics', '45 plants + .ics', '45 specie + .ics'),
+      title: t('45 种室内植物浇水周期计算器', '45-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (45 piante)'),
       desc: t(
         '按具体植物、花盆大小、红陶/塑料/套盆材质、窗边光照与季节算出真实检查间隔与触发信号，并可一键导出 .ics 循环提醒。',
-        'Pick any of 40 houseplants plus pot size, terracotta/plastic material, window light, and season for realistic soil-check intervals and an .ics reminder.',
-        'Scegli tra 40 piante, vaso, terracotta o plastica, luce e stagione per stimare il ritmo di controllo del terriccio con promemoria .ics.'
+        'Pick any of 45 houseplants plus pot size, terracotta/plastic material, window light, and season for realistic soil-check intervals and an .ics reminder.',
+        'Scegli tra 45 piante, vaso, terracotta o plastica, luce e stagione per stimare il ritmo di controllo del terriccio con promemoria .ics.'
       ),
     },
     {
@@ -228,18 +228,18 @@ export function renderToolsHub(i, url, t) {
       title: t('5 步选植小测试：哪盆室内植物最适合你？', '5-step houseplant finder quiz', 'Test: quale pianta da interno fa per te?'),
       desc: t(
         '按猫狗安全、采光、浇水习惯、空间大小与风格偏好 30 秒算出 Top 3 推荐，直达浇水周期、配土配方与前 2 名双株对比。',
-        'Answer 5 quick lifestyle questions (pets, light, watering, space, vibe) to get your top 3 matches out of 40 houseplants with pre-filled tools.',
-        'Rispondi a 5 domande su animali, luce, acqua, spazio e stile per ottenere le 3 piante ideali tra 40 specie con strumenti pronti.'
+        'Answer 5 quick lifestyle questions (pets, light, watering, space, vibe) to get your top 3 matches out of 45 houseplants with pre-filled tools.',
+        'Rispondi a 5 domande su animali, luce, acqua, spazio e stile per ottenere le 3 piante ideali tra 45 specie con strumenti pronti.'
       ),
     },
     {
       href: url('compare'),
       badge: t('双株对比', 'Side by side', 'Confronto'),
-      title: t('40 种室内植物双株对比工具', 'Side-by-side houseplant comparison tool', 'Confronto tra due piante da interno'),
+      title: t('45 种室内植物双株对比工具', 'Side-by-side houseplant comparison tool', 'Confronto tra due piante da interno'),
       desc: t(
         '任选两盆植物（内置 8 组热门对决），同屏对比光照、ASPCA 猫狗安全性、耐旱度、湿度、株型与推荐配土并给出选购建议。',
-        'Compare any two of 40 houseplants on light, ASPCA pet safety, drought tolerance, humidity, size, and potting mix—with 8 popular matchups.',
-        'Confronta due delle 40 piante su luce, sicurezza animali ASPCA, siccità, umidità, dimensione e substrato ideale con 8 sfide popolari.'
+        'Compare any two of 45 houseplants on light, ASPCA pet safety, drought tolerance, humidity, size, and potting mix—with 8 popular matchups.',
+        'Confronta due delle 45 piante su luce, sicurezza animali ASPCA, siccità, umidità, dimensione e substrato ideale con 8 sfide popolari.'
       ),
     },
     {
@@ -267,9 +267,9 @@ export function renderToolsHub(i, url, t) {
       badge: t('窗向测光', 'Window matcher', 'Luce finestra'),
       title: t('窗向光照与房间选植匹配器', 'Window-light & room plant matcher', 'Abbinamento luce finestra e piante'),
       desc: t(
-        '选择南北半球、窗向、离窗距离与遮挡物，实时计算房间真实光照等级并匹配 40 种适合的植物（支持筛选猫狗安全）。',
-        'Pick hemisphere, window direction, distance from glass, and obstructions to compute your real light band and match 40 houseplants.',
-        'Scegli emisfero, esposizione della finestra, distanza dal vetro e ostacoli per stimare la luce reale e abbinare 40 piante.'
+        '选择南北半球、窗向、离窗距离与遮挡物，实时计算房间真实光照等级并匹配 45 种适合的植物（支持筛选猫狗安全）。',
+        'Pick hemisphere, window direction, distance from glass, and obstructions to compute your real light band and match 45 houseplants.',
+        'Scegli emisfero, esposizione della finestra, distanza dal vetro e ostacoli per stimare la luce reale e abbinare 45 piante.'
       ),
     },
     {
@@ -277,19 +277,19 @@ export function renderToolsHub(i, url, t) {
       badge: t('ASPCA 核查', 'ASPCA audit', 'Verifica ASPCA'),
       title: t('猫狗宠物安全植物自查与安全替代', 'Cat & dog pet-safety plant checker', 'Verifica piante sicure per cani e gatti'),
       desc: t(
-        '一键搜索 40 种常见室内植物的猫狗毒性与尖刺风险，遇到有毒植物自动推荐同光照无毒替代品种。',
-        'Search all 40 houseplants by common or Latin name for cat & dog safety, with instant same-light non-toxic swaps.',
-        'Cerca 40 piante da interno per nome comune o botanico e trova subito alternative sicure con la stessa luce.'
+        '一键搜索 45 种常见室内植物的猫狗毒性与尖刺风险，遇到有毒植物自动推荐同光照无毒替代品种。',
+        'Search all 45 houseplants by common or Latin name for cat & dog safety, with instant same-light non-toxic swaps.',
+        'Cerca 45 piante da interno per nome comune o botanico e trova subito alternative sicure con la stessa luce.'
       ),
     },
     {
       href: url('encyclopedia'),
-      badge: t('40 种图鉴', '40 species', '40 schede'),
+      badge: t('45 种图鉴', '45 species', '45 schede'),
       title: t('多维度室内植物筛选器', 'Multi-facet houseplant finder', 'Filtro piante per luce e cura'),
       desc: t(
         '按光照、宠物安全、耐旱出差、成熟株型与养护难度组合筛选，筛选条件可复制链接直接发给家人朋友。',
-        'Filter 40 plants by light, pet safety, drought tolerance, and mature size with shareable URL links.',
-        'Filtra 40 piante per luce, sicurezza animali, siccità e dimensione con URL condivisibile.'
+        'Filter 45 plants by light, pet safety, drought tolerance, and mature size with shareable URL links.',
+        'Filtra 45 piante per luce, sicurezza animali, siccità e dimensione con URL condivisibile.'
       ),
     },
     {
@@ -317,9 +317,9 @@ export function renderToolsHub(i, url, t) {
       badge: t('看图排查', 'Visual triage', 'Diagnosi visiva'),
       title: t('叶片症状视觉自查与单盆可打印养护卡', 'Visual leaf triage & printable care cards', 'Diagnosi visiva e schede stampabili'),
       desc: t(
-        '按黄叶、卷边、斑点或烂根现象定位排查指南，并在任意 40 个植物详情页一键打印贴盆养护卡。',
-        'Match yellow leaves, curling edges, spots, or mushy stems to targeted guides, or print a sitter card from any of the 40 plant pages.',
-        'Collega foglie gialle, bordi arricciati o marciume alla guida giusta oppure stampa la scheda da una delle 40 pagine pianta.'
+        '按黄叶、卷边、斑点或烂根现象定位排查指南，并在任意 45 个植物详情页一键打印贴盆养护卡。',
+        'Match yellow leaves, curling edges, spots, or mushy stems to targeted guides, or print a sitter card from any of the 45 plant pages.',
+        'Collega foglie gialle, bordi arricciati o marciume alla guida giusta oppure stampa la scheda da una delle 45 pagine pianta.'
       ),
     },
   ];
@@ -345,9 +345,9 @@ export function renderToolsHub(i, url, t) {
         id: 'tools',
         title: t('绿植养护指南 · 45 款免费室内植物工具箱', 'Plant Care Guide · 45 Free Houseplant Tools', 'Guida alle Piante · 45 Strumenti Gratuiti'),
         desc: t(
-          '免费无注册的室内植物配土配方、40 种浇水周期、补光灯测算、ASPCA 宠物安全与 26 项症状自查工具。',
-          'Free, ad-free houseplant calculators (potting mix, 40-plant watering, LED grow light), ASPCA pet-safety lookup & 26 symptom checks.',
-          'Calcolatori gratuiti senza pubblicità (substrato, annaffiature 40 piante, lampada LED), verifica sicurezza animali ASPCA e 26 diagnosi.'
+          '免费无注册的室内植物配土配方、45 种浇水周期、补光灯测算、ASPCA 宠物安全与 26 项症状自查工具。',
+          'Free, ad-free houseplant calculators (potting mix, 45-plant watering, LED grow light), ASPCA pet-safety lookup & 26 symptom checks.',
+          'Calcolatori gratuiti senza pubblicità (substrato, annaffiature 45 piante, lampada LED), verifica sicurezza animali ASPCA e 26 diagnosi.'
         ),
         url: absUrl('tools'),
       },
@@ -355,15 +355,15 @@ export function renderToolsHub(i, url, t) {
         id: 'pet-safety',
         title: t('猫狗宠物安全植物自查表（ASPCA 参考）', 'Cat & Dog Pet-Safety Plant Checker (ASPCA)', 'Verifica Piante Sicure per Cani e Gatti (ASPCA)'),
         desc: t(
-          '一键核查 40 种常见室内植物对猫狗的安全性，并自动匹配同光照无毒替代品种与应急指引。',
-          'Check 40 common houseplants against ASPCA toxicity records and instantly get same-light non-toxic swaps.',
-          'Controlla 40 piante da appartamento secondo i dati ASPCA e scopri subito alternative non tossiche adatte alla stessa luce.'
+          '一键核查 45 种常见室内植物对猫狗的安全性，并自动匹配同光照无毒替代品种与应急指引。',
+          'Check 45 common houseplants against ASPCA toxicity records and instantly get same-light non-toxic swaps.',
+          'Controlla 45 piante da appartamento secondo i dati ASPCA e scopri subito alternative non tossiche adatte alla stessa luce.'
         ),
         url: absUrl('pet-safety'),
       },
       {
         id: 'watering-calc',
-        title: t('40 种室内植物浇水周期计算器（含 .ics 提醒）', '40-Plant Watering Schedule Calculator (.ics)', 'Calcolatore Annaffiature 40 Piante (.ics)'),
+        title: t('45 种室内植物浇水周期计算器（含 .ics 提醒）', '45-Plant Watering Schedule Calculator (.ics)', 'Calcolatore Annaffiature 45 Piante (.ics)'),
         desc: t(
           '结合植物品种、花盆大小与材质、窗边光照与冬夏季节算出真实检查周期并下载 .ics 循环提醒。',
           'Estimate soil-check intervals by species, pot size, terracotta vs. plastic, light & season with recurring .ics reminders.',
@@ -406,8 +406,8 @@ export function renderToolsHub(i, url, t) {
         title: t('5 步选植小测试：哪盆室内植物最适合你？', '5-Step Houseplant Finder Quiz', 'Test in 5 Passi: Quale Pianta Fa per Te?'),
         desc: t(
           '按猫狗安全、采光、浇水习惯、空间与风格 30 秒匹配最适合你家的 Top 3 室内植物。',
-          'Match your top 3 houseplants from 40 species by pet safety, window light, watering habit, space & vibe.',
-          'Trova le 3 piante ideali tra 40 specie per sicurezza animali, luce, annaffiature, spazio e stile.'
+          'Match your top 3 houseplants from 45 species by pet safety, window light, watering habit, space & vibe.',
+          'Trova le 3 piante ideali tra 45 specie per sicurezza animali, luce, annaffiature, spazio e stile.'
         ),
         url: absUrl('quiz'),
       },
@@ -600,9 +600,9 @@ export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
 
   return `<p class="hub-lead">${esc(
     t(
-      '基于 ASPCA 猫狗毒理资料核对全站 40 种常见室内植物。输入植物中文名或学名立即核查安全性；查到有毒或带刺品种时，自动为你匹配同光照、好照料的无毒替代植物。',
-      'Check 40 common houseplants against ASPCA cat and dog toxicity guidance. Search by common or botanical name—whenever you look up a toxic or spiny plant, we automatically suggest non-toxic swaps suited to the same window light.',
-      'Verifica 40 piante da appartamento secondo i dati ASPCA per cani e gatti. Cerca per nome comune o botanico: per ogni pianta tossica o spinosa trovi subito alternative non tossiche adatte alla stessa luce.'
+      '基于 ASPCA 猫狗毒理资料核对全站 45 种常见室内植物。输入植物中文名或学名立即核查安全性；查到有毒或带刺品种时，自动为你匹配同光照、好照料的无毒替代植物。',
+      'Check 45 common houseplants against ASPCA cat and dog toxicity guidance. Search by common or botanical name—whenever you look up a toxic or spiny plant, we automatically suggest non-toxic swaps suited to the same window light.',
+      'Verifica 45 piante da appartamento secondo i dati ASPCA per cani e gatti. Cerca per nome comune o botanico: per ogni pianta tossica o spinosa trovi subito alternative non tossiche adatte alla stessa luce.'
     )
   )}</p>
 <div class="hub-stats hub-stats--pet" aria-label="${esc(t('宠物安全分类统计', 'Pet-safety breakdown', 'Riepilogo sicurezza animali'))}">
@@ -633,7 +633,7 @@ export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
 </section>
 <section id="pet-swap-panel" class="pet-swap-panel" aria-live="polite" hidden></section>
 <section class="hub-section" id="pet-list">
-  <h2>${esc(t('40 种常见室内植物猫狗安全清单', 'All 40 houseplants by cat & dog safety', 'Elenco di 40 piante per sicurezza animali'))}</h2>
+  <h2>${esc(t('45 种常见室内植物猫狗安全清单', 'All 45 houseplants by cat & dog safety', 'Elenco di 45 piante per sicurezza animali'))}</h2>
   <div id="pet-grid" class="pet-grid">
 ${cards}
   </div>
@@ -808,8 +808,8 @@ export function renderWindowLightHub(i, url, t, plants, name, lightText) {
     </label>
     <label for="wl-pet">${esc(t('猫狗宠物安全', 'Pet safety (cats & dogs)', 'Sicurezza animali'))}
       <select id="wl-pet">
-        <option value="all">${esc(t('不限（全部 40 种）', 'All 40 houseplants', 'Tutte le 40 piante'))}</option>
-        <option value="safe">${esc(t('仅看 ASPCA 猫狗无毒（15 种）', 'ASPCA cat & dog safe only (15)', 'Solo sicure per cani e gatti (15)'))}</option>
+        <option value="all">${esc(t('不限（全部 45 种）', 'All 45 houseplants', 'Tutte le 45 piante'))}</option>
+        <option value="safe">${esc(t('仅看 ASPCA 猫狗无毒（17 种）', 'ASPCA cat & dog safe only (17)', 'Solo sicure per cani e gatti (17)'))}</option>
       </select>
     </label>
     <label for="wl-water">${esc(t('浇水习惯偏好', 'Watering routine', 'Ritmo annaffiature'))}

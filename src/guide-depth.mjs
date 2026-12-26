@@ -39,7 +39,7 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
           )}</a></p>`
         : id === 'watering-guide'
           ? `<p class="depth-swaps"><a href="${url('watering-calc')}">${esc(
-              t('用 40 种室内植物浇水周期计算器按花盆材质与季节测算检查间隔 →', 'Estimate your pot’s exact check interval in the 40-Plant Watering Calculator →', 'Calcola il ritmo di controllo con il Calcolatore annaffiature (40 piante) →')
+              t('用 45 种室内植物浇水周期计算器按花盆材质与季节测算检查间隔 →', 'Estimate your pot’s exact check interval in the 45-Plant Watering Calculator →', 'Calcola il ritmo di controllo con il Calcolatore annaffiature (45 piante) →')
             )}</a></p>`
           : ['fertilizer-guide', 'travel-water'].includes(id)
             ? `<p class="depth-swaps"><a href="${url('calendar')}">${esc(

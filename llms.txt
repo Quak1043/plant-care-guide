@@ -1,26 +1,26 @@
 # Plant Care Guide (绿植养护指南 / Guida alle Piante)
 
-> Independent, zero-paywall trilingual (English, Italian, Chinese) houseplant care handbook with 40 species profiles, 31 troubleshooting guides, 27 collections, and 45 free offline-capable browser calculators and symptom checkers. English and Italian editions carry zero ads and zero third-party analytics trackers. Pet toxicity data is cross-checked against ASPCA Animal Poison Control; care guidance references UMN Extension, Penn State Extension, UF/IFAS, and the American Orchid Society.
+> Independent, zero-paywall trilingual (English, Italian, Chinese) houseplant care handbook with 45 species profiles, 31 troubleshooting guides, 27 collections, and 45 free offline-capable browser calculators and symptom checkers. English and Italian editions carry zero ads and zero third-party analytics trackers. Pet toxicity data is cross-checked against ASPCA Animal Poison Control; care guidance references UMN Extension, Penn State Extension, UF/IFAS, and the American Orchid Society.
 
 ## Editions & Sitemaps
-- [English Home](https://plant-care-guide.xyz/en-index.html) | [Plant Encyclopedia (40 species)](https://plant-care-guide.xyz/care-en.html) | [Sitemap EN](https://plant-care-guide.xyz/sitemap-en.xml)
-- [Italian Home](https://plant-care-guide.xyz/it-index.html) | [Enciclopedia Piante (40 specie)](https://plant-care-guide.xyz/care-it.html) | [Sitemap IT](https://plant-care-guide.xyz/sitemap-it.xml)
-- [Chinese Home](https://plant-care-guide.xyz/) | [植物百科（40 种）](https://plant-care-guide.xyz/encyclopedia.html) | [Sitemap ZH](https://plant-care-guide.xyz/sitemap-zh.xml)
+- [English Home](https://plant-care-guide.xyz/en-index.html) | [Plant Encyclopedia (45 species)](https://plant-care-guide.xyz/care-en.html) | [Sitemap EN](https://plant-care-guide.xyz/sitemap-en.xml)
+- [Italian Home](https://plant-care-guide.xyz/it-index.html) | [Enciclopedia Piante (45 specie)](https://plant-care-guide.xyz/care-it.html) | [Sitemap IT](https://plant-care-guide.xyz/sitemap-it.xml)
+- [Chinese Home](https://plant-care-guide.xyz/) | [植物百科（45 种）](https://plant-care-guide.xyz/encyclopedia.html) | [Sitemap ZH](https://plant-care-guide.xyz/sitemap-zh.xml)
 - [Editorial Standards & About](https://plant-care-guide.xyz/en-about.html) | [Sources & Credits](https://plant-care-guide.xyz/en-credits.html) | [Privacy](https://plant-care-guide.xyz/en-privacy.html)
 
 ## Flagship Free Interactive Tools (45 Tools Total)
 - [Free Houseplant Tools Hub (All 45 Tools)](https://plant-care-guide.xyz/en-tools.html): 9 calculators, 10 interactive wizards/planners, and 26 symptom checks + free club citation/embed card snippet. (ZH: https://plant-care-guide.xyz/tools.html | IT: https://plant-care-guide.xyz/it-tools.html)
-- [Cat & Dog Pet-Safety Plant Checker (ASPCA)](https://plant-care-guide.xyz/en-pet-safety.html): Search 40 houseplants for cat & dog toxicity with automatic same-light non-toxic swaps and emergency steps. (ZH: https://plant-care-guide.xyz/pet-safety.html | IT: https://plant-care-guide.xyz/it-pet-safety.html)
-- [40-Plant Watering Schedule Calculator](https://plant-care-guide.xyz/en-watering-calc.html): Estimate soil-check intervals by species, pot size, terracotta vs. plastic, light & season with recurring .ics reminders & PNG card export. (ZH: https://plant-care-guide.xyz/watering-calc.html | IT: https://plant-care-guide.xyz/it-watering-calc.html)
+- [Cat & Dog Pet-Safety Plant Checker (ASPCA)](https://plant-care-guide.xyz/en-pet-safety.html): Search 45 houseplants for cat & dog toxicity with automatic same-light non-toxic swaps and emergency steps. (ZH: https://plant-care-guide.xyz/pet-safety.html | IT: https://plant-care-guide.xyz/it-pet-safety.html)
+- [45-Plant Watering Schedule Calculator](https://plant-care-guide.xyz/en-watering-calc.html): Estimate soil-check intervals by species, pot size, terracotta vs. plastic, light & season with recurring .ics reminders & PNG card export. (ZH: https://plant-care-guide.xyz/watering-calc.html | IT: https://plant-care-guide.xyz/it-watering-calc.html)
 - [Potting Mix Recipe Generator](https://plant-care-guide.xyz/en-soil-mix.html): 8 plant-group substrate ratios (aroid, succulent, snake/ZZ, fern/calathea, floor tree, orchid, universal, cuttings) in litres & cups adjusted for humidity + PNG export. (ZH: https://plant-care-guide.xyz/soil-mix.html | IT: https://plant-care-guide.xyz/it-soil-mix.html)
 - [Indoor Grow-Light Distance & Daily Hours Calculator](https://plant-care-guide.xyz/en-grow-light.html): Estimate LED PPFD, daily timer hours, safe canopy height, leaf-scorch risk & monthly kWh by plant group, lamp wattage & ambient daylight. (ZH: https://plant-care-guide.xyz/grow-light.html | IT: https://plant-care-guide.xyz/it-grow-light.html)
-- [Window-Light & Room Plant Matcher](https://plant-care-guide.xyz/en-window-light.html): Compute real light band by hemisphere, window orientation, distance from glass & shade and match 40 houseplants. (ZH: https://plant-care-guide.xyz/window-light.html | IT: https://plant-care-guide.xyz/it-window-light.html)
+- [Window-Light & Room Plant Matcher](https://plant-care-guide.xyz/en-window-light.html): Compute real light band by hemisphere, window orientation, distance from glass & shade and match 45 houseplants. (ZH: https://plant-care-guide.xyz/window-light.html | IT: https://plant-care-guide.xyz/it-window-light.html)
 - [5-Step Houseplant Finder Quiz](https://plant-care-guide.xyz/en-quiz.html): Match top 3 houseplants by pet safety, light, watering habit, space & vibe with PNG result card export. (ZH: https://plant-care-guide.xyz/quiz.html | IT: https://plant-care-guide.xyz/it-quiz.html)
-- [Side-by-Side 40-Plant Comparison Tool](https://plant-care-guide.xyz/en-compare.html): Compare any two houseplants on light, ASPCA pet safety, drought tolerance, humidity, size & potting mix. (ZH: https://plant-care-guide.xyz/compare.html | IT: https://plant-care-guide.xyz/it-compare.html)
+- [Side-by-Side 45-Plant Comparison Tool](https://plant-care-guide.xyz/en-compare.html): Compare any two houseplants on light, ASPCA pet safety, drought tolerance, humidity, size & potting mix. (ZH: https://plant-care-guide.xyz/compare.html | IT: https://plant-care-guide.xyz/it-compare.html)
 - [Interactive Symptom & Pest Diagnosis Wizard](https://plant-care-guide.xyz/en-diagnose.html): Rank causes of yellow leaves, brown tips, root rot, pests, mould & bud blast with 60-second checks. (ZH: https://plant-care-guide.xyz/diagnose.html | IT: https://plant-care-guide.xyz/it-diagnose.html)
 - [12-Month Seasonal Care Calendar](https://plant-care-guide.xyz/en-calendar.html): Northern & Southern Hemisphere monthly watering, feeding, repotting & pest guide with printable checklist. (ZH: https://plant-care-guide.xyz/calendar.html | IT: https://plant-care-guide.xyz/it-calendar.html)
 
-## ASPCA Pet-Safe Houseplants (15 Non-Toxic to Cats & Dogs)
+## ASPCA Pet-Safe Houseplants (17 Non-Toxic to Cats & Dogs)
 - [Spider plant (Chlorophytum comosum)](https://plant-care-guide.xyz/en-plant-spider.html): Indirect light; ZH: https://plant-care-guide.xyz/plant-spider.html | IT: https://plant-care-guide.xyz/it-plant-spider.html
 - [Money tree (Pachira aquatica)](https://plant-care-guide.xyz/en-plant-fortune.html): Indirect light; ZH: https://plant-care-guide.xyz/plant-fortune.html | IT: https://plant-care-guide.xyz/it-plant-fortune.html
 - [Peacock plant (Calathea makoyana)](https://plant-care-guide.xyz/en-plant-peacock-calathea.html): Indirect light; ZH: https://plant-care-guide.xyz/plant-peacock-calathea.html | IT: https://plant-care-guide.xyz/it-plant-peacock-calathea.html
@@ -36,8 +36,10 @@
 - [Air plant (Tillandsia)](https://plant-care-guide.xyz/en-plant-tillandsia.html): Indirect light; ZH: https://plant-care-guide.xyz/plant-tillandsia.html | IT: https://plant-care-guide.xyz/it-plant-tillandsia.html
 - [Venus flytrap (Dionaea muscipula)](https://plant-care-guide.xyz/en-plant-sundew.html): Bright light; ZH: https://plant-care-guide.xyz/plant-sundew.html | IT: https://plant-care-guide.xyz/it-plant-sundew.html
 - [Pincushion moss (Leucobryum glaucum)](https://plant-care-guide.xyz/en-plant-moss.html): Low light; ZH: https://plant-care-guide.xyz/plant-moss.html | IT: https://plant-care-guide.xyz/it-plant-moss.html
+- [Christmas cactus (Schlumbergera truncata)](https://plant-care-guide.xyz/en-plant-christmas-cactus.html): Indirect light; ZH: https://plant-care-guide.xyz/plant-christmas-cactus.html | IT: https://plant-care-guide.xyz/it-plant-christmas-cactus.html
+- [Chinese money plant (Pilea peperomioides)](https://plant-care-guide.xyz/en-plant-pilea.html): Indirect light; ZH: https://plant-care-guide.xyz/plant-pilea.html | IT: https://plant-care-guide.xyz/it-plant-pilea.html
 
-## ASPCA Toxic Houseplants (17 Keep Out of Pet Reach)
+## ASPCA Toxic Houseplants (20 Keep Out of Pet Reach)
 - [Golden pothos (Epipremnum aureum)](https://plant-care-guide.xyz/en-plant-pothos.html): Low light; ZH: https://plant-care-guide.xyz/plant-pothos.html | IT: https://plant-care-guide.xyz/it-plant-pothos.html
 - [Snake plant (Sansevieria trifasciata)](https://plant-care-guide.xyz/en-plant-snake.html): Low light; ZH: https://plant-care-guide.xyz/plant-snake.html | IT: https://plant-care-guide.xyz/it-plant-snake.html
 - [Swiss cheese plant (Monstera deliciosa)](https://plant-care-guide.xyz/en-plant-monstera.html): Indirect light; ZH: https://plant-care-guide.xyz/plant-monstera.html | IT: https://plant-care-guide.xyz/it-plant-monstera.html
@@ -55,6 +57,9 @@
 - [Hyacinth (Hyacinthus orientalis)](https://plant-care-guide.xyz/en-plant-hyacinth.html): Bright light; ZH: https://plant-care-guide.xyz/plant-hyacinth.html | IT: https://plant-care-guide.xyz/it-plant-hyacinth.html
 - [Gardenia (Gardenia jasminoides)](https://plant-care-guide.xyz/en-plant-gardenia.html): Indirect light; ZH: https://plant-care-guide.xyz/plant-gardenia.html | IT: https://plant-care-guide.xyz/it-plant-gardenia.html
 - [Spineless yucca (Yucca elephantipes)](https://plant-care-guide.xyz/en-plant-yucca.html): Bright light; ZH: https://plant-care-guide.xyz/plant-yucca.html | IT: https://plant-care-guide.xyz/it-plant-yucca.html
+- [Peace lily (Spathiphyllum wallisii)](https://plant-care-guide.xyz/en-plant-peace-lily.html): Low light; ZH: https://plant-care-guide.xyz/plant-peace-lily.html | IT: https://plant-care-guide.xyz/it-plant-peace-lily.html
+- [Jade plant (Crassula ovata)](https://plant-care-guide.xyz/en-plant-jade.html): Bright light; ZH: https://plant-care-guide.xyz/plant-jade.html | IT: https://plant-care-guide.xyz/it-plant-jade.html
+- [String of pearls (Curio rowleyanus)](https://plant-care-guide.xyz/en-plant-string-of-pearls.html): Bright light; ZH: https://plant-care-guide.xyz/plant-string-of-pearls.html | IT: https://plant-care-guide.xyz/it-plant-string-of-pearls.html
 
 ## Caution / Spines / Multi-Genus Entries (8 Verify Exact Species)
 - [Rosette succulents (Succulent)](https://plant-care-guide.xyz/en-plant-succulent.html): Bright light; ZH: https://plant-care-guide.xyz/plant-succulent.html | IT: https://plant-care-guide.xyz/it-plant-succulent.html

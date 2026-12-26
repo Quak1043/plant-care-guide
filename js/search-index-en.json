@@ -280,6 +280,41 @@
     "keywords": "Leucobryum glaucum moss Low light pet-safe non-toxic cat dog safe pets compact small desk windowsill Why is the moss lifting in a foggy jar?"
   },
   {
+    "kind": "plant",
+    "title": "Peace lily",
+    "sub": "Plant · Low light · Toxic to pets",
+    "url": "en-plant-peace-lily.html",
+    "keywords": "Spathiphyllum wallisii peace lily Low light toxic poisonous keep away from cats dogs pets medium shelf hanging tabletop Why is my peace lily drooping dramatically?"
+  },
+  {
+    "kind": "plant",
+    "title": "Christmas cactus",
+    "sub": "Plant · Indirect light · Pet-safe",
+    "url": "en-plant-christmas-cactus.html",
+    "keywords": "Schlumbergera truncata christmas cactus Indirect light pet-safe non-toxic cat dog safe pets compact small desk windowsill Why are Christmas cactus segments limp and reddish?"
+  },
+  {
+    "kind": "plant",
+    "title": "Chinese money plant",
+    "sub": "Plant · Indirect light · Pet-safe",
+    "url": "en-plant-pilea.html",
+    "keywords": "Pilea peperomioides pilea Indirect light pet-safe non-toxic cat dog safe pets compact small desk windowsill Why are Pilea leaves cupping or curling?"
+  },
+  {
+    "kind": "plant",
+    "title": "Jade plant",
+    "sub": "Plant · Bright light · Toxic to pets",
+    "url": "en-plant-jade.html",
+    "keywords": "Crassula ovata jade Bright light toxic poisonous keep away from cats dogs pets drought tolerant low maintenance travel medium shelf hanging tabletop Why are jade plant leaves wrinkled or dotted white?"
+  },
+  {
+    "kind": "plant",
+    "title": "String of pearls",
+    "sub": "Plant · Bright light · Toxic to pets",
+    "url": "en-plant-string-of-pearls.html",
+    "keywords": "Curio rowleyanus string of pearls Bright light toxic poisonous keep away from cats dogs pets drought tolerant low maintenance travel medium shelf hanging tabletop Why is string of pearls rotting at the crown?"
+  },
+  {
     "kind": "guide",
     "title": "When does this pot need water?",
     "sub": "Care guide",
@@ -520,13 +555,13 @@
   {
     "kind": "tool",
     "title": "Side-by-side houseplant comparison tool",
-    "sub": "Tool · Compare 40 species on light, pet safety & care",
+    "sub": "Tool · Compare 45 species on light, pet safety & care",
     "url": "en-compare.html",
-    "keywords": "compare vs versus monstera pothos snake zz plant areca parlor palm fiddle leaf fig rubber plant which easier"
+    "keywords": "compare vs versus monstera pothos snake zz plant areca parlor palm fiddle leaf fig rubber plant peace lily pilea jade christmas cactus string of pearls which easier"
   },
   {
     "kind": "tool",
-    "title": "40-plant watering schedule calculator",
+    "title": "45-plant watering schedule calculator",
     "sub": "Tool · Pot size, terracotta vs plastic, light & .ics reminder",
     "url": "en-watering-calc.html",
     "keywords": "how often to water houseplant watering schedule frequency calculator terracotta plastic winter summer ics reminder"

@@ -478,5 +478,65 @@
       "Look for gaps beneath lifted edges and gently press them against the damp base.",
       "Cerca vuoti sotto i bordi rialzati e premili delicatamente sul fondo umido."
     ]
+  ],
+  "plant-peace-lily": [
+    [
+      "白掌垂叶时先用手指探入深层盆土，分清干轻缺水和潮重闷根。",
+      "Check deep soil moisture with a finger before watering a drooping peace lily.",
+      "Controlla l’umidità in profondità con un dito prima di bagnare uno spatifillo afflosciato."
+    ],
+    [
+      "白掌花苞自然转绿属正常老化，叶尖干褐则排查水质与干燥空气。",
+      "White spathes turning pale green age naturally; brown leaf tips point to dry air or tap salts.",
+      "Le spate che diventano verdi invecchiano naturalmente; punte secche indicano aria secca o sali."
+    ]
+  ],
+  "plant-christmas-cactus": [
+    [
+      "对比蟹爪兰饱满绿节与发红起皱节茎，先排查强晒与深层湿重。",
+      "Compare plump green Christmas cactus pads with reddish wrinkled ones to spot sun stress or rot.",
+      "Confronta segmenti verdi turgidi con quelli arrossati e grinzosi per distinguere sole forte o ristagni."
+    ],
+    [
+      "沿节间轻拧取下两三节健康绿茎，晾干后插入疏松树皮珍珠岩基质。",
+      "Twist off a clean 2–3 segment cutting at a joint and root it in airy bark-perlite mix.",
+      "Ruota delicatamente una talea di 2–3 segmenti al nodo e falla radicare in corteccia e perlite."
+    ]
+  ],
+  "plant-pilea": [
+    [
+      "镜面草朝窗倾斜或叶缘微卷时，每周转盆九十度并微调散射光距离。",
+      "Quarter-turn a leaning or cupping Pilea weekly and adjust its distance from bright glass.",
+      "Ruota di 90 gradi ogni settimana una Pilea inclinata o incurvata e regola la distanza dalla finestra."
+    ],
+    [
+      "等土面冒出的镜面草小侧芽长出独立细根与四五片叶后再分盆。",
+      "Wait until soil-line Pilea pups grow several leaves and fine roots before separating.",
+      "Attendi che i polloni di Pilea abbiano radici proprie e diverse foglie prima di separarli."
+    ]
+  ],
+  "plant-jade": [
+    [
+      "浇水前轻捏玉树下层厚叶：饱满硬挺继续等，略软微皱再彻底浇透。",
+      "Pinch-test a lower jade leaf before watering—wait until dry soil pairs with slight give.",
+      "Stringi delicatamente una foglia bassa dell’albero di giada: bagna solo se cede leggermente a terra asciutta."
+    ],
+    [
+      "玉树叶面整齐细小的白点多为排水孔排出的矿物质盐晶，轻擦即可。",
+      "Neat white crystal specks on jade leaves are usually harmless mineral salts from tap water.",
+      "I puntini bianchi ordinati sulle foglie di giada sono di solito sali minerali innocui dell’acqua."
+    ]
+  ],
+  "plant-string-of-pearls": [
+    [
+      "观察佛珠圆珠上的半透明小窗：敞开饱满忍住不浇，微瘪收窄再浇透。",
+      "Watch each pearl’s clear window slit—wait until slits narrow and beads soften before watering.",
+      "Osserva la finestrella traslucida delle perle: bagna solo quando si chiude e le sfere si ammorbidiscono."
+    ],
+    [
+      "把健壮佛珠藤条轻轻盘在明亮土面，让茎节生根把盆顶重新铺满。",
+      "Coil healthy strands onto sunlit gritty crown soil so nodes root and thicken the top.",
+      "Avvolgi i tralci sani sulla superficie luminosa del terriccio per rinfoltire la sommità del vaso."
+    ]
   ]
 }

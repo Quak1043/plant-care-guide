@@ -884,5 +884,116 @@
       "Keep a glass container out of direct afternoon sun. Choose a spot where you can see both the cushion edge and the moisture beneath it.",
       "Ripara il contenitore di vetro dal sole diretto del pomeriggio. Scegli un punto da cui vedere il bordo del cuscino e l’umidità sottostante."
     ]
+  },
+  "plant-peace-lily": {
+    "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+    "label": "Spathiphyllum",
+    "related": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-houseplants",
+    "sections": [
+      [
+        "Sudden dramatic droop: thirst or soggy roots?",
+        "Afflosciamento improvviso: sete o marciume?"
+      ],
+      [
+        "A peace lily signals thirst by letting every stalk sag over the pot rim, yet overwatered plants with suffocated roots collapse in almost the exact same pose. Lift the inner pot before reaching for the watering can and press a finger five centimetres deep beside the root crown.",
+        "Lo spatifillo segnala la sete piegando tutti i piccioli sul bordo del vaso, ma anche le radici soffocate dall’acqua provocano lo stesso collasso. Solleva il vaso interno prima di prendere l’annaffiatoio e controlla a cinque centimetri vicino alla corona."
+      ],
+      [
+        "If the pot feels light and crumbly dry, soak thoroughly in a sink and drain for fifteen minutes—healthy thirsty stems normally perk back upright within four to eight hours. If the root ball feels cold, heavy, and sour while leaves droop, unpot promptly to remove black mushy roots.",
+        "Se il vaso è leggero e asciutto, bagna lentamente nel lavello e lascia scolare quindici minuti: le piante assetate tornano erette in quattro-otto ore. Se invece la zolla è fredda, pesante e maleodorante, svasa subito per eliminare le radici nere e molli."
+      ]
+    ],
+    "setting": [
+      "Place peace lilies in bright indirect light for regular white blooms, or soft north light for foliage, well clear of curious cats and dogs.",
+      "Posiziona lo spatifillo in luce diffusa intensa per fioriture regolari o in luce morbida a nord per il fogliame, sempre lontano da cani e gatti."
+    ]
+  },
+  "plant-christmas-cactus": {
+    "url": "https://plants.ces.ncsu.edu/plants/schlumbergera-truncata/",
+    "related": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/cacti-and-succulents",
+    "sections": [
+      [
+        "Why flat segments wrinkle or drop winter buds",
+        "Segmenti grinzosi e caduta dei boccioli invernali"
+      ],
+      [
+        "Unlike desert cacti, Christmas cactus grows high on humid rainforest branches and develops limp, wrinkled pads from either bone-dry soil or root rot in dense heavy mix. Check whether reddish purple segments sit on the sunny window side, which usually points to excess glare rather than disease.",
+        "A differenza dei cactus desertici, il cactus di Natale vive sui rami umidi della foresta tropicale e mostra segmenti molli e grinzosi sia per siccità eccessiva sia per marciume in terricci pesanti. Verifica se il rossore compare solo sul lato rivolto al sole diretto."
+      ],
+      [
+        "Once flower buds swell in late autumn, keep the pot in one steady bright indirect location away from radiator heat and cold doorway drafts. Water gently whenever the top two centimetres feel dry, and wait until blooms finish before repotting or pinching stems.",
+        "Quando i boccioli si ingrossano in tardo autunno, lascia il vaso fermo in luce diffusa lontano da termosifoni e correnti fredde. Bagna delicatamente quando asciugano i primi due centimetri e rimanda eventuali rinvasi o talee a fine fioritura."
+      ]
+    ],
+    "setting": [
+      "Give holiday cacti bright filtered light in an airy bark-and-perlite blend, plus cool uninterrupted dark nights in autumn to set abundant buds.",
+      "Offri luce filtrata intensa in un substrato arioso con corteccia e perlite, insieme a notti fresche e buie in autunno per stimolare i boccioli."
+    ]
+  },
+  "plant-pilea": {
+    "url": "https://plants.ces.ncsu.edu/plants/pilea-peperomioides/",
+    "related": "https://extension.missouri.edu/publications/g6560",
+    "sections": [
+      [
+        "Cupping coin leaves and lopsided stems",
+        "Foglie incurvate a coppa e fusti inclinati"
+      ],
+      [
+        "Pilea peperomioides bends rapidly towards the nearest window, and its circular leaves often cup inward like shallow bowls when hit by harsh sun or warm drafts, or dome downward in dim, overly damp conditions. Compare the newest two fully expanded blades with older leaves below.",
+        "La Pilea peperomioides si inclina rapidamente verso la finestra più vicina e le foglie tonde si incurvano a coppa verso l’alto con sole forte o calore secco, oppure si piegano a ombrello con poca luce e terriccio troppo umido. Confronta sempre le due foglie nuove più recenti con quelle vecchie."
+      ],
+      [
+        "Shift the pot to bright indirect light a half metre back from intense glare, allow the top two to three centimetres to dry before soaking, and rotate ninety degrees every week. Existing cupped blades may stay slightly curved while fresh leaves flatten smoothly.",
+        "Sposta il vaso in luce diffusa a mezzo metro dal sole diretto forte, lascia asciugare i primi due-tre centimetri tra due bagnature e ruota il vaso di novanta gradi ogni settimana. Le vecchie foglie possono restare leggermente curve mentre le nuove cresceranno piane."
+      ]
+    ],
+    "setting": [
+      "Keep Pilea on a bright indirect sill or desk where you can spin the pot weekly and watch soil-line pups develop.",
+      "Tieni la Pilea su una scrivania o davanzale in luce diffusa dove poter ruotare il vaso ogni settimana e seguire i piccoli polloni alla base."
+    ]
+  },
+  "plant-jade": {
+    "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+    "related": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/cacti-and-succulents",
+    "sections": [
+      [
+        "Soft lower leaves and white leaf-pore dots",
+        "Foglie basse morbide e puntini bianchi sui pori"
+      ],
+      [
+        "Before watering a wrinkled jade plant, press the woody base at soil level to ensure it feels rock-solid and confirm the gritty mix is completely dry through the drainage holes. Tiny white specks aligned neatly across glossy green blades are usually mineral salts excreted naturally through leaf pores.",
+        "Prima di bagnare un albero di giada con foglie rugose, verifica che la base legnosa sia dura e che il substrato drenante sia asciutto fino ai fori di scolo. I piccoli puntini bianchi ordinati sulla lamina sono di norma sali minerali espulsi dai pori fogliari."
+      ],
+      [
+        "If the trunk is firm and soil bone dry, give a deep soak and let excess water drain completely—leaves normally firm back up within two to three days. If stems feel mushy or drop plump green leaves in damp soil, cut above the rot and callous healthy branches to re-root.",
+        "Con tronco sodo e terra asciutta, bagna a fondo e fai scolare bene: le foglie tornano turgide in due-tre giorni. Se invece i fusti sono molli o cadono foglie gonfie in terriccio umido, taglia sopra il marciume e fai cicatrizzare i rami sani per radicarli di nuovo."
+      ]
+    ],
+    "setting": [
+      "Give jade plants at least four hours of direct window light in a gritty terracotta pot, well out of reach of chewing pets.",
+      "Offri all’albero di giada almeno quattro ore di sole diretto in un vaso di terracotta con substrato drenante, fuori portata degli animali."
+    ]
+  },
+  "plant-string-of-pearls": {
+    "url": "https://plants.ces.ncsu.edu/plants/curio-rowleyanus/",
+    "related": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/cacti-and-succulents",
+    "sections": [
+      [
+        "Reading the pearl windows and saving a balding top",
+        "Leggere le finestrelle delle perle e salvare la sommità"
+      ],
+      [
+        "Most string of pearls failures begin invisibly on top of the pot when a tall shelf shades the crown while deep soil stays damp around shallow fine roots. Look closely at each bead’s translucent window line: wide glossy stripes mean the pearls are full and must not be watered yet.",
+        "Quasi tutti i problemi della pianta del rosario iniziano sulla sommità del vaso quando una mensola alta lascia la corona all’ombra mentre un vaso profondo resta bagnato attorno alle radici sottili. Osserva la sottile linea traslucida di ogni sfera: se è aperta e lucida, non bagnare ancora."
+      ],
+      [
+        "Lower the pot so bright light hits the soil surface directly, use a shallow terracotta bowl with gritty succulent mix, and water thoroughly only when soil is bone dry and windows narrow on slightly duller beads. Coil healthy green strands across bare patches so stem nodes root and refill the crown.",
+        "Abbassa il vaso affinché la luce intensa illumini direttamente la terra, scegli una ciotola bassa in terracotta con substrato molto drenante e bagna solo a terra asciutta quando le finestrelle si restringono. Avvolgi i fili sani sulle zone spoglie per far radicare nuovi nodi."
+      ]
+    ],
+    "setting": [
+      "Light the top surface of the pot as brightly as the hanging strands, and hang strictly above jumping reach of cats and dogs.",
+      "Illumina la sommità del vaso con la stessa intensità dei fili ricadenti e appendi la pianta ben oltre la portata di cani e gatti."
+    ]
   }
 }

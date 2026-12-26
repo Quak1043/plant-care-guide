@@ -553,6 +553,36 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-moss-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/plant-peace-lily.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peace-lily.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peace-lily-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peace-lily-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/plant-christmas-cactus.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-christmas-cactus.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-christmas-cactus-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-christmas-cactus-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/plant-pilea.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pilea.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pilea-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pilea-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/plant-jade.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jade.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jade-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jade-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/plant-string-of-pearls.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/category-foliage.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
@@ -859,6 +889,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-bird-of-paradise-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/en-plant-christmas-cactus.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-christmas-cactus.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-christmas-cactus-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-christmas-cactus-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/en-plant-dendrobium.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-dendrobium.webp</image:loc></image:image>
@@ -950,6 +986,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-hyacinth-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/en-plant-jade.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jade.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jade-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jade-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/en-plant-jasmine.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jasmine.webp</image:loc></image:image>
@@ -1006,6 +1048,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-parlor-palm-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/en-plant-peace-lily.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peace-lily.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peace-lily-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peace-lily-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/en-plant-peacock-calathea.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peacock-calathea.webp</image:loc></image:image>
@@ -1025,6 +1073,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-phalaenopsis.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-phalaenopsis-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-phalaenopsis-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/en-plant-pilea.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pilea.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pilea-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pilea-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/en-plant-pothos.html</loc>
@@ -1053,6 +1107,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/en-plant-string-of-pearls.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/en-plant-succulent.html</loc>
@@ -1519,6 +1579,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-bird-of-paradise-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/it-plant-christmas-cactus.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-christmas-cactus.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-christmas-cactus-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-christmas-cactus-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/it-plant-dendrobium.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-dendrobium.webp</image:loc></image:image>
@@ -1610,6 +1676,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-hyacinth-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/it-plant-jade.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jade.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jade-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jade-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/it-plant-jasmine.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-jasmine.webp</image:loc></image:image>
@@ -1666,6 +1738,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-parlor-palm-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/it-plant-peace-lily.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peace-lily.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peace-lily-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peace-lily-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/it-plant-peacock-calathea.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-peacock-calathea.webp</image:loc></image:image>
@@ -1685,6 +1763,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-phalaenopsis.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-phalaenopsis-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-phalaenopsis-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/it-plant-pilea.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pilea.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pilea-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-pilea-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/it-plant-pothos.html</loc>
@@ -1713,6 +1797,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/it-plant-string-of-pearls.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-pearls-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/it-plant-succulent.html</loc>

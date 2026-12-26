@@ -199,7 +199,7 @@ for page in root.glob('*.html'):
         assert markup.count('js/list-filter.js')==1,page
     if re.search(r'id="(?:plan|exposure)"',markup) and page.name.startswith(('en-','it-','care-')):
         assert 'js/editions.js' in markup,page
-assert readers==213,readers
+assert readers==228,readers
 print(readers,'reader controls and three responsive homepages verified')
 
 for prefix in ('','en-','it-'):
@@ -219,7 +219,7 @@ for prefix in ('','en-','it-'):
     start='/'+prefix+'index.html' if prefix else '/'
     directory=re.search(r'<section id="directory".*?</section>',pages[start],re.S)[0]
     links=re.findall(r'<a href="([^"]+)"',directory)
-    assert len(links)==len(set(links))==71,start
+    assert len(links)==len(set(links))==76,start
     for target in links:
         assert re.match(r'^(en-|it-)?',target)[0]==prefix,target
         assert 'class="read-options"' in pages['/'+target],target
@@ -240,12 +240,12 @@ for prefix in ('','en-','it-'):
             assert pages['/'+link].count('id="care-case"')==1,link
         targets.update(links)
     assert targets=={prefix+p['id']+'.html' for p in plants},prefix
-print('All 120 plant cases reachable from same-language care guides')
+print('All 135 plant cases reachable from same-language care guides')
 
 for prefix,hub in [('', '/encyclopedia.html'),('en-','/care-en.html'),('it-','/care-it.html')]:
     source=pages[hub]
     assert source.count('class="plant-question"')==len(plants)
-    assert '40' in re.search('<title>(.*?)</title>',source)[1]
+    assert '45' in re.search('<title>(.*?)</title>',source)[1]
     snippets=set()
     for plant in plants:
         path='/'+prefix+plant['id']+'.html'
@@ -259,7 +259,7 @@ for prefix,hub in [('', '/encyclopedia.html'),('en-','/care-en.html'),('it-','/c
             trail=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',detail)[1])
             assert trail['@type']=='BreadcrumbList'
             assert [urlsplit(item['item']).path for item in trail['itemListElement']]==['/'+prefix+'index.html',hub,path]
-print('120 plant questions, snippets and 80 localized breadcrumb trails verified')
+print('135 plant questions, snippets and 90 localized breadcrumb trails verified')
 
 rows=[line.split('|') for line in (root/'src/data/locales/checkpoints.txt').read_text('utf-8-sig').splitlines()]
 expected=set(guides)|set(profiles)|{p[1:-5] for p in pages if p.startswith('/category-')}
@@ -316,7 +316,7 @@ for path,source in pages.items():
         images=re.findall(r'property="og:image" content="https://plant-care-guide.xyz/([^"]+)"',source)
         assert len(images)==1 and (root/images[0]).is_file() and 'src="'+images[0]+'"' in source,path
         assert 'property="og:image:alt" content="' in source,path
-assert previews==216 and 'msvalidate.01' in pages['/']
+assert previews==231 and 'msvalidate.01' in pages['/']
 print('Verified',previews,'social images and all content alt attributes')
 for path,source in pages.items():
     chinese=bool(re.search(r'<html[^>]+lang="zh',source))

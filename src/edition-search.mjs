@@ -116,12 +116,12 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
       },
       {
         title: t('Side-by-side houseplant comparison tool', 'Confronto tra due piante da interno'),
-        sub: t('Tool · Compare 40 species on light, pet safety & care', 'Strumento · Confronta 40 specie su luce, animali e cure'),
+        sub: t('Tool · Compare 45 species on light, pet safety & care', 'Strumento · Confronta 45 specie su luce, animali e cure'),
         url: url('compare'),
-        keywords: t('compare vs versus monstera pothos snake zz plant areca parlor palm fiddle leaf fig rubber plant which easier', 'confronto vs monstera pothos sansevieria zamioculcas palma areca ficus lyrata elastica quale scegliere'),
+        keywords: t('compare vs versus monstera pothos snake zz plant areca parlor palm fiddle leaf fig rubber plant peace lily pilea jade christmas cactus string of pearls which easier', 'confronto vs monstera pothos sansevieria zamioculcas palma areca ficus lyrata elastica spatifillo pilea giada cactus di natale quale scegliere'),
       },
       {
-        title: t('40-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (40 piante)'),
+        title: t('45-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (45 piante)'),
         sub: t('Tool · Pot size, terracotta vs plastic, light & .ics reminder', 'Strumento · Vaso, terracotta o plastica, luce e promemoria .ics'),
         url: url('watering-calc'),
         keywords: t('how often to water houseplant watering schedule frequency calculator terracotta plastic winter summer ics reminder', 'ogni quanto annaffiare frequenza annaffiature calcolatore terracotta plastica estate inverno promemoria ics'),

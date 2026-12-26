@@ -1525,5 +1525,203 @@
       "humidity": "high",
       "size": "compact"
     }
+  },
+  {
+    "id": "plant-peace-lily",
+    "slug": "peace-lily",
+    "nameZh": "白掌",
+    "nameLa": "Spathiphyllum wallisii",
+    "aliases": [
+      "白掌",
+      "一帆风顺",
+      "白鹤芋",
+      "和平百合"
+    ],
+    "icon": "flower",
+    "image": "assets/encyclopedia/plant-peace-lily",
+    "light": "耐阴",
+    "difficulty": "新手",
+    "function": "观赏",
+    "summary": "耐阴观叶又开优雅白色佛焰苞花朵，缺水时会用“整盆低头”提醒你浇水，是客厅和卧室的热门新手植物。",
+    "care": {
+      "光照": "耐阴，明亮散射光开花更勤",
+      "温度": "18-28°C，不低于12°C",
+      "浇水": "表土干1-2cm或微垂再浇透",
+      "土壤": "疏松透气保水腐殖土"
+    },
+    "faq": "整盆垂头先摸深层土，干轻是缺水、湿重则是积水烂根。叶尖焦褐多因空气干燥或自来水氯盐，白色花苞转绿属正常自然老化。",
+    "tips": "白掌喜温暖微润与散射光，换过滤水或晾晒水能显著减少焦尖，花谢转绿后从花梗基部齐根剪除即可节省养分。",
+    "categories": [
+      "foliage",
+      "araceae",
+      "flowering",
+      "beginner",
+      "low-light",
+      "office"
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "low",
+      "humidity": "high",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "plant-christmas-cactus",
+    "slug": "christmas-cactus",
+    "nameZh": "蟹爪兰",
+    "nameLa": "Schlumbergera truncata",
+    "aliases": [
+      "蟹爪兰",
+      "圣诞仙人掌",
+      "锦上添花"
+    ],
+    "icon": "flower",
+    "image": "assets/encyclopedia/plant-christmas-cactus",
+    "light": "散射光",
+    "difficulty": "新手",
+    "function": "观赏",
+    "summary": "原产热带雨林的附生仙人掌，扁平带齿节茎优雅垂吊，每年秋冬短日照期绽放绚丽花朵，且对猫狗完全安全。",
+    "care": {
+      "光照": "明亮散射光，忌夏季烈日暴晒",
+      "温度": "15-26°C，秋季凉爽短日照促花",
+      "浇水": "表土干2cm浇透，比沙漠仙人掌更喜润",
+      "土壤": "树皮+珍珠岩+椰糠疏松附生土"
+    },
+    "faq": "节茎发红起皱可能是日照太晒或烂根失水；花苞期切忌频繁搬动花盆或受热风冷风冲击，否则极易整批掉蕾。",
+    "tips": "蟹爪兰不是沙漠仙人掌，切勿长期干成干柴或暴晒；秋季每天给 12–14 小时连续暗夜和 13–16°C 凉意即可满枝现蕾。",
+    "categories": [
+      "succulent",
+      "cactus",
+      "flowering",
+      "beginner",
+      "pet-safe",
+      "gift"
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "compact"
+    }
+  },
+  {
+    "id": "plant-pilea",
+    "slug": "pilea",
+    "nameZh": "镜面草",
+    "nameLa": "Pilea peperomioides",
+    "aliases": [
+      "镜面草",
+      "翠屏草",
+      "一点金",
+      "硬币草"
+    ],
+    "icon": "leaf",
+    "image": "assets/encyclopedia/plant-pilea",
+    "light": "散射光",
+    "difficulty": "新手",
+    "function": "观赏",
+    "summary": "叶片圆润平展如一枚枚绿色小铜币，极易在土面冒出可爱小侧芽分享给朋友，是北欧风家居与养宠家庭的网红安全绿植。",
+    "care": {
+      "光照": "明亮散射光，每周转盆防长歪",
+      "温度": "15-26°C，不低于10°C",
+      "浇水": "表土干2-3cm且盆轻再浇透",
+      "土壤": "疏松透气通用营养土+珍珠岩"
+    },
+    "faq": "叶片向内卷成碗状或外翻成伞状多与光照过强、过弱或温度波动有关；下部老叶随木质主干增高自然发黄属正常代谢。",
+    "tips": "镜面草趋光性极强，每次浇水顺手转盆 90 度就能养出圆球般对称的株型；土面冒出的侧芽长出 4–5 片叶即可分盆。",
+    "categories": [
+      "foliage",
+      "calathea",
+      "beginner",
+      "desktop-small",
+      "internet-famous",
+      "pet-safe"
+    ],
+    "traits": {
+      "pet": "safe",
+      "drought": "medium",
+      "humidity": "medium",
+      "size": "compact"
+    }
+  },
+  {
+    "id": "plant-jade",
+    "slug": "jade",
+    "nameZh": "玉树",
+    "nameLa": "Crassula ovata",
+    "aliases": [
+      "玉树",
+      "燕子掌",
+      "厚脸皮",
+      "玻璃翠"
+    ],
+    "icon": "tree",
+    "image": "assets/encyclopedia/plant-jade",
+    "light": "强光",
+    "difficulty": "新手",
+    "function": "招财",
+    "summary": "枝干粗壮易木质化成迷你小树桩，卵形肉质叶饱满油亮，阳光充足时叶缘泛红，极耐旱长寿，可陪伴家庭十几年。",
+    "care": {
+      "光照": "充足直射阳光，至少4小时光照",
+      "温度": "12-30°C，冬季不低于5°C",
+      "浇水": "土彻底干透、捏叶微软再浇透",
+      "土壤": "高颗粒多肉沙质土，排水极快"
+    },
+    "faq": "玉树耐旱极怕涝，盆土久湿最易落叶烂干；叶面零星白点多为正常排出的水垢盐晶，用湿布轻拭即可。",
+    "tips": "浇水前用两指轻捏下层厚叶：硬挺饱满继续等，略软起细纹再浇透；春夏季修剪过长枝条可养出老桩树形，剪下枝条晾干即插即活。",
+    "categories": [
+      "succulent",
+      "echeveria",
+      "beginner",
+      "lucky",
+      "sun-loving"
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "high",
+      "humidity": "low",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "plant-string-of-pearls",
+    "slug": "string-of-pearls",
+    "nameZh": "佛珠",
+    "nameLa": "Curio rowleyanus",
+    "aliases": [
+      "佛珠",
+      "情人泪",
+      "珍珠吊兰",
+      "绿之铃"
+    ],
+    "icon": "seedling",
+    "image": "assets/encyclopedia/plant-string-of-pearls",
+    "light": "强光",
+    "difficulty": "进阶",
+    "function": "观赏",
+    "summary": "翠绿圆珠串联成瀑布般垂坠藤帘，每颗小珠都有一条透光“小窗”辅助光合作用，适合高光窗台与浅陶盆悬吊养护。",
+    "care": {
+      "光照": "盆顶务必见明亮强光或温和直射",
+      "温度": "15-28°C，冬季控水耐8°C",
+      "浇水": "彻底干透且珠子透光缝收窄再浇",
+      "土壤": "高颗粒浅盆多肉土，透气快干"
+    },
+    "faq": "盆顶发黑烂茎是新手养佛珠最常见死因，多因盆太深、土不透气或浇水过勤；挂太高导致盆顶晒不到光也会迅速秃顶。",
+    "tips": "判断浇水看小珠上的半透明细缝：饱满张开继续忍，珠子变哑光微瘪、细缝收紧再底吸浸盆或沿边浇透。",
+    "categories": [
+      "succulent",
+      "vining-foliage",
+      "other-succulent",
+      "internet-famous",
+      "advanced",
+      "sun-loving"
+    ],
+    "traits": {
+      "pet": "toxic",
+      "drought": "high",
+      "humidity": "low",
+      "size": "medium"
+    }
   }
 ]

@@ -1,7 +1,7 @@
 const home=[
- ['室内植物养护指南｜黄叶、烂根排查与 40 种植物图鉴','从叶片白点、黄叶或根系发软开始自查。按植物查浇水和光照需求，跟着图解检查根团、选择花盆、处理绿萝烂根。'],
- ['Houseplant care guide | Yellow leaves, root rot and repotting','Start with a leaf symptom or look up one of 40 houseplants. Compare pest damage, check roots and work out whether your plant needs water or a larger pot.'],
- ['Piante da interno | Foglie gialle, marciume radicale e rinvaso','Consulta le schede di 40 piante da appartamento. Parti dai sintomi sulle foglie, controlla le radici e valuta quando annaffiare o cambiare vaso.']
+ ['室内植物养护指南｜黄叶、烂根排查与 45 种植物图鉴','从叶片白点、黄叶或根系发软开始自查。按植物查浇水和光照需求，跟着图解检查根团、选择花盆、处理绿萝烂根。'],
+ ['Houseplant care guide | Yellow leaves, root rot and repotting','Start with a leaf symptom or look up one of 45 houseplants. Compare pest damage, check roots and work out whether your plant needs water or a larger pot.'],
+ ['Piante da interno | Foglie gialle, marciume radicale e rinvaso','Consulta le schede di 45 piante da appartamento. Parti dai sintomi sulle foglie, controlla le radici e valuta quando annaffiare o cambiare vaso.']
 ];
 const featured={
  'fertilizer-guide':[

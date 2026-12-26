@@ -5,7 +5,7 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-// Per-species horticultural watering profiles for all 40 plants.
+// Per-species horticultural watering profiles for all 45 plants.
 // min/max = active-season (spring-summer) check interval in days in a medium plastic pot & indirect light.
 const PROFILES = {
   'plant-pothos': { min: 6, max: 9, mode: 'soil', cue: 'top2' },
@@ -48,6 +48,11 @@ const PROFILES = {
   'plant-tillandsia': { min: 7, max: 10, mode: 'airplant', cue: 'airplant' },
   'plant-sundew': { min: 2, max: 4, mode: 'bog', cue: 'bog' },
   'plant-moss': { min: 1, max: 2, mode: 'moss', cue: 'moss' },
+  'plant-peace-lily': { min: 4, max: 7, mode: 'moist', cue: 'top1' },
+  'plant-christmas-cactus': { min: 6, max: 10, mode: 'soil', cue: 'top2' },
+  'plant-pilea': { min: 6, max: 10, mode: 'soil', cue: 'top2' },
+  'plant-jade': { min: 12, max: 20, mode: 'dry', cue: 'bone_leaf' },
+  'plant-string-of-pearls': { min: 10, max: 16, mode: 'dry', cue: 'bone_leaf' },
 };
 
 export function wateringCalcFaqs(i) {
@@ -263,7 +268,7 @@ export function renderWateringCalcHub(i, url, t, plants, name) {
       copied: t('已复制当前浇水测算分享链接', 'Watering schedule link copied', 'Link calendario annaffiature copiato'),
       pngDone: t('已生成并下载 4:5 浇水周期分享图 (.png)', 'Saved 4:5 watering schedule card (.png)', 'Scheda annaffiature salvata (.png)'),
       pngEyebrow: t('室内植物浇水周期卡', 'HOUSEPLANT WATERING CARD', 'SCHEDA ANNAFFIATURE'),
-      pngFooter: t('免费三语室内植物浇水周期工具 · 40 种植物按盆与季节测算', 'Free trilingual watering estimator · 40 species by pot & season', 'Calcolatore gratuito annaffiature · 40 specie'),
+      pngFooter: t('免费三语室内植物浇水周期工具 · 45 种植物按盆与季节测算', 'Free trilingual watering estimator · 45 species by pot & season', 'Calcolatore gratuito annaffiature · 45 specie'),
       statusFmt: t('{name}：{range}', '{name}: {range}', '{name}: {range}'),
     },
   };
@@ -311,14 +316,14 @@ export function renderWateringCalcHub(i, url, t, plants, name) {
 
   return `<p class="hub-lead">${esc(
     t(
-      '别再死记硬背“每周浇一次水”把花浇死！选择全站 40 种具体室内植物之一，搭配你的花盆大小、花盆材质、窗边光照与当前季节，立刻算出更贴合实际环境的“检查盆土周期”、精准干湿触发信号，并可一键导出循环检查 .ics 手机日历提醒。',
-      'Stop killing plants with rigid “water every Sunday” schedules. Pick any of our 40 houseplants plus your pot size, pot material, window light, and season to estimate a realistic soil-check rhythm, exact dryness cue, and downloadable .ics calendar reminder.',
-      'Smetti di seguire calendari rigidi “ogni 7 giorni”. Scegli una delle 40 piante da interno insieme a misura e materiale del vaso, luce e stagione per calcolare un ritmo realistico di controllo del terriccio con promemoria .ics scaricabile.'
+      '别再死记硬背“每周浇一次水”把花浇死！选择全站 45 种具体室内植物之一，搭配你的花盆大小、花盆材质、窗边光照与当前季节，立刻算出更贴合实际环境的“检查盆土周期”、精准干湿触发信号，并可一键导出循环检查 .ics 手机日历提醒。',
+      'Stop killing plants with rigid “water every Sunday” schedules. Pick any of our 45 houseplants plus your pot size, pot material, window light, and season to estimate a realistic soil-check rhythm, exact dryness cue, and downloadable .ics calendar reminder.',
+      'Smetti di seguire calendari rigidi “ogni 7 giorni”. Scegli una delle 45 piante da interno insieme a misura e materiale del vaso, luce e stagione per calcolare un ritmo realistico di controllo del terriccio con promemoria .ics scaricabile.'
     )
   )}</p>
 <form id="wc-form" class="wl-controls" aria-label="${esc(t('计算室内植物浇水检查周期', 'Estimate houseplant watering check interval', 'Calcola frequenza controllo annaffiature'))}">
   <div class="wl-grid-inputs">
-    <label for="wc-plant">${esc(t('1. 选择具体植物（40 种）', '1. Choose houseplant (40 species)', '1. Scegli la pianta (40 specie)'))}
+    <label for="wc-plant">${esc(t('1. 选择具体植物（45 种）', '1. Choose houseplant (45 species)', '1. Scegli la pianta (45 specie)'))}
       <select id="wc-plant">${plantOptions}</select>
     </label>
     <label for="wc-size">${esc(t('2. 花盆大小', '2. Pot size', '2. Dimensione vaso'))}
@@ -367,7 +372,7 @@ export function renderWateringCalcHub(i, url, t, plants, name) {
   <p>${esc(cues[dataset[0].cue].trigger)}</p>
 </section>
 <section class="hub-section" id="wc-table-section">
-  <h2>${esc(t('40 种常见室内植物冬夏浇水检查周期总表', '40 houseplants: summer vs winter watering check table', 'Tabella completa: controllo annaffiature per 40 piante'))}</h2>
+  <h2>${esc(t('45 种常见室内植物冬夏浇水检查周期总表', '45 houseplants: summer vs winter watering check table', 'Tabella completa: controllo annaffiature per 45 piante'))}</h2>
   <p>${esc(
     t(
       '下表以中等尺寸带底孔盆、明亮散射光为基准；换用红陶盆或强光窗台会更快变干，换用大盆或暗处则需拉长周期。',

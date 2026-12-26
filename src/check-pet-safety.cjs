@@ -37,7 +37,7 @@ const { chromium } = require('playwright-core');
       // 2. Pet-safety checker & safe-swap finder
       await page.goto(`http://localhost/${prefix}pet-safety.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} pet-safety overflow`);
-      assert.equal(await page.locator('#pet-grid .pet-card').count(), 40);
+      assert.equal(await page.locator('#pet-grid .pet-card').count(), 45);
       assert.equal(await page.locator('#pet-swap-panel').isHidden(), true);
 
       // Search toxic snake plant -> auto-opens safe swaps including parlor palm
@@ -50,9 +50,9 @@ const { chromium } = require('playwright-core');
       assert.ok(swapLinks.includes(`${prefix}plant-parlor-palm.html`), `${prefix || 'zh'} snake plant swaps should include parlor palm`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} swap panel overflow`);
 
-      // Reset filters restores all 40 cards and clears URL params
+      // Reset filters restores all 45 cards and clears URL params
       await page.locator('#pet-clear').click();
-      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 40);
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 45);
       assert.equal(await page.locator('#pet-swap-panel').isHidden(), true);
       assert.equal(new URL(page.url()).search, '');
 
@@ -65,20 +65,20 @@ const { chromium } = require('playwright-core');
 
       // Filter by status=safe and verify URL persistence across reload
       await page.locator('[data-pet-status="safe"]').click();
-      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 15);
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 17);
       assert.equal(new URL(page.url()).searchParams.get('status'), 'safe');
 
       await page.reload();
-      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 15);
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 17);
       assert.equal(await page.locator('[data-pet-status="safe"]').getAttribute('aria-pressed'), 'true');
 
       // Combine with light=low -> 2 low-light pet-safe plants
       await page.locator('[data-pet-light="low"]').click();
       assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 2);
 
-      // Invalid URL params gracefully fall back to all 40
+      // Invalid URL params gracefully fall back to all 45
       await page.goto(`http://localhost/${prefix}pet-safety.html?status=bogus&light=nope&plant=plant-none`);
-      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 40);
+      assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 45);
       assert.equal(await page.locator('#pet-swap-panel').isHidden(), true);
 
       // 3. Plant profile depth section + pre-filled tool strip + clickable FAQs + safe-swap link at 320px
@@ -276,6 +276,14 @@ const { chromium } = require('playwright-core');
       for (const trust of ['about.html', 'contact.html', 'credits.html', 'privacy.html']) {
         await page.goto(`http://localhost/${prefix}${trust}`);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} ${trust} overflow`);
+      }
+
+      // 13. Newly added high-demand species (Peace Lily & Christmas Cactus) at 320px
+      for (const sp of ['plant-peace-lily.html', 'plant-christmas-cactus.html']) {
+        await page.goto(`http://localhost/${prefix}${sp}`);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} ${sp} overflow`);
+        assert.equal(await page.locator('#care-deep .depth-card').count(), 3);
+        assert.equal(await page.locator('#plant-faq details.faq').count(), 3);
       }
 
       assert.deepEqual(errors, [], `${prefix || 'zh'} page errors: ${errors.join('; ')}`);

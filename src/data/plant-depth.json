@@ -2198,5 +2198,280 @@
         ]
       }
     ]
+  },
+  "plant-peace-lily": {
+    "season": [
+      "春夏生长期（18–28°C）保持盆土均匀微润（表土干 1–2 cm 再浇透），每 3–4 周施一次半浓度均衡或促花液肥；秋冬日照缩短、室温降到 15–18°C 时拉长浇水间隔、停肥，并远离暖气热风与冰冷玻璃防止焦边。",
+      "During warm spring and summer growth (18–28°C), water thoroughly once the top 1–2 cm dries and feed every 3–4 weeks at half strength to support repeat white spathes. In cool autumn and winter, stretch watering intervals, pause fertiliser, and keep leaves away from cold windows and radiator blasts.",
+      "In primavera ed estate (18–28°C) bagna a fondo quando i primi 1–2 cm asciugano e concima ogni 3–4 settimane a mezza dose per favorire le spate bianche. In autunno e inverno dirada l’acqua, sospendi il concime e proteggi le foglie da termosifoni e vetri freddi."
+    ],
+    "propagation": [
+      "白掌无法叶插，最稳妥的方法是春季换盆时分株繁殖：脱盆轻抖旧土，用干净锋利刀具把紧密丛生的根茎分成数小丛，确保每丛都带至少 3–4 片健康叶片和完整白根，分别种入疏松保水的天南星科配土中，首周保持微润避强晒。",
+      "Peace lilies cannot be rooted from leaf cuttings—propagate by root division during spring repotting. Ease the root ball out, divide crowded crowns cleanly so each clump keeps at least 3–4 leaves and healthy white roots, pot into airy aroid mix, and keep evenly moist in soft light while establishing.",
+      "Lo spatifillo si propaga per divisione dei cespi al rinvaso primaverile, non da talea fogliare. Estrai la zolla e separa i ciuffi lasciando almeno 3–4 foglie e radici bianche sane per porzione, poi rinvasa in substrato arioso mantenendo umidità regolare in luce morbida."
+    ],
+    "pet": [
+      "白掌（Spathiphyllum）全株含不溶性草酸钙结晶，按 ASPCA 记录对猫狗有毒，啃食会引发口腔刺痛、流口水与呕吐（虽不像百合科真百合那样致急性肾衰，但仍须严格隔离）。养宠家庭可改选无毒的袖珍椰子、吊兰或蝴蝶兰。",
+      "Peace lilies (Spathiphyllum) contain insoluble calcium oxalate crystals that cause intense mouth irritation, drooling, and vomiting in cats and dogs (different from true Lilium kidney failure, yet still ASPCA-toxic). Keep strictly out of reach or choose a non-toxic swap below.",
+      "Lo spatifillo (Spathiphyllum) contiene cristalli insolubili di ossalato di calcio tossici per cani e gatti (irritazione orale, salivazione e vomito, secondo ASPCA). Tienilo fuori portata oppure scegli una delle alternative sicure qui sotto."
+    ],
+    "faq": [
+      {
+        "q": [
+          "白掌为什么只长绿叶一直不开白色花苞？",
+          "Why does my peace lily grow lush green leaves but stop producing white flowers?",
+          "Perché il mio spatifillo fa molte foglie verdi ma non produce più fiori bianchi?"
+        ],
+        "a": [
+          "九成是因为光线太暗。白掌虽能在阴暗角落存活，但孕育花苞需要明亮散射光（如东窗旁或距南窗 1–2 米处）；同时注意别长期单施高氮肥，春夏移到更亮位置并换均衡花肥通常 1–2 个月就会抽花箭。",
+          "Low light is the #1 culprit. Peace lilies survive in dim rooms, yet forming white spathes requires bright indirect light (near an east window or 1–2 m from bright glass). Pair brighter indirect light with balanced half-strength fertiliser in spring.",
+          "La causa principale è la poca luce: lo spatifillo sopravvive in ombra, ma per fiorire richiede luce diffusa intensa (vicino a una finestra a est o a 1–2 metri da una finestra luminosa) abbinata a concime bilanciato diluito in primavera."
+        ]
+      },
+      {
+        "q": [
+          "白掌的白色花苞慢慢变成绿色了，是生病了吗？",
+          "My peace lily’s white flowers turned green—is something wrong?",
+          "I fiori bianchi dello spatifillo sono diventati verdi: c’è un problema?"
+        ],
+        "a": [
+          "完全不是生病，这是正常自然花谢老化过程——白色佛焰苞在授粉或花期结束时会重新合成叶绿素转绿。等花苞开始泛黄发褐时，用干净剪刀沿花梗最基部齐根剪掉即可。",
+          "That is completely normal ageing—the white spathe is actually a modified leaf that gradually produces chlorophyll as the bloom finishes. Once it fades toward yellow or brown, snip the entire flower stalk cleanly near the base.",
+          "È un processo del tutto naturale: la spata bianca è una foglia modificata che torna a produrre clorofilla a fine fioritura. Quando inizia a ingiallire o imbrunire, taglia l’intero stelo fiorale alla base."
+        ]
+      },
+      {
+        "q": [
+          "白掌的“低头提醒浇水”可以每次都等它完全趴下再浇吗？",
+          "Should I wait for my peace lily to droop completely every single time before watering?",
+          "Conviene aspettare sempre che lo spatifillo si afflosci prima di annaffiarlo?"
+        ],
+        "a": [
+          "不建议次次等到整盆彻底趴倒。偶尔轻微低头无妨，但反复重度萎蔫会损伤细嫩毛细根并加速叶尖焦枯。摸清它每次在微微发软前一天盆土的干度和重量，提前半天浇透最养根。",
+          "Better not to push it to full collapse every week. Occasional wilting is forgiving, yet repeated severe wilt damages fine roots and browns tips. Learn how light the pot feels one day before drooping starts and water just ahead of collapse.",
+          "Meglio non farlo afflosciare fino al collasso ogni volta: appassimenti ripetuti danneggiano le radici fini e seccano le punte. Impara a riconoscere il peso leggero del vaso il giorno prima che ceda e bagna con un po’ di anticipo."
+        ]
+      }
+    ]
+  },
+  "plant-christmas-cactus": {
+    "season": [
+      "春夏活跃期（18–26°C）放明亮散射光处，土表干下 2 cm 即浇透，每月施一次稀释均衡肥促长新节；9–10 月想促冬花，连续 6–8 周保证夜间 12–14 小时无灯光完全黑暗和 13–16°C 凉爽夜温并略控水，现蕾后固定位置直到花谢。",
+      "In spring and summer (18–26°C), grow in bright indirect light, water when the top 2 cm dries, and feed monthly at half strength. For winter blooms, give 6–8 weeks in autumn of cool nights (13–16°C) and 12–14 hours of uninterrupted darkness, then keep the budding pot stationary until flowers finish.",
+      "In primavera ed estate (18–26°C) coltivalo in luce diffusa bagnando quando asciugano i primi 2 cm e concimando ogni mese a mezza dose. In autunno offri 6–8 settimane di notti fresche (13–16°C) e 12–14 ore di buio continuo per preparare i boccioli, poi non spostare il vaso."
+    ],
+    "propagation": [
+      "花谢后的春夏生长期最适合扦插：捏住健康枝条的节缝轻轻一拧取下 2–3 节呈 Y 形的茎段，放在阴凉处晾干切口 1–2 天，再将底节插进微润的松树皮+珍珠岩+椰糠基质中 2 cm 深，放明亮散射光处约 3–4 周即可稳健生根。",
+      "Propagate after blooming in spring or summer by gently twisting off healthy 2–3 segment cuttings right at a joint. Let the cut callous 1–2 days in shade, then tuck the bottom segment 2 cm deep into lightly damp bark-perlite-coir mix in bright indirect light; roots usually anchor in 3–4 weeks.",
+      "Dopo la fioritura in primavera o estate ruota delicatamente talee sane di 2–3 segmenti al nodo, lascia cicatrizzare per 1–2 giorni all’ombra e inserisci il segmento basale per 2 cm in un mix arioso appena umido di corteccia, perlite e cocco: radica in 3–4 settimane."
+    ],
+    "pet": [
+      "蟹爪兰（Schlumbergera truncata）经 ASPCA 确认对猫狗完全无毒，且没有沙漠仙人掌的刚硬扎手长刺，是冬季既能赏花又能让养宠家庭安心摆放的理想室内花。",
+      "Christmas cactus (Schlumbergera truncata) is confirmed non-toxic to cats and dogs by the ASPCA and lacks sharp desert spines—making it one of the best pet-safe winter flowering houseplants.",
+      "Il cactus di Natale (Schlumbergera truncata) è confermato non tossico per cani e gatti secondo ASPCA e non presenta spine rigide, risultando una delle migliori piante fiorite invernali per case con animali."
+    ],
+    "faq": [
+      {
+        "q": [
+          "蟹爪兰花苞刚长满枝头却一个个掉落怎么回事？",
+          "Why are my Christmas cactus buds dropping off right before opening?",
+          "Perché i boccioli del mio cactus di Natale cadono prima di aprirsi?"
+        ],
+        "a": [
+          "最常见诱因是温度骤变（贴近暖气、靠近冷风门窗）、突然大换摆放方向，或盆土忽干忽涝。一旦看到枝尖显蕾，把花盆固定在 16–22°C 明亮散射光位、保持均匀微润且不再大角度转动或换盆。",
+          "Sudden temperature swings (heaters or cold drafts), moving or turning the pot sharply, or swinging between parched and soggy soil trigger bud drop. Once buds form, keep it stationary at 16–22°C in bright indirect light with steady mild moisture.",
+          "Sbalzi termici (termosifoni o spifferi freddi), spostamenti improvvisi del vaso o alternanza tra troppo asciutto e fradicio provocano la caduta dei boccioli. Una volta comparsi i boccioli lascia il vaso fermo a 16–22°C con umidità regolare."
+        ]
+      },
+      {
+        "q": [
+          "蟹爪兰的绿茎节晒得发紫发红了，是好事还是晒伤？",
+          "My Christmas cactus segments turned reddish-purple—is that sun stress?",
+          "I segmenti del mio cactus di Natale sono diventati rosso-viola: è troppo sole?"
+        ],
+        "a": [
+          "多为强光过晒或轻度缺水、低温引发的应激花青素反应。蟹爪兰原产树荫附生环境，退离正午烈日直晒、移回明亮散射光并稳定浇水后，数周内节茎通常会逐步恢复饱满翠绿。",
+          "Yes—reddish-purple shading is usually light stress from direct midday sun, sometimes combined with dry soil or chill. Move it back into bright filtered light and resume even watering; healthy green tone returns over a few weeks.",
+          "Sì, la tinta rosso-viola indica di solito stress da sole diretto forte, spesso unito a secco o freddo. Riportalo in luce filtrata intensa con irrigazioni regolari e il verde tornerà gradualmente."
+        ]
+      },
+      {
+        "q": [
+          "怎么区分蟹爪兰（感恩节仙人掌）和真正的圣诞仙人掌？",
+          "What is the difference between Thanksgiving cactus and Christmas cactus?",
+          "Qual è la differenza tra cactus del Ringraziamento e cactus di Natale?"
+        ],
+        "a": [
+          "看叶缘锯齿最准：花市最常见、节缘带尖锐“蟹爪状”小锯齿的是 Schlumbergera truncata（欧美常称 Thanksgiving cactus，中文统称蟹爪兰），11–12 月开花；节缘平滑呈波浪圆弧的是 S. × buckleyi（真圣诞仙人掌），养护、促花与宠物安全性完全一致。",
+          "Check the stem margins: pointed claw-like teeth along each segment identify Schlumbergera truncata (Thanksgiving cactus, sold widely all winter), while smooth scalloped edges belong to S. × buckleyi (true Christmas cactus). Care, blooming cues, and ASPCA pet safety are identical.",
+          "Osserva il bordo dei segmenti: dentelli appuntiti identificano Schlumbergera truncata, mentre bordi arrotondati e morbidi appartengono a S. × buckleyi. Cure, stimolo alla fioritura e sicurezza per animali sono identici."
+        ]
+      }
+    ]
+  },
+  "plant-pilea": {
+    "season": [
+      "春夏生长期（16–26°C）放明亮散射光处，表土干 2–3 cm 且提盆变轻再浇透，每月施一次半浓度通用液肥，每周顺时针转盆 90 度防向窗歪斜；秋冬光照变弱后延长浇水间隔并停肥，避免贴近冷玻璃和暖气风口。",
+      "In spring and summer (16–26°C), place in bright indirect light, water when the top 2–3 cm dries, feed monthly at half strength, and rotate 90 degrees weekly for symmetry. In autumn and winter, stretch watering intervals, pause fertiliser, and keep away from icy glass or heater drafts.",
+      "In primavera ed estate (16–26°C) tienila in luce diffusa bagnando quando i primi 2–3 cm sono asciutti, concimando a mezza dose una volta al mese e ruotandola di 90 gradi ogni settimana. In inverno dirada l’acqua, sospendi il concime ed evita vetri freddi."
+    ],
+    "propagation": [
+      "镜面草素有“分享植物（Pass-it-on plant）”之称，春夏会在土面和老干基部不断冒出小侧芽（Pups）。等小苗长出 4–5 片圆叶、高约 5–8 cm 后，用消毒小刀沿土下 2–3 cm 处连带细根切离，直接种入装有透气营养土的小盆（或先水插生根一周再上土）即可。",
+      "Known as the “pass-it-on plant”, Pilea naturally sprouts baby offshoots (pups) around its base all spring and summer. Once a pup reaches 5–8 cm tall with 4–5 round leaves, slice its underground stem 2–3 cm below soil level with a clean blade—keeping attached roots—and pot directly into a small airy container.",
+      "Nota come pianta dell’amicizia, emette numerosi polloni basali in primavera ed estate. Quando un pollone raggiunge 5–8 cm con 4–5 foglie tonde, recidi il fusto sotterraneo 2–3 cm sotto terra conservando le radici e invasalo subito in un vasetto con substrato arioso."
+    ],
+    "pet": [
+      "镜面草（Pilea peperomioides）经 ASPCA 确认对猫狗完全无毒，体型小巧可爱，是养宠家庭书桌、窗台和北欧风书架的满分安全之选。",
+      "Chinese money plant (Pilea peperomioides) is confirmed non-toxic to cats and dogs by the ASPCA—an ideal compact, pet-safe pick for desks, shelves, and bright windowsills.",
+      "La Pilea peperomioides è confermata non tossica per cani e gatti secondo ASPCA: una scelta compatta e sicura per scrivanie, mensole e davanzali luminosi."
+    ],
+    "faq": [
+      {
+        "q": [
+          "镜面草底下的老叶一片片发黄脱落，顶部却在长新叶，正常吗？",
+          "Lower leaves on my Pilea keep yellowing and dropping while new top leaves grow—is that normal?",
+          "Le foglie basse della mia Pilea ingialliscono e cadono mentre in alto ne nascono di nuove: è normale?"
+        ],
+        "a": [
+          "偶尔脱落一两片最底层老叶是镜面草形成木质小树干的正常代谢；但如果一次连续黄掉多片，多半是浇水偏勤闷根或生长期长期缺氮肥。确认土下 2–3 cm 干透再浇，并在春夏按月补半浓度平衡液肥。",
+          "Losing an occasional oldest bottom leaf is normal as Pilea builds a woody mini-trunk. However, rapid multi-leaf yellowing usually signals overwatering or mild nitrogen depletion during spring growth—let the top 2–3 cm dry between drinks and resume diluted monthly feeding.",
+          "Perdere di tanto in tanto una vecchia foglia basale è normale mentre il fusto si lignifica. Se invece ne ingialliscono molte insieme, controlla gli eccessi d’acqua e riprendi una concimazione diluita mensile in primavera."
+        ]
+      },
+      {
+        "q": [
+          "镜面草叶背长出一颗颗白色小结晶，是虫卵还是正常现象？",
+          "What are the tiny white dots on the back of my Pilea leaves?",
+          "Cosa sono i puntini bianchi sul retro delle foglie della Pilea?"
+        ],
+        "a": [
+          "如果白点均匀分布在叶背细小气孔位置、质地干脆不发黏也不爬动，那是镜面草正常排出多余水中矿物质的盐晶（水孔排盐），绝不是虫害！改用过滤水或雨水即可减少；只有看到黏腻白棉絮才需按粉蚧处理。",
+          "Neatly spaced dry white crystals sitting over leaf pores on the underside are completely harmless mineral deposits excreted from tap water—not pests. Switching to filtered water reduces them; only sticky cottony clusters in leaf joints indicate mealybugs.",
+          "Puntini bianchi secchi distribuiti ordinatamente sul retro sono semplici sali minerali espulsi dai pori con l’acqua di rubinetto, del tutto innocui. Passare ad acqua filtrata li riduce; solo ciuffi cotonosi appiccicosi indicano cocciniglia."
+        ]
+      },
+      {
+        "q": [
+          "镜面草旁边冒出很多小侧芽，必须全部剪掉吗？",
+          "Do I have to cut off the baby pups growing around my Pilea?",
+          "Devo per forza tagliare tutti i polloni che crescono attorno alla Pilea?"
+        ],
+        "a": [
+          "完全不必！留着小侧芽能让花盆下面爆成茂密丰满的圆叶丛，遮住日渐长高的光秃老杆；只有想送朋友或盆面太拥挤时，再按需分出几棵独立上盆即可。",
+          "Not at all! Leaving pups in the pot creates a lush, bushy mound that naturally hides the bare lower trunk as the mother plant ages. Remove only the ones you want to share or when the pot becomes tightly crowded.",
+          "No: lasciare i polloni crea un cespuglio fitto e pieno che nasconde naturalmente il fusto basso man mano che la pianta madre cresce. Separali solo se vuoi regalarli o quando il vaso è troppo affollato."
+        ]
+      }
+    ]
+  },
+  "plant-jade": {
+    "season": [
+      "春夏生长期（18–30°C）放向阳窗台每天享 4 小时以上直射光，待高颗粒土彻底干透、下层叶轻捏微软再浇透，每 1–2 个月施极淡多肉肥；冬季气温降到 10–15°C 生长放缓，大幅拉长浇水至 3–5 周一次并停肥，保持 5°C 以上安全越冬。",
+      "In warm spring and summer growth (18–30°C), give 4+ hours of direct sun, soak thoroughly only when gritty mix is bone dry and lower leaves have slight give, and feed lightly every 1–2 months. In cool winter (10–15°C), cut watering back to every 3–5 weeks, pause fertiliser, and protect from frost.",
+      "In primavera ed estate (18–30°C) offri almeno 4 ore di sole diretto, bagna a fondo solo a substrato drenante asciutto con foglie basse leggermente cedevoli e concima poco ogni 1–2 mesi. In inverno dirada a 3–5 settimane, sospendi il concime e proteggi dal gelo."
+    ],
+    "propagation": [
+      "玉树枝插与叶插成功率都极高：春夏剪取 6–10 cm 健壮枝条（或掰下完整饱满老叶），放在通风散射光处晾干切口 3–5 天直至形成干爽愈伤组织，再插入干燥透气颗粒土中；枝插约 2–3 周后首次沿边少量给水，1 个月即可扎稳根系。",
+      "Jade plants root effortlessly from stem or leaf cuttings in spring and summer. Take a firm 6–10 cm branch tip (or intact plump leaf), air-dry in shade for 3–5 days until a dry callous seals the wound, set into dry gritty succulent mix, and wait 1–2 weeks before offering light rim water.",
+      "L’albero di giada radica facilmente in primavera ed estate da talea di ramo (6–10 cm) o di foglia intera. Lascia asciugare il taglio all’ombra per 3–5 giorni finché si cicatrizza, poi inserisci in substrato drenante asciutto attendendo 1–2 settimane prima di inumidire appena il bordo."
+    ],
+    "pet": [
+      "玉树（Crassula ovata）按 ASPCA 毒理记录对猫狗有毒，误食可能引起呕吐、精神萎靡与共济失调。请置于猫狗够不到的高窗台，养宠家庭可改选同样耐旱紧凑且无毒的玉露或生石花。",
+      "Jade plant (Crassula ovata) is toxic to cats and dogs according to the ASPCA, potentially causing vomiting, lethargy, and incoordination if chewed. Keep on pet-inaccessible sunny sills or choose non-toxic Haworthia instead.",
+      "L’albero di giada (Crassula ovata) è tossico per cani e gatti secondo ASPCA (può provocare vomito e abbattimento). Tienilo fuori portata su davanzali alti oppure scegli una Haworthia non tossica."
+    ],
+    "faq": [
+      {
+        "q": [
+          "玉树好好的突然一片片掉饱满健康的绿叶，为什么？",
+          "Why is my jade plant dropping firm, healthy-looking green leaves?",
+          "Perché il mio albero di giada perde foglie verdi ancora sode e sane?"
+        ],
+        "a": [
+          "多半是浇水偏勤、盆土排水太差或长期缺光导致根系受压。检查底孔与盆土深层湿度：如果仍潮重，立刻停水通风，必要时换含 65% 以上颗粒的多肉土和透气红陶盆，并移回每天 4 小时以上光照窗位。",
+          "Sudden drop of plump green leaves almost always signals overwatering, heavy compacted soil, or dim light stressing roots. Stop watering immediately, verify drainage, repot into gritty 65%+ mineral mix in breathable terracotta if damp, and move into bright direct light.",
+          "La caduta improvvisa di foglie verdi e gonfie indica quasi sempre eccesso d’acqua, terriccio pesante o poca luce. Sospendi subito le annaffiature, verifica il drenaggio, passa a un substrato molto drenante in terracotta e aumenta il sole diretto."
+        ]
+      },
+      {
+        "q": [
+          "玉树怎么修剪才能养出粗壮有型的迷你老桩小树？",
+          "How do I prune a jade plant to encourage a thick, tree-like trunk?",
+          "Come potare l’albero di giada per ottenere un tronco robusto a alberello?"
+        ],
+        "a": [
+          "在春夏强光生长期，用消毒剪刀在任意一节环纹上方 5 mm 处剪短过长徒长枝，切口下方通常会分叉长出两根新侧枝；适当疏除主干底部细弱小枝、配合充足日照与稍紧的红陶盆，主干几年内就会越养越粗。",
+          "During bright spring–summer growth, snip leggy tips cleanly 5 mm above a stem ring (node)—each cut typically forks into two new side branches. Pair light annual pruning with abundant sun and a snug terracotta pot so the main trunk thickens steadily.",
+          "In primavera ed estate accorcia i rami lunghi 5 mm sopra un anello nodale: da ogni taglio nasceranno di solito due nuovi rami laterali. Abbina potature leggere, tanto sole e un vaso in terracotta proporzionato per far ingrossare il tronco."
+        ]
+      },
+      {
+        "q": [
+          "室内养的玉树有机会开花吗？",
+          "Can an indoor jade plant actually bloom?",
+          "Un albero di giada coltivato in casa può fiorire?"
+        ],
+        "a": [
+          "可以，但需要植株成熟（通常养满 3–5 年以上）且在秋季经历充足强光照、夜间 10–13°C 凉爽温差与适度控水，秋冬之交就可能开出一簇簇淡粉或纯白星形小花。",
+          "Yes—mature plants (typically 3–5+ years old) can burst into starry white-to-pink winter flowers when they receive strong sunlight all summer followed by cool autumn nights (10–13°C) and sparser watering.",
+          "Sì: gli esemplari maturi (almeno 3–5 anni) possono produrre mazzetti di fiorellini bianchi o rosati a fine autunno-inverno se ricevono molto sole estivo seguito da notti fresche autunnali (10–13°C) e poca acqua."
+        ]
+      }
+    ]
+  },
+  "plant-string-of-pearls": {
+    "season": [
+      "春秋凉暖生长期（15–26°C）状态最旺，给盆顶充足明亮强光或柔和晨晒，待浅盆高颗粒土干透、珠子小窗收窄再彻底浇透；夏季闷热超过 30°C 偏半休眠，移避午后烈日并拉长浇水防闷烂；冬季 10–15°C 保持明亮少水过冬。",
+      "String of pearls grows most actively in mild spring and autumn (15–26°C): keep the soil crown brightly lit and soak deeply only when gritty mix is bone dry and clear bead slits close. In hot humid summers (30°C+) or cool winters, shade from harsh midday heat and water much more sparingly.",
+      "Cresce con vigore in primavera e autunno miti (15–26°C): illumina bene la sommità del vaso e bagna a fondo solo a substrato asciutto quando le finestrelle delle perle si chiudono. In estati afose oltre 30°C e in inverno riduci molto le annaffiature."
+    ],
+    "propagation": [
+      "佛珠极其容易通过“盘藤压条”或枝段土插繁殖：春夏剪下 8–12 cm 健康藤条，去掉末端两三颗小珠露出茎节，直接平放在微潮的高颗粒多肉土表面并用发卡或小铁丝 U 形固定，放明亮散射光处每几天轻喷表层水雾，2–3 周节点就会生出细根并抽新藤。",
+      "String of pearls propagates effortlessly by soil-layering or stem cuttings in spring and autumn. Trim an 8–12 cm healthy strand, strip 2–3 pearls at the base to expose bare nodes, lay the strand flat on lightly damp gritty mix, pin nodes down gently, and keep in bright light—tiny roots form in 2–3 weeks.",
+      "Si propaga facilmente in primavera e autunno con talee da 8–12 cm: rimuovi 2–3 perle alla base per scoprire i nodi, adagia il tralcio su substrato drenante appena umido fissandolo leggermente alla superficie in luce intensa; le radici compaiono in 2–3 settimane."
+    ],
+    "pet": [
+      "佛珠（Curio / Senecio rowleyanus）按 ASPCA 毒理记录对猫狗有毒，汁液和圆珠误食会引发流口水、呕吐、腹泻及皮肤刺激，务必高挂在宠物跳跃够不到的位置（且留意掉落到地面的散珠）。养宠家庭可改选同样垂吊且无毒的吊兰或球兰。",
+      "String of pearls (Curio / Senecio rowleyanus) is toxic to cats and dogs per ASPCA records, causing drooling, vomiting, diarrhoea, and lethargy—and fallen beads on the floor are easy for pets to swallow. Hang strictly out of reach or swap for non-toxic spider plant or hoya.",
+      "La pianta del rosario (Curio / Senecio rowleyanus) è tossica per cani e gatti secondo ASPCA (salivazione, vomito e diarrea), e le perle cadute a terra attirano facilmente gli animali. Appendila molto in alto oppure scegli falangio o hoya non tossici."
+    ],
+    "faq": [
+      {
+        "q": [
+          "佛珠用普通深塑料盆还是浅红陶盆更好养活？",
+          "Is a shallow terracotta pot really better for string of pearls than a deep plastic pot?",
+          "Un vaso basso in terracotta è davvero migliore di un vaso profondo in plastica per la pianta del rosario?"
+        ],
+        "a": [
+          "浅口透气红陶盆胜出非常多！佛珠根系极其细浅，深塑料盆下半部积存的湿土几天都干不了，极易把细根和盆顶茎蔓闷烂；选 10–12 cm 矮胖红陶盆配 65%+ 颗粒土，成功率能直接翻倍。",
+          "Yes—by a huge margin. String of pearls has very shallow, delicate roots that rot quickly when deep plastic pots hold excess wet soil underneath. A shallow breathable terracotta bowl paired with 65%+ mineral grit dramatically improves survival.",
+          "Sì, di gran lunga. Ha radici sottili e superficiali che marciscono facilmente nei vasi profondi in plastica sempre umidi sul fondo. Una ciotola bassa in terracotta con oltre il 65% di inerti drenanti aumenta moltissimo le probabilità di successo."
+        ]
+      },
+      {
+        "q": [
+          "佛珠到底该从上面浇水还是底吸浸盆？",
+          "Should I bottom-water or top-water my string of pearls?",
+          "Meglio bagnare la pianta del rosario dall’alto o per immersione dal basso?"
+        ],
+        "a": [
+          "两者都可以，但底吸浸盆往往更不容易把盆顶密集的小珠和细茎浇烂！将花盆放进装有室温水的浅盆浸泡 10–15 分钟，看到表土刚透出湿润色就立刻取出彻底沥干，既浇透又让顶部圆珠保持干爽通风。",
+          "Either works in gritty soil, yet bottom-watering keeps dense pearls and crown stems dry and far less prone to rot. Set the pot in a shallow tray of water for 10–15 minutes until the top barely darkens, then drain completely.",
+          "Entrambi i metodi funzionano in substrato drenante, ma l’immersione dal basso mantiene asciutte le perle fitte sulla sommità riducendo i marciumi. Lascia il vaso in poca acqua per 10–15 minuti finché la superficie si inumidisce appena, poi fai scolare bene."
+        ]
+      },
+      {
+        "q": [
+          "佛珠新长出的珠子越长越小、间距拉得特别长怎么办？",
+          "Why are new pearls growing tiny and spaced far apart along thin stems?",
+          "Perché le nuove perle crescono piccolissime e molto distanziate lungo i fili?"
+        ],
+        "a": [
+          "这是典型的缺光徒长信号，尤其容易发生在把吊盆挂得紧贴天花板、光线只照到下垂藤梢却照不到盆顶的情况。把挂绳放低到窗框以下或补一盏全光谱 LED 植物灯，新长出的珠子就会恢复圆润紧密。",
+          "Tiny, widely spaced pearls signal insufficient light—especially when hangers sit too high above the window frame. Lower the hanger so bright light hits both the crown and strands (or add a grow light), and fresh beads will plump back up.",
+          "Perle minuscole e molto distanziate indicano poca luce, spesso perché il vaso è appeso sopra il livello della finestra. Abbassa il vaso o aggiungi una lampada LED affinché la luce raggiunga sommità e tralci."
+        ]
+      }
+    ]
   }
 }

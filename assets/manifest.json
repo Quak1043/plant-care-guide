@@ -1510,5 +1510,110 @@
       "800": "assets/propagation-methods-800.jpg",
       "1216": "assets/propagation-methods-1216.jpg"
     }
+  },
+  "encyclopedia/plant-peace-lily": {
+    "base": "plant-peace-lily",
+    "intrinsic": {
+      "width": 1216,
+      "height": 868
+    },
+    "ratio": 1.4009,
+    "source": "plant-peace-lily.jpg",
+    "avif": {
+      "320": "assets/encyclopedia/plant-peace-lily-320.avif",
+      "640": "assets/encyclopedia/plant-peace-lily-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-peace-lily-320.webp",
+      "640": "assets/encyclopedia/plant-peace-lily-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-peace-lily-320.jpg",
+      "640": "assets/encyclopedia/plant-peace-lily-640.jpg"
+    }
+  },
+  "encyclopedia/plant-christmas-cactus": {
+    "base": "plant-christmas-cactus",
+    "intrinsic": {
+      "width": 1216,
+      "height": 868
+    },
+    "ratio": 1.4009,
+    "source": "plant-christmas-cactus.jpg",
+    "avif": {
+      "320": "assets/encyclopedia/plant-christmas-cactus-320.avif",
+      "640": "assets/encyclopedia/plant-christmas-cactus-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-christmas-cactus-320.webp",
+      "640": "assets/encyclopedia/plant-christmas-cactus-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-christmas-cactus-320.jpg",
+      "640": "assets/encyclopedia/plant-christmas-cactus-640.jpg"
+    }
+  },
+  "encyclopedia/plant-pilea": {
+    "base": "plant-pilea",
+    "intrinsic": {
+      "width": 1216,
+      "height": 868
+    },
+    "ratio": 1.4009,
+    "source": "plant-pilea.jpg",
+    "avif": {
+      "320": "assets/encyclopedia/plant-pilea-320.avif",
+      "640": "assets/encyclopedia/plant-pilea-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-pilea-320.webp",
+      "640": "assets/encyclopedia/plant-pilea-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-pilea-320.jpg",
+      "640": "assets/encyclopedia/plant-pilea-640.jpg"
+    }
+  },
+  "encyclopedia/plant-jade": {
+    "base": "plant-jade",
+    "intrinsic": {
+      "width": 1216,
+      "height": 868
+    },
+    "ratio": 1.4009,
+    "source": "plant-jade.jpg",
+    "avif": {
+      "320": "assets/encyclopedia/plant-jade-320.avif",
+      "640": "assets/encyclopedia/plant-jade-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-jade-320.webp",
+      "640": "assets/encyclopedia/plant-jade-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-jade-320.jpg",
+      "640": "assets/encyclopedia/plant-jade-640.jpg"
+    }
+  },
+  "encyclopedia/plant-string-of-pearls": {
+    "base": "plant-string-of-pearls",
+    "intrinsic": {
+      "width": 1216,
+      "height": 868
+    },
+    "ratio": 1.4009,
+    "source": "plant-string-of-pearls.jpg",
+    "avif": {
+      "320": "assets/encyclopedia/plant-string-of-pearls-320.avif",
+      "640": "assets/encyclopedia/plant-string-of-pearls-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-string-of-pearls-320.webp",
+      "640": "assets/encyclopedia/plant-string-of-pearls-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-string-of-pearls-320.jpg",
+      "640": "assets/encyclopedia/plant-string-of-pearls-640.jpg"
+    }
   }
 }

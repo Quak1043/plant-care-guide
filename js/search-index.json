@@ -280,6 +280,41 @@
     "keywords": "白发藓 Leucobryum glaucum 白发藓边缘翘起，中间却很湿 宠物安全 猫狗安全 无毒 白发藓 苔藓 cushion moss"
   },
   {
+    "title": "白掌",
+    "sub": "植物 · 耐阴 · 新手 · 对猫狗有毒",
+    "url": "plant-peace-lily.html",
+    "icon": "flower",
+    "keywords": "白掌 Spathiphyllum wallisii 白掌整盆垂叶，怎样分清真缺水和烂根 白掌 一帆风顺 白鹤芋 和平百合"
+  },
+  {
+    "title": "蟹爪兰",
+    "sub": "植物 · 散射光 · 新手 · 猫狗安全",
+    "url": "plant-christmas-cactus.html",
+    "icon": "flower",
+    "keywords": "蟹爪兰 Schlumbergera truncata 蟹爪兰节茎起皱发红、花苞刚显色就掉 宠物安全 猫狗安全 无毒 蟹爪兰 圣诞仙人掌 锦上添花"
+  },
+  {
+    "title": "镜面草",
+    "sub": "植物 · 散射光 · 新手 · 猫狗安全",
+    "url": "plant-pilea.html",
+    "icon": "leaf",
+    "keywords": "镜面草 Pilea peperomioides 镜面草叶子卷成小碗，还能变平吗 宠物安全 猫狗安全 无毒 镜面草 翠屏草 一点金 硬币草"
+  },
+  {
+    "title": "玉树",
+    "sub": "植物 · 强光 · 新手 · 对猫狗有毒",
+    "url": "plant-jade.html",
+    "icon": "tree",
+    "keywords": "玉树 Crassula ovata 玉树厚叶发软起皱，能立刻大水灌透吗 耐旱 出差 玉树 燕子掌 厚脸皮 玻璃翠"
+  },
+  {
+    "title": "佛珠",
+    "sub": "植物 · 强光 · 进阶 · 对猫狗有毒",
+    "url": "plant-string-of-pearls.html",
+    "icon": "seedling",
+    "keywords": "佛珠 Curio rowleyanus 佛珠盆顶一圈发黑腐烂，垂条还绿怎么救 耐旱 出差 佛珠 情人泪 珍珠吊兰 绿之铃"
+  },
+  {
     "title": "首页",
     "sub": "页面 · 绿植养护指南",
     "url": "index.html",
@@ -557,7 +592,7 @@
     "sub": "工具 · ASPCA 宠物毒性核查",
     "url": "pet-safety.html",
     "icon": "heart",
-    "keywords": "宠物安全 猫 狗 有毒 无毒 ASPCA 替代植物 安全植物 误食 绿萝有毒吗 虎皮兰有毒吗"
+    "keywords": "宠物安全 猫 狗 有毒 无毒 ASPCA 替代植物 安全植物 误食 绿萝有毒吗 虎皮兰有毒吗 白掌有毒吗 玉树有毒吗"
   },
   {
     "title": "窗向光照与房间选植匹配器",
@@ -588,14 +623,14 @@
     "keywords": "配土 配方 龟背竹配土 多肉配土 蝴蝶兰树皮 珍珠岩 泥炭 椰糠 松树皮 火山岩 营养土 几升土 生成器"
   },
   {
-    "title": "40 种室内植物浇水周期计算器（含 .ics 提醒）",
-    "sub": "工具 · 40 种植物浇水间隔与 .ics 提醒",
+    "title": "45 种室内植物浇水周期计算器（含 .ics 提醒）",
+    "sub": "工具 · 45 种植物浇水间隔与 .ics 提醒",
     "url": "watering-calc.html",
     "icon": "water",
-    "keywords": "几天浇一次水 浇水频率 浇水周期 浇水计算器 绿萝几天浇水 龟背竹浇水 虎皮兰浇水 红陶盆 浇水提醒 ics"
+    "keywords": "几天浇一次水 浇水频率 浇水周期 浇水计算器 绿萝几天浇水 白掌浇水 蟹爪兰浇水 镜面草浇水 红陶盆 浇水提醒 ics"
   },
   {
-    "title": "40 种室内植物双株对比工具（8 组热门对决）",
+    "title": "45 种室内植物双株对比工具（8 组热门对决）",
     "sub": "工具 · 室内植物选购同屏对比",
     "url": "compare.html",
     "icon": "grid",

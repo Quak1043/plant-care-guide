@@ -23,7 +23,7 @@ export function plantDepth(html, { plant, plants, i, t, name, url }) {
   let swapBlock = '';
   if (petStatus === 'safe') {
     swapBlock = `<p class="depth-swaps"><a href="${url('pet-safety')}?status=safe">${esc(
-      t('查看全部 15 种猫狗安全植物 →', 'Browse all 15 cat & dog safe plants →', 'Vedi tutte le 15 piante sicure per animali →')
+      t('查看全部 17 种猫狗安全植物 →', 'Browse all 17 cat & dog safe plants →', 'Vedi tutte le 17 piante sicure per animali →')
     )}</a></p>`;
   } else {
     const swaps = pickSafeSwaps(plant, plants, 3);
