@@ -26,7 +26,7 @@ const { chromium } = require('playwright-core');
       // 1. Free tools hub: layout, counts, embed widget, same-language links, 320px overflow
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
-      assert.equal(await page.locator('#calculators .hub-card').count(), 10);
+      assert.equal(await page.locator('#calculators .hub-card').count(), 11);
       assert.equal(await page.locator('#planners .hub-card').count(), 10);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
       await page.locator('#embed-tool').selectOption('humidity');
@@ -92,7 +92,7 @@ const { chromium } = require('playwright-core');
       // 3. Plant profile depth section + pre-filled tool strip + clickable FAQs + safe-swap link at 320px
       await page.goto(`http://localhost/${prefix}plant-monstera.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} monstera depth overflow`);
-      assert.equal(await page.locator('#care-deep .plant-tool-strip a').count(), 4);
+      assert.equal(await page.locator('#care-deep .plant-tool-strip a').count(), 5);
       assert.equal(await page.locator('#care-deep .depth-card').count(), 3);
       assert.equal(await page.locator('#plant-faq details.faq').count(), 3);
       await page.locator('#plant-faq details.faq summary').first().click();
@@ -299,6 +299,28 @@ const { chromium } = require('playwright-core');
       assert.equal(new URL(page.url()).search, '');
       await page.locator('#hm-faq details.faq summary').first().click();
       assert.equal(await page.locator('#hm-faq details.faq').first().evaluate((el) => el.open), true);
+
+      // 11d. 47-Plant Propagation & Rooting Timeline Planner at 320px
+      await page.goto(`http://localhost/${prefix}propagate.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} propagate overflow`);
+      assert.equal(await page.locator('#pr-result').getAttribute('data-method'), 'water');
+      await page.locator('#pr-plant').selectOption('plant-parlor-palm');
+      await page.locator('#pr-method').selectOption('leaf');
+      assert.equal(await page.locator('#pr-result').getAttribute('data-mismatch'), '1');
+      await page.locator('#pr-switch-best').click();
+      assert.equal(await page.locator('#pr-result').getAttribute('data-mismatch'), '0');
+      assert.equal(await page.locator('#pr-method').inputValue(), 'division');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} propagate result overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#pr-plant').inputValue(), 'plant-parlor-palm');
+      assert.equal(await page.locator('#pr-method').inputValue(), 'division');
+      await page.locator('#pr-png').click();
+      const prPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(prPng.startsWith('data:image/png;base64,') && prPng.length > 5000, `${prefix || 'zh'} propagate PNG export failed`);
+      await page.locator('#pr-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#pr-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#pr-faq details.faq').first().evaluate((el) => el.open), true);
 
       // 12. Category depth guide + trust pages at 320px (zero thin pages & zero overflow)
       await page.goto(`http://localhost/${prefix}category-air-plant.html`);

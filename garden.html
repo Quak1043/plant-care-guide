@@ -211,7 +211,9 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
  <div aria-live="polite" class="kit-answer"><p id="month-note"></p><p id="plant-note"></p></div>
  <p id="date-preview"></p><button id="apply-date" type="button">带入下方日程，确认后保存</button></section><section id="plan"><h2>收藏与养护日历</h2>
 <p>选一盆植物，安排一次检查。到时摸土、看根或观察水位，再决定是否浇水。需要通知时，把日历文件导入手机或电脑日历并允许提醒。</p>
-<form id="schedule"><div class="pair"><label>植物<select id="target"></select></label><label>检查日期<input type="date" id="when" required></label></div>
+<form id="schedule"><div class="pair"><label>植物<select id="target"></select></label><label>检查日期<input type="date" id="when" required></label>
+<label>摆放房间（可选）<select id="room"><option value="">未分类</option><option value="living">客厅</option><option value="bedroom">卧室</option><option value="balcony">阳台 / 窗台</option><option value="office">书房 / 办公桌</option><option value="bathroom">卫生间</option></select></label>
+<label>单盆备注（可选）<input type="text" id="note" maxlength="80" placeholder="如：14cm 红陶盆 · 南窗 1 米"></label></div>
 <button class="btn btn-primary">保存检查日期</button></form>
 <p id="saved" role="status"></p><ul id="tasks"></ul>
 <p>每种植物保留一个下次检查日期，保存在此浏览器。修改后请同步更新已导入的日历。<a href="watering-guide.html#journal">记下今天的盆土状态 →</a></p></section>

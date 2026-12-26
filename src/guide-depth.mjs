@@ -45,7 +45,11 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
             ? `<p class="depth-swaps"><a href="${url('humidity')}">${esc(
                 t('用室内植物湿度与 VPD 计算器测暖气/空调房焦边风险 →', 'Check your room’s brown-tip risk in the Humidity & VPD Calculator →', 'Verifica il rischio punte secche con il Calcolatore umidità e VPD →')
               )}</a></p>`
-            : ['fertilizer-guide', 'travel-water'].includes(id)
+            : id === 'propagation-guide'
+              ? `<p class="depth-swaps"><a href="${url('propagate')}">${esc(
+                  t('用 47 种室内植物繁殖与生根时间线规划器查切口晾干与见根天数 →', 'Compute exact callous wait & rooting days in the 47-Plant Propagation Planner →', 'Calcola tempi di cicatrizzazione e radicazione per 47 piante →')
+                )}</a></p>`
+              : ['fertilizer-guide', 'travel-water'].includes(id)
             ? `<p class="depth-swaps"><a href="${url('calendar')}">${esc(
                 t('按当前月份与南北半球查看 12 个月养护日历 →', 'Check this month’s seasonal watering & feeding calendar →', 'Consulta il calendario mensile di annaffiature e concimi →')
               )}</a></p>`

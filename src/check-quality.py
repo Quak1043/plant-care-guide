@@ -568,7 +568,11 @@ def main() -> int:
         hm_faqs = hm_html.count('class="faq"')
         if 'id="humidity-data"' not in hm_html or 'src="js/humidity.js"' not in hm_html or '"FAQPage"' not in hm_html or 'class="cal-table hm-table"' not in hm_html or hm_faqs < 4:
             fail("hubs", f"{prefix}humidity.html missing humidity-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
-        for app_slug in ("tools", "pet-safety", "window-light", "grow-light", "humidity", "diagnose", "calendar", "soil-mix", "watering-calc", "compare", "quiz", "garden"):
+        pr_html = (ROOT / f"{prefix}propagate.html").read_text("utf8")
+        pr_faqs = pr_html.count('class="faq"')
+        if 'id="propagate-data"' not in pr_html or 'src="js/propagate.js"' not in pr_html or '"FAQPage"' not in pr_html or 'class="cal-table pr-table"' not in pr_html or pr_faqs < 4:
+            fail("hubs", f"{prefix}propagate.html missing propagate-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
+        for app_slug in ("tools", "pet-safety", "window-light", "grow-light", "humidity", "propagate", "diagnose", "calendar", "soil-mix", "watering-calc", "compare", "quiz", "garden"):
             app_html = (ROOT / f"{prefix}{app_slug}.html").read_text("utf8")
             if '"WebApplication"' not in app_html:
                 fail("webapp-schema", f"{prefix}{app_slug}.html missing WebApplication JSON-LD")
@@ -662,12 +666,12 @@ def main() -> int:
         fail("llms", "missing root llms.txt")
     else:
         llms_txt = llms_path.read_text("utf8")
-        for needle in ("https://plant-care-guide.xyz/en-tools.html", "https://plant-care-guide.xyz/en-grow-light.html", "https://plant-care-guide.xyz/en-humidity.html", "ASPCA"):
+        for needle in ("https://plant-care-guide.xyz/en-tools.html", "https://plant-care-guide.xyz/en-grow-light.html", "https://plant-care-guide.xyz/en-humidity.html", "https://plant-care-guide.xyz/en-propagate.html", "ASPCA"):
             if needle not in llms_txt:
                 fail("llms", f"llms.txt missing expected entry: {needle}")
 
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'grow-light'", "'humidity'", "'tools-embed'", "'share-card'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
+    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'grow-light'", "'humidity'", "'propagate'", "'tools-embed'", "'share-card'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
         if tracked not in indexnow_src:
             fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 

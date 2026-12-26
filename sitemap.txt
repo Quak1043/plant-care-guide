@@ -40,6 +40,7 @@ https://plant-care-guide.xyz/water-cloudy.html
 https://plant-care-guide.xyz/tools.html
 https://plant-care-guide.xyz/grow-light.html
 https://plant-care-guide.xyz/humidity.html
+https://plant-care-guide.xyz/propagate.html
 https://plant-care-guide.xyz/pet-safety.html
 https://plant-care-guide.xyz/window-light.html
 https://plant-care-guide.xyz/diagnose.html
@@ -204,6 +205,7 @@ https://plant-care-guide.xyz/en-plant-zz.html
 https://plant-care-guide.xyz/en-pothos-rescue.html
 https://plant-care-guide.xyz/en-pothos-yellow.html
 https://plant-care-guide.xyz/en-privacy.html
+https://plant-care-guide.xyz/en-propagate.html
 https://plant-care-guide.xyz/en-propagation-guide.html
 https://plant-care-guide.xyz/en-quiz.html
 https://plant-care-guide.xyz/en-repotting-guide.html
@@ -328,6 +330,7 @@ https://plant-care-guide.xyz/it-plant-zz.html
 https://plant-care-guide.xyz/it-pothos-rescue.html
 https://plant-care-guide.xyz/it-pothos-yellow.html
 https://plant-care-guide.xyz/it-privacy.html
+https://plant-care-guide.xyz/it-propagate.html
 https://plant-care-guide.xyz/it-propagation-guide.html
 https://plant-care-guide.xyz/it-quiz.html
 https://plant-care-guide.xyz/it-repotting-guide.html

@@ -8,12 +8,23 @@ if(get('plan')){
   first.value=Object.hasOwn(data,params.get('plant'))?params.get('plant'):first.value;
   second.selectedIndex=first.selectedIndex===0?1:0;
   if(Object.hasOwn(data,params.get('other')))second.value=params.get('other');
-  let saved={},writable=true;
+  let saved={},meta={},activeRoom='',writable=true;
+  const known=id=>Object.hasOwn(data,id);
   const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
-  const syncDay=()=>{const existing=saved[first.value]||'';day.value=existing&&(!day.min||existing>=day.min)?existing:'';};
+  const addDays=(iso,days)=>{const [y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+days)).toISOString().slice(0,10);};
+  const roomLabels=it
+    ?{'':'Tutte le stanze',living:'Soggiorno',bedroom:'Camera da letto',balcony:'Balcone / davanzale',office:'Studio / scrivania',bathroom:'Bagno'}
+    :{'':'All rooms',living:'Living room',bedroom:'Bedroom',balcony:'Balcony / sill',office:'Office / desk',bathroom:'Bathroom'};
+  const syncDay=()=>{
+    const existing=saved[first.value]||'';
+    day.value=existing&&(!day.min||existing>=day.min)?existing:'';
+    const info=meta[first.value]||{room:'',note:''};
+    if(get('room'))get('room').value=info.room||'';
+    if(get('note'))get('note').value=info.note||'';
+  };
   const fail=()=>get('status').textContent=it?'Salvataggio non disponibile':'Storage unavailable';
   function load(){
-    try{saved=store.load(id=>Object.hasOwn(data,id));writable=true;}
+    try{saved=store.load(known);meta=store.loadMeta?store.loadMeta(known):{};writable=true;}
     catch{writable=false;fail();}
   }
   load();
@@ -23,7 +34,13 @@ if(get('plan')){
     if(previous!==saved[first.value])syncDay();
     if(writable)get('status').textContent=it?'Giardino aggiornato':'Garden updated';
   });
-  const known=id=>Object.hasOwn(data,id);
+  const dashBar=document.createElement('div');
+  dashBar.id='garden-summary';
+  dashBar.className='garden-dash';
+  const roomBar=document.createElement('div');
+  roomBar.id='garden-rooms';
+  roomBar.className='garden-rooms';
+  get('status').after(dashBar,roomBar);
   const backupBar=document.createElement('div');
   backupBar.className='log-tools';
   const exportBtn=document.createElement('button');
@@ -126,22 +143,30 @@ if(get('plan')){
     }else{
       for(const [id,date] of list){
         const entry=data[id];
+        const info=meta[id]||{room:'',note:''};
+        const roomSuffix=info.room?' · '+(roomLabels[info.room]||info.room):'';
         const card=document.createElement('article');
         card.className='sitter-card';
         const h3=document.createElement('h3');
-        h3.textContent=entry.name+(date?(it?' · Prossimo controllo: ':' · Next check: ')+date:'');
-        const meta=document.createElement('p');
+        h3.textContent=entry.name+roomSuffix+(date?(it?' · Prossimo controllo: ':' · Next check: ')+date:'');
+        const metaEl=document.createElement('p');
         const petTxt=entry.petLabel||(entry.pet==='safe'?(it?'Sicura per animali':'Pet-safe'):entry.pet==='toxic'?(it?'Tossica per animali':'Toxic to pets'):(it?'Verifica specie o spine':'Check species / spines'));
-        meta.textContent=(entry.light||'')+' · '+petTxt;
-        const note=document.createElement('p');
-        note.textContent=entry.waterNote||(it?'Controlla il terriccio prima di bagnare.':'Check soil moisture before watering.');
+        metaEl.textContent=(entry.light||'')+' · '+petTxt;
+        const noteEl=document.createElement('p');
+        noteEl.textContent=entry.waterNote||(it?'Controlla il terriccio prima di bagnare.':'Check soil moisture before watering.');
+        card.append(h3,metaEl,noteEl);
+        if(info.note){
+          const customNote=document.createElement('p');
+          customNote.textContent=(it?'Nota vaso: ':'Pot note: ')+info.note;
+          card.append(customNote);
+        }
         const line1=document.createElement('div');
         line1.className='sitter-checkline';
         line1.textContent=it?'☐ Data ______ Terreno ______ Intervento ______':'☐ Date ______ Soil ______ Action ______';
         const line2=document.createElement('div');
         line2.className='sitter-checkline';
         line2.textContent=line1.textContent;
-        card.append(h3,meta,note,line1,line2);
+        card.append(line1,line2);
         grid.append(card);
       }
     }
@@ -150,11 +175,51 @@ if(get('plan')){
   function render(){
     const restoreFocus=store.rememberFocus(get('saved'),first);
     get('saved').replaceChildren();
+    const todayStr=today();
     const list=Object.entries(saved).filter(([id])=>Object.hasOwn(data,id));
+    const overdueCount=list.filter(([,d])=>d&&d<todayStr).length;
+    const todayCount=list.filter(([,d])=>d===todayStr).length;
+    const upcomingCount=list.filter(([,d])=>d&&d>todayStr).length;
+    dashBar.hidden=!list.length;
+    dashBar.replaceChildren();
+    if(list.length){
+      const cards=it
+        ?[['Salvate',list.length,''],['Scadute',overdueCount,overdueCount?'garden-dash-card--warn':''],['Oggi',todayCount,todayCount?'garden-dash-card--today':''],['In programma',upcomingCount,'']]
+        :[['Saved',list.length,''],['Overdue',overdueCount,overdueCount?'garden-dash-card--warn':''],['Due today',todayCount,todayCount?'garden-dash-card--today':''],['Upcoming',upcomingCount,'']];
+      for(const [label,num,cls] of cards){
+        const box=document.createElement('div');
+        box.className='garden-dash-card'+(cls?' '+cls:'');
+        const strong=document.createElement('strong');
+        strong.textContent=String(num);
+        const span=document.createElement('span');
+        span.textContent=label;
+        box.append(strong,span);
+        dashBar.append(box);
+      }
+    }
+    const usedRooms=[...new Set(list.map(([id])=>meta[id]?.room||'').filter(Boolean))];
+    if(activeRoom&&!usedRooms.includes(activeRoom))activeRoom='';
+    roomBar.hidden=!usedRooms.length;
+    roomBar.replaceChildren();
+    if(usedRooms.length){
+      for(const rk of ['', ...usedRooms]){
+        const btn=document.createElement('button');
+        btn.type='button';
+        btn.className='facet-pill';
+        btn.textContent=roomLabels[rk]||rk;
+        btn.setAttribute('aria-pressed',String(activeRoom===rk));
+        btn.onclick=()=>{activeRoom=rk;render();};
+        roomBar.append(btn);
+      }
+    }
+    const visible=activeRoom?list.filter(([id])=>(meta[id]?.room||'')===activeRoom):list;
     exportBtn.disabled=!list.length;
     icsAllBtn.disabled=!list.some(([,date])=>Boolean(date));
-    for(const [id,date] of list){
+    for(const [id,date] of visible){
+      const info=meta[id]||{room:'',note:''};
       const item=document.createElement('li'),link=document.createElement('a'),remove=document.createElement('button');
+      if(date&&date<todayStr)item.className='garden-item--overdue';
+      else if(date===todayStr)item.className='garden-item--today';
       const change=document.createElement('button');
       change.type='button';
       change.textContent=it?'Modifica':'Edit';
@@ -165,16 +230,37 @@ if(get('plan')){
       remove.type='button';
       remove.textContent=it?'Rimuovi':'Remove';
       remove.setAttribute('aria-label',remove.textContent+' '+data[id].name);
-      remove.onclick=()=>{delete saved[id];save(id);if(first.value===id)day.value='';};
-      const dateLabel=date?(date<today()?(it?'Scaduto ':'Overdue '):'')+date:'';
-      item.append(link,' '+dateLabel+' ',change,remove);
+      remove.onclick=()=>{delete saved[id];save(id);if(first.value===id)syncDay();};
+      const dateLabel=date?(date<todayStr?(it?'Scaduto ':'Overdue '):date===todayStr?(it?'Oggi ':'Today '):'')+date:'';
+      item.append(link,' '+dateLabel+' ');
+      if(info.room){
+        const tag=document.createElement('span');
+        tag.className='garden-room-tag';
+        tag.textContent=roomLabels[info.room]||info.room;
+        item.append(tag,' ');
+      }
+      item.append(change,remove);
       if(date){
        const done=document.createElement('button');
        done.type='button';
        done.textContent=it?'Fatto':'Done';
        done.setAttribute('aria-label',done.textContent+' '+data[id].name);
-       done.onclick=()=>{saved[id]='';save(id);if(first.value===id)day.value='';};
+       done.onclick=()=>{saved[id]='';save(id);if(first.value===id)syncDay();};
        item.append(done);
+      }
+      for(const days of [7,14]){
+       const quick=document.createElement('button');
+       quick.type='button';
+       quick.textContent='+'+days+(it?'g':'d');
+       quick.setAttribute('aria-label',(it?'Sposta di '+days+' giorni ':'Next check +'+days+'d ')+data[id].name);
+       quick.onclick=()=>{saved[id]=addDays(todayStr,days);save(id);if(first.value===id)syncDay();};
+       item.append(quick);
+      }
+      if(info.note){
+       const noteLine=document.createElement('small');
+       noteLine.className='garden-note-line';
+       noteLine.textContent=info.note;
+       item.append(noteLine);
       }
       get('saved').append(item);
     }
@@ -196,7 +282,7 @@ if(get('plan')){
   };
   second.onchange=()=>get('secondInfo').innerHTML=data[second.value].html;
   first.onchange();second.onchange();render();
-  get('plan').onsubmit=e=>{e.preventDefault();saved[first.value]=day.value;save(first.value);if(writable)get('status').textContent=(it?'Salvata · ':'Saved · ')+data[first.value].name;};
+  get('plan').onsubmit=e=>{e.preventDefault();saved[first.value]=day.value;if(store.setMeta)try{store.setMeta(first.value,{room:get('room')?.value||'',note:get('note')?.value||''});}catch{}save(first.value);if(writable)get('status').textContent=(it?'Salvata · ':'Saved · ')+data[first.value].name;};
   get('calendar').onclick=()=>{
     if(!day.checkValidity()){day.reportValidity();return;}
     if(!day.value){day.required=true;day.reportValidity();day.required=false;return;}

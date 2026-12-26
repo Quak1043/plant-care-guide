@@ -564,13 +564,17 @@ for (const lang of ['en', 'it']) {
   mix.dispatchEvent(new MockEvent('submit'));
   assert.ok(!/NaN/.test(mOut.value), `editions.js #mix produced NaN (${lang})`);
 
-  // Saved plant action buttons must have type="button" and contextual aria-label
+  // Saved plant action buttons (Edit, Remove, Done, +7d, +14d) must have type="button" and contextual aria-label
   const btns = saved.querySelectorAll('button');
-  assert.equal(btns.length, 3);
+  assert.equal(btns.length, 5);
   for (const b of btns) {
     assert.equal(b.type, 'button', `editions.js action button missing type="button" (${lang})`);
     assert.match(b.getAttribute('aria-label') || '', /Pothos/, `editions.js button missing contextual aria-label (${lang})`);
   }
+  context.gardenStore.setMeta('plant-pothos', { room: 'living', note: '14cm terracotta' });
+  const loadedMeta = context.gardenStore.loadMeta((id) => id === 'plant-pothos');
+  assert.equal(loadedMeta['plant-pothos'].room, 'living');
+  assert.equal(loadedMeta['plant-pothos'].note, '14cm terracotta');
 
   // Per-plant synchronized write preserves other plants saved in storage
   store.set('garden:v1', JSON.stringify({ 'plant-pothos': '2026-12-25', 'plant-snake': '2026-12-28' }));
@@ -1685,6 +1689,72 @@ for (const lang of ['zh-CN', 'en', 'it']) {
     assert.equal(hmUnit.value, 'c');
     assert.equal(hmTemp.value, '22');
     assert.equal(new URL(hmWin.location.href).search, '');
+  }
+
+  // 47-Plant Propagation & Rooting Timeline Planner (js/propagate.js)
+  {
+    const prRoot = new MockElement('main');
+    const prForm = new MockElement('form', { id: 'pr-form' });
+    const prPlant = new MockElement('select', { id: 'pr-plant', value: 'plant-monstera' });
+    const prMethod = new MockElement('select', { id: 'pr-method', value: 'auto' });
+    const prSeason = new MockElement('select', { id: 'pr-season', value: 'spring' });
+    const prWarmth = new MockElement('select', { id: 'pr-warmth', value: 'warm' });
+    const prStatus = new MockElement('output', { id: 'pr-status' });
+    const prCopy = new MockElement('button', { id: 'pr-copy' });
+    const prPng = new MockElement('button', { id: 'pr-png' });
+    const prCopyStatus = new MockElement('span', { id: 'pr-copy-status' });
+    const prReset = new MockElement('button', { id: 'pr-reset', hidden: true });
+    const prResult = new MockElement('section', { id: 'pr-result' });
+    const prData = new MockElement('script', {
+      id: 'propagate-data',
+      textContent: JSON.stringify({
+        plants: [
+          { id: 'plant-monstera', name: 'Monstera', latin: 'Monstera deliciosa', url: 'en-plant-monstera.html', best: 'water', ok: ['water', 'soil'], callous: [0, 1], root: [18, 35], pot: [42, 65], rate: 'high', tip: 'monstera' },
+          { id: 'plant-parlor-palm', name: 'Parlour palm', latin: 'Chamaedorea elegans', url: 'en-plant-parlor-palm.html', best: 'division', ok: ['division'], callous: [0, 0], root: [21, 35], pot: [30, 45], rate: 'med', tip: 'palm' },
+        ],
+        tips: { monstera: 'Keep a stem node.', palm: 'Palms only divide.' },
+        labels: {
+          methods: { auto: 'Best', water: 'Water', soil: 'Soil', division: 'Division', leaf: 'Leaf' },
+          headlineFmt: '{plant} {rMin}-{rMax}',
+          headlineDivision: '{plant} div {pMin}-{pMax}',
+          mismatchMsg: 'Mismatch {chosen} -> {best}',
+          switchBtn: 'Switch to {best}',
+          stage1Tag: '1', stage2Tag: '2', stage3Tag: '3',
+          stage1TitleNow: 'Now', stage1TitleWait: '{cMin}-{cMax}',
+          stage2Title: '{rMin}-{rMax}', stage2TitleDiv: 'Div',
+          stage3Title: '{pMin}-{pMax}',
+        },
+      }),
+    });
+    prForm.append(prPlant, prMethod, prSeason, prWarmth, prStatus, prCopy, prPng, prCopyStatus, prReset);
+    prRoot.append(prForm, prResult, prData);
+
+    const { context: prCtx, win: prWin } = makeSandbox(lang, prRoot, {
+      url: 'https://plant-care-guide.xyz/en-propagate.html?plant=bogus&method=laser',
+    });
+    runScript('js/propagate.js', prCtx);
+    assert.equal(prPlant.value, 'plant-monstera');
+    assert.equal(prResult.dataset.method, 'water');
+    assert.equal(prResult.dataset.mismatch, '0');
+    const springRoot = Number(prResult.dataset.rootMin);
+
+    // Winter + cool must stretch rooting days significantly
+    prSeason.value = 'winter';
+    prWarmth.value = 'cool';
+    prWarmth.dispatchEvent(new MockEvent('change'));
+    assert.ok(Number(prResult.dataset.rootMin) > springRoot, `Winter cool must stretch rooting (${lang})`);
+
+    // Leaf cutting on parlour palm must flag mismatch and fall back to division
+    prPlant.value = 'plant-parlor-palm';
+    prMethod.value = 'leaf';
+    prMethod.dispatchEvent(new MockEvent('change'));
+    assert.equal(prResult.dataset.mismatch, '1', `Palm leaf cutting must warn mismatch (${lang})`);
+    assert.equal(prResult.dataset.method, 'division');
+
+    prReset.click();
+    assert.equal(prPlant.value, 'plant-monstera');
+    assert.equal(prMethod.value, 'auto');
+    assert.equal(new URL(prWin.location.href).search, '');
   }
 
   // Club embed citation card widget (js/tools-embed.js)

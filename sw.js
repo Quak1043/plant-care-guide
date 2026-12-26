@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plant-care-v12';
+const CACHE_VERSION = 'plant-care-v13';
 const CORE_SHELL = [
   './',
   'en-index.html',
@@ -24,6 +24,9 @@ const CORE_SHELL = [
   'humidity.html',
   'en-humidity.html',
   'it-humidity.html',
+  'propagate.html',
+  'en-propagate.html',
+  'it-propagate.html',
   'diagnose.html',
   'en-diagnose.html',
   'it-diagnose.html',
@@ -55,6 +58,7 @@ const CORE_SHELL = [
   'js/window-light.js',
   'js/grow-light.js',
   'js/humidity.js',
+  'js/propagate.js',
   'js/tools-embed.js',
   'js/share-card.js',
   'js/diagnose.js',

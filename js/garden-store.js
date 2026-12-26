@@ -1,10 +1,25 @@
 (()=>{
  const key='garden:v1';
+ const metaKey='garden:meta:v1';
+ const rooms=new Set(['','living','bedroom','balcony','office','bathroom']);
  function read(){
    const raw=localStorage.getItem(key);
    const data=raw===null?{}:JSON.parse(raw);
    if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid garden data');
    return data;
+ }
+ function readMeta(){
+   try{
+     const raw=localStorage.getItem(metaKey);
+     const data=raw===null?{}:JSON.parse(raw);
+     return data&&typeof data==='object'&&!Array.isArray(data)?data:{};
+   }catch{return {};}
+ }
+ function cleanMeta(entry){
+   if(!entry||typeof entry!=='object')return {room:'',note:''};
+   const room=typeof entry.room==='string'&&rooms.has(entry.room)?entry.room:'';
+   const note=typeof entry.note==='string'?entry.note.trim().slice(0,80):'';
+   return {room,note};
  }
  function isDate(value){
    if(value==='')return true;
@@ -18,10 +33,23 @@
    },
    set(id,date){
      const latest=read();
-     if(date===undefined)delete latest[id];
+     if(date===undefined){
+       delete latest[id];
+       try{const m=readMeta();if(id in m){delete m[id];localStorage.setItem(metaKey,JSON.stringify(m));}}catch{}
+     }
      else if(isDate(date))latest[id]=date;
      else throw Error('Invalid date');
      localStorage.setItem(key,JSON.stringify(latest));
+   },
+   loadMeta(known){
+     return Object.fromEntries(Object.entries(readMeta()).filter(([id])=>known(id)).map(([id,v])=>[id,cleanMeta(v)]));
+   },
+   setMeta(id,info){
+     const m=readMeta();
+     const clean=cleanMeta(info);
+     if(!clean.room&&!clean.note)delete m[id];
+     else m[id]=clean;
+     localStorage.setItem(metaKey,JSON.stringify(m));
    },
    exportText(known){
      return JSON.stringify(this.load(known),null,2);
@@ -54,7 +82,7 @@
      };
    },
    watch(refresh){
-     window.addEventListener('storage',e=>{if(e.key===key||e.key===null)refresh()});
+     window.addEventListener('storage',e=>{if(e.key===key||e.key===metaKey||e.key===null)refresh()});
      window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
    }
  };

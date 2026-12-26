@@ -858,6 +858,15 @@ function renderShortcodes(html, ctx) {
         (id) => plants.find((p) => p.id === id)?.nameZh || id
       )
     )
+    .replace(/\{\{propagateHub\}\}/g, () =>
+      renderPropagateHub(
+        0,
+        (k) => `${k}.html`,
+        (zh) => zh,
+        plants,
+        (id) => plants.find((p) => p.id === id)?.nameZh || id
+      )
+    )
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
 
   out = fill(out, {
@@ -934,6 +943,7 @@ import { renderCompareHub, compareFaqs } from './src/compare.mjs';
 import { renderQuizHub, quizFaqs } from './src/quiz.mjs';
 import { renderGrowLightHub, growLightFaqs } from './src/grow-light.mjs';
 import { renderHumidityHub, humidityFaqs } from './src/humidity.mjs';
+import { renderPropagateHub, propagateFaqs } from './src/propagate.mjs';
 import { writeLlmsTxt } from './src/llms.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
@@ -989,6 +999,7 @@ async function main() {
     if (merged.id === 'quiz') merged.faq = quizFaqs(0);
     if (merged.id === 'grow-light') merged.faq = growLightFaqs(0);
     if (merged.id === 'humidity') merged.faq = humidityFaqs(0);
+    if (merged.id === 'propagate') merged.faq = propagateFaqs(0);
 
     const canonical = merged.id === 'home' ? `${site.url}/` : `${site.url}/${merged.file}`;
     const ogImageKey = merged.image || 'hero';

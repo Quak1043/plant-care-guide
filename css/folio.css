@@ -519,6 +519,28 @@ html:is([lang=en],[lang=it]) main .cat-depth{width:100%}
 .hm-meter-legend strong{color:var(--ink)}
 [data-theme=dark] .hm-meter-sweet{background:rgba(124,209,165,.22);border-color:#7cd1a5}
 [data-theme=dark] .hm-meter-pin{border-color:#14251e}
+.garden-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:10px;margin:.8rem 0}
+.garden-dash-card{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--wash);text-align:center}
+.garden-dash-card strong{font:700 1.35rem/1.2 var(--display);color:var(--ink)}
+.garden-dash-card span{font-size:.82rem;color:var(--quiet)}
+.garden-dash-card--warn{background:#fdf2f0;border-color:#d98b82}
+.garden-dash-card--warn strong{color:#9a2b20}
+.garden-dash-card--today{background:#e7f4ec;border-color:#2d6a4f}
+.garden-dash-card--today strong{color:#143f31}
+[data-theme=dark] .garden-dash-card--warn{background:#322120;border-color:#744540}
+[data-theme=dark] .garden-dash-card--warn strong{color:#f7c5be}
+[data-theme=dark] .garden-dash-card--today{background:#1c3b2e;border-color:#539977}
+[data-theme=dark] .garden-dash-card--today strong{color:#9be2bc}
+.garden-rooms{display:flex;flex-wrap:wrap;gap:8px;margin:.5rem 0 .9rem}
+.garden-room-tag{display:inline-block;padding:.12rem .55rem;border-radius:999px;background:var(--wash);border:1px solid var(--line);font-size:.78rem;font-weight:600;color:var(--ink);vertical-align:middle}
+.garden-note-line{display:block;margin-top:.25rem;font-size:.86rem;color:var(--quiet);overflow-wrap:anywhere}
+.garden-item--overdue{border-left:3px solid #b45309;padding-left:.55rem}
+.garden-item--today{border-left:3px solid #2d6a4f;padding-left:.55rem}
+.pr-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:.6rem 0 1.2rem}
+.pr-step{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--wash);display:grid;gap:.35rem;align-content:start}
+.pr-step-num{display:inline-block;width:fit-content;padding:.12rem .55rem;border-radius:999px;background:#143f31;color:#fff;font-size:.76rem;font-weight:700}
+.pr-step h3{margin:0;font:600 1rem/1.35 var(--display);color:var(--ink)}
+.pr-step p{margin:0;font-size:.9rem;line-height:1.55;color:var(--quiet)}
 @media print{
   .wl-controls,#cal-more-tools,#cal-faq{display:none!important}
   .cal-spotlight{border:1px solid #444;break-inside:avoid}

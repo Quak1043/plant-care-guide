@@ -98,9 +98,9 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 10 calculators, 10 wizards & 26 checks', 'Raccolta strumenti · 10 calcolatori, 10 guide e 26 verifiche'),
+        sub: t('Tool hub · 11 calculators, 10 wizards & 26 checks', 'Raccolta strumenti · 11 calcolatori, 10 guide e 26 verifiche'),
         url: url('tools'),
-        keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space grow light humidity vpd embed', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd'),
+        keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate embed', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione talee'),
       },
       {
         title: t('Indoor LED grow-light height & daily hours calculator', 'Calcolatore altezza e ore lampada LED per piante'),
@@ -113,6 +113,12 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
         sub: t('Tool · Leaf VPD (kPa), brown-tip risk, misting myth & matching plants', 'Strumento · VPD (kPa), punte secche, termosifoni e piante adatte'),
         url: url('humidity'),
         keywords: t('humidity vpd vapor pressure deficit dry air winter heating radiator brown tips crispy edges spider mites misting pebble tray humidifier calathea fern prayer plant', 'umidita vpd aria secca termosifoni riscaldamento punte secche ragnetto rosso nebulizzare sottovaso umidificatore calatea felce maranta'),
+      },
+      {
+        title: t('47-plant propagation & rooting timeline planner', 'Guida tempi di propagazione e radicazione (47 piante)'),
+        sub: t('Tool · Callous days, water vs soil rooting & transfer milestones', 'Strumento · Cicatrizzazione, radicazione in acqua/terra e rinvaso'),
+        url: url('propagate'),
+        keywords: t('propagate propagation rooting timeline cutting node water soil division pups leaf cutting callous monstera pothos snake plant pilea jade string of pearls', 'propagazione talee radicazione tempi acqua terra divisione polloni foglia cicatrizzazione monstera pothos sansevieria pilea giada'),
       },
       {
         title: t('5-step houseplant finder quiz', 'Test: quale pianta da interno scegliere'),

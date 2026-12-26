@@ -170,6 +170,16 @@ export function renderToolsHub(i, url, t) {
       ),
     },
     {
+      href: url('propagate'),
+      badge: t('47 种繁殖时间线', '47-plant rooting', '47 specie talee'),
+      title: t('47 种室内植物繁殖与生根时间线规划器', '47-plant propagation & rooting timeline planner', 'Guida tempi di propagazione (47 piante)'),
+      desc: t(
+        '按植物品种、水插/土插/分株/叶插方法、季节与室温，推算切口晾干天数、预计见根周期、转土标准与常见避坑提醒。',
+        'Pick any of 47 houseplants plus method, season, and room warmth to compute callous days, rooting time, soil-transfer milestones, and pitfalls.',
+        'Scegli tra 47 piante, metodo, stagione e temperatura per stimare cicatrizzazione, radicazione, rinvaso e rischi da evitare.'
+      ),
+    },
+    {
       href: `${url('repotting-guide')}#soil-volume`,
       badge: t('可分享链接', 'Shareable link', 'Link condivisibile'),
       title: t('换盆用土量估算器（圆台花盆）', 'Potting mix & soil volume calculator', 'Calcolatore del terriccio per rinvaso'),
@@ -353,11 +363,11 @@ export function renderToolsHub(i, url, t) {
     items: [
       {
         id: 'tools',
-        title: t('绿植养护指南 · 46 款免费室内植物工具箱', 'Plant Care Guide · 46 Free Houseplant Tools', 'Guida alle Piante · 46 Strumenti Gratuiti'),
+        title: t('绿植养护指南 · 47 款免费室内植物工具箱', 'Plant Care Guide · 47 Free Houseplant Tools', 'Guida alle Piante · 47 Strumenti Gratuiti'),
         desc: t(
-          '免费无注册的室内植物配土配方、47 种浇水周期、补光灯与湿度 VPD 测算、ASPCA 宠物安全与 26 项症状自查工具。',
-          'Free, ad-free houseplant calculators (potting mix, 47-plant watering, LED grow light, humidity VPD), ASPCA pet-safety lookup & 26 symptom checks.',
-          'Calcolatori gratuiti senza pubblicità (substrato, annaffiature 47 piante, lampada LED, umidità VPD), verifica sicurezza animali ASPCA e 26 diagnosi.'
+          '免费无注册的室内植物配土配方、47 种浇水周期、补光灯、湿度 VPD、繁殖规划、ASPCA 宠物安全与 26 项症状自查工具。',
+          'Free, ad-free houseplant calculators (potting mix, 47-plant watering, LED grow light, humidity VPD, propagation planner), ASPCA pet safety & 26 symptom checks.',
+          'Calcolatori gratuiti senza pubblicità (substrato, annaffiature, lampada LED, umidità VPD, propagazione), verifica sicurezza ASPCA e 26 diagnosi.'
         ),
         url: absUrl('tools'),
       },
@@ -410,6 +420,16 @@ export function renderToolsHub(i, url, t) {
           'Calcola VPD (kPa), rischio punte secche da termosifoni e le piante adatte alla tua stanza.'
         ),
         url: absUrl('humidity'),
+      },
+      {
+        id: 'propagate',
+        title: t('47 种室内植物繁殖与生根时间线规划器', '47-Plant Propagation & Rooting Timeline Planner', 'Guida Tempi di Propagazione (47 Piante)'),
+        desc: t(
+          '按品种、水插/土插/分株方法、季节与室温算出切口愈伤天数、预计生根时间与转土节点。',
+          'Plan callous wait days, water/soil rooting timelines, soil-transfer milestones & pitfalls for 47 houseplants.',
+          'Calcola tempi di cicatrizzazione, radicazione in acqua o substrato e trapianto per 47 piante da interno.'
+        ),
+        url: absUrl('propagate'),
       },
       {
         id: 'calendar',

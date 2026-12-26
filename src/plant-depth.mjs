@@ -60,6 +60,9 @@ export function plantDepth(html, { plant, plants, i, t, name, url }) {
     `<a class="diag-link" href="${url('diagnose')}?group=${toolMeta.diagGroup}">${esc(
       t('叶片异常症状诊断 →', 'Diagnose leaf symptoms →', 'Diagnosi sintomi foglie →')
     )}</a>`,
+    `<a class="diag-link" href="${url('propagate')}?plant=${plant.id}">${esc(
+      t('繁殖方法与生根周期 →', 'Propagation timeline →', 'Tempi di propagazione →')
+    )}</a>`,
     `<a class="diag-link" href="${url('compare')}?a=${plant.id}&amp;b=${partnerId}">${esc(
       t('与其他植物对比 →', 'Compare with another plant →', 'Confronta con un’altra pianta →')
     )}</a>`,
