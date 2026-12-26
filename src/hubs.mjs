@@ -180,6 +180,36 @@ export function renderToolsHub(i, url, t) {
       ),
     },
     {
+      href: url('repot-check'),
+      badge: t('0–100 换盆评分', '0–100 score', 'Punteggio 0–100'),
+      title: t('换盆时机与安全口径自测打分器', 'Repotting readiness & safe pot-size scorer', 'Verifica prontezza rinvaso e diametro vaso'),
+      desc: t(
+        '按植物类别、露根信号、土龄、季节与烂根/花期状态算出 0–100 换盆指数与最安全的新盆直径，避免换大盆烂根。',
+        'Score repotting readiness (0–100) from roots, soil age, season, and bloom/rot status to find the exact safe next pot diameter.',
+        'Calcola il punteggio di rinvaso (0–100) da radici, stagione e salute e ottieni il diametro sicuro del nuovo vaso.'
+      ),
+    },
+    {
+      href: url('feed-calc'),
+      badge: t('NPK + 防烧根', 'NPK + safety', 'NPK + sicurezza'),
+      title: t('室内植物施肥与 NPK 营养规划器', 'Houseplant fertiliser & NPK feeding planner', 'Piano concimazione e formula NPK'),
+      desc: t(
+        '按 6 类营养需求、季节与换盆状态给出安全 NPK 配比、稀释倍率与淋洗节奏，自动拦截新换盆与食虫植物禁肥风险。',
+        'Get safe NPK ratios, dilution strengths, post-repot & winter holds, and salt-flush schedules across 6 houseplant feeding groups.',
+        'Ottieni formule NPK, diluizioni sicure, pause post-rinvaso o invernali e lavaggi salini per 6 gruppi di piante.'
+      ),
+    },
+    {
+      href: url('vacation'),
+      badge: t('出行留守方案', 'Travel survival', 'Piano vacanze'),
+      title: t('出差假期室内植物留守养护规划器', 'Vacation & travel plant survival planner', 'Piano sopravvivenza piante in vacanza'),
+      desc: t(
+        '按出行天数、植物耐旱度、红陶/塑料盆与室温算独立续航天数，生成出发前 48 小时清单、棉绳导水或托养方案。',
+        'Estimate solo survival days by trip length, plant thirst, pot material, and room warmth with a 48-hour prep & cotton-wick checklist.',
+        'Stima i giorni di autonomia per durata viaggio, vaso e temperatura con lista 48 ore prima e guida allo stoppino in cotone.'
+      ),
+    },
+    {
       href: `${url('repotting-guide')}#soil-volume`,
       badge: t('可分享链接', 'Shareable link', 'Link condivisibile'),
       title: t('换盆用土量估算器（圆台花盆）', 'Potting mix & soil volume calculator', 'Calcolatore del terriccio per rinvaso'),
@@ -363,11 +393,11 @@ export function renderToolsHub(i, url, t) {
     items: [
       {
         id: 'tools',
-        title: t('绿植养护指南 · 47 款免费室内植物工具箱', 'Plant Care Guide · 47 Free Houseplant Tools', 'Guida alle Piante · 47 Strumenti Gratuiti'),
+        title: t('绿植养护指南 · 50 款免费室内植物工具箱', 'Plant Care Guide · 50 Free Houseplant Tools', 'Guida alle Piante · 50 Strumenti Gratuiti'),
         desc: t(
-          '免费无注册的室内植物配土配方、47 种浇水周期、补光灯、湿度 VPD、繁殖规划、ASPCA 宠物安全与 26 项症状自查工具。',
-          'Free, ad-free houseplant calculators (potting mix, 47-plant watering, LED grow light, humidity VPD, propagation planner), ASPCA pet safety & 26 symptom checks.',
-          'Calcolatori gratuiti senza pubblicità (substrato, annaffiature, lampada LED, umidità VPD, propagazione), verifica sicurezza ASPCA e 26 diagnosi.'
+          '免费无注册的 50 款室内植物计算器（配土、浇水、补光、湿度 VPD、繁殖、换盆、施肥、出行）、ASPCA 宠物安全与 26 项症状自查。',
+          '50 free, ad-free houseplant calculators (potting mix, watering, grow light, humidity VPD, propagation, repotting, NPK, travel), ASPCA pet safety & 26 checks.',
+          '50 strumenti gratuiti senza pubblicità (substrato, annaffiature, LED, umidità VPD, talee, rinvaso, concime, vacanze), sicurezza ASPCA e 26 diagnosi.'
         ),
         url: absUrl('tools'),
       },
@@ -430,6 +460,26 @@ export function renderToolsHub(i, url, t) {
           'Calcola tempi di cicatrizzazione, radicazione in acqua o substrato e trapianto per 47 piante da interno.'
         ),
         url: absUrl('propagate'),
+      },
+      {
+        id: 'repot-check',
+        title: t('室内植物换盆时机与安全口径自测打分器', 'Houseplant Repotting Readiness & Pot-Size Scorer', 'Verifica Prontezza Rinvaso e Misura Vaso'),
+        desc: t(
+          '按根系信号、土龄、季节与烂根/花期状态算出 0–100 换盆评分与安全新盆口径。',
+          'Score repotting readiness (0–100) and find the exact safe next pot diameter with emergency rot overrides.',
+          'Valuta se rinvasare (punteggio 0–100) e trova il diametro sicuro del nuovo vaso.'
+        ),
+        url: absUrl('repot-check'),
+      },
+      {
+        id: 'vacation',
+        title: t('出差假期室内植物留守养护规划器', 'Vacation & Travel Houseplant Survival Planner', 'Piano Sopravvivenza Piante in Vacanza'),
+        desc: t(
+          '按离开天数、植物耐旱度与花盆材质算出续航天数、棉绳导水方案与 48 小时出行清单。',
+          'Estimate solo survival days by trip length, plant thirst & pot type with cotton-wick & 48-hour prep steps.',
+          'Calcola l’autonomia delle piante in vacanza con lista 48 ore prima e guida allo stoppino.'
+        ),
+        url: absUrl('vacation'),
       },
       {
         id: 'calendar',

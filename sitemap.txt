@@ -41,6 +41,9 @@ https://plant-care-guide.xyz/tools.html
 https://plant-care-guide.xyz/grow-light.html
 https://plant-care-guide.xyz/humidity.html
 https://plant-care-guide.xyz/propagate.html
+https://plant-care-guide.xyz/repot-check.html
+https://plant-care-guide.xyz/feed-calc.html
+https://plant-care-guide.xyz/vacation.html
 https://plant-care-guide.xyz/pet-safety.html
 https://plant-care-guide.xyz/window-light.html
 https://plant-care-guide.xyz/diagnose.html
@@ -139,6 +142,7 @@ https://plant-care-guide.xyz/en-contact.html
 https://plant-care-guide.xyz/en-credits.html
 https://plant-care-guide.xyz/en-diagnose.html
 https://plant-care-guide.xyz/care-en.html
+https://plant-care-guide.xyz/en-feed-calc.html
 https://plant-care-guide.xyz/en-fern-care-guide.html
 https://plant-care-guide.xyz/en-fertilizer-guide.html
 https://plant-care-guide.xyz/en-fiddle-leaf-fig-care.html
@@ -208,6 +212,7 @@ https://plant-care-guide.xyz/en-privacy.html
 https://plant-care-guide.xyz/en-propagate.html
 https://plant-care-guide.xyz/en-propagation-guide.html
 https://plant-care-guide.xyz/en-quiz.html
+https://plant-care-guide.xyz/en-repot-check.html
 https://plant-care-guide.xyz/en-repotting-guide.html
 https://plant-care-guide.xyz/en-snake-soft.html
 https://plant-care-guide.xyz/en-soil-crust.html
@@ -217,6 +222,7 @@ https://plant-care-guide.xyz/en-succulent-summer.html
 https://plant-care-guide.xyz/en-tools.html
 https://plant-care-guide.xyz/en-top10-plants.html
 https://plant-care-guide.xyz/en-travel-water.html
+https://plant-care-guide.xyz/en-vacation.html
 https://plant-care-guide.xyz/en-water-cloudy.html
 https://plant-care-guide.xyz/en-watering-calc.html
 https://plant-care-guide.xyz/en-watering-guide.html
@@ -264,6 +270,7 @@ https://plant-care-guide.xyz/it-contact.html
 https://plant-care-guide.xyz/it-credits.html
 https://plant-care-guide.xyz/it-diagnose.html
 https://plant-care-guide.xyz/care-it.html
+https://plant-care-guide.xyz/it-feed-calc.html
 https://plant-care-guide.xyz/it-fern-care-guide.html
 https://plant-care-guide.xyz/it-fertilizer-guide.html
 https://plant-care-guide.xyz/it-fiddle-leaf-fig-care.html
@@ -333,6 +340,7 @@ https://plant-care-guide.xyz/it-privacy.html
 https://plant-care-guide.xyz/it-propagate.html
 https://plant-care-guide.xyz/it-propagation-guide.html
 https://plant-care-guide.xyz/it-quiz.html
+https://plant-care-guide.xyz/it-repot-check.html
 https://plant-care-guide.xyz/it-repotting-guide.html
 https://plant-care-guide.xyz/it-snake-soft.html
 https://plant-care-guide.xyz/it-soil-crust.html
@@ -342,6 +350,7 @@ https://plant-care-guide.xyz/it-succulent-summer.html
 https://plant-care-guide.xyz/it-tools.html
 https://plant-care-guide.xyz/it-top10-plants.html
 https://plant-care-guide.xyz/it-travel-water.html
+https://plant-care-guide.xyz/it-vacation.html
 https://plant-care-guide.xyz/it-water-cloudy.html
 https://plant-care-guide.xyz/it-watering-calc.html
 https://plant-care-guide.xyz/it-watering-guide.html

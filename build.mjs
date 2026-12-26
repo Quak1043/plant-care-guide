@@ -867,6 +867,9 @@ function renderShortcodes(html, ctx) {
         (id) => plants.find((p) => p.id === id)?.nameZh || id
       )
     )
+    .replace(/\{\{repotCheckHub\}\}/g, () => renderRepotCheckHub(0, (k) => `${k}.html`, (zh) => zh))
+    .replace(/\{\{feedCalcHub\}\}/g, () => renderFeedCalcHub(0, (k) => `${k}.html`, (zh) => zh))
+    .replace(/\{\{vacationHub\}\}/g, () => renderVacationHub(0, (k) => `${k}.html`, (zh) => zh))
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
 
   out = fill(out, {
@@ -944,6 +947,9 @@ import { renderQuizHub, quizFaqs } from './src/quiz.mjs';
 import { renderGrowLightHub, growLightFaqs } from './src/grow-light.mjs';
 import { renderHumidityHub, humidityFaqs } from './src/humidity.mjs';
 import { renderPropagateHub, propagateFaqs } from './src/propagate.mjs';
+import { renderRepotCheckHub, repotCheckFaqs } from './src/repot-check.mjs';
+import { renderFeedCalcHub, feedCalcFaqs } from './src/feed-calc.mjs';
+import { renderVacationHub, vacationFaqs } from './src/vacation.mjs';
 import { writeLlmsTxt } from './src/llms.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
@@ -1000,6 +1006,9 @@ async function main() {
     if (merged.id === 'grow-light') merged.faq = growLightFaqs(0);
     if (merged.id === 'humidity') merged.faq = humidityFaqs(0);
     if (merged.id === 'propagate') merged.faq = propagateFaqs(0);
+    if (merged.id === 'repot-check') merged.faq = repotCheckFaqs(0);
+    if (merged.id === 'feed-calc') merged.faq = feedCalcFaqs(0);
+    if (merged.id === 'vacation') merged.faq = vacationFaqs(0);
 
     const canonical = merged.id === 'home' ? `${site.url}/` : `${site.url}/${merged.file}`;
     const ogImageKey = merged.image || 'hero';

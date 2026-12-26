@@ -548,9 +548,9 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 11 calculators, 10 wizards & 26 checks",
+    "sub": "Tool hub · 14 calculators, 10 wizards & 26 checks (50 tools)",
     "url": "en-tools.html",
-    "keywords": "free tools calculators hub checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate embed"
+    "keywords": "free tools calculators hub 50 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation embed"
   },
   {
     "kind": "tool",
@@ -572,6 +572,27 @@
     "sub": "Tool · Callous days, water vs soil rooting & transfer milestones",
     "url": "en-propagate.html",
     "keywords": "propagate propagation rooting timeline cutting node water soil division pups leaf cutting callous monstera pothos snake plant pilea jade string of pearls"
+  },
+  {
+    "kind": "tool",
+    "title": "Houseplant repotting readiness & pot-size scorer",
+    "sub": "Tool · 0–100 score, root-bound check & safe next pot cm",
+    "url": "en-repot-check.html",
+    "keywords": "when to repot root bound pot size how much bigger emergency root rot winter repotting score"
+  },
+  {
+    "kind": "tool",
+    "title": "Houseplant fertiliser & NPK feeding planner",
+    "sub": "Tool · Safe NPK ratios, dilution, pauses & salt-flush schedule",
+    "url": "en-feed-calc.html",
+    "keywords": "fertiliser fertilizer npk feeding schedule how often dilute burn flush white crust winter post repot carnivorous"
+  },
+  {
+    "kind": "tool",
+    "title": "Vacation & travel houseplant watering survival planner",
+    "sub": "Tool · Solo survival buffer, cotton wick & 48-hour checklist",
+    "url": "en-vacation.html",
+    "keywords": "vacation holiday travel keep plants alive away watering wick globe terracotta sitter checklist 2 weeks"
   },
   {
     "kind": "tool",

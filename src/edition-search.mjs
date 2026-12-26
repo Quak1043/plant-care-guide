@@ -98,9 +98,9 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 11 calculators, 10 wizards & 26 checks', 'Raccolta strumenti · 11 calcolatori, 10 guide e 26 verifiche'),
+        sub: t('Tool hub · 14 calculators, 10 wizards & 26 checks (50 tools)', 'Raccolta strumenti · 14 calcolatori, 10 guide e 26 verifiche (50)'),
         url: url('tools'),
-        keywords: t('free tools calculators hub checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate embed', 'strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione talee'),
+        keywords: t('free tools calculators hub 50 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation embed', 'strumenti gratuiti calcolatori 50 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze'),
       },
       {
         title: t('Indoor LED grow-light height & daily hours calculator', 'Calcolatore altezza e ore lampada LED per piante'),
@@ -119,6 +119,24 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
         sub: t('Tool · Callous days, water vs soil rooting & transfer milestones', 'Strumento · Cicatrizzazione, radicazione in acqua/terra e rinvaso'),
         url: url('propagate'),
         keywords: t('propagate propagation rooting timeline cutting node water soil division pups leaf cutting callous monstera pothos snake plant pilea jade string of pearls', 'propagazione talee radicazione tempi acqua terra divisione polloni foglia cicatrizzazione monstera pothos sansevieria pilea giada'),
+      },
+      {
+        title: t('Houseplant repotting readiness & pot-size scorer', 'Verifica prontezza rinvaso e misura vaso'),
+        sub: t('Tool · 0–100 score, root-bound check & safe next pot cm', 'Strumento · Punteggio 0–100, radici e diametro nuovo vaso'),
+        url: url('repot-check'),
+        keywords: t('when to repot root bound pot size how much bigger emergency root rot winter repotting score', 'quando rinvasare radici strette misura vaso quanto piu grande marciume inverno punteggio'),
+      },
+      {
+        title: t('Houseplant fertiliser & NPK feeding planner', 'Piano concimazione e formula NPK piante'),
+        sub: t('Tool · Safe NPK ratios, dilution, pauses & salt-flush schedule', 'Strumento · Formula NPK, diluizione sicura, pause e lavaggio sali'),
+        url: url('feed-calc'),
+        keywords: t('fertiliser fertilizer npk feeding schedule how often dilute burn flush white crust winter post repot carnivorous', 'concime fertilizzante npk frequenza diluizione bruciature lavaggio sali crosta bianca inverno carnivore'),
+      },
+      {
+        title: t('Vacation & travel houseplant watering survival planner', 'Piano sopravvivenza piante in vacanza'),
+        sub: t('Tool · Solo survival buffer, cotton wick & 48-hour checklist', 'Strumento · Autonomia giorni, stoppino cotone e lista partenza'),
+        url: url('vacation'),
+        keywords: t('vacation holiday travel keep plants alive away watering wick globe terracotta sitter checklist 2 weeks', 'vacanze viaggio come lasciare piante acqua stoppino cotone sfere terracotta giorni partenza'),
       },
       {
         title: t('5-step houseplant finder quiz', 'Test: quale pianta da interno scegliere'),

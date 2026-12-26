@@ -29,7 +29,13 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
         )}</a> · <a href="${url('grow-light')}">${esc(
           t('补光灯高度与时长计算器 →', 'LED Grow-Light Calculator →', 'Calcolatore lampada LED →')
         )}</a></p>`
-    : ['repotting-guide', 'succulent-summer', 'cactus-guide', 'phalaenopsis-care', 'araceae-guide'].includes(id)
+    : id === 'repotting-guide'
+      ? `<p class="depth-swaps"><a href="${url('repot-check')}">${esc(
+          t('先用换盆时机打分器判断是否真的该换盆 →', 'Score whether your plant is ready to repot →', 'Valuta se è il momento di rinvasare →')
+        )}</a> · <a href="${url('soil-mix')}">${esc(
+          t('生成精准配土升数配方 →', 'Generate potting mix litres →', 'Genera ricetta substrato →')
+        )}</a></p>`
+    : ['succulent-summer', 'cactus-guide', 'phalaenopsis-care', 'araceae-guide'].includes(id)
       ? `<p class="depth-swaps"><a href="${url('soil-mix')}">${esc(
           t('用室内植物配土配方生成器按升数算出精准基质比例 →', 'Generate exact potting mix litres & ratios by plant group →', 'Calcola le proporzioni esatte del substrato in litri →')
         )}</a></p>`
@@ -49,10 +55,14 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
               ? `<p class="depth-swaps"><a href="${url('propagate')}">${esc(
                   t('用 47 种室内植物繁殖与生根时间线规划器查切口晾干与见根天数 →', 'Compute exact callous wait & rooting days in the 47-Plant Propagation Planner →', 'Calcola tempi di cicatrizzazione e radicazione per 47 piante →')
                 )}</a></p>`
-              : ['fertilizer-guide', 'travel-water'].includes(id)
-            ? `<p class="depth-swaps"><a href="${url('calendar')}">${esc(
-                t('按当前月份与南北半球查看 12 个月养护日历 →', 'Check this month’s seasonal watering & feeding calendar →', 'Consulta il calendario mensile di annaffiature e concimi →')
-              )}</a></p>`
+              : id === 'fertilizer-guide'
+                ? `<p class="depth-swaps"><a href="${url('feed-calc')}">${esc(
+                    t('用施肥与 NPK 营养规划器查安全稀释倍率与淋洗周期 →', 'Plan safe NPK ratios, winter holds & flush cadence →', 'Pianifica NPK sicuro, pause invernali e lavaggi →')
+                  )}</a></p>`
+                : id === 'travel-water'
+                  ? `<p class="depth-swaps"><a href="${url('vacation')}">${esc(
+                      t('用出差假期留守养护规划器测续航天数与棉绳导水方案 →', 'Estimate solo vacation survival days & cotton-wick steps →', 'Calcola i giorni di autonomia in vacanza e la guida stoppino →')
+                    )}</a></p>`
             : ['top10-plants', 'article-detail'].includes(id)
               ? `<p class="depth-swaps"><a href="${url('quiz')}">${esc(
                   t('不知道第一盆买什么？做 30 秒「5 步选植小测试」直接出 Top 3 →', 'Still undecided? Take our 30-second 5-Step Houseplant Finder Quiz →', 'Ancora indeciso? Fai il Test in 5 passi per trovare la tua pianta ideale →')

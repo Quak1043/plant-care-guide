@@ -26,7 +26,7 @@ const { chromium } = require('playwright-core');
       // 1. Free tools hub: layout, counts, embed widget, same-language links, 320px overflow
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
-      assert.equal(await page.locator('#calculators .hub-card').count(), 11);
+      assert.equal(await page.locator('#calculators .hub-card').count(), 14);
       assert.equal(await page.locator('#planners .hub-card').count(), 10);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
       await page.locator('#embed-tool').selectOption('humidity');
@@ -321,6 +321,50 @@ const { chromium } = require('playwright-core');
       assert.equal(new URL(page.url()).search, '');
       await page.locator('#pr-faq details.faq summary').first().click();
       assert.equal(await page.locator('#pr-faq details.faq').first().evaluate((el) => el.open), true);
+
+      // 11e. Repotting Readiness & Safe Pot-Size Scorer at 320px
+      await page.goto(`http://localhost/${prefix}repot-check.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} repot-check overflow`);
+      assert.equal(await page.locator('#rc-result').getAttribute('data-verdict'), 'ready');
+      await page.locator('#rc-health').selectOption('rot');
+      assert.equal(await page.locator('#rc-result').getAttribute('data-verdict'), 'emergency');
+      await page.reload();
+      assert.equal(await page.locator('#rc-health').inputValue(), 'rot');
+      await page.locator('#rc-png').click();
+      const rcPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(rcPng.startsWith('data:image/png;base64,') && rcPng.length > 5000, `${prefix || 'zh'} repot-check PNG export failed`);
+      await page.locator('#rc-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+
+      // 11f. Fertiliser & NPK Planner at 320px
+      await page.goto(`http://localhost/${prefix}feed-calc.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} feed-calc overflow`);
+      assert.equal(await page.locator('#fc-result').getAttribute('data-action'), 'feed');
+      await page.locator('#fc-group').selectOption('carnivorous');
+      assert.equal(await page.locator('#fc-result').getAttribute('data-action'), 'never');
+      await page.reload();
+      assert.equal(await page.locator('#fc-group').inputValue(), 'carnivorous');
+      await page.locator('#fc-png').click();
+      const fcPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(fcPng.startsWith('data:image/png;base64,') && fcPng.length > 5000, `${prefix || 'zh'} feed-calc PNG export failed`);
+      await page.locator('#fc-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+
+      // 11g. Vacation & Travel Survival Planner at 320px
+      await page.goto(`http://localhost/${prefix}vacation.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} vacation overflow`);
+      assert.equal(await page.locator('#vc-result').getAttribute('data-tier'), 'solo');
+      await page.locator('#vc-trip').selectOption('two');
+      await page.locator('#vc-group').selectOption('thirsty');
+      await page.locator('#vc-pot').selectOption('terracotta');
+      assert.equal(await page.locator('#vc-result').getAttribute('data-tier'), 'sitter');
+      await page.reload();
+      assert.equal(await page.locator('#vc-group').inputValue(), 'thirsty');
+      await page.locator('#vc-png').click();
+      const vcPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(vcPng.startsWith('data:image/png;base64,') && vcPng.length > 5000, `${prefix || 'zh'} vacation PNG export failed`);
+      await page.locator('#vc-reset').click();
+      assert.equal(new URL(page.url()).search, '');
 
       // 12. Category depth guide + trust pages at 320px (zero thin pages & zero overflow)
       await page.goto(`http://localhost/${prefix}category-air-plant.html`);

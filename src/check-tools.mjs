@@ -1757,6 +1757,141 @@ for (const lang of ['zh-CN', 'en', 'it']) {
     assert.equal(new URL(prWin.location.href).search, '');
   }
 
+  // Repotting Readiness Scorer (js/repot-check.js)
+  {
+    const rcRoot = new MockElement('main');
+    const rcForm = new MockElement('form', { id: 'rc-form' });
+    const rcGroup = new MockElement('select', { id: 'rc-group', value: 'aroid' });
+    const rcRoots = new MockElement('select', { id: 'rc-roots', value: 'burst' });
+    const rcAge = new MockElement('select', { id: 'rc-age', value: 'old' });
+    const rcSeason = new MockElement('select', { id: 'rc-season', value: 'spring' });
+    const rcHealth = new MockElement('select', { id: 'rc-health', value: 'healthy' });
+    const rcPot = new MockElement('input', { id: 'rc-pot', value: '14' });
+    const rcStatus = new MockElement('output', { id: 'rc-status' });
+    const rcCopy = new MockElement('button', { id: 'rc-copy' });
+    const rcPng = new MockElement('button', { id: 'rc-png' });
+    const rcCopyStatus = new MockElement('span', { id: 'rc-copy-status' });
+    const rcReset = new MockElement('button', { id: 'rc-reset', hidden: true });
+    const rcResult = new MockElement('section', { id: 'rc-result' });
+    const rcData = new MockElement('script', {
+      id: 'repot-check-data',
+      textContent: JSON.stringify({
+        groups: [
+          { id: 'aroid', short: 'Aroids', snugBonus: 0, soilPreset: 'aroid', stepSmall: 3, stepLarge: 5, cadence: '1-2y' },
+          { id: 'snug', short: 'Snug', snugBonus: -18, soilPreset: 'snake', stepSmall: 2, stepLarge: 3, cadence: '2-3y' },
+        ],
+        rootClues: [{ id: 'burst', score: 45 }, { id: 'none', score: 5 }],
+        ages: [{ id: 'new', score: 0 }, { id: 'old', score: 28 }],
+        seasons: [{ id: 'spring', score: 20 }, { id: 'winter', score: -12 }],
+        healths: [{ id: 'healthy' }, { id: 'rot' }, { id: 'bloom' }, { id: 'justbought' }],
+        labels: { statusReady: 'Ready {score}', statusEmergency: 'Emergency', statusHold: 'Hold {score}', statusSoon: 'Soon {score}' },
+      }),
+    });
+    rcForm.append(rcGroup, rcRoots, rcAge, rcSeason, rcHealth, rcPot, rcStatus, rcCopy, rcPng, rcCopyStatus, rcReset);
+    rcRoot.append(rcForm, rcResult, rcData);
+    const { context: rcCtx, win: rcWin } = makeSandbox(lang, rcRoot, {
+      url: 'https://plant-care-guide.xyz/en-repot-check.html?pot=999&group=nope',
+    });
+    runScript('js/repot-check.js', rcCtx);
+    assert.equal(rcPot.value, '14');
+    assert.equal(rcResult.dataset.verdict, 'ready');
+    assert.equal(rcResult.dataset.nextPot, '17');
+    rcHealth.value = 'rot';
+    rcSeason.value = 'winter';
+    rcHealth.dispatchEvent(new MockEvent('change'));
+    assert.equal(rcResult.dataset.verdict, 'emergency');
+    assert.equal(rcResult.dataset.nextPot, '14');
+    rcHealth.value = 'justbought';
+    rcHealth.dispatchEvent(new MockEvent('change'));
+    assert.equal(rcResult.dataset.verdict, 'hold');
+    rcReset.click();
+    assert.equal(new URL(rcWin.location.href).search, '');
+  }
+
+  // Fertiliser & NPK Planner (js/feed-calc.js)
+  {
+    const fcRoot = new MockElement('main');
+    const fcForm = new MockElement('form', { id: 'fc-form' });
+    const fcGroup = new MockElement('select', { id: 'fc-group', value: 'foliage' });
+    const fcSeason = new MockElement('select', { id: 'fc-season', value: 'spring' });
+    const fcState = new MockElement('select', { id: 'fc-state', value: 'ready' });
+    const fcStatus = new MockElement('output', { id: 'fc-status' });
+    const fcCopy = new MockElement('button', { id: 'fc-copy' });
+    const fcPng = new MockElement('button', { id: 'fc-png' });
+    const fcCopyStatus = new MockElement('span', { id: 'fc-copy-status' });
+    const fcReset = new MockElement('button', { id: 'fc-reset', hidden: true });
+    const fcResult = new MockElement('section', { id: 'fc-result' });
+    const fcData = new MockElement('script', {
+      id: 'feed-calc-data',
+      textContent: JSON.stringify({
+        groups: [
+          { id: 'foliage', short: 'Foliage', npk: '3-1-2', strength: '50%', cadenceSpring: '2-4w', cadenceAutumn: '6w', flush: '2-3m' },
+          { id: 'carnivorous', short: 'Bog', npk: '0-0-0', strength: '0%', cadenceSpring: 'Never', cadenceAutumn: 'Never', flush: 'Distilled' },
+        ],
+        seasons: [{ id: 'spring' }, { id: 'winter' }],
+        states: [{ id: 'ready' }, { id: 'repotted' }, { id: 'stressed' }],
+        labels: { statusFeed: 'Feed', statusHold: 'Hold', statusNever: 'Never' },
+      }),
+    });
+    fcForm.append(fcGroup, fcSeason, fcState, fcStatus, fcCopy, fcPng, fcCopyStatus, fcReset);
+    fcRoot.append(fcForm, fcResult, fcData);
+    const { context: fcCtx, win: fcWin } = makeSandbox(lang, fcRoot);
+    runScript('js/feed-calc.js', fcCtx);
+    assert.equal(fcResult.dataset.action, 'feed');
+    fcState.value = 'repotted';
+    fcState.dispatchEvent(new MockEvent('change'));
+    assert.equal(fcResult.dataset.action, 'hold');
+    fcState.value = 'ready';
+    fcGroup.value = 'carnivorous';
+    fcGroup.dispatchEvent(new MockEvent('change'));
+    assert.equal(fcResult.dataset.action, 'never');
+    fcReset.click();
+    assert.equal(new URL(fcWin.location.href).search, '');
+  }
+
+  // Vacation Survival Planner (js/vacation.js)
+  {
+    const vcRoot = new MockElement('main');
+    const vcForm = new MockElement('form', { id: 'vc-form' });
+    const vcTrip = new MockElement('select', { id: 'vc-trip', value: 'week' });
+    const vcGroup = new MockElement('select', { id: 'vc-group', value: 'standard' });
+    const vcPot = new MockElement('select', { id: 'vc-pot', value: 'plastic' });
+    const vcClim = new MockElement('select', { id: 'vc-climate', value: 'cool' });
+    const vcStatus = new MockElement('output', { id: 'vc-status' });
+    const vcCopy = new MockElement('button', { id: 'vc-copy' });
+    const vcPng = new MockElement('button', { id: 'vc-png' });
+    const vcCopyStatus = new MockElement('span', { id: 'vc-copy-status' });
+    const vcReset = new MockElement('button', { id: 'vc-reset', hidden: true });
+    const vcResult = new MockElement('section', { id: 'vc-result' });
+    const vcData = new MockElement('script', {
+      id: 'vacation-data',
+      textContent: JSON.stringify({
+        groups: [
+          { id: 'drought', short: 'Drought', safeDays: 21 },
+          { id: 'standard', short: 'Standard', safeDays: 10 },
+          { id: 'thirsty', short: 'Thirsty', safeDays: 5 },
+        ],
+        trips: [{ id: 'week', days: 8 }, { id: 'two', days: 14 }],
+        pots: [{ id: 'plastic', factor: 1.0 }, { id: 'terracotta', factor: 0.72 }],
+        climates: [{ id: 'cool', factor: 1.15 }, { id: 'warm', factor: 0.78 }],
+        labels: { statusSolo: 'Solo', statusPrep: 'Prep', statusSitter: 'Sitter' },
+      }),
+    });
+    vcForm.append(vcTrip, vcGroup, vcPot, vcClim, vcStatus, vcCopy, vcPng, vcCopyStatus, vcReset);
+    vcRoot.append(vcForm, vcResult, vcData);
+    const { context: vcCtx, win: vcWin } = makeSandbox(lang, vcRoot);
+    runScript('js/vacation.js', vcCtx);
+    assert.equal(vcResult.dataset.tier, 'solo');
+    vcTrip.value = 'two';
+    vcGroup.value = 'thirsty';
+    vcPot.value = 'terracotta';
+    vcClim.value = 'warm';
+    vcClim.dispatchEvent(new MockEvent('change'));
+    assert.equal(vcResult.dataset.tier, 'sitter');
+    vcReset.click();
+    assert.equal(new URL(vcWin.location.href).search, '');
+  }
+
   // Club embed citation card widget (js/tools-embed.js)
   {
     const emRoot = new MockElement('main');

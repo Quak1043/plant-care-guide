@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 主题在首次绘制前应用：v7 把这段逻辑放在 body 末尾的 main.js 里，深色模式用户每次都会先闪一帧白底 -->
+<script>!function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出差假期室内植物留守养护规划器 · 续航天数、棉绳导水与托养清单 - 绿植养护指南</title>
+<meta name="description" content="输入出行天数、植物耐旱类别、红陶/塑料盆与室温，算出独立留守续航天数、出发前 48 小时清单、棉绳毛细导水做法与托养建议。">
+<meta name="theme-color" content="#2d6a4f">
+<link rel="canonical" href="https://plant-care-guide.xyz/vacation.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="绿植养护指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="出差假期室内植物留守养护规划器 · 续航天数、棉绳导水与托养清单 - 绿植养护指南">
+<meta property="og:description" content="输入出行天数、植物耐旱类别、红陶/塑料盆与室温，算出独立留守续航天数、出发前 48 小时清单、棉绳毛细导水做法与托养建议。">
+<meta property="og:url" content="https://plant-care-guide.xyz/vacation.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/watering-guide.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="出差假期室内植物留守养护规划器 · 续航天数、棉绳导水与托养清单 - 绿植养护指南">
+<meta name="twitter:description" content="输入出行天数、植物耐旱类别、红陶/塑料盆与室温，算出独立留守续航天数、出发前 48 小时清单、棉绳毛细导水做法与托养建议。">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/watering-guide.webp">
+
+<link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
+     v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://plant-care-guide.xyz/#website",
+      "url": "https://plant-care-guide.xyz",
+      "name": "绿植养护指南",
+      "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://plant-care-guide.xyz/#organization",
+      "name": "绿植养护指南",
+      "url": "https://plant-care-guide.xyz",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://plant-care-guide.xyz/assets/sprig.svg"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://plant-care-guide.xyz/vacation.html#app",
+      "name": "出差假期室内植物留守养护规划器 · 续航天数、棉绳导水与托养清单",
+      "description": "输入出行天数、植物耐旱类别、红陶/塑料盆与室温，算出独立留守续航天数、出发前 48 小时清单、棉绳毛细导水做法与托养建议。",
+      "url": "https://plant-care-guide.xyz/vacation.html",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "publisher": {
+        "@id": "https://plant-care-guide.xyz/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://plant-care-guide.xyz/vacation.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "出门旅行 7–14 天，把花盆放进装满水的托盘或浴缸里泡着靠谱吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "千万别让普通土培花盆长时间直接泡在深水里！头 2–3 天看着湿润，但超过 4 天根系就会彻底缺氧窒息腐烂，回家后反而全株发黑烂根。正确做法是用「棉绳毛细吸水法」（把盛水容器垫高或平放，让湿透的棉绳把水缓慢引到湿土里），或者拉离烈日窗台 1 米以减缓蒸发。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "玻璃浇水球（自动渗水球）真的适合出门 2 周用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "体验很两极：在疏松细土中能顶 5–7 天，但在粗树皮/高颗粒土里水会几小时全漏光，在紧实泥炭土里又经常被泥堵死一滴不出。出发前至少提前 3–5 天在家里先试跑一次，或者改用提前浸湿的纯棉绳毛细导水或陶土渗水锥（配矿泉水瓶）更稳妥。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "出门前是不是应该把植物全部搬进拉上窗帘的黑屋子里减少蒸腾？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不要搬进完全漆黑的房间！适度把窗边植物往室内退 1–1.5 米（避开南/西向烈日直晒）就能安全降低 30%–40% 的耗水速度；如果完全断光超过 1 周，植物反而会因光合作用停摆、盆土长期不干而黄叶烂根。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "哪些室内植物不用任何装置就能轻松撑过 14–21 天无人照料？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "虎皮兰、金钱树、芦荟、玉树、金琥、玉露、球兰和生石花都属于顶级耐旱选手：出发前 2 天确认盆土已干透后再正常浇透沥干（千万别给还没干的盆重复灌水），避开烈日直晒，轻松安心度过 2–3 周假期。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://plant-care-guide.xyz/vacation.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://plant-care-guide.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "出行留守规划",
+          "item": "https://plant-care-guide.xyz/vacation.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
+<!-- Google CMP (Funding Choices) -->
+<script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/vacation.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-vacation.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-vacation.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/vacation.html">
+<link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body data-page-kind="tools" data-page="vacation">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/><path d="M12 14.45l5.74 5.88L12 26.21l-5.74-5.88z"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v7.26L4.07 18.34A2 2 0 0 0 5.66 21h12.68a2 2 0 0 0 1.59-2.66L14 10.26V3"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 7a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/><path d="M19 7h1a2 2 0 0 1 0 4h-1"/><path d="M5 7H4a2 2 0 0 0 0 4h1"/><path d="M19 11h1a2 2 0 0 1 0 4h-1"/><path d="M5 11H4a2 2 0 0 0 0 4h1"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="12" y1="18" x2="12" y2="21"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 6 19.5 6 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 18 19.5 18 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 13 13 13 8"/></symbol>
+  <symbol id="i-seedling" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M12 7a4 4 0 0 0-4-4c-2 0-3 1.5-3 3 0 2 1.5 3 3 3 1.5 0 2.5-1 4-2z"/><path d="M12 7a4 4 0 0 1 4-4c2 0 3 1.5 3 3 0 2-1.5 3-3 3-1.5 0-2.5-1-4-2z"/></symbol>
+  <symbol id="i-cactus" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M8 16V8a4 4 0 0 1 8 0v8"/><path d="M10 8V6a2 2 0 0 1 4 0v2"/><path d="M8 4h8"/><circle cx="12" cy="4" r="1"/></symbol>
+  <symbol id="i-herb" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1 5-3 7h-1c-1.5 2-2 4-2 6H9c0-2-.5-4-2-6H6c-2-2-3-4.5-3-7a7 7 0 0 1 7-7z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M17 21v-5"/><path d="M7 21v-5"/><path d="M12 21v-10"/><path d="M12 11a4 4 0 0 1-4-4V4h8v3a4 4 0 0 1-4 4z"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-clover" viewBox="0 0 24 24"><path d="M16 17c0-2.5 2-4 4-4"/><path d="M8 17c0-2.5-2-4-4-4"/><path d="M12 12c-2.5 0-4 2-4 4"/><path d="M12 12c2.5 0 4 2 4 4"/><path d="M12 12V2"/><path d="M12 2a4 4 0 0 0-4 4c0 2.5 2 4 4 4"/><path d="M12 2a4 4 0 0 1 4 4c0 2.5-2 4-4 4"/></symbol>
+  <symbol id="i-bamboo" viewBox="0 0 24 24"><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/><line x1="12" y1="8" x2="12" y2="22"/><line x1="6" y1="6" x2="18" y2="6"/><line x1="6" y1="14" x2="18" y2="14"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-butterfly" viewBox="0 0 24 24"><path d="M12 2v7"/><path d="M12 9c-3-4-8-4-9-2 0 2 3 5 9 7"/><path d="M12 9c3-4 8-4 9-2 0 2-3 5-9 7"/><path d="M12 16v6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M12 2v6"/><path d="M12 8a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0v-6a4 4 0 0 0-4-4z"/><path d="M6 11H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2"/><path d="M18 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M21.5 2.5l-3 3L14 4l-3 3-4 4 2 2-10 9 2 2 9-10 2 2 4-4 3-3-1.5-4.5 3-3z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-snowflake" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M12 6l4-4"/><path d="M12 6l-4-4"/><path d="M12 18l4 4"/><path d="M12 18l-4 4"/><path d="M21 10l-3 2 3 2"/><path d="M3 10l3 2-3 2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="M8.5 8.5l7 7"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2C12 2 8 6 8 10C8 14 12 18 16 18C20 18 24 14 24 10C24 6 20 2 16 2Z" fill="#2d6a4f"/><path d="M16 18V30" fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22C8 22 4 26 4 30H12" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/><path d="M20 22C24 22 28 26 28 30H20" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+</svg>
+
+
+<header class="mast"><div><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><nav class="routes" aria-label="主导航"><a href="encyclopedia.html">植物百科</a><a href="articles.html">养护指南</a><a href="tools.html">工具箱</a><a href="pet-safety.html">宠物安全</a><a href="garden.html">我的花园</a><a href="./#visual-check">症状自查</a></nav><nav class="editions" aria-label="Language"><a aria-current="page" lang="zh-CN" href="vacation.html">中文</a> · <a lang="en" href="en-vacation.html">English</a> · <a lang="it" href="it-vacation.html">Italiano</a></nav><button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button></div></header>
+
+<main id="main">
+
+<header class="page-header"><div class="container">
+<h1>出差假期室内植物留守养护规划器</h1>
+<p>输入离开天数、植物耐旱类别、花盆材质与室温，立刻判断是否需托人代养，并生成出发前 48 小时准备清单与棉绳导水方案。</p>
+</div></header>
+<div class="container hub-page">
+<p class="hub-lead">过节探亲、出差旅行 5 天、10 天甚至 3 周，家里植物怎么留守才不渴死又不烂根？输入出行天数、植物耐旱类别、花盆材质与室内温度，立刻判断是否需要托人代养，并生成出发前 48 小时清单与棉绳导水方案。</p>
+<form id="vc-form" class="wl-controls" aria-label="规划假期出行室内植物留守养护方案">
+  <div class="wl-grid-inputs">
+    <label for="vc-trip">1. 出行离开天数
+      <select id="vc-trip"><option value="short">短途 3–5 天（小长假 / 周末）</option><option value="week" selected>中短途 6–10 天（一周假期）</option><option value="two">长途 11–16 天（两周出差/探亲）</option><option value="long">超长途 17–30 天（三到四周）</option></select>
+    </label>
+    <label for="vc-group">2. 植物耐旱类别
+      <select id="vc-group"><option value="drought">极耐旱类（虎皮兰 / 金钱树 / 玉树 / 芦荟 / 仙人掌 / 球兰）</option><option value="standard" selected>常规观叶类（绿萝 / 龟背竹 / 心叶蔓绿绒 / 吊兰 / 橡皮树 / 镜面草）</option><option value="thirsty">喜湿易蔫类（波士顿蕨 / 孔雀竹芋 / 豹纹竹芋 / 白掌 / 茉莉 / 栀子）</option><option value="orchid">附生兰花与空气凤梨（蝴蝶兰 / 石斛兰 / 空气凤梨）</option></select>
+    </label>
+    <label for="vc-pot">3. 花盆材质与大小
+      <select id="vc-pot"><option value="plastic" selected>塑料盆 / 釉面瓷盆 / 自吸水盆（保水较好）</option><option value="terracotta">透气红陶盆 / 迷你小盆 ≤10 cm（干得快约 30%）</option></select>
+    </label>
+    <label for="vc-climate">4. 离家期间室温
+      <select id="vc-climate"><option value="cool" selected>凉爽室温（16–21°C · 窗帘留散射光）</option><option value="warm">偏热或暖气直吹（23–28°C · 蒸发更快）</option></select>
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="vc-status" aria-live="polite">调整上方 4 项条件，即时测算留守续航天数与出行准备清单。</output>
+    <div class="wl-action-btns">
+      <button type="button" id="vc-copy" class="pet-swap-btn">复制出行方案链接</button>
+      <button type="button" id="vc-png" class="pet-swap-btn">保存 4:5 出行卡 (PNG)</button>
+      <button type="button" id="vc-reset" class="clear-query" hidden>恢复默认</button>
+    </div>
+    <span id="vc-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section id="vc-result" class="cal-spotlight" data-tier="solo" aria-live="polite">
+  <h2>常规室内观叶出行 8 天：行前正常浇透沥干即可安稳过关</h2>
+  <p>启用 JavaScript 可按红陶快干、高温加速蒸发与喜湿植物自动切换棉绳导水或托养方案。</p>
+</section>
+<section class="hub-section" id="vc-table-section">
+  <h2>4 大类室内植物假期独立留守续航速查表</h2>
+  <div class="table-scroll">
+    <table class="cal-table vc-table">
+      <thead>
+        <tr>
+          <th scope="col">植物类别</th>
+          <th scope="col">常规塑料盆舒适续航</th>
+          <th scope="col">关键准备做法</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr><th scope="row">极耐旱耐出差类</th><td>~21 d</td><td>行前若土已干透正常浇透沥干即可；若刚浇过绝不补浇，零装置轻松过关。</td></tr>
+<tr><th scope="row">常规室内观叶</th><td>~10 d</td><td>出发当天早晨彻底浇透沥空托盘，从烈日窗边退回 1 米并聚拢摆放；超过 10 天加棉绳毛细吸水。</td></tr>
+<tr><th scope="row">喜湿易蔫类</th><td>~5 d</td><td>这类植物 5–6 天就会明显垂头焦边：6–12 天必须提前测试纯棉绳毛细导水或自吸水盆，超过 12 天优先托人中途检查 1 次。</td></tr>
+<tr><th scope="row">兰花与空气凤梨</th><td>~12 d</td><td>出发前一天给树皮彻底浸盆 15 分钟并完全沥干（空凤浸泡 30 分钟后倒扣晾干叶心），放凉爽柔和散射光处可安稳度过约 10–14 天。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="hub-section hub-note" id="vc-more-tools">
+  <h2>一键准备代养清单与分组自查</h2>
+  <p><a href="garden.html#plan">在「我的花园」打印每盆代养托养手册 →</a> · <a href="travel-water.html#travel-check">出门 15 天三组盆栽分类自查 →</a> · <a href="tools.html">全部 50 款免费工具 →</a></p>
+</section>
+<section class="faq-section" id="vc-faq">
+  <h2>假期出差植物留守常见问题</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">出门旅行 7–14 天，把花盆放进装满水的托盘或浴缸里泡着靠谱吗？</summary><div class="faq__a"><p>千万别让普通土培花盆长时间直接泡在深水里！头 2–3 天看着湿润，但超过 4 天根系就会彻底缺氧窒息腐烂，回家后反而全株发黑烂根。正确做法是用「棉绳毛细吸水法」（把盛水容器垫高或平放，让湿透的棉绳把水缓慢引到湿土里），或者拉离烈日窗台 1 米以减缓蒸发。</p></div></details>
+<details class="faq"><summary class="faq__q">玻璃浇水球（自动渗水球）真的适合出门 2 周用吗？</summary><div class="faq__a"><p>体验很两极：在疏松细土中能顶 5–7 天，但在粗树皮/高颗粒土里水会几小时全漏光，在紧实泥炭土里又经常被泥堵死一滴不出。出发前至少提前 3–5 天在家里先试跑一次，或者改用提前浸湿的纯棉绳毛细导水或陶土渗水锥（配矿泉水瓶）更稳妥。</p></div></details>
+<details class="faq"><summary class="faq__q">出门前是不是应该把植物全部搬进拉上窗帘的黑屋子里减少蒸腾？</summary><div class="faq__a"><p>不要搬进完全漆黑的房间！适度把窗边植物往室内退 1–1.5 米（避开南/西向烈日直晒）就能安全降低 30%–40% 的耗水速度；如果完全断光超过 1 周，植物反而会因光合作用停摆、盆土长期不干而黄叶烂根。</p></div></details>
+<details class="faq"><summary class="faq__q">哪些室内植物不用任何装置就能轻松撑过 14–21 天无人照料？</summary><div class="faq__a"><p>虎皮兰、金钱树、芦荟、玉树、金琥、玉露、球兰和生石花都属于顶级耐旱选手：出发前 2 天确认盆土已干透后再正常浇透沥干（千万别给还没干的盆重复灌水），避开烈日直晒，轻松安心度过 2–3 周假期。</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="vacation-data">{"groups":[{"id":"drought","label":"极耐旱类（虎皮兰 / 金钱树 / 玉树 / 芦荟 / 仙人掌 / 球兰）","short":"极耐旱耐出差类","safeDays":21,"setup":"行前若土已干透正常浇透沥干即可；若刚浇过绝不补浇，零装置轻松过关。"},{"id":"standard","label":"常规观叶类（绿萝 / 龟背竹 / 心叶蔓绿绒 / 吊兰 / 橡皮树 / 镜面草）","short":"常规室内观叶","safeDays":10,"setup":"出发当天早晨彻底浇透沥空托盘，从烈日窗边退回 1 米并聚拢摆放；超过 10 天加棉绳毛细吸水。"},{"id":"thirsty","label":"喜湿易蔫类（波士顿蕨 / 孔雀竹芋 / 豹纹竹芋 / 白掌 / 茉莉 / 栀子）","short":"喜湿易蔫类","safeDays":5,"setup":"这类植物 5–6 天就会明显垂头焦边：6–12 天必须提前测试纯棉绳毛细导水或自吸水盆，超过 12 天优先托人中途检查 1 次。"},{"id":"orchid","label":"附生兰花与空气凤梨（蝴蝶兰 / 石斛兰 / 空气凤梨）","short":"兰花与空气凤梨","safeDays":12,"setup":"出发前一天给树皮彻底浸盆 15 分钟并完全沥干（空凤浸泡 30 分钟后倒扣晾干叶心），放凉爽柔和散射光处可安稳度过约 10–14 天。"}],"trips":[{"id":"short","days":4,"label":"短途 3–5 天（小长假 / 周末）"},{"id":"week","days":8,"label":"中短途 6–10 天（一周假期）"},{"id":"two","days":14,"label":"长途 11–16 天（两周出差/探亲）"},{"id":"long","days":24,"label":"超长途 17–30 天（三到四周）"}],"pots":[{"id":"plastic","factor":1,"label":"塑料盆 / 釉面瓷盆 / 自吸水盆（保水较好）"},{"id":"terracotta","factor":0.72,"label":"透气红陶盆 / 迷你小盆 ≤10 cm（干得快约 30%）"}],"climates":[{"id":"cool","factor":1.15,"label":"凉爽室温（16–21°C · 窗帘留散射光）"},{"id":"warm","factor":0.78,"label":"偏热或暖气直吹（23–28°C · 蒸发更快）"}],"labels":{"statusSolo":"放心出行 · 无需托人或加装置","statusPrep":"需要棉绳导水 / 减蒸腾布置","statusSitter":"强烈建议安排中途托人代养！","headlineSolo":"{group} 出行 {trip} 天：行前正常浇透沥干即可安稳过关（预估续航 ~{cap} 天）","headlinePrep":"{group} 出行 {trip} 天：行前退离强光 + 装棉绳毛细吸水（原续航 ~{cap} 天）","headlineSitter":"{group} 出行 {trip} 天：超出独立续航（~{cap} 天），建议打印托养手册请人中途查一次","prepTitle":"出发前 48 小时准备清单","prepSolo":"① 出发前 1–2 天摸土确认已干后再浇透并倒空托盘积水（切忌“保险起见”反复浇湿盆）；② 停肥；③ 窗边花盆向室内退 1 米但保留散射光，切勿关进黑屋。","prepWick":"① 提前 3 天组装并测试「纯棉绳毛细导水」：把浸湿的粗棉绳一端插进湿润盆土 5 cm 深、另一端垂进旁边盛水罐（水面略低于盆土防倒灌）；② 把多盆聚拢在柔和散射光位；③ 倒空所有托盘积水。","prepSitter":"① 提前给每盆贴上纸条，或一键打印「我的花园托养手册」标明哪几盆只需摸土检查、哪几盆严禁多浇；② 聚拢需水相近的盆减少代养人漏浇；③ 提前把水壶接好静置晾水。","returnTitle":"回家第一天恢复检查","returnBody":"回家先掂盆摸土再补水：若土团干缩脱离盆壁，不要一口气猛灌，改用温水浸盆 15 分钟让干土均匀吸饱后沥干；再逐步挪回原窗位，剪除少量枯黄老叶即可。","linksTitle":"假期托养配套工具","linkSitter":"打开「我的花园」一键打印托养照料手册","linkGuide":"出门 15 天分组排查实操指南","linkWater":"核对单盆精确浇水周期","statusFmt":"{group} · 出行 {trip} 天 · 预估独立续航约 {cap} 天 · {status}","copied":"已复制当前出行养护方案链接","pngSaved":"已导出 4:5 出行养护分享卡（PNG）","pngEyebrow":"绿植养护指南 · 出行假期留守养护卡","pngFooter":"plant-care-guide.xyz/vacation.html · 免费免登录"}}</script>
+<script defer src="js/share-card.js"></script>
+<script defer src="js/vacation.js"></script>
+</div>
+</main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
+<footer class="footer"><small class="art-note">植物与养护配图由 AI 生成，仅供对照参考。</small><div class="endmark"><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><a class="directory-link" href="./#directory">养护速查目录</a></div>
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">绿植养护指南</p>
+        <p class="footer__desc">帮助每一位植物新手轻松上手，让绿色生活触手可及。我们相信，每个人都能成为优秀的植物守护者。</p>
+      </div>
+      <div>
+        <p class="footer__title">快速链接</p>
+        <ul class="footer__links">
+          <li><a href="./">首页</a></li>
+          <li><a href="tools.html">免费工具箱</a></li>
+          <li><a href="quiz.html">5 步选植测试</a></li>
+          <li><a href="diagnose.html">症状综合诊断</a></li>
+          <li><a href="watering-calc.html">浇水周期计算</a></li>
+          <li><a href="calendar.html">月度养护日历</a></li>
+          <li><a href="soil-mix.html">配土配方生成</a></li>
+          <li><a href="compare.html">植物双株对比</a></li>
+          <li><a href="window-light.html">窗向光照匹配</a></li>
+          <li><a href="pet-safety.html">宠物安全自查</a></li>
+          <li><a href="garden.html">我的花园</a></li>
+          <li><a href="articles.html">文章列表</a></li>
+          <li><a href="encyclopedia.html">植物百科</a></li>
+          <li><a href="pest-article.html">病虫害</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">法律信息</p>
+        <ul class="footer__links">
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="credits.html">图片来源与版权</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">植物分类</p>
+        <ul class="footer__links">
+          <li><a href="category-foliage.html">观叶植物</a></li>
+          <li><a href="category-succulent.html">多肉仙人掌</a></li>
+          <li><a href="category-flowering.html">开花植物</a></li>
+          <li><a href="category-large-plants.html">大型绿植</a></li>
+          <li><a href="category-hydroponic.html">水培水生</a></li>
+          <li><a href="category-fern-special.html">蕨类与另类</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 绿植养护指南. 保留所有权利.</p>
+      <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
+           按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
+           避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
+      <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

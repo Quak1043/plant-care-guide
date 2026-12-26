@@ -548,9 +548,9 @@
   {
     "kind": "tool",
     "title": "Strumenti e calcolatori gratuiti",
-    "sub": "Raccolta strumenti · 11 calcolatori, 10 guide e 26 verifiche",
+    "sub": "Raccolta strumenti · 14 calcolatori, 10 guide e 26 verifiche (50)",
     "url": "it-tools.html",
-    "keywords": "strumenti gratuiti calcolatori verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione talee"
+    "keywords": "strumenti gratuiti calcolatori 50 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze"
   },
   {
     "kind": "tool",
@@ -572,6 +572,27 @@
     "sub": "Strumento · Cicatrizzazione, radicazione in acqua/terra e rinvaso",
     "url": "it-propagate.html",
     "keywords": "propagazione talee radicazione tempi acqua terra divisione polloni foglia cicatrizzazione monstera pothos sansevieria pilea giada"
+  },
+  {
+    "kind": "tool",
+    "title": "Verifica prontezza rinvaso e misura vaso",
+    "sub": "Strumento · Punteggio 0–100, radici e diametro nuovo vaso",
+    "url": "it-repot-check.html",
+    "keywords": "quando rinvasare radici strette misura vaso quanto piu grande marciume inverno punteggio"
+  },
+  {
+    "kind": "tool",
+    "title": "Piano concimazione e formula NPK piante",
+    "sub": "Strumento · Formula NPK, diluizione sicura, pause e lavaggio sali",
+    "url": "it-feed-calc.html",
+    "keywords": "concime fertilizzante npk frequenza diluizione bruciature lavaggio sali crosta bianca inverno carnivore"
+  },
+  {
+    "kind": "tool",
+    "title": "Piano sopravvivenza piante in vacanza",
+    "sub": "Strumento · Autonomia giorni, stoppino cotone e lista partenza",
+    "url": "it-vacation.html",
+    "keywords": "vacanze viaggio come lasciare piante acqua stoppino cotone sfere terracotta giorni partenza"
   },
   {
     "kind": "tool",
