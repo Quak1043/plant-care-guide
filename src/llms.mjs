@@ -30,7 +30,7 @@ export async function writeLlmsTxt(root, site, plants, pages) {
     '',
     '## Editions & Sitemaps',
     `- [English Home](${base}/en-index.html) | [Plant Encyclopedia (50 species)](${base}/care-en.html) | [Sitemap EN](${base}/sitemap-en.xml)`,
-    `- [Italian Home](${base}/it-index.html) | [Enciclopedia Piante (47 specie)](${base}/care-it.html) | [Sitemap IT](${base}/sitemap-it.xml)`,
+    `- [Italian Home](${base}/it-index.html) | [Enciclopedia Piante (50 specie)](${base}/care-it.html) | [Sitemap IT](${base}/sitemap-it.xml)`,
     `- [Chinese Home](${base}/) | [植物百科（50 种）](${base}/encyclopedia.html) | [Sitemap ZH](${base}/sitemap-zh.xml)`,
     `- [Editorial Standards & About](${base}/en-about.html) | [Sources & Credits](${base}/en-credits.html) | [Privacy](${base}/en-privacy.html)`,
     '',

@@ -283,7 +283,7 @@ export function renderPropagateHub(i, url, t, plants, name) {
       copied: t('已复制当前繁殖时间线链接', 'Propagation plan link copied', 'Link tabella propagazione copiato'),
       pngSaved: t('已导出 4:5 高清繁殖时间卡（PNG）', 'Saved 4:5 Propagation PNG card', 'Scheda propagazione PNG 4:5 salvata'),
       pngEyebrow: t('绿植养护指南 · 繁殖生根时间卡', 'PLANT CARE GUIDE · PROPAGATION CARD', 'GUIDA ALLE PIANTE · SCHEDA PROPAGAZIONE'),
-      pngFooter: t('plant-care-guide.xyz/propagate.html · 50 种植物免费繁殖规划', 'plant-care-guide.xyz/en-propagate.html · Free 50-plant planner', 'plant-care-guide.xyz/it-propagate.html · Guida 47 specie'),
+      pngFooter: t('plant-care-guide.xyz/propagate.html · 50 种植物免费繁殖规划', 'plant-care-guide.xyz/en-propagate.html · Free 50-plant planner', 'plant-care-guide.xyz/it-propagate.html · Guida 50 specie'),
     },
   };
 
@@ -326,7 +326,7 @@ export function renderPropagateHub(i, url, t, plants, name) {
   )}</p>
 <form id="pr-form" class="wl-controls" aria-label="${esc(t('规划室内植物繁殖方式与生根时间线', 'Plan houseplant propagation method and rooting timeline', 'Pianifica metodo e tempi di propagazione'))}">
   <div class="wl-grid-inputs">
-    <label for="pr-plant">${esc(t('1. 选择植物品种（50 种）', '1. Choose houseplant (50 species)', '1. Scegli la pianta (47 specie)'))}
+    <label for="pr-plant">${esc(t('1. 选择植物品种（50 种）', '1. Choose houseplant (50 species)', '1. Scegli la pianta (50 specie)'))}
       <select id="pr-plant">${options}</select>
     </label>
     <label for="pr-method">${esc(t('2. 打算使用的繁殖方式', '2. Propagation method', '2. Metodo di propagazione'))}
@@ -395,7 +395,7 @@ ${tableRows}
 </section>
 <section class="hub-section hub-note" id="pr-more-tools">
   <h2>${esc(t('搭配使用以下繁殖辅助工具', 'Pair with companion tools', 'Strumenti utili per le talee'))}</h2>
-  <p><a href="${url('soil-mix')}?preset=cutting">${esc(t('扦插生根基质配土生成器 →', 'Cuttings potting mix generator →', 'Ricetta substrato talee →'))}</a> · <a href="${url('grow-light')}?plant=cutting">${esc(t('幼苗与插穗补光灯安全高度 →', 'Gentle grow-light height for cuttings →', 'Altezza lampada LED per talee →'))}</a> · <a href="${url('propagation-guide')}">${esc(t('图文繁殖实操指南 →', 'Step-by-step propagation guide →', 'Guida pratica alla propagazione →'))}</a> · <a href="${url('tools')}">${esc(t('全部 50 款免费工具 →', 'All 47 free tools →', 'Tutti i 47 strumenti gratuiti →'))}</a></p>
+  <p><a href="${url('soil-mix')}?preset=cutting">${esc(t('扦插生根基质配土生成器 →', 'Cuttings potting mix generator →', 'Ricetta substrato talee →'))}</a> · <a href="${url('grow-light')}?plant=cutting">${esc(t('幼苗与插穗补光灯安全高度 →', 'Gentle grow-light height for cuttings →', 'Altezza lampada LED per talee →'))}</a> · <a href="${url('propagation-guide')}">${esc(t('图文繁殖实操指南 →', 'Step-by-step propagation guide →', 'Guida pratica alla propagazione →'))}</a> · <a href="${url('tools')}">${esc(t('全部 51 款免费工具 →', 'All 51 free tools →', 'Tutti i 51 strumenti gratuiti →'))}</a></p>
 </section>
 <section class="faq-section" id="pr-faq">
   <h2>${esc(t('室内植物扦插与分株常见问题', 'Houseplant propagation FAQ', 'Domande frequenti sulla propagazione'))}</h2>

@@ -131,7 +131,7 @@ export function renderQuizHub(i, url, t, plants, name, lightText) {
       pngDone: t('已生成并下载 4:5 选植推荐分享图 (.png)', 'Saved 4:5 share card (.png)', 'Scheda condivisibile salvata (.png)'),
       pngEyebrow: t('5 步室内选植测试结果', '5-STEP HOUSEPLANT QUIZ', 'TEST SCELTA PIANTA'),
       pngFooter: t('免费三语室内植物养护工具 · 50 种图鉴与 ASPCA 宠物安全核查', 'Free trilingual houseplant tools · Zero ads · ASPCA pet safety', 'Strumenti gratuiti senza pubblicità · Verifica sicurezza ASPCA'),
-      statusFmt: t('已为你从 50 种植物中筛选出前 {n} 名（首选：{top}）', 'Ranked top {n} from 50 species (Top pick: {top})', 'Selezionate le prime {n} su 47 specie (Scelta #1: {top})'),
+      statusFmt: t('已为你从 50 种植物中筛选出前 {n} 名（首选：{top}）', 'Ranked top {n} from 50 species (Top pick: {top})', 'Selezionate le prime {n} su 50 specie (Scelta #1: {top})'),
     },
   };
 

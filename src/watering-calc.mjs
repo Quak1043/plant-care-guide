@@ -273,7 +273,7 @@ export function renderWateringCalcHub(i, url, t, plants, name) {
       copied: t('已复制当前浇水测算分享链接', 'Watering schedule link copied', 'Link calendario annaffiature copiato'),
       pngDone: t('已生成并下载 4:5 浇水周期分享图 (.png)', 'Saved 4:5 watering schedule card (.png)', 'Scheda annaffiature salvata (.png)'),
       pngEyebrow: t('室内植物浇水周期卡', 'HOUSEPLANT WATERING CARD', 'SCHEDA ANNAFFIATURE'),
-      pngFooter: t('免费三语室内植物浇水周期工具 · 50 种植物按盆与季节测算', 'Free trilingual watering estimator · 50 species by pot & season', 'Calcolatore gratuito annaffiature · 47 specie'),
+      pngFooter: t('免费三语室内植物浇水周期工具 · 50 种植物按盆与季节测算', 'Free trilingual watering estimator · 50 species by pot & season', 'Calcolatore gratuito annaffiature · 50 specie'),
       statusFmt: t('{name}：{range}', '{name}: {range}', '{name}: {range}'),
     },
   };
@@ -328,7 +328,7 @@ export function renderWateringCalcHub(i, url, t, plants, name) {
   )}</p>
 <form id="wc-form" class="wl-controls" aria-label="${esc(t('计算室内植物浇水检查周期', 'Estimate houseplant watering check interval', 'Calcola frequenza controllo annaffiature'))}">
   <div class="wl-grid-inputs">
-    <label for="wc-plant">${esc(t('1. 选择具体植物（50 种）', '1. Choose houseplant (50 species)', '1. Scegli la pianta (47 specie)'))}
+    <label for="wc-plant">${esc(t('1. 选择具体植物（50 种）', '1. Choose houseplant (50 species)', '1. Scegli la pianta (50 specie)'))}
       <select id="wc-plant">${plantOptions}</select>
     </label>
     <label for="wc-size">${esc(t('2. 花盆大小', '2. Pot size', '2. Dimensione vaso'))}

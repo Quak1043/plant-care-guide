@@ -4,7 +4,7 @@
 
 ## Editions & Sitemaps
 - [English Home](https://plant-care-guide.xyz/en-index.html) | [Plant Encyclopedia (50 species)](https://plant-care-guide.xyz/care-en.html) | [Sitemap EN](https://plant-care-guide.xyz/sitemap-en.xml)
-- [Italian Home](https://plant-care-guide.xyz/it-index.html) | [Enciclopedia Piante (47 specie)](https://plant-care-guide.xyz/care-it.html) | [Sitemap IT](https://plant-care-guide.xyz/sitemap-it.xml)
+- [Italian Home](https://plant-care-guide.xyz/it-index.html) | [Enciclopedia Piante (50 specie)](https://plant-care-guide.xyz/care-it.html) | [Sitemap IT](https://plant-care-guide.xyz/sitemap-it.xml)
 - [Chinese Home](https://plant-care-guide.xyz/) | [植物百科（50 种）](https://plant-care-guide.xyz/encyclopedia.html) | [Sitemap ZH](https://plant-care-guide.xyz/sitemap-zh.xml)
 - [Editorial Standards & About](https://plant-care-guide.xyz/en-about.html) | [Sources & Credits](https://plant-care-guide.xyz/en-credits.html) | [Privacy](https://plant-care-guide.xyz/en-privacy.html)
 

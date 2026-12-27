@@ -131,7 +131,7 @@ export function renderToolsHub(i, url, t) {
   const calculators = [
     {
       href: url('watering-calc'),
-      badge: t('50 种 + .ics', '50 plants + .ics', '47 specie + .ics'),
+      badge: t('50 种 + .ics', '50 plants + .ics', '50 specie + .ics'),
       title: t('50 种室内植物浇水周期计算器', '50-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (50 piante)'),
       desc: t(
         '按具体植物、花盆大小、红陶/塑料/套盆材质、窗边光照与季节算出真实检查间隔与触发信号，并可一键导出 .ics 循环提醒。',
@@ -171,7 +171,7 @@ export function renderToolsHub(i, url, t) {
     },
     {
       href: url('propagate'),
-      badge: t('50 种繁殖时间线', '50-plant rooting', '47 specie talee'),
+      badge: t('50 种繁殖时间线', '50-plant rooting', '50 specie talee'),
       title: t('50 种室内植物繁殖与生根时间线规划器', '50-plant propagation & rooting timeline planner', 'Guida tempi di propagazione (50 piante)'),
       desc: t(
         '按植物品种、水插/土插/分株/叶插方法、季节与室温，推算切口晾干天数、预计见根周期、转土标准与常见避坑提醒。',
@@ -377,7 +377,7 @@ export function renderToolsHub(i, url, t) {
       badge: t('看图排查', 'Visual triage', 'Diagnosi visiva'),
       title: t('叶片症状视觉自查与单盆可打印养护卡', 'Visual leaf triage & printable care cards', 'Diagnosi visiva e schede stampabili'),
       desc: t(
-        '按黄叶、卷边、斑点或烂根现象定位排查指南，并在任意 47 个植物详情页一键打印贴盆养护卡。',
+        '按黄叶、卷边、斑点或烂根现象定位排查指南，并在任意 50 个植物详情页一键打印贴盆养护卡。',
         'Match yellow leaves, curling edges, spots, or mushy stems to targeted guides, or print a sitter card from any of the 50 plant pages.',
         'Collega foglie gialle, bordi arricciati o marciume alla guida giusta oppure stampa la scheda da una delle 50 pagine pianta.'
       ),

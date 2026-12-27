@@ -152,7 +152,7 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
       },
       {
         title: t('Side-by-side houseplant comparison tool', 'Confronto tra due piante da interno'),
-        sub: t('Tool · Compare 50 species on light, pet safety & care', 'Strumento · Confronta 47 specie su luce, animali e cure'),
+        sub: t('Tool · Compare 50 species on light, pet safety & care', 'Strumento · Confronta 50 specie su luce, animali e cure'),
         url: url('compare'),
         keywords: t('compare vs versus monstera pothos philodendron prayer plant maranta snake zz plant areca parlor palm fiddle leaf fig rubber plant peace lily pilea jade christmas cactus string of pearls which easier', 'confronto vs monstera pothos filodendro maranta sansevieria zamioculcas palma areca ficus lyrata elastica spatifillo pilea giada cactus di natale quale scegliere'),
       },
