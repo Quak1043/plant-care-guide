@@ -31,14 +31,14 @@
     {
       "name": "5-Step Plant Quiz · 选植测试",
       "short_name": "Plant Quiz",
-      "description": "Match your top 3 houseplants from 47 species",
+      "description": "Match your top 3 houseplants from 50 species",
       "url": "./quiz.html",
       "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Pet-Safety Checker · 宠物安全",
       "short_name": "Pet Safety",
-      "description": "Check 47 houseplants for cats and dogs (ASPCA)",
+      "description": "Check 50 houseplants for cats and dogs (ASPCA)",
       "url": "./pet-safety.html",
       "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
@@ -52,7 +52,7 @@
     {
       "name": "Watering Calculator · 浇水周期",
       "short_name": "Watering",
-      "description": "47-plant watering interval calculator with .ics export",
+      "description": "50-plant watering interval calculator with .ics export",
       "url": "./watering-calc.html",
       "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },

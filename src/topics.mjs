@@ -165,11 +165,11 @@ const topics=[
  ['yellow',['黄叶','Yellow leaves','Foglie gialle'],
  ['一片老叶黄，还是整株变色？','One older leaf or several at once?','Una foglia vecchia o più foglie insieme?'],
  ['沿同一根藤找最新展开的叶。若几条藤一起黄，先提起内盆查积水，再比较盆心和外圈的湿度。','Find the newest open leaf on one vine. If several vines turn yellow together, check the outer pot for water and compare moisture at the centre and rim.','Trova la foglia più recente sul tralcio. Se ingialliscono più tralci, verifica i ristagni nel coprivaso e confronta il centro della zolla con il bordo.'],
- ['pothos-yellow','fiddle-leaf-fig-care','fertilizer-guide'],['pothos','gardenia','fiddle','evergreen','dracaena','peace-lily','heartleaf-philodendron']],
+ ['pothos-yellow','fiddle-leaf-fig-care','fertilizer-guide'],['pothos','gardenia','fiddle','evergreen','dracaena','peace-lily','heartleaf-philodendron','anthurium']],
  ['roots',['烂根','Root rot','Marciume radicale'],
  ['根变褐就要剪吗？','Do brown roots need cutting?','Bisogna tagliare le radici scure?'],
  ['轻捏一小段。结实的根先保留，若外皮滑脱、只剩细芯，再检查相邻根和茎基。水培还要查看瓶底。','Feel a short section. Keep firm roots. If the outer layer slips off, check neighbouring roots and the stem base. In water, inspect the bottom of the jar too.','Tasta un breve tratto. Conserva le radici sode. Se il rivestimento si sfila, verifica le radici vicine e la base del fusto. In acqua controlla anche il fondo del vaso.'],
- ['pothos-rescue','snake-soft','water-cloudy','succulent-collapse','hydroponic-guide'],['snake','lucky-bamboo','fortune','zz','succulent','haworthia','watermelon-peperomia','jade','string-of-pearls']],
+ ['pothos-rescue','snake-soft','water-cloudy','succulent-collapse','hydroponic-guide'],['snake','lucky-bamboo','fortune','zz','succulent','haworthia','watermelon-peperomia','jade','string-of-pearls','string-of-hearts']],
  ['repot',['换盆','Repotting','Rinvaso'],
  ['花盆要换大多少？','How much space do the roots need?','Quanto spazio serve alle radici?'],
  ['先量根团最宽处，放入空盆试深度。刚换盆就萎蔫时，分别摸旧土和新土，避免外圈已经湿透还继续浇。','Measure the widest part of the root ball and test the depth in an empty pot. If leaves wilt after repotting, feel both the old and new mix before adding water.','Misura la larghezza massima della zolla e prova la profondità del vaso vuoto. Se le foglie si afflosciano dopo il rinvaso, controlla il vecchio e il nuovo terriccio prima di annaffiare.'],
@@ -181,7 +181,7 @@ const topics=[
  ['winter',['冬季养护','Winter care','Cure invernali'],
  ['暖气开了，浇水间隔要改吗？','Does heating change your watering routine?','Come regolarsi con il riscaldamento acceso?'],
  ['在暖气运行时用薄纸条检查叶旁气流，晚上拉上窗帘再看花苞是否贴冷玻璃。记下盆土变轻用了几天，按实测调整检查日期。','Hold a strip of tissue near the leaves while the heating runs. At night, close the curtains and check buds for contact with cold glass. Count the days until the pot feels lighter before planning the next check.','Avvicina una striscia di carta alle foglie con il riscaldamento acceso. La sera chiudi le tende e verifica se i boccioli toccano il vetro freddo. Conta quanti giorni impiega il vaso ad alleggerirsi prima di fissare il prossimo controllo.'],
- ['orchid-buds','lighting-guide','bathroom-light','bulb-flower-guide','phalaenopsis-care','cactus-guide','top10-plants','article-detail'],['orchid','phalaenopsis','dendrobium','hyacinth','golden-barrel','lithops','turtle-back','jasmine','yucca','christmas-cactus']]
+ ['orchid-buds','lighting-guide','bathroom-light','bulb-flower-guide','phalaenopsis-care','cactus-guide','top10-plants','article-detail'],['orchid','phalaenopsis','dendrobium','hyacinth','golden-barrel','lithops','turtle-back','jasmine','yucca','christmas-cactus','cast-iron-plant']]
 ];
 
 export function addTopics(html,id,i,url,name,t){

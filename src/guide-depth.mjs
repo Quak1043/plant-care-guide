@@ -51,7 +51,7 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
           )}</a></p>`
         : id === 'watering-guide'
           ? `<p class="depth-swaps"><a href="${url('watering-calc')}">${esc(
-              t('用 47 种室内植物浇水周期计算器按花盆材质与季节测算检查间隔 →', 'Estimate your pot’s exact check interval in the 47-Plant Watering Calculator →', 'Calcola il ritmo di controllo con il Calcolatore annaffiature (47 piante) →')
+              t('用 50 种室内植物浇水周期计算器按花盆材质与季节测算检查间隔 →', 'Estimate your pot’s exact check interval in the 50-Plant Watering Calculator →', 'Calcola il ritmo di controllo con il Calcolatore annaffiature (50 piante) →')
             )}</a></p>`
           : ['calathea-care', 'fern-care-guide'].includes(id)
             ? `<p class="depth-swaps"><a href="${url('humidity')}">${esc(
@@ -59,7 +59,7 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
               )}</a></p>`
             : id === 'propagation-guide'
               ? `<p class="depth-swaps"><a href="${url('propagate')}">${esc(
-                  t('用 47 种室内植物繁殖与生根时间线规划器查切口晾干与见根天数 →', 'Compute exact callous wait & rooting days in the 47-Plant Propagation Planner →', 'Calcola tempi di cicatrizzazione e radicazione per 47 piante →')
+                  t('用 50 种室内植物繁殖与生根时间线规划器查切口晾干与见根天数 →', 'Compute exact callous wait & rooting days in the 50-Plant Propagation Planner →', 'Calcola tempi di cicatrizzazione e radicazione per 50 piante →')
                 )}</a></p>`
               : id === 'fertilizer-guide'
                 ? `<p class="depth-swaps"><a href="${url('feed-calc')}">${esc(

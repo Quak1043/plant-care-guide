@@ -5,7 +5,7 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-// Horticultural propagation profiles for all 47 species:
+// Horticultural propagation profiles for all 50 species:
 // best: 'water' | 'soil' | 'division' | 'leaf'
 // ok: supported methods
 // callousDays: [min, max] (0 = pot/water right away)
@@ -28,6 +28,9 @@ const PROFILES = {
   'plant-christmas-cactus': { best: 'soil', ok: ['soil', 'water'], callous: [1, 2], root: [18, 30], pot: [30, 45], rate: 'high', tip: 'segment' },
   'plant-jade': { best: 'soil', ok: ['soil', 'leaf'], callous: [2, 4], root: [18, 32], pot: [35, 56], rate: 'high', tip: 'callous' },
   'plant-string-of-pearls': { best: 'soil', ok: ['soil', 'water'], callous: [1, 2], root: [14, 24], pot: [28, 45], rate: 'high', tip: 'layer' },
+  'plant-string-of-hearts': { best: 'soil', ok: ['soil', 'water'], callous: [0, 1], root: [14, 24], pot: [28, 45], rate: 'high', tip: 'layer' },
+  'plant-anthurium': { best: 'division', ok: ['division'], callous: [0, 0], root: [14, 28], pot: [28, 45], rate: 'med', tip: 'division_only' },
+  'plant-cast-iron-plant': { best: 'division', ok: ['division'], callous: [0, 0], root: [21, 35], pot: [35, 56], rate: 'high', tip: 'division_only' },
   'plant-aloe': { best: 'division', ok: ['division'], callous: [1, 2], root: [14, 28], pot: [21, 35], rate: 'high', tip: 'aloe' },
   'plant-haworthia': { best: 'division', ok: ['division'], callous: [1, 2], root: [14, 28], pot: [21, 35], rate: 'high', tip: 'pup' },
   'plant-succulent': { best: 'leaf', ok: ['leaf', 'soil'], callous: [2, 4], root: [14, 28], pot: [42, 70], rate: 'high', tip: 'callous' },
@@ -280,7 +283,7 @@ export function renderPropagateHub(i, url, t, plants, name) {
       copied: t('已复制当前繁殖时间线链接', 'Propagation plan link copied', 'Link tabella propagazione copiato'),
       pngSaved: t('已导出 4:5 高清繁殖时间卡（PNG）', 'Saved 4:5 Propagation PNG card', 'Scheda propagazione PNG 4:5 salvata'),
       pngEyebrow: t('绿植养护指南 · 繁殖生根时间卡', 'PLANT CARE GUIDE · PROPAGATION CARD', 'GUIDA ALLE PIANTE · SCHEDA PROPAGAZIONE'),
-      pngFooter: t('plant-care-guide.xyz/propagate.html · 47 种植物免费繁殖规划', 'plant-care-guide.xyz/en-propagate.html · Free 47-plant planner', 'plant-care-guide.xyz/it-propagate.html · Guida 47 specie'),
+      pngFooter: t('plant-care-guide.xyz/propagate.html · 50 种植物免费繁殖规划', 'plant-care-guide.xyz/en-propagate.html · Free 50-plant planner', 'plant-care-guide.xyz/it-propagate.html · Guida 47 specie'),
     },
   };
 
@@ -316,14 +319,14 @@ export function renderPropagateHub(i, url, t, plants, name) {
 
   return `<p class="hub-lead">${esc(
     t(
-      '想给心爱的绿萝、龟背竹、虎皮兰、镜面草或玉树一盆变两盆，却拿不准该水插、土插还是分株、要晾几天切口、多久能转土？选择全站 47 种室内植物之一，搭配季节与室温条件，立刻生成专属三阶段繁殖生根时间线与避坑提醒。',
-      'Want to turn one Monstera, pothos, snake plant, Pilea, or jade into two without rotting the cutting? Pick any of our 47 houseplants plus season and room warmth to generate a 3-stage rooting timeline, callous wait time, soil-transfer milestone, and species pitfalls.',
-      'Vuoi moltiplicare Monstera, pothos, sansevieria, Pilea o albero di giada senza far marcire le talee? Scegli una delle 47 piante insieme a stagione e temperatura per ottenere una tabella in 3 fasi con tempi di cicatrizzazione, radicazione e rinvaso.'
+      '想给心爱的绿萝、龟背竹、虎皮兰、镜面草或玉树一盆变两盆，却拿不准该水插、土插还是分株、要晾几天切口、多久能转土？选择全站 50 种室内植物之一，搭配季节与室温条件，立刻生成专属三阶段繁殖生根时间线与避坑提醒。',
+      'Want to turn one Monstera, pothos, snake plant, Pilea, or jade into two without rotting the cutting? Pick any of our 50 houseplants plus season and room warmth to generate a 3-stage rooting timeline, callous wait time, soil-transfer milestone, and species pitfalls.',
+      'Vuoi moltiplicare Monstera, pothos, sansevieria, Pilea o albero di giada senza far marcire le talee? Scegli una delle 50 piante insieme a stagione e temperatura per ottenere una tabella in 3 fasi con tempi di cicatrizzazione, radicazione e rinvaso.'
     )
   )}</p>
 <form id="pr-form" class="wl-controls" aria-label="${esc(t('规划室内植物繁殖方式与生根时间线', 'Plan houseplant propagation method and rooting timeline', 'Pianifica metodo e tempi di propagazione'))}">
   <div class="wl-grid-inputs">
-    <label for="pr-plant">${esc(t('1. 选择植物品种（47 种）', '1. Choose houseplant (47 species)', '1. Scegli la pianta (47 specie)'))}
+    <label for="pr-plant">${esc(t('1. 选择植物品种（50 种）', '1. Choose houseplant (50 species)', '1. Scegli la pianta (47 specie)'))}
       <select id="pr-plant">${options}</select>
     </label>
     <label for="pr-method">${esc(t('2. 打算使用的繁殖方式', '2. Propagation method', '2. Metodo di propagazione'))}
@@ -365,9 +368,9 @@ export function renderPropagateHub(i, url, t, plants, name) {
   <h2>${esc(t('龟背竹（水插带节茎段）：约 18–35 天见根，42–65 天可定植', 'Monstera deliciosa (Water propagation): first roots in ~18–35 days', 'Monstera deliciosa (Talea in acqua): prime radici in ~18–35 giorni'))}</h2>
   <p>${esc(
     t(
-      '启用 JavaScript 可按全部 47 种植物、方法、季节与室温动态推演生根周期并校验是否支持单叶/分株；也可直接参考下方 12 种热门植物速查表。',
-      'With JavaScript enabled, live rooting timelines, callous windows, and method compatibility checks update for all 47 species—or scan the 12 popular houseplants below.',
-      'Con JavaScript attivo ottieni tempi di radicazione e compatibilità dei metodi per tutte le 47 specie; in basso trovi la tabella rapida.'
+      '启用 JavaScript 可按全部 50 种植物、方法、季节与室温动态推演生根周期并校验是否支持单叶/分株；也可直接参考下方 12 种热门植物速查表。',
+      'With JavaScript enabled, live rooting timelines, callous windows, and method compatibility checks update for all 50 species—or scan the 12 popular houseplants below.',
+      'Con JavaScript attivo ottieni tempi di radicazione e compatibilità dei metodi per tutte le 50 specie; in basso trovi la tabella rapida.'
     )
   )}</p>
 </section>
@@ -392,7 +395,7 @@ ${tableRows}
 </section>
 <section class="hub-section hub-note" id="pr-more-tools">
   <h2>${esc(t('搭配使用以下繁殖辅助工具', 'Pair with companion tools', 'Strumenti utili per le talee'))}</h2>
-  <p><a href="${url('soil-mix')}?preset=cutting">${esc(t('扦插生根基质配土生成器 →', 'Cuttings potting mix generator →', 'Ricetta substrato talee →'))}</a> · <a href="${url('grow-light')}?plant=cutting">${esc(t('幼苗与插穗补光灯安全高度 →', 'Gentle grow-light height for cuttings →', 'Altezza lampada LED per talee →'))}</a> · <a href="${url('propagation-guide')}">${esc(t('图文繁殖实操指南 →', 'Step-by-step propagation guide →', 'Guida pratica alla propagazione →'))}</a> · <a href="${url('tools')}">${esc(t('全部 47 款免费工具 →', 'All 47 free tools →', 'Tutti i 47 strumenti gratuiti →'))}</a></p>
+  <p><a href="${url('soil-mix')}?preset=cutting">${esc(t('扦插生根基质配土生成器 →', 'Cuttings potting mix generator →', 'Ricetta substrato talee →'))}</a> · <a href="${url('grow-light')}?plant=cutting">${esc(t('幼苗与插穗补光灯安全高度 →', 'Gentle grow-light height for cuttings →', 'Altezza lampada LED per talee →'))}</a> · <a href="${url('propagation-guide')}">${esc(t('图文繁殖实操指南 →', 'Step-by-step propagation guide →', 'Guida pratica alla propagazione →'))}</a> · <a href="${url('tools')}">${esc(t('全部 50 款免费工具 →', 'All 47 free tools →', 'Tutti i 47 strumenti gratuiti →'))}</a></p>
 </section>
 <section class="faq-section" id="pr-faq">
   <h2>${esc(t('室内植物扦插与分株常见问题', 'Houseplant propagation FAQ', 'Domande frequenti sulla propagazione'))}</h2>

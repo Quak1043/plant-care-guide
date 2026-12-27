@@ -562,5 +562,41 @@
       "Locate swollen stem nodes and a basal division offset at the soil line in airy coco-coir and perlite mix.",
       "Individua i nodi ingrossati e il germoglio laterale alla base in un substrato soffice di fibra di cocco e perlite."
     ]
+  ],
+  "plant-string-of-hearts": [
+    [
+      "细看爱之蔓紫红细藤上的银纹心形肉质叶与茎节灰白色小珠芽块茎。",
+      "Inspect plump silver-marbled heart leaves and pale aerial tuber pearls along purple-tinged Ceropegia stems.",
+      "Osserva le foglie carnose a cuore marmorizzate d’argento e i piccoli tuberi aerei lungo i fusti violacei."
+    ],
+    [
+      "让浅红陶盆顶的透气颗粒土能直接接受明亮光线，便于压条生根补密盆顶。",
+      "Keep gritty perlite-pumice soil at the crown of a shallow terracotta pot in bright light for healthy trailing growth.",
+      "Mantieni ben illuminato il substrato drenante in un vaso basso in terracotta per una chioma folta in cima."
+    ]
+  ],
+  "plant-anthurium": [
+    [
+      "对照鲜红蜡质心形佛焰苞与深绿油亮叶片，老花自然转绿属正常衰老。",
+      "Examine glossy waxy red spathes and deep green heart-shaped blades; fading older spathes naturally turn green.",
+      "Osserva le spate rosse cerose e le foglie verdi lucide: le spate vecchie virano naturalmente al verde."
+    ],
+    [
+      "观察红掌粗壮浅绿气生根与大颗粒松树皮珍珠岩透气基质，避免细泥炭闷根。",
+      "Check thick pale-green epiphytic roots sitting in chunky pine-bark and perlite mix so roots breathe freely.",
+      "Controlla le spesse radici epifite in un substrato arioso di corteccia di pino e perlite per evitare ristagni."
+    ]
+  ],
+  "plant-cast-iron-plant": [
+    [
+      "查看一叶兰革质深绿阔叶与平行叶脉，定期擦净浮尘可提升弱光光合作用。",
+      "Inspect glossy dark-emerald leathery blades with clean parallel veins; wipe dust gently to boost low-light photosynthesis.",
+      "Osserva le foglie coriacee verde smeraldo con nervature parallele: pulire la polvere aiuta la fotosintesi in poca luce."
+    ],
+    [
+      "观察土面处坚韧直立的叶柄基部与浅层地下根茎，确认排水良好、无积水软腐。",
+      "Examine sturdy upright stalks emerging from the shallow rhizome crown in well-draining perlite-amended potting mix.",
+      "Controlla i piccioli robusti che emergono dal rizoma superficiale in un terriccio ben drenato con perlite."
+    ]
   ]
 }

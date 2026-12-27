@@ -441,8 +441,8 @@ def main() -> int:
                 fail("search-index", f"js/search-index.json missing tool entry {req_url}")
 
     garden_data = json.loads((ROOT / "js/garden.json").read_text("utf8"))
-    if not isinstance(garden_data, list) or len(garden_data) != 47:
-        fail("garden-json", f"expected 47 plants in js/garden.json, found {len(garden_data) if isinstance(garden_data, list) else type(garden_data).__name__}")
+    if not isinstance(garden_data, list) or len(garden_data) != 50:
+        fail("garden-json", f"expected 50 plants in js/garden.json, found {len(garden_data) if isinstance(garden_data, list) else type(garden_data).__name__}")
     else:
         for entry in garden_data:
             pid = entry.get("id", "")
@@ -461,7 +461,7 @@ def main() -> int:
         "plant-rubber-plant", "plant-bear-paw", "plant-turtle-back",
         "plant-aloe", "plant-hyacinth", "plant-gardenia", "plant-yucca",
         "plant-peace-lily", "plant-jade", "plant-string-of-pearls",
-        "plant-heartleaf-philodendron",
+        "plant-heartleaf-philodendron", "plant-anthurium",
     }
     for plant in plants_src:
         pid = plant["id"]
@@ -512,7 +512,7 @@ def main() -> int:
                 fail("edition-search", f"{idx_path.name}: invalid or cross-lang url {u!r}")
             elif parts.fragment and f'id="{parts.fragment}"' not in (ROOT / target).read_text("utf8"):
                 fail("edition-search", f"{idx_path.name}: missing anchor #{parts.fragment} in {target}")
-        if kinds["plant"] != 47 or kinds["guide"] != 31 or kinds["tool"] < 26 or kinds["category"] != 27:
+        if kinds["plant"] != 50 or kinds["guide"] != 31 or kinds["tool"] < 26 or kinds["category"] != 27:
             fail("edition-search", f"{idx_path.name}: unexpected kind counts {dict(kinds)}")
         home_html = (ROOT / f"{lang}-index.html").read_text("utf8")
         if 'src="js/edition-search.js"' not in home_html:
@@ -607,8 +607,8 @@ def main() -> int:
         if 'id="pet-safety-data"' not in pet_html or 'src="js/pet-safety.js"' not in pet_html or '"FAQPage"' not in pet_html or "aspca.org" not in pet_html:
             fail("hubs", f"{prefix}pet-safety.html missing pet-safety-data, script, FAQPage JSON-LD or ASPCA reference")
         pet_cards = pet_html.count('class="pet-card"')
-        if pet_cards != 47:
-            fail("hubs", f"{prefix}pet-safety.html expected 47 pet cards, found {pet_cards}")
+        if pet_cards != 50:
+            fail("hubs", f"{prefix}pet-safety.html expected 50 pet cards, found {pet_cards}")
         wl_html = (ROOT / f"{prefix}window-light.html").read_text("utf8")
         if 'id="window-light-data"' not in wl_html or 'src="js/window-light.js"' not in wl_html or '"FAQPage"' not in wl_html:
             fail("hubs", f"{prefix}window-light.html missing window-light-data, script or FAQPage JSON-LD")

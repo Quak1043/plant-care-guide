@@ -121,7 +121,7 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
         keywords: t('humidity vpd vapor pressure deficit dry air winter heating radiator brown tips crispy edges spider mites misting pebble tray humidifier calathea fern prayer plant', 'umidita vpd aria secca termosifoni riscaldamento punte secche ragnetto rosso nebulizzare sottovaso umidificatore calatea felce maranta'),
       },
       {
-        title: t('47-plant propagation & rooting timeline planner', 'Guida tempi di propagazione e radicazione (47 piante)'),
+        title: t('50-plant propagation & rooting timeline planner', 'Guida tempi di propagazione e radicazione (50 piante)'),
         sub: t('Tool · Callous days, water vs soil rooting & transfer milestones', 'Strumento · Cicatrizzazione, radicazione in acqua/terra e rinvaso'),
         url: url('propagate'),
         keywords: t('propagate propagation rooting timeline cutting node water soil division pups leaf cutting callous monstera pothos snake plant pilea jade string of pearls', 'propagazione talee radicazione tempi acqua terra divisione polloni foglia cicatrizzazione monstera pothos sansevieria pilea giada'),
@@ -152,12 +152,12 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
       },
       {
         title: t('Side-by-side houseplant comparison tool', 'Confronto tra due piante da interno'),
-        sub: t('Tool · Compare 47 species on light, pet safety & care', 'Strumento · Confronta 47 specie su luce, animali e cure'),
+        sub: t('Tool · Compare 50 species on light, pet safety & care', 'Strumento · Confronta 47 specie su luce, animali e cure'),
         url: url('compare'),
         keywords: t('compare vs versus monstera pothos philodendron prayer plant maranta snake zz plant areca parlor palm fiddle leaf fig rubber plant peace lily pilea jade christmas cactus string of pearls which easier', 'confronto vs monstera pothos filodendro maranta sansevieria zamioculcas palma areca ficus lyrata elastica spatifillo pilea giada cactus di natale quale scegliere'),
       },
       {
-        title: t('47-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (47 piante)'),
+        title: t('50-plant watering schedule calculator', 'Calcolatore frequenza annaffiature (50 piante)'),
         sub: t('Tool · Pot size, terracotta vs plastic, light & .ics reminder', 'Strumento · Vaso, terracotta o plastica, luce e promemoria .ics'),
         url: url('watering-calc'),
         keywords: t('how often to water houseplant watering schedule frequency calculator terracotta plastic winter summer ics reminder', 'ogni quanto annaffiare frequenza annaffiature calcolatore terracotta plastica estate inverno promemoria ics'),

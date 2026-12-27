@@ -329,6 +329,27 @@
     "keywords": "Maranta leuconeura prayer plant Indirect light pet-safe non-toxic cat dog safe pets compact small desk windowsill Why are prayer plant tips browning or not folding at night?"
   },
   {
+    "kind": "plant",
+    "title": "String of hearts",
+    "sub": "Plant · Bright light · Check species / spines",
+    "url": "en-plant-string-of-hearts.html",
+    "keywords": "Ceropegia woodii string of hearts Bright light caution check species spines pets drought tolerant low maintenance travel medium shelf hanging tabletop How do I know when to water string of hearts or fix a bald crown?"
+  },
+  {
+    "kind": "plant",
+    "title": "Anthurium",
+    "sub": "Plant · Indirect light · Toxic to pets",
+    "url": "en-plant-anthurium.html",
+    "keywords": "Anthurium andraeanum anthurium Indirect light toxic poisonous keep away from cats dogs pets medium shelf hanging tabletop Why is my anthurium not reblooming or turning green?"
+  },
+  {
+    "kind": "plant",
+    "title": "Cast iron plant",
+    "sub": "Plant · Low light · Pet-safe",
+    "url": "en-plant-cast-iron-plant.html",
+    "keywords": "Aspidistra elatior cast iron plant Low light pet-safe non-toxic cat dog safe pets drought tolerant low maintenance travel medium shelf hanging tabletop Why is my cast iron plant yellowing or growing slowly?"
+  },
+  {
     "kind": "guide",
     "title": "When does this pot need water?",
     "sub": "Care guide",
@@ -575,7 +596,7 @@
   },
   {
     "kind": "tool",
-    "title": "47-plant propagation & rooting timeline planner",
+    "title": "50-plant propagation & rooting timeline planner",
     "sub": "Tool · Callous days, water vs soil rooting & transfer milestones",
     "url": "en-propagate.html",
     "keywords": "propagate propagation rooting timeline cutting node water soil division pups leaf cutting callous monstera pothos snake plant pilea jade string of pearls"
@@ -611,13 +632,13 @@
   {
     "kind": "tool",
     "title": "Side-by-side houseplant comparison tool",
-    "sub": "Tool · Compare 47 species on light, pet safety & care",
+    "sub": "Tool · Compare 50 species on light, pet safety & care",
     "url": "en-compare.html",
     "keywords": "compare vs versus monstera pothos philodendron prayer plant maranta snake zz plant areca parlor palm fiddle leaf fig rubber plant peace lily pilea jade christmas cactus string of pearls which easier"
   },
   {
     "kind": "tool",
-    "title": "47-plant watering schedule calculator",
+    "title": "50-plant watering schedule calculator",
     "sub": "Tool · Pot size, terracotta vs plastic, light & .ics reminder",
     "url": "en-watering-calc.html",
     "keywords": "how often to water houseplant watering schedule frequency calculator terracotta plastic winter summer ics reminder"

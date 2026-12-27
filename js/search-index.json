@@ -329,6 +329,27 @@
     "keywords": "豹纹竹芋 Maranta leuconeura 豹纹竹芋叶尖焦褐、夜晚不再像以前那样向上合拢祈祷 宠物安全 猫狗安全 无毒 豹纹竹芋 红脉竹芋 祈祷花 兔脚竹芋"
   },
   {
+    "title": "爱之蔓",
+    "sub": "植物 · 强光 · 新手 · 需核对或防刺",
+    "url": "plant-string-of-hearts.html",
+    "icon": "heart",
+    "keywords": "爱之蔓 Ceropegia woodii 爱之蔓藤条垂得很长，但盆顶秃了一块、新叶间距拉得极宽 耐旱 出差 爱之蔓 心心相印 吊金钱 串心藤"
+  },
+  {
+    "title": "红掌",
+    "sub": "植物 · 散射光 · 进阶 · 对猫狗有毒",
+    "url": "plant-anthurium.html",
+    "icon": "flower",
+    "keywords": "红掌 Anthurium andraeanum 红掌买回家两个月后只抽绿叶不再开红花，老叶边缘还发褐 红掌 花烛 安祖花 火鹤花"
+  },
+  {
+    "title": "一叶兰",
+    "sub": "植物 · 耐阴 · 新手 · 猫狗安全",
+    "url": "plant-cast-iron-plant.html",
+    "icon": "leaf",
+    "keywords": "一叶兰 Aspidistra elatior 一叶兰搬到走廊或书房后半年没长新叶，底叶还出现枯黄焦斑 宠物安全 猫狗安全 无毒 耐旱 出差 一叶兰 蜘蛛抱蛋 箬叶 大叶万年青"
+  },
+  {
     "title": "首页",
     "sub": "页面 · 绿植养护指南",
     "url": "index.html",
@@ -616,7 +637,7 @@
     "keywords": "湿度 VPD 蒸汽压差 暖气房 焦边 叶尖干枯 红蜘蛛 加湿器 喷水有用吗 鹅卵石托盘 室内植物湿度 计算器"
   },
   {
-    "title": "47 种室内植物繁殖与生根时间线规划器",
+    "title": "50 种室内植物繁殖与生根时间线规划器",
     "sub": "工具 · 水插/土插/分株生根时间线",
     "url": "propagate.html",
     "icon": "seedling",
@@ -679,14 +700,14 @@
     "keywords": "配土 配方 龟背竹配土 多肉配土 蝴蝶兰树皮 珍珠岩 泥炭 椰糠 松树皮 火山岩 营养土 几升土 生成器"
   },
   {
-    "title": "47 种室内植物浇水周期计算器（含 .ics 提醒）",
-    "sub": "工具 · 47 种植物浇水间隔与 .ics 提醒",
+    "title": "50 种室内植物浇水周期计算器（含 .ics 提醒）",
+    "sub": "工具 · 50 种植物浇水间隔与 .ics 提醒",
     "url": "watering-calc.html",
     "icon": "water",
     "keywords": "几天浇一次水 浇水频率 浇水周期 浇水计算器 绿萝几天浇水 白掌浇水 蟹爪兰浇水 镜面草浇水 红陶盆 浇水提醒 ics"
   },
   {
-    "title": "47 种室内植物双株对比工具（8 组热门对决）",
+    "title": "50 种室内植物双株对比工具（8 组热门对决）",
     "sub": "工具 · 室内植物选购同屏对比",
     "url": "compare.html",
     "icon": "grid",

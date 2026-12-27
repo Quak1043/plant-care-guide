@@ -45,3 +45,6 @@ jade|玉树叶子发软起皱或长白点怎么办？|Why are jade plant leaves 
 string-of-pearls|佛珠盆顶秃烂、珠子干瘪怎么分？|Why is string of pearls rotting at the crown?|Perché la pianta del rosario marcisce in cima?
 heartleaf-philodendron|心叶蔓绿绒老叶发黄或藤蔓光秃怎么办？|Why is heartleaf philodendron yellowing or getting leggy?|Perché il filodendro scandente ingiallisce o si spoglia?
 prayer-plant|豹纹竹芋焦边卷叶、晚上不合拢怎么回事？|Why are prayer plant tips browning or not folding at night?|Perché la maranta ha punte secche o non chiude le foglie?
+string-of-hearts|爱之蔓怎么用折叶测试判断浇水与盆顶秃掉？|How do I know when to water string of hearts or fix a bald crown?|Come capire quando bagnare la collana di cuori o infoltire la cima?
+anthurium|红掌只长绿叶不开花或花苞变绿怎么办？|Why is my anthurium not reblooming or turning green?|Perché il mio anturio non rifiorisce o diventa verde?
+cast-iron-plant|一叶兰叶片发黄焦枯、长得很慢正常吗？|Why is my cast iron plant yellowing or growing slowly?|Perché la mia aspidistra ingiallisce o cresce lenta?

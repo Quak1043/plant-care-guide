@@ -1657,5 +1657,59 @@
       "320": "assets/encyclopedia/plant-prayer-plant-320.jpg",
       "640": "assets/encyclopedia/plant-prayer-plant-640.jpg"
     }
+  },
+  "encyclopedia/plant-string-of-hearts": {
+    "intrinsic": {
+      "width": 640,
+      "height": 457
+    },
+    "avif": {
+      "320": "assets/encyclopedia/plant-string-of-hearts-320.avif",
+      "640": "assets/encyclopedia/plant-string-of-hearts-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-string-of-hearts-320.webp",
+      "640": "assets/encyclopedia/plant-string-of-hearts-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-string-of-hearts-320.jpg",
+      "640": "assets/encyclopedia/plant-string-of-hearts-640.jpg"
+    }
+  },
+  "encyclopedia/plant-anthurium": {
+    "intrinsic": {
+      "width": 640,
+      "height": 457
+    },
+    "avif": {
+      "320": "assets/encyclopedia/plant-anthurium-320.avif",
+      "640": "assets/encyclopedia/plant-anthurium-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-anthurium-320.webp",
+      "640": "assets/encyclopedia/plant-anthurium-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-anthurium-320.jpg",
+      "640": "assets/encyclopedia/plant-anthurium-640.jpg"
+    }
+  },
+  "encyclopedia/plant-cast-iron-plant": {
+    "intrinsic": {
+      "width": 640,
+      "height": 457
+    },
+    "avif": {
+      "320": "assets/encyclopedia/plant-cast-iron-plant-320.avif",
+      "640": "assets/encyclopedia/plant-cast-iron-plant-640.avif"
+    },
+    "webp": {
+      "320": "assets/encyclopedia/plant-cast-iron-plant-320.webp",
+      "640": "assets/encyclopedia/plant-cast-iron-plant-640.webp"
+    },
+    "jpeg": {
+      "320": "assets/encyclopedia/plant-cast-iron-plant-320.jpg",
+      "640": "assets/encyclopedia/plant-cast-iron-plant-640.jpg"
+    }
   }
 }

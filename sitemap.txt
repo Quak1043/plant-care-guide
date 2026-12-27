@@ -100,6 +100,9 @@ https://plant-care-guide.xyz/plant-jade.html
 https://plant-care-guide.xyz/plant-string-of-pearls.html
 https://plant-care-guide.xyz/plant-heartleaf-philodendron.html
 https://plant-care-guide.xyz/plant-prayer-plant.html
+https://plant-care-guide.xyz/plant-string-of-hearts.html
+https://plant-care-guide.xyz/plant-anthurium.html
+https://plant-care-guide.xyz/plant-cast-iron-plant.html
 https://plant-care-guide.xyz/category-foliage.html
 https://plant-care-guide.xyz/category-succulent.html
 https://plant-care-guide.xyz/category-flowering.html
@@ -162,9 +165,11 @@ https://plant-care-guide.xyz/en-pests.html
 https://plant-care-guide.xyz/en-pet-safety.html
 https://plant-care-guide.xyz/en-phalaenopsis-care.html
 https://plant-care-guide.xyz/en-plant-aloe.html
+https://plant-care-guide.xyz/en-plant-anthurium.html
 https://plant-care-guide.xyz/en-plant-areca-palm.html
 https://plant-care-guide.xyz/en-plant-bear-paw.html
 https://plant-care-guide.xyz/en-plant-bird-of-paradise.html
+https://plant-care-guide.xyz/en-plant-cast-iron-plant.html
 https://plant-care-guide.xyz/en-plant-christmas-cactus.html
 https://plant-care-guide.xyz/en-plant-dendrobium.html
 https://plant-care-guide.xyz/en-plant-dracaena.html
@@ -199,6 +204,7 @@ https://plant-care-guide.xyz/en-plant-prayer-plant.html
 https://plant-care-guide.xyz/en-plant-rubber-plant.html
 https://plant-care-guide.xyz/en-plant-snake.html
 https://plant-care-guide.xyz/en-plant-spider.html
+https://plant-care-guide.xyz/en-plant-string-of-hearts.html
 https://plant-care-guide.xyz/en-plant-string-of-pearls.html
 https://plant-care-guide.xyz/en-plant-succulent.html
 https://plant-care-guide.xyz/en-plant-sundew.html
@@ -291,9 +297,11 @@ https://plant-care-guide.xyz/it-pests.html
 https://plant-care-guide.xyz/it-pet-safety.html
 https://plant-care-guide.xyz/it-phalaenopsis-care.html
 https://plant-care-guide.xyz/it-plant-aloe.html
+https://plant-care-guide.xyz/it-plant-anthurium.html
 https://plant-care-guide.xyz/it-plant-areca-palm.html
 https://plant-care-guide.xyz/it-plant-bear-paw.html
 https://plant-care-guide.xyz/it-plant-bird-of-paradise.html
+https://plant-care-guide.xyz/it-plant-cast-iron-plant.html
 https://plant-care-guide.xyz/it-plant-christmas-cactus.html
 https://plant-care-guide.xyz/it-plant-dendrobium.html
 https://plant-care-guide.xyz/it-plant-dracaena.html
@@ -328,6 +336,7 @@ https://plant-care-guide.xyz/it-plant-prayer-plant.html
 https://plant-care-guide.xyz/it-plant-rubber-plant.html
 https://plant-care-guide.xyz/it-plant-snake.html
 https://plant-care-guide.xyz/it-plant-spider.html
+https://plant-care-guide.xyz/it-plant-string-of-hearts.html
 https://plant-care-guide.xyz/it-plant-string-of-pearls.html
 https://plant-care-guide.xyz/it-plant-succulent.html
 https://plant-care-guide.xyz/it-plant-sundew.html

@@ -1039,5 +1039,71 @@
       "Give prayer plant soft indirect light, steady warmth, and higher humidity—an ideal colourful non-toxic pick for pet households.",
       "Offri alla maranta luce filtrata morbida, calore costante e buona umidità: una scelta colorata e sicura per case con cani e gatti."
     ]
+  },
+  "plant-string-of-hearts": {
+    "url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",
+    "related": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/cacti-and-succulents",
+    "sections": [
+      [
+        "Using the taco test and filling out a bare crown",
+        "La prova della piega e come infoltire la sommità"
+      ],
+      [
+        "Because string of hearts stores water inside both its thick silver-marbled leaves and tiny round stem tubers, watering on a fixed calendar almost always causes crown rot. Gently pinch a mature heart leaf near the top of the pot between thumb and finger: if it feels stiff and resists folding, the plant is still fully hydrated.",
+        "Poiché la collana di cuori immagazzina acqua sia nelle foglie carnose sia nei piccoli tuberi lungo i fusti, annaffiare a calendario causa spesso marciume al colletto. Premi leggermente una foglia matura vicino alla cima del vaso: se è rigida e non si piega, la pianta ha ancora riserve sufficienti."
+      ],
+      [
+        "Wait until gritty succulent mix is bone dry and mature upper leaves bend gently like a soft taco before soaking and draining thoroughly. Lower high hanging pots so bright light hits the soil surface, and pin healthy stem nodes or aerial tubers lightly onto the top mix to root and thicken bare crowns.",
+        "Attendi che il substrato drenante sia completamente asciutto e che le foglie superiori si pieghino facilmente prima di bagnare e scolare bene. Abbassa il vaso affinché la luce raggiunga la superficie del terreno e fissa qualche nodo sano o tubero aereo sulla terra per infoltire la cima."
+      ]
+    ],
+    "setting": [
+      "Place string of hearts where bright light reaches the soil crown directly, and hang trailing strands clear of curious pets.",
+      "Posiziona la collana di cuori dove la luce intensa illumina direttamente il terriccio e tieni i fili fuori portata degli animali."
+    ]
+  },
+  "plant-anthurium": {
+    "url": "https://plants.ces.ncsu.edu/plants/anthurium-andraeanum/",
+    "related": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-houseplants",
+    "sections": [
+      [
+        "Why red spathes turn green and how to trigger reblooming",
+        "Perché le spate rosse diventano verdi e come stimolare nuovi fiori"
+      ],
+      [
+        "Anthurium flowers are actually long-lasting waxy modified leaves called spathes, which naturally fade from glossy red or pink to muted green as they age after two to three months. If the plant produces only dark green leaves and stops sending up fresh flower stalks, inspect two factors first: light intensity and root aeration inside dense nursery peat.",
+        "Le spate cerose dell’anturio sono foglie modificate molto durevoli che dopo due o tre mesi virano naturalmente dal rosso al verde man mano che invecchiano. Se la pianta produce solo foglie verdi senza nuovi steli fiorali, controlla subito due fattori: intensità della luce e aerazione delle radici nel substrato."
+      ],
+      [
+        "Snip spent faded spathes cleanly at the base of the stem, move the pot within one to two metres of a bright east or filtered south window, and repot root-bound plants in spring into chunky pine-bark, perlite, and peat mix. Pair bright indirect light with light monthly feeding in spring and summer for steady blooms.",
+        "Taglia alla base le spate vecchie ormai verdi, sposta il vaso a 1–2 metri da una finestra luminosa con luce filtrata e rinvasa in primavera in un substrato molto arioso di corteccia di pino, perlite e poca torba. Abbina buona luce diffusa a concimazioni leggere mensili in primavera ed estate."
+      ]
+    ],
+    "setting": [
+      "Grow anthurium in bright filtered light and chunky bark mix, strictly out of chewing reach of cats and dogs.",
+      "Coltiva l’anturio in luce diffusa intensa con substrato a base di corteccia, rigorosamente fuori portata di cani e gatti."
+    ]
+  },
+  "plant-cast-iron-plant": {
+    "url": "https://plants.ces.ncsu.edu/plants/aspidistra-elatior/",
+    "related": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/lighting-for-indoor-plants",
+    "sections": [
+      [
+        "Reading bleached sun scorch versus overwatered yellowing",
+        "Distinguere scottature solari e ingiallimento da troppa acqua"
+      ],
+      [
+        "Cast iron plant earns its reputation in dim hallways, north windows, and unheated corners where most tropicals stall, yet harsh direct sun bleaches its dark emerald blades into pale scorched streaks surprisingly fast. In low light, its slow pace also means potting mix stays wet far longer than expected.",
+        "L’aspidistra merita la sua fama in corridoi ombreggiati, finestre a nord e angoli freschi dove altre piante soffrono, ma il sole diretto sbianca e brucia rapidamente le sue foglie verde scuro. In poca luce la crescita è lenta e il terriccio resta umido molto più a lungo del previsto."
+      ],
+      [
+        "Pull the pot well back from blazing south or west glass, wipe dust off the broad glossy blades with a damp soft cloth, and wait until the top half to two-thirds of the pot dries thoroughly before soaking again. Enjoy a resilient, slow-growing low-light staple confirmed non-toxic to cats and dogs.",
+        "Allontana il vaso dal sole forte di finestre a sud o ovest, pulisci la polvere dalle foglie con un panno umido e attendi che gran parte del terriccio si asciughi prima di bagnare di nuovo. È una delle migliori piante robuste da poca luce confermate sicure per cani e gatti."
+      ]
+    ],
+    "setting": [
+      "Tuck cast iron plant into low to medium indirect light away from blazing sun—a standout ASPCA pet-safe choice for dim rooms.",
+      "Posiziona l’aspidistra in luce bassa o media lontano dal sole diretto: una scelta eccellente e sicura ASPCA per stanze poco luminose."
+    ]
   }
 }

@@ -43,6 +43,7 @@ const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('nod
   assert.deepEqual(await state(),{'plant-pothos':'2031-02-01','plant-aloe':'2031-03-01'});
   // Batch .ics export across all scheduled plants
   for (const tab of [zh, en, it]) {
+    await tab.bringToFront();
     assert.equal(await tab.locator('#garden-ics-all').isDisabled(), false);
     const dl = tab.waitForEvent('download');
     await tab.locator('#garden-ics-all').click();

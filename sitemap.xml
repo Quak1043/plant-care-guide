@@ -613,6 +613,24 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-prayer-plant-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/plant-string-of-hearts.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-hearts.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-hearts-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-hearts-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/plant-anthurium.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-anthurium.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-anthurium-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-anthurium-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/plant-cast-iron-plant.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-cast-iron-plant.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-cast-iron-plant-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-cast-iron-plant-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/category-foliage.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
@@ -907,6 +925,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-aloe-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/en-plant-anthurium.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-anthurium.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-anthurium-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-anthurium-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/en-plant-areca-palm.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-areca-palm.webp</image:loc></image:image>
@@ -926,6 +950,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-bird-of-paradise.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-bird-of-paradise-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-bird-of-paradise-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/en-plant-cast-iron-plant.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-cast-iron-plant.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-cast-iron-plant-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-cast-iron-plant-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/en-plant-christmas-cactus.html</loc>
@@ -1158,6 +1188,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/en-plant-string-of-hearts.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-hearts.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-hearts-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-hearts-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/en-plant-string-of-pearls.html</loc>
@@ -1627,6 +1663,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-aloe-view-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://plant-care-guide.xyz/it-plant-anthurium.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-anthurium.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-anthurium-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-anthurium-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://plant-care-guide.xyz/it-plant-areca-palm.html</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-areca-palm.webp</image:loc></image:image>
@@ -1646,6 +1688,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-bird-of-paradise.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-bird-of-paradise-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-bird-of-paradise-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/it-plant-cast-iron-plant.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-cast-iron-plant.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-cast-iron-plant-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-cast-iron-plant-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/it-plant-christmas-cactus.html</loc>
@@ -1878,6 +1926,12 @@
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider-view-1.webp</image:loc></image:image>
     <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-spider-view-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://plant-care-guide.xyz/it-plant-string-of-hearts.html</loc>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-hearts.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-hearts-view-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://plant-care-guide.xyz/assets/field/plant-string-of-hearts-view-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://plant-care-guide.xyz/it-plant-string-of-pearls.html</loc>

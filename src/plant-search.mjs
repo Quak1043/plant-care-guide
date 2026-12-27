@@ -1,7 +1,7 @@
 const hubs=[
- ['室内植物百科｜47 种植物的浇水、光照与常见问题','按植物名称、学名或症状查找 47 种植物的养护方法。对照叶片、根系和新芽，判断卷叶、掉叶或不开花时先检查什么。'],
- ['Houseplant care guide | 47 plants by name or symptom','Search 47 plant profiles by common name, botanical name or symptom. Check watering and light needs, then examine causes of leaf curl, brown tips or missing blooms.'],
- ['Piante da appartamento | 47 schede di cura per nome o sintomo','Cerca tra 47 schede per nome comune, nome botanico o sintomo. Controlla luce e annaffiature e scopri cosa osservare se le foglie si arricciano o cadono.']
+ ['室内植物百科｜50 种植物的浇水、光照与常见问题','按植物名称、学名或症状查找 50 种植物的养护方法。对照叶片、根系和新芽，判断卷叶、掉叶或不开花时先检查什么。'],
+ ['Houseplant care guide | 50 plants by name or symptom','Search 50 plant profiles by common name, botanical name or symptom. Check watering and light needs, then examine causes of leaf curl, brown tips or missing blooms.'],
+ ['Piante da appartamento | 50 schede di cura per nome o sintomo','Cerca tra 50 schede per nome comune, nome botanico o sintomo. Controlla luce e annaffiature e scopri cosa osservare se le foglie si arricciano o cadono.']
 ];
 function snippet(text,i){
  const sentences=text.split(i?/(?<=[.!?])\s+/:/(?<=。)/);
@@ -41,7 +41,7 @@ export function plantSearch(html,{id,plant,plants,i,t,name,url,questions}){
  let [title,desc]=hubs[i];
  if(hub){
    const intro=t('输入植物名、学名或问题，例如“卷叶”','Search by plant name or problem, e.g. “roots”','Cerca per nome o problema, ad esempio “radici”');
-   html=html.replace(/<h1>.*?<\/h1>/,'<h1>'+t('47 种植物养护图鉴','47 plant care profiles','47 schede per la cura delle piante')+'</h1>')
+   html=html.replace(/<h1>.*?<\/h1>/,'<h1>'+t('50 种植物养护图鉴','50 plant care profiles','50 schede per la cura delle piante')+'</h1>')
      .replace('Search this list ',intro+' ').replace('Cerca in questo elenco ',intro+' ')
      .replace('<section class="filter-section" aria-label="植物筛选">','$&<div class="container"><label class="plant-query">'+intro+'<input id="plant-query" type="search"></label></div>');
    if(i)html=html.replace('<output id="count" aria-live="polite"></output>',facetBar(i,t,url)+'$&');

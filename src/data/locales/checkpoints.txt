@@ -103,3 +103,6 @@ category-air-plant|air-plant-guide|浇水后什么时候放回支架？|When to 
 category-moss-mini|lighting-guide|小型植物适合共用生态瓶吗？|Can these plants share a terrarium?|Possono stare nello stesso terrario?
 plant-heartleaf-philodendron|araceae-guide|心叶蔓绿绒什么时候该剪藤复壮？|When to trim and root leggy heartleaf vines|Quando potare e radicare i tralci spogli del filodendro
 plant-prayer-plant|calathea-care|怎么判断豹纹竹芋卷叶是缺水还是空气太干？|Tell underwatered vs dry-air curling on prayer plants|Distinguere sete e aria secca sulle foglie della maranta
+plant-string-of-hearts|succulent-summer|爱之蔓怎样做折叶测试并让秃顶重密？|Use the taco test & refill a balding string of hearts|Usare la prova della piega e infoltire la collana di cuori
+plant-anthurium|araceae-guide|红掌怎样配粗松树皮土并促使持续复花？|Use chunky bark mix & bright light to rebloom anthurium|Usare corteccia ariosa e luce diffusa per far rifiorire l’anturio
+plant-cast-iron-plant|lighting-guide|一叶兰为什么宁暗勿晒、宁干勿涝？|Why cast iron plants prefer shade and dry spells|Perché l’aspidistra preferisce ombra e terreno asciutto
