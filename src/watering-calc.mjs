@@ -363,6 +363,7 @@ export function renderWateringCalcHub(i, url, t, plants, name) {
     <div class="wl-action-btns">
       <button type="button" id="wc-ics" class="pet-swap-btn">${esc(t('下载 .ics 循环检查提醒', 'Download .ics check reminder', 'Scarica promemoria .ics'))}</button>
       <button type="button" id="wc-png" class="pet-swap-btn">${esc(t('保存周期卡 (.png)', 'Save card (.png)', 'Salva scheda (.png)'))}</button>
+      <button type="button" class="pet-swap-btn" data-print-sheet="1">${esc(t('打印浇水单', 'Print sheet', 'Stampa scheda'))}</button>
       <button type="button" id="wc-copy" class="pet-swap-btn">${esc(t('复制测算链接', 'Copy schedule link', 'Copia link'))}</button>
       <button type="button" id="wc-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>
     </div>

@@ -241,6 +241,7 @@ export function renderQuizHub(i, url, t, plants, name, lightText) {
     )}</output>
     <div class="wl-action-btns">
       <button type="button" id="qz-png" class="pet-swap-btn">${esc(t('保存分享图 (.png)', 'Save share card (.png)', 'Salva scheda (.png)'))}</button>
+      <button type="button" class="pet-swap-btn" data-print-sheet="1">${esc(t('打印推荐单', 'Print sheet', 'Stampa scheda'))}</button>
       <button type="button" id="qz-copy" class="pet-swap-btn">${esc(t('复制测试结果链接', 'Copy result link', 'Copia link risultato'))}</button>
       <button type="button" id="qz-reset" class="clear-query" hidden>${esc(t('重新测试', 'Start over', 'Ricomincia'))}</button>
     </div>

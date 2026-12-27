@@ -258,6 +258,7 @@ export function renderGrowLightHub(i, url, t) {
     <div class="wl-action-btns">
       <button type="button" id="gl-copy" class="pet-swap-btn">${esc(t('复制配置链接', 'Copy setup link', 'Copia link'))}</button>
       <button type="button" id="gl-png" class="pet-swap-btn">${esc(t('保存 4:5 补光卡 (PNG)', 'Save 4:5 card (PNG)', 'Salva scheda PNG'))}</button>
+      <button type="button" class="pet-swap-btn" data-print-sheet="1">${esc(t('打印补光单', 'Print sheet', 'Stampa scheda'))}</button>
       <button type="button" id="gl-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>
     </div>
     <span id="gl-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>

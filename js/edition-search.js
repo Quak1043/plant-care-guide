@@ -145,8 +145,8 @@
     dest.searchParams.set('q', rawQuery.trim());
     browse.href = dest.pathname.slice(1) + dest.search;
     browse.textContent = it
-      ? `Filtra le 40 piante per “${rawQuery.trim()}” →`
-      : `Filter all 40 plants for “${rawQuery.trim()}” →`;
+      ? `Filtra le 47 piante per “${rawQuery.trim()}” →`
+      : `Filter all 47 plants for “${rawQuery.trim()}” →`;
     results.append(browse);
 
     results.hidden = false;

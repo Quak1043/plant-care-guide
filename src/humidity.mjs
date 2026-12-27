@@ -264,6 +264,7 @@ export function renderHumidityHub(i, url, t, plants, name) {
     <div class="wl-action-btns">
       <button type="button" id="hm-copy" class="pet-swap-btn">${esc(t('复制测算链接', 'Copy result link', 'Copia link'))}</button>
       <button type="button" id="hm-png" class="pet-swap-btn">${esc(t('保存 4:5 分享卡 (PNG)', 'Save 4:5 card (PNG)', 'Salva scheda PNG'))}</button>
+      <button type="button" class="pet-swap-btn" data-print-sheet="1">${esc(t('打印测算单', 'Print sheet', 'Stampa scheda'))}</button>
       <button type="button" id="hm-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>
     </div>
     <span id="hm-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>

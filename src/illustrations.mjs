@@ -30,7 +30,7 @@ export function illustrate(html,id,i,articles,name,plants){
  }
  function figure(row,size='502 331',kind='field'){
   const caption=row[i+1];
-  return '<figure class="'+kind+'"><img src="'+src(row[0])+'" width="'+size.split(' ')[0]+'" height="'+size.split(' ')[1]+'" loading="lazy" alt="'+caption+'"><figcaption><small>'+label+'</small> '+caption+'</figcaption></figure>';
+  return '<figure class="'+kind+'"><img src="'+src(row[0])+'" width="'+size.split(' ')[0]+'" height="'+size.split(' ')[1]+'" loading="lazy" decoding="async" alt="'+caption+'"><figcaption><small>'+label+'</small> '+caption+'</figcaption></figure>';
  }
  const start=html.search(/<article class="(?:guide|prose(?: quick)?)">/);
  const end=html.indexOf('</article>',start);
@@ -43,7 +43,10 @@ export function illustrate(html,id,i,articles,name,plants){
   if(!assets.has(k))throw Error(id+' '+old);
   const alt=lead?name(id).replaceAll('"','&quot;'):after.match(/alt="([^"]*)"/)?.[1]||'';
   const size=k==='hero'?'1526 1014':k==='propagation-methods'?'1526 1014':lessons[k]||['cat-hydroponic','plant-gardenia','plant-areca-palm','plant-yucca','plant-water-lily','plant-pennywort','plant-tillandsia','plant-sundew','plant-moss'].includes(k)?'502 331':'374 246';
-  return '<picture'+attrs+'><img '+before+'src="'+src(k)+'" width="'+size.replace(' ','" height="')+'" alt="'+alt+'"'+(after.includes('loading="lazy"')?' loading="lazy"':'')+'></picture>';
+  const lazy=before.includes('loading="lazy"')||after.includes('loading="lazy"');
+  const cleanBefore=before.replace(/\s*(?:loading|decoding)="[^"]*"\s*/g,' ').trim();
+  const prefix=cleanBefore?cleanBefore+' ':'';
+  return '<picture'+attrs+'><img '+prefix+'src="'+src(k)+'" width="'+size.replace(' ','" height="')+'" alt="'+alt+'"'+(lazy?' loading="lazy" decoding="async"':'')+'></picture>';
  });
  if(plan){
   const positions=i?['part-1','part-2']:plan.zh;

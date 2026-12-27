@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plant-care-v14';
+const CACHE_VERSION = 'plant-care-v15';
 const CORE_SHELL = [
   './',
   'en-index.html',
@@ -36,6 +36,9 @@ const CORE_SHELL = [
   'vacation.html',
   'en-vacation.html',
   'it-vacation.html',
+  'pests.html',
+  'en-pests.html',
+  'it-pests.html',
   'diagnose.html',
   'en-diagnose.html',
   'it-diagnose.html',
@@ -71,6 +74,7 @@ const CORE_SHELL = [
   'js/repot-check.js',
   'js/feed-calc.js',
   'js/vacation.js',
+  'js/pests.js',
   'js/tools-embed.js',
   'js/share-card.js',
   'js/diagnose.js',

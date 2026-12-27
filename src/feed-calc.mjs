@@ -210,6 +210,7 @@ export function renderFeedCalcHub(i, url, t) {
     <div class="wl-action-btns">
       <button type="button" id="fc-copy" class="pet-swap-btn">${esc(t('复制施肥方案链接', 'Copy plan link', 'Copia link'))}</button>
       <button type="button" id="fc-png" class="pet-swap-btn">${esc(t('保存 4:5 施肥卡 (PNG)', 'Save 4:5 card (PNG)', 'Salva scheda PNG'))}</button>
+      <button type="button" class="pet-swap-btn" data-print-sheet="1">${esc(t('打印施肥单', 'Print sheet', 'Stampa scheda'))}</button>
       <button type="button" id="fc-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>
     </div>
     <span id="fc-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>

@@ -423,6 +423,7 @@ export function renderSoilMixHub(i, url, t) {
     )}</output>
     <div class="wl-action-btns">
       <button type="button" id="sm-png" class="pet-swap-btn">${esc(t('保存配方图 (.png)', 'Save recipe card (.png)', 'Salva scheda (.png)'))}</button>
+      <button type="button" class="pet-swap-btn" data-print-sheet="1">${esc(t('打印配方单', 'Print sheet', 'Stampa scheda'))}</button>
       <button type="button" id="sm-copy-list" class="pet-swap-btn">${esc(t('复制配土清单', 'Copy mixing list', 'Copia lista ingredienti'))}</button>
       <button type="button" id="sm-copy-link" class="pet-swap-btn">${esc(t('复制配方链接', 'Copy recipe link', 'Copia link ricetta'))}</button>
       <button type="button" id="sm-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>

@@ -268,6 +268,7 @@ export function renderCompareHub(i, url, t, plants, name, lightText) {
       <button type="button" id="cmp-swap" class="pet-swap-btn">${esc(t('对调 A / B', 'Swap A / B', 'Inverti A / B'))}</button>
       <button type="button" id="cmp-copy" class="pet-swap-btn">${esc(t('复制对比链接', 'Copy comparison link', 'Copia link confronto'))}</button>
       <button type="button" id="cmp-png" class="pet-swap-btn">${esc(t('保存 4:5 对比卡 (PNG)', 'Save 4:5 card (PNG)', 'Salva scheda PNG'))}</button>
+      <button type="button" class="pet-swap-btn" data-print-sheet="1">${esc(t('打印对比单', 'Print sheet', 'Stampa scheda'))}</button>
       <button type="button" id="cmp-reset" class="clear-query" hidden>${esc(t('恢复默认', 'Reset', 'Ripristina'))}</button>
     </div>
     <span id="cmp-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>

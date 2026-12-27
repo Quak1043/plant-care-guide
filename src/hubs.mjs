@@ -293,6 +293,16 @@ export function renderToolsHub(i, url, t) {
       ),
     },
     {
+      href: url('pests'),
+      badge: t('7 大害虫矩阵', '7-pest matrix', '7 parassiti'),
+      title: t('室内植物虫害识别与安全清除矩阵', 'Indoor plant pest identifier & safe treatment matrix', 'Identificatore parassiti e piano sicuro in 3 settimane'),
+      desc: t(
+        '按视觉线索与出没部位秒查小黑飞、红蜘蛛、粉蚧、盾蚧、蓟马、蚜虫与白粉虱，附 60 秒确诊测试、猫狗安全方案与 3 周断代时间线。',
+        'Match visual clues across 7 indoor pests (fungus gnats, spider mites, mealybugs, scale, thrips, aphids, whiteflies) with 60-second confirm tests and pet-safe 3-week plans.',
+        'Identifica 7 parassiti da interno (sciaridi, ragnetto rosso, cocciniglia, tripidi, afidi, mosca bianca) per indizi visivi con test in 60 secondi e piani sicuri in 3 settimane.'
+      ),
+    },
+    {
       href: url('diagnose'),
       badge: t('综合诊断', 'Triage wizard', 'Diagnosi guidata'),
       title: t('室内植物症状与虫害综合诊断向导', 'Interactive symptom & pest diagnosis wizard', 'Diagnosi guidata sintomi e parassiti'),
@@ -393,13 +403,23 @@ export function renderToolsHub(i, url, t) {
     items: [
       {
         id: 'tools',
-        title: t('绿植养护指南 · 50 款免费室内植物工具箱', 'Plant Care Guide · 50 Free Houseplant Tools', 'Guida alle Piante · 50 Strumenti Gratuiti'),
+        title: t('绿植养护指南 · 51 款免费室内植物工具箱', 'Plant Care Guide · 51 Free Houseplant Tools', 'Guida alle Piante · 51 Strumenti Gratuiti'),
         desc: t(
-          '免费无注册的 50 款室内植物计算器（配土、浇水、补光、湿度 VPD、繁殖、换盆、施肥、出行）、ASPCA 宠物安全与 26 项症状自查。',
-          '50 free, ad-free houseplant calculators (potting mix, watering, grow light, humidity VPD, propagation, repotting, NPK, travel), ASPCA pet safety & 26 checks.',
-          '50 strumenti gratuiti senza pubblicità (substrato, annaffiature, LED, umidità VPD, talee, rinvaso, concime, vacanze), sicurezza ASPCA e 26 diagnosi.'
+          '免费无注册的 51 款室内植物计算器（配土、浇水、补光、湿度 VPD、繁殖、换盆、施肥、出行）、7 大虫害识别矩阵、ASPCA 宠物安全与 26 项症状自查。',
+          '51 free, ad-free houseplant tools (potting mix, watering, grow light, VPD, propagation, repotting, NPK, travel, 7-pest ID), ASPCA pet safety & 26 checks.',
+          '51 strumenti gratuiti senza pubblicità (substrato, annaffiature, LED, VPD, talee, rinvaso, concime, vacanze, 7 parassiti), sicurezza ASPCA e 26 diagnosi.'
         ),
         url: absUrl('tools'),
+      },
+      {
+        id: 'pests',
+        title: t('室内植物虫害识别与安全清除矩阵（7 大害虫）', 'Indoor Plant Pest Identifier & Safe Treatment Matrix', 'Identificatore Parassiti da Interno (7 Specie)'),
+        desc: t(
+          '按肉眼可见线索识别小黑飞、红蜘蛛、粉蚧、盾蚧、蓟马、蚜虫与白粉虱，附猫狗安全处理法与 3 周断代时间线。',
+          'Identify 7 indoor plant pests by visual clues with 60-second tests, pet-safe mechanical protocols & 3-week egg-cycle timelines.',
+          'Identifica 7 parassiti da interno con test in 60 secondi, rimedi sicuri per cani e gatti e piano in 3 settimane.'
+        ),
+        url: absUrl('pests'),
       },
       {
         id: 'pet-safety',
@@ -529,7 +549,7 @@ export function renderToolsHub(i, url, t) {
   ${renderCards(calculators)}
 </section>
 <section class="hub-section" id="planners">
-  <h2>${esc(t('选植测试、双株对比、诊断向导、日历、测光与宠物安全（10 套）', 'Quiz, comparison, wizards, calendar, light & pet safety (10)', 'Test, confronto, diagnosi, calendario, luce e animali (10)'))}</h2>
+  <h2>${esc(t(`选植测试、虫害矩阵、双株对比、诊断向导、日历与宠物安全（${planners.length} 套）`, `Quiz, pest ID, comparison, wizards, calendar & pet safety (${planners.length})`, `Test, parassiti, confronto, diagnosi, calendario e animali (${planners.length})`))}</h2>
   ${renderCards(planners)}
 </section>
 <section class="hub-section" id="symptom-checks">

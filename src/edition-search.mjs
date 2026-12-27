@@ -98,9 +98,15 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 14 calculators, 10 wizards & 26 checks (50 tools)', 'Raccolta strumenti · 14 calcolatori, 10 guide e 26 verifiche (50)'),
+        sub: t('Tool hub · 14 calculators, 11 wizards & 26 checks (51 tools)', 'Raccolta strumenti · 14 calcolatori, 11 guide e 26 verifiche (51)'),
         url: url('tools'),
-        keywords: t('free tools calculators hub 50 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation embed', 'strumenti gratuiti calcolatori 50 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze'),
+        keywords: t('free tools calculators hub 51 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id embed', 'strumenti gratuiti calcolatori 51 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze parassiti'),
+      },
+      {
+        title: t('Indoor plant pest identifier & safe treatment matrix', 'Identificatore parassiti e piano sicuro in 3 settimane'),
+        sub: t('Tool · 7 pests (gnats, mites, mealybugs, scale, thrips) & pet-safe plans', 'Strumento · 7 parassiti (sciaridi, ragnetto, cocciniglia, tripidi) e cure sicure'),
+        url: url('pests'),
+        keywords: t('pest identifier fungus gnats spider mites webbing mealybugs white cottony fuzz scale brown bumps thrips silvery streaks aphids whiteflies pet safe bti neem soap 3 week', 'identificatore parassiti sciaridi moscerini ragnetto rosso ragnatele cocciniglia cotonosa scudetto tripidi afidi mosca bianca rimedi sicuri animali sapone potassico'),
       },
       {
         title: t('Indoor LED grow-light height & daily hours calculator', 'Calcolatore altezza e ore lampada LED per piante'),

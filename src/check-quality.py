@@ -33,6 +33,7 @@ class PageInspector(HTMLParser):
         self._heading_level = None
         self._heading_buf = []
         self.imgs_missing_alt = []
+        self.imgs_missing_dims = []
         self.inputs = []
         self.labels_for = set()
         self._in_label = 0
@@ -77,6 +78,9 @@ class PageInspector(HTMLParser):
         elif tag == "img":
             if "alt" not in d:
                 self.imgs_missing_alt.append(d.get("src", ""))
+            w, h = d.get("width", ""), d.get("height", "")
+            if not (w.isdigit() and int(w) > 0 and h.isdigit() and int(h) > 0):
+                self.imgs_missing_dims.append(d.get("src", ""))
         elif tag in ("input", "select", "textarea"):
             itype = d.get("type", "text").lower()
             if itype not in ("hidden", "submit", "button", "reset"):
@@ -221,6 +225,8 @@ def main() -> int:
 
         if p.imgs_missing_alt:
             fail("img-alt", f"{fname}: missing alt on {p.imgs_missing_alt[:3]}")
+        if p.imgs_missing_dims:
+            fail("img-cls", f"{fname}: missing numeric width/height on {p.imgs_missing_dims[:3]}")
 
         for inp in p.inputs:
             labeled = (
@@ -524,6 +530,10 @@ def main() -> int:
             src_icon = ico.get("src", "")
             if not src_icon or not (ROOT / src_icon).is_file():
                 fail("pwa", f"manifest.webmanifest icon missing on disk: {src_icon!r}")
+        for sc in mf.get("shortcuts", []):
+            sc_url = sc.get("url", "").lstrip("./")
+            if not sc_url or not (ROOT / sc_url).is_file():
+                fail("pwa", f"manifest.webmanifest shortcut missing on disk: {sc_url!r}")
 
     sw_path = ROOT / "sw.js"
     if not sw_path.is_file():
@@ -584,7 +594,12 @@ def main() -> int:
         vc_faqs = vc_html.count('class="faq"')
         if 'id="vacation-data"' not in vc_html or 'src="js/vacation.js"' not in vc_html or '"FAQPage"' not in vc_html or 'class="cal-table vc-table"' not in vc_html or vc_faqs < 4:
             fail("hubs", f"{prefix}vacation.html missing vacation-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
-        for app_slug in ("tools", "pet-safety", "window-light", "grow-light", "humidity", "propagate", "repot-check", "feed-calc", "vacation", "diagnose", "calendar", "soil-mix", "watering-calc", "compare", "quiz", "garden"):
+        ps_html = (ROOT / f"{prefix}pests.html").read_text("utf8")
+        ps_faqs = ps_html.count('class="faq"')
+        ps_cards = ps_html.count('data-pest-card="')
+        if 'id="pests-data"' not in ps_html or 'src="js/pests.js"' not in ps_html or '"FAQPage"' not in ps_html or 'class="cal-table ps-table"' not in ps_html or ps_faqs < 4 or ps_cards != 7:
+            fail("hubs", f"{prefix}pests.html missing pests-data, script, 7 cards, table, FAQPage JSON-LD or 4 visible FAQs")
+        for app_slug in ("tools", "pet-safety", "window-light", "grow-light", "humidity", "propagate", "repot-check", "feed-calc", "vacation", "pests", "diagnose", "calendar", "soil-mix", "watering-calc", "compare", "quiz", "garden"):
             app_html = (ROOT / f"{prefix}{app_slug}.html").read_text("utf8")
             if '"WebApplication"' not in app_html:
                 fail("webapp-schema", f"{prefix}{app_slug}.html missing WebApplication JSON-LD")
@@ -678,12 +693,12 @@ def main() -> int:
         fail("llms", "missing root llms.txt")
     else:
         llms_txt = llms_path.read_text("utf8")
-        for needle in ("https://plant-care-guide.xyz/en-tools.html", "https://plant-care-guide.xyz/en-grow-light.html", "https://plant-care-guide.xyz/en-humidity.html", "https://plant-care-guide.xyz/en-propagate.html", "https://plant-care-guide.xyz/en-repot-check.html", "https://plant-care-guide.xyz/en-feed-calc.html", "https://plant-care-guide.xyz/en-vacation.html", "ASPCA"):
+        for needle in ("https://plant-care-guide.xyz/en-tools.html", "https://plant-care-guide.xyz/en-grow-light.html", "https://plant-care-guide.xyz/en-humidity.html", "https://plant-care-guide.xyz/en-propagate.html", "https://plant-care-guide.xyz/en-repot-check.html", "https://plant-care-guide.xyz/en-feed-calc.html", "https://plant-care-guide.xyz/en-vacation.html", "https://plant-care-guide.xyz/en-pests.html", "ASPCA"):
             if needle not in llms_txt:
                 fail("llms", f"llms.txt missing expected entry: {needle}")
 
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'grow-light'", "'humidity'", "'propagate'", "'repot-check'", "'feed-calc'", "'vacation'", "'tools-embed'", "'share-card'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
+    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'grow-light'", "'humidity'", "'propagate'", "'repot-check'", "'feed-calc'", "'vacation'", "'pests'", "'tools-embed'", "'share-card'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
         if tracked not in indexnow_src:
             fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 

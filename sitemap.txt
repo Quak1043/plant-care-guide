@@ -38,6 +38,7 @@ https://plant-care-guide.xyz/soil-crust.html
 https://plant-care-guide.xyz/leaf-specks.html
 https://plant-care-guide.xyz/water-cloudy.html
 https://plant-care-guide.xyz/tools.html
+https://plant-care-guide.xyz/pests.html
 https://plant-care-guide.xyz/grow-light.html
 https://plant-care-guide.xyz/humidity.html
 https://plant-care-guide.xyz/propagate.html
@@ -157,6 +158,7 @@ https://plant-care-guide.xyz/en-lighting-guide.html
 https://plant-care-guide.xyz/en-monstera-support.html
 https://plant-care-guide.xyz/en-orchid-buds.html
 https://plant-care-guide.xyz/en-pest-article.html
+https://plant-care-guide.xyz/en-pests.html
 https://plant-care-guide.xyz/en-pet-safety.html
 https://plant-care-guide.xyz/en-phalaenopsis-care.html
 https://plant-care-guide.xyz/en-plant-aloe.html
@@ -285,6 +287,7 @@ https://plant-care-guide.xyz/it-lighting-guide.html
 https://plant-care-guide.xyz/it-monstera-support.html
 https://plant-care-guide.xyz/it-orchid-buds.html
 https://plant-care-guide.xyz/it-pest-article.html
+https://plant-care-guide.xyz/it-pests.html
 https://plant-care-guide.xyz/it-pet-safety.html
 https://plant-care-guide.xyz/it-phalaenopsis-care.html
 https://plant-care-guide.xyz/it-plant-aloe.html

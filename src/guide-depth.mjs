@@ -39,7 +39,13 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
       ? `<p class="depth-swaps"><a href="${url('soil-mix')}">${esc(
           t('用室内植物配土配方生成器按升数算出精准基质比例 →', 'Generate exact potting mix litres & ratios by plant group →', 'Calcola le proporzioni esatte del substrato in litri →')
         )}</a></p>`
-      : ['pest-article', 'leaf-specks', 'pothos-yellow', 'soil-crust'].includes(id)
+      : ['pest-article', 'leaf-specks'].includes(id)
+        ? `<p class="depth-swaps"><a href="${url('pests')}">${esc(
+            t('按视觉线索秒查 7 大室内害虫与 3 周宠物安全清除方案 →', 'Match 7 indoor pests by visual clues & get a pet-safe 3-week plan →', 'Identifica 7 parassiti per indizi visivi con piano sicuro in 3 settimane →')
+          )}</a> · <a href="${url('diagnose')}">${esc(
+            t('综合症状诊断向导 →', 'Symptom Diagnosis Wizard →', 'Diagnosi guidata sintomi →')
+          )}</a></p>`
+      : ['pothos-yellow', 'soil-crust'].includes(id)
         ? `<p class="depth-swaps"><a href="${url('diagnose')}">${esc(
             t('多症状叠加？用症状与虫害综合诊断向导排序排查 →', 'Multiple symptoms? Run the Interactive Symptom Diagnosis Wizard →', 'Più sintomi insieme? Avvia la Diagnosi guidata sintomi →')
           )}</a></p>`

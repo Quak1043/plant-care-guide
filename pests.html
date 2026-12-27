@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 主题在首次绘制前应用：v7 把这段逻辑放在 body 末尾的 main.js 里，深色模式用户每次都会先闪一帧白底 -->
+<script>!function(){try{var t=localStorage.getItem("theme");if(t?t==="dark":window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>室内植物虫害识别与安全清除矩阵 · 小黑飞、红蜘蛛、粉蚧与蓟马 3 周方案 - 绿植养护指南</title>
+<meta name="description" content="按肉眼可见线索与出没部位秒查小黑飞、红蜘蛛、粉蚧、盾蚧、蓟马、蚜虫与白粉虱，附 60 秒居家确诊测试、猫狗安全处理方案与 3 周断代清除时间线。">
+<meta name="theme-color" content="#2d6a4f">
+<link rel="canonical" href="https://plant-care-guide.xyz/pests.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="绿植养护指南">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="室内植物虫害识别与安全清除矩阵 · 小黑飞、红蜘蛛、粉蚧与蓟马 3 周方案 - 绿植养护指南">
+<meta property="og:description" content="按肉眼可见线索与出没部位秒查小黑飞、红蜘蛛、粉蚧、盾蚧、蓟马、蚜虫与白粉虱，附 60 秒居家确诊测试、猫狗安全处理方案与 3 周断代清除时间线。">
+<meta property="og:url" content="https://plant-care-guide.xyz/pests.html">
+<meta property="og:image" content="https://plant-care-guide.xyz/assets/field/pest-article.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="室内植物虫害识别与安全清除矩阵 · 小黑飞、红蜘蛛、粉蚧与蓟马 3 周方案 - 绿植养护指南">
+<meta name="twitter:description" content="按肉眼可见线索与出没部位秒查小黑飞、红蜘蛛、粉蚧、盾蚧、蓟马、蚜虫与白粉虱，附 60 秒居家确诊测试、猫狗安全处理方案与 3 周断代清除时间线。">
+<meta name="twitter:image" content="https://plant-care-guide.xyz/assets/field/pest-article.webp">
+
+<link rel="icon" href="assets/sprig.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- 标题字体自托管子集（约 200KB，只含站点用到的汉字）；正文走系统字体栈，零下载。
+     v7 用 @import 拉 Google Fonts：串行阻塞，且 fonts.googleapis.com 在大陆不可达。 -->
+
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://plant-care-guide.xyz/#website",
+      "url": "https://plant-care-guide.xyz",
+      "name": "绿植养护指南",
+      "description": "面向新手的家庭室内植物养护指南，提供简单实用的浇水、施肥、光照等养护知识和技巧。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://plant-care-guide.xyz/#organization",
+      "name": "绿植养护指南",
+      "url": "https://plant-care-guide.xyz",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://plant-care-guide.xyz/assets/sprig.svg"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://plant-care-guide.xyz/pests.html#app",
+      "name": "室内植物虫害识别与安全清除矩阵 · 小黑飞、红蜘蛛、粉蚧与蓟马 3 周方案",
+      "description": "按肉眼可见线索与出没部位秒查小黑飞、红蜘蛛、粉蚧、盾蚧、蓟马、蚜虫与白粉虱，附 60 秒居家确诊测试、猫狗安全处理方案与 3 周断代清除时间线。",
+      "url": "https://plant-care-guide.xyz/pests.html",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "publisher": {
+        "@id": "https://plant-care-guide.xyz/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://plant-care-guide.xyz/pests.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么只喷了一次杀虫剂，过一周虫子又卷土重来了？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "几乎所有室内害虫（红蜘蛛、介壳虫、蓟马、白粉虱）的虫卵外壳或土壤里的幼虫都不受常规接触型喷剂影响。第 1 天清掉成虫后，隐藏的卵会在 5–7 天内孵化出新一代。必须按「第 1 天 → 第 6 天 → 第 13 天 → 第 21 天复查」连续完成 3 轮处理，才能彻底打断繁殖周期。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "家里有猫狗，室内除虫最安全的居家方法有哪些？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "首选无毒物理与生物法：① 隔离病盆并在浴室花洒下用微温水流反复冲洗叶背；② 用 70% 医用酒精棉签点擦介壳虫/粉蚧（擦后通风晾干，勿让宠物舔食）；③ 针对小黑飞用黄色粘虫板 + 盆土控干 + 苏云金杆菌以色列亚种（BTI 蚊虫缓释颗粒，对猫狗安全）；④ 必要时选用标明宠物安全、不含菊酯与精油的钾盐杀虫皂，并等叶面完全干透后再放回客厅。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "喷完苦楝油或杀虫皂后叶片反而大片发黑晒伤怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "苦楝油与矿物油类在直射阳光或强补光灯下会产生镜片效应和气孔堵塞，导致数小时内剧烈灼伤；而带白粉的多肉（景天、玉露）和娇嫩蕨类对油剂与酒精尤其敏感。每次喷施前务必移到阴凉散射光处、先选 1 片隐蔽老叶做 24 小时小面积试喷，并避开高温直晒 24–48 小时。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "土表小黑飞和叶片小白点（红蜘蛛/蓟马），怎么在 60 秒内快速分清？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "看位置和动作就能一眼分清：小黑飞只在潮湿土表爬行或贴着盆边缓慢低飞，叶片本身无细网无银斑，插一片生土豆在土表过夜就能看到透明幼虫；红蜘蛛藏在干热环境的叶背并结极细丝网，把白纸垫在叶下轻拍会出现会爬行的微小红褐小点；蓟马多见于新叶正面银白色刮痕配黑胡椒状小黑点粪便。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://plant-care-guide.xyz/pests.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://plant-care-guide.xyz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "虫害识别矩阵",
+          "item": "https://plant-care-guide.xyz/pests.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{analytics_storage:'granted'})}catch{}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5813588344689679" crossorigin="anonymous"></script>
+<!-- Google CMP (Funding Choices) -->
+<script async src="https://fundingchoicesmessages.google.com/i/ca-pub-5813588344689679?ers=1"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XRFTZZ4XBD"></script>
+<script>gtag("js",new Date);gtag("config","G-XRFTZZ4XBD");</script>
+
+<link rel="alternate" hreflang="zh-CN" href="https://plant-care-guide.xyz/pests.html">
+<link rel="alternate" hreflang="en" href="https://plant-care-guide.xyz/en-pests.html">
+<link rel="alternate" hreflang="it" href="https://plant-care-guide.xyz/it-pests.html">
+<link rel="alternate" hreflang="x-default" href="https://plant-care-guide.xyz/pests.html">
+<link rel="stylesheet" href="css/folio.css"><script defer src="js/pwa.js"></script></head>
+<body data-page-kind="tools" data-page="pests">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/><path d="M12 14.45l5.74 5.88L12 26.21l-5.74-5.88z"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.69l5.74 5.88L12 14.45 6.26 8.57z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v7.26L4.07 18.34A2 2 0 0 0 5.66 21h12.68a2 2 0 0 0 1.59-2.66L14 10.26V3"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 7a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/><path d="M19 7h1a2 2 0 0 1 0 4h-1"/><path d="M5 7H4a2 2 0 0 0 0 4h1"/><path d="M19 11h1a2 2 0 0 1 0 4h-1"/><path d="M5 11H4a2 2 0 0 0 0 4h1"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="12" y1="18" x2="12" y2="21"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 6 19.5 6 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 18 19.5 18 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 13 13 13 8"/></symbol>
+  <symbol id="i-seedling" viewBox="0 0 24 24"><path d="M12 22v-7"/><path d="M12 7a4 4 0 0 0-4-4c-2 0-3 1.5-3 3 0 2 1.5 3 3 3 1.5 0 2.5-1 4-2z"/><path d="M12 7a4 4 0 0 1 4-4c2 0 3 1.5 3 3 0 2-1.5 3-3 3-1.5 0-2.5-1-4-2z"/></symbol>
+  <symbol id="i-cactus" viewBox="0 0 24 24"><path d="M12 22v-6"/><path d="M8 16V8a4 4 0 0 1 8 0v8"/><path d="M10 8V6a2 2 0 0 1 4 0v2"/><path d="M8 4h8"/><circle cx="12" cy="4" r="1"/></symbol>
+  <symbol id="i-herb" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1 5-3 7h-1c-1.5 2-2 4-2 6H9c0-2-.5-4-2-6H6c-2-2-3-4.5-3-7a7 7 0 0 1 7-7z"/></symbol>
+  <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M17 21v-5"/><path d="M7 21v-5"/><path d="M12 21v-10"/><path d="M12 11a4 4 0 0 1-4-4V4h8v3a4 4 0 0 1-4 4z"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-clover" viewBox="0 0 24 24"><path d="M16 17c0-2.5 2-4 4-4"/><path d="M8 17c0-2.5-2-4-4-4"/><path d="M12 12c-2.5 0-4 2-4 4"/><path d="M12 12c2.5 0 4 2 4 4"/><path d="M12 12V2"/><path d="M12 2a4 4 0 0 0-4 4c0 2.5 2 4 4 4"/><path d="M12 2a4 4 0 0 1 4 4c0 2.5-2 4-4 4"/></symbol>
+  <symbol id="i-bamboo" viewBox="0 0 24 24"><line x1="8" y1="2" x2="8" y2="22"/><line x1="16" y1="2" x2="16" y2="22"/><line x1="12" y1="8" x2="12" y2="22"/><line x1="6" y1="6" x2="18" y2="6"/><line x1="6" y1="14" x2="18" y2="14"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-butterfly" viewBox="0 0 24 24"><path d="M12 2v7"/><path d="M12 9c-3-4-8-4-9-2 0 2 3 5 9 7"/><path d="M12 9c3-4 8-4 9-2 0 2-3 5-9 7"/><path d="M12 16v6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M12 2v6"/><path d="M12 8a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0v-6a4 4 0 0 0-4-4z"/><path d="M6 11H4a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2"/><path d="M18 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M21.5 2.5l-3 3L14 4l-3 3-4 4 2 2-10 9 2 2 9-10 2 2 4-4 3-3-1.5-4.5 3-3z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-snowflake" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M12 6l4-4"/><path d="M12 6l-4-4"/><path d="M12 18l4 4"/><path d="M12 18l-4 4"/><path d="M21 10l-3 2 3 2"/><path d="M3 10l3 2-3 2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="M8.5 8.5l7 7"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 2C12 2 8 6 8 10C8 14 12 18 16 18C20 18 24 14 24 10C24 6 20 2 16 2Z" fill="#2d6a4f"/><path d="M16 18V30" fill="none" stroke="#2d6a4f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22C8 22 4 26 4 30H12" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/><path d="M20 22C24 22 28 26 28 30H20" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+</svg>
+
+
+<header class="mast"><div><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><nav class="routes" aria-label="主导航"><a href="encyclopedia.html">植物百科</a><a href="articles.html">养护指南</a><a href="tools.html">工具箱</a><a href="pet-safety.html">宠物安全</a><a href="garden.html">我的花园</a><a href="./#visual-check">症状自查</a></nav><nav class="editions" aria-label="Language"><a aria-current="page" lang="zh-CN" href="pests.html">中文</a> · <a lang="en" href="en-pests.html">English</a> · <a lang="it" href="it-pests.html">Italiano</a></nav><button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色模式" aria-pressed="false">
+        <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button></div></header>
+
+<main id="main">
+
+<header class="page-header"><div class="container">
+<h1>室内植物虫害识别与安全清除矩阵</h1>
+<p>按视觉线索与出没部位秒查小黑飞、红蜘蛛、粉蚧、盾蚧、蓟马、蚜虫与白粉虱，附 60 秒确诊测试、猫狗安全方案与 3 周断代清除时间线。</p>
+</div></header>
+<div class="container hub-page">
+<p class="hub-lead">叶片冒白点、茎节长白棉絮、叶背发黏还是土表飞小黑虫？按肉眼可见的线索与出没部位秒查室内 7 大常见害虫，获取 60 秒居家确诊测试、猫狗安全无刺激处理法与 3 周断代清除时间线。</p>
+<form id="ps-form" class="wl-controls" aria-label="筛选并识别室内植物常见害虫">
+  <div class="wl-grid-inputs">
+    <label for="ps-clue">1. 最明显的视觉线索
+      <select id="ps-clue"><option value="all" selected>全部视觉线索（查看全部 7 种）</option><option value="flies">土表爬行或贴盆低飞的小黑虫</option><option value="webbing">叶背极细丝网 + 针尖失绿小白点</option><option value="cotton">叶腋/茎节白色棉絮或蜡粉虫团</option><option value="bumps">茎脉棕色椭圆硬壳凸起 + 黏手蜜露</option><option value="silvery">新叶银白色刮痕斑块 + 微小黑点粪便</option><option value="clusters">嫩芽/花苞聚堆软体绿黑小虫</option><option value="moths">轻碰枝叶惊起一群微型小白飞蛾</option></select>
+    </label>
+    <label for="ps-loc">2. 主要出没部位
+      <select id="ps-loc"><option value="all" selected>全部出没部位</option><option value="soil">盆土表层与盆边</option><option value="underside">叶片背面与叶脉</option><option value="joints">茎干、叶腋与隐蔽缝隙</option><option value="tips">最嫩新芽与花苞</option></select>
+    </label>
+    <label for="ps-query">3. 关键词快搜（按 / 键聚焦）
+      <input type="search" id="ps-query" placeholder="如：小黑飞 / 白棉絮 / 丝网 / 黏手…">
+    </label>
+  </div>
+  <div class="wl-actions">
+    <output id="ps-status" aria-live="polite">匹配到 7 / 7 种常见室内害虫 · 当前查看：小黑飞（蕈蚊）</output>
+    <div class="wl-action-btns">
+      <button type="button" id="ps-copy" class="pet-swap-btn">复制除虫方案链接</button>
+      <button type="button" id="ps-png" class="pet-swap-btn">保存 4:5 除虫卡 (PNG)</button>
+      <button type="button" id="ps-print" class="pet-swap-btn" data-print-sheet="1">打印除虫单</button>
+      <button type="button" id="ps-reset" class="clear-query" hidden>重置筛选</button>
+    </div>
+    <span id="ps-copy-status" role="status" aria-live="polite" class="wl-copy-status"></span>
+  </div>
+</form>
+<section class="hub-section" id="ps-cards-section">
+  <h2>7 大室内植物害虫快速点选（点击卡片切换完整方案）</h2>
+  <div id="ps-grid" class="ps-grid">
+<article class="ps-card ps-card--active" data-pest-card="fungus-gnats" data-clue="flies" data-loc="soil">
+  <div class="ps-card__top"><span class="ps-risk ps-risk--soil">土传 · 优先控湿</span></div>
+  <h3>小黑飞（蕈蚊）</h3>
+  <p class="ps-card__latin"><i>Bradysia spp.</i></p>
+  <p class="ps-card__clue">潮湿土表爬行或贴盆缓慢低飞的微小黑色飞虫，常伴随长期未干透的泥炭土。</p>
+  <button type="button" class="ps-card__btn" data-select-pest="fungus-gnats" aria-pressed="true">当前查看中</button>
+</article>
+<article class="ps-card" data-pest-card="spider-mites" data-clue="webbing" data-loc="underside">
+  <div class="ps-card__top"><span class="ps-risk ps-risk--high">高传染 · 立即隔离</span></div>
+  <h3>红蜘蛛（二斑叶螨）</h3>
+  <p class="ps-card__latin"><i>Tetranychus urticae</i></p>
+  <p class="ps-card__clue">叶面出现密密麻麻失绿针尖小白点，叶背或叶柄分叉处可见极细白色丝网，暖气/干燥房高发。</p>
+  <button type="button" class="ps-card__btn" data-select-pest="spider-mites" aria-pressed="false">查看 3 周方案</button>
+</article>
+<article class="ps-card" data-pest-card="mealybugs" data-clue="cotton" data-loc="joints">
+  <div class="ps-card__top"><span class="ps-risk ps-risk--high">高传染 · 易藏缝隙</span></div>
+  <h3>粉蚧（白色棉絮状介壳虫）</h3>
+  <p class="ps-card__latin"><i>Pseudococcus spp.</i></p>
+  <p class="ps-card__clue">叶腋、茎节、新叶卷筒内或花盆边缘出现一团团白色棉絮/蜡粉状软虫，常伴随透明黏手蜜露。</p>
+  <button type="button" class="ps-card__btn" data-select-pest="mealybugs" aria-pressed="false">查看 3 周方案</button>
+</article>
+<article class="ps-card" data-pest-card="scale" data-clue="bumps" data-loc="joints">
+  <div class="ps-card__top"><span class="ps-risk ps-risk--medium">中传染 · 硬壳难透药</span></div>
+  <h3>盾蚧与硬壳介壳虫</h3>
+  <p class="ps-card__latin"><i>Coccoidea</i></p>
+  <p class="ps-card__clue">茎干、叶脉或叶背紧紧贴着棕色/米色椭圆小硬壳凸起，不会移动，下方叶片与桌面常发亮黏手。</p>
+  <button type="button" class="ps-card__btn" data-select-pest="scale" aria-pressed="false">查看 3 周方案</button>
+</article>
+<article class="ps-card" data-pest-card="thrips" data-clue="silvery" data-loc="underside">
+  <div class="ps-card__top"><span class="ps-risk ps-risk--high">高传染 · 会飞难缠</span></div>
+  <h3>蓟马</h3>
+  <p class="ps-card__latin"><i>Thysanoptera</i></p>
+  <p class="ps-card__clue">新叶与嫩叶出现银白色或青铜色刮痕斑块、叶形扭曲畸形，斑块上散落极细黑胡椒状小黑点粪便。</p>
+  <button type="button" class="ps-card__btn" data-select-pest="thrips" aria-pressed="false">查看 3 周方案</button>
+</article>
+<article class="ps-card" data-pest-card="aphids" data-clue="clusters" data-loc="tips">
+  <div class="ps-card__top"><span class="ps-risk ps-risk--medium">中传染 · 聚堆嫩芽</span></div>
+  <h3>蚜虫</h3>
+  <p class="ps-card__latin"><i>Aphidoidea</i></p>
+  <p class="ps-card__clue">成群扎堆趴在最嫩的新芽、花苞和茎尖上，梨形软体（绿、黑、黄或粉红色），常带白色蜕皮壳与黏手蜜露。</p>
+  <button type="button" class="ps-card__btn" data-select-pest="aphids" aria-pressed="false">查看 3 周方案</button>
+</article>
+<article class="ps-card" data-pest-card="whiteflies" data-clue="moths" data-loc="underside">
+  <div class="ps-card__top"><span class="ps-risk ps-risk--high">高传染 · 一碰成群飞</span></div>
+  <h3>白粉虱</h3>
+  <p class="ps-card__latin"><i>Aleyrodidae</i></p>
+  <p class="ps-card__clue">轻碰花盆时从叶背呼啦飞起一群 1–2 mm 白色小飞蛾，叶背贴着半透明扁圆若虫且伴随发黏蜜露。</p>
+  <button type="button" class="ps-card__btn" data-select-pest="whiteflies" aria-pressed="false">查看 3 周方案</button>
+</article>
+  </div>
+</section>
+<section id="ps-result" class="cal-spotlight" data-pest="fungus-gnats" data-risk="soil" aria-live="polite">
+  <span class="ps-risk ps-risk--soil">土传 · 优先控湿</span>
+  <h2>小黑飞（蕈蚊） (<i>Bradysia spp.</i>)</h2>
+  <p>潮湿土表爬行或贴盆缓慢低飞的微小黑色飞虫，常伴随长期未干透的泥炭土。</p>
+  <div class="cal-grid">
+    <article class="cal-card"><h3>60 秒居家确诊测试</h3><p>切一片 5 mm 厚的生土豆片贴在土表静置一夜：若翌晨背面爬满 2–5 mm 半透明黑头小幼虫，即可 100% 确诊。</p></article>
+    <article class="cal-card"><h3>猫狗与家庭安全优先方案（无刺激化学药）</h3><p>对猫狗最安全方案：先让表土 3–5 cm 彻底干透（不伤植物前提下），花盆边插黄色粘虫板抓成虫，再用 BTI 生物缓释颗粒（苏云金杆菌以色列亚种，对宠物和人完全无毒）泡水浇土 2–3 次杀灭幼虫。</p></article>
+  </div>
+</section>
+<section class="hub-section" id="ps-table-section">
+  <h2>7 种室内常见害虫识别与确诊速查总表</h2>
+  <div class="table-scroll">
+    <table class="cal-table ps-table">
+      <thead>
+        <tr>
+          <th scope="col">害虫名称</th>
+          <th scope="col">典型视觉线索</th>
+          <th scope="col">60 秒确诊方法</th>
+          <th scope="col">传染与隔离级别</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr><th scope="row">小黑飞（蕈蚊）<br><small><i>Bradysia spp.</i></small></th><td>潮湿土表爬行或贴盆缓慢低飞的微小黑色飞虫，常伴随长期未干透的泥炭土。</td><td>切一片 5 mm 厚的生土豆片贴在土表静置一夜：若翌晨背面爬满 2–5 mm 半透明黑头小幼虫，即可 100% 确诊。</td><td>土传 · 优先控湿</td></tr>
+<tr><th scope="row">红蜘蛛（二斑叶螨）<br><small><i>Tetranychus urticae</i></small></th><td>叶面出现密密麻麻失绿针尖小白点，叶背或叶柄分叉处可见极细白色丝网，暖气/干燥房高发。</td><td>白纸轻拍测试：把一张纯白 A4 纸垫在发黄叶片下方轻弹 3 下；若纸上掉落极细红褐色或浅黄色微粒，且静置 10 秒后开始爬行，即为红蜘蛛。</td><td>高传染 · 立即隔离</td></tr>
+<tr><th scope="row">粉蚧（白色棉絮状介壳虫）<br><small><i>Pseudococcus spp.</i></small></th><td>叶腋、茎节、新叶卷筒内或花盆边缘出现一团团白色棉絮/蜡粉状软虫，常伴随透明黏手蜜露。</td><td>用牙签或棉签轻触白团：若像拉丝棉花一样有弹性且沾上 70% 酒精后立刻变深褐或溶解露出身躯，即可确诊为粉蚧（珍珠岩则是硬脆颗粒）。</td><td>高传染 · 易藏缝隙</td></tr>
+<tr><th scope="row">盾蚧与硬壳介壳虫<br><small><i>Coccoidea</i></small></th><td>茎干、叶脉或叶背紧紧贴着棕色/米色椭圆小硬壳凸起，不会移动，下方叶片与桌面常发亮黏手。</td><td>指甲轻刮测试：用指甲或湿棉签轻轻一推，硬壳会完整脱落且下方露出湿润浅色软体（不伤表皮），这就是介壳虫；若是植物自身木质化斑点或水肿瘤则推不动、强抠会撕裂叶肉。</td><td>中传染 · 硬壳难透药</td></tr>
+<tr><th scope="row">蓟马<br><small><i>Thysanoptera</i></small></th><td>新叶与嫩叶出现银白色或青铜色刮痕斑块、叶形扭曲畸形，斑块上散落极细黑胡椒状小黑点粪便。</td><td>拿手机微距或手电细看银白刮痕附近：能看到 1–2 mm 细长条形（淡黄幼体或深褐成虫）、动作敏捷像微型米粒的小虫，加上不会擦掉的银色刮伤表皮和针尖黑粪点即可确诊。</td><td>高传染 · 会飞难缠</td></tr>
+<tr><th scope="row">蚜虫<br><small><i>Aphidoidea</i></small></th><td>成群扎堆趴在最嫩的新芽、花苞和茎尖上，梨形软体（绿、黑、黄或粉红色），常带白色蜕皮壳与黏手蜜露。</td><td>翻开最新展开的嫩芽尖和花苞基部：若看到密密麻麻不爱动的小圆胖虫聚在一起，下方叶片还散落像头皮屑一样的白色空蜕皮壳，就是蚜虫。</td><td>中传染 · 聚堆嫩芽</td></tr>
+<tr><th scope="row">白粉虱<br><small><i>Aleyrodidae</i></small></th><td>轻碰花盆时从叶背呼啦飞起一群 1–2 mm 白色小飞蛾，叶背贴着半透明扁圆若虫且伴随发黏蜜露。</td><td>轻摇枝叶 + 翻看叶背：一摇就炸起一群雪白微型飞虫，且翻开叶背可见米粒大小贴叶静止的浅黄/半透明小圆片若虫，即可确认是白粉虱（区别于只在土表爬的小黑飞）。</td><td>高传染 · 一碰成群飞</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="hub-section hub-note" id="ps-more-tools">
+  <h2>延伸排查与环境防复发工具</h2>
+  <p><a href="diagnose.html">打开症状与虫害综合诊断向导 →</a> · <a href="humidity.html">湿度与 VPD 计算器（测红蜘蛛干热风险）→</a> · <a href="tools.html">全部 51 款免费工具 →</a></p>
+</section>
+<section class="faq-section" id="ps-faq">
+  <h2>室内植物除虫与宠物安全常见问题</h2>
+  <div class="faq-list">
+<details class="faq"><summary class="faq__q">为什么只喷了一次杀虫剂，过一周虫子又卷土重来了？</summary><div class="faq__a"><p>几乎所有室内害虫（红蜘蛛、介壳虫、蓟马、白粉虱）的虫卵外壳或土壤里的幼虫都不受常规接触型喷剂影响。第 1 天清掉成虫后，隐藏的卵会在 5–7 天内孵化出新一代。必须按「第 1 天 → 第 6 天 → 第 13 天 → 第 21 天复查」连续完成 3 轮处理，才能彻底打断繁殖周期。</p></div></details>
+<details class="faq"><summary class="faq__q">家里有猫狗，室内除虫最安全的居家方法有哪些？</summary><div class="faq__a"><p>首选无毒物理与生物法：① 隔离病盆并在浴室花洒下用微温水流反复冲洗叶背；② 用 70% 医用酒精棉签点擦介壳虫/粉蚧（擦后通风晾干，勿让宠物舔食）；③ 针对小黑飞用黄色粘虫板 + 盆土控干 + 苏云金杆菌以色列亚种（BTI 蚊虫缓释颗粒，对猫狗安全）；④ 必要时选用标明宠物安全、不含菊酯与精油的钾盐杀虫皂，并等叶面完全干透后再放回客厅。</p></div></details>
+<details class="faq"><summary class="faq__q">喷完苦楝油或杀虫皂后叶片反而大片发黑晒伤怎么办？</summary><div class="faq__a"><p>苦楝油与矿物油类在直射阳光或强补光灯下会产生镜片效应和气孔堵塞，导致数小时内剧烈灼伤；而带白粉的多肉（景天、玉露）和娇嫩蕨类对油剂与酒精尤其敏感。每次喷施前务必移到阴凉散射光处、先选 1 片隐蔽老叶做 24 小时小面积试喷，并避开高温直晒 24–48 小时。</p></div></details>
+<details class="faq"><summary class="faq__q">土表小黑飞和叶片小白点（红蜘蛛/蓟马），怎么在 60 秒内快速分清？</summary><div class="faq__a"><p>看位置和动作就能一眼分清：小黑飞只在潮湿土表爬行或贴着盆边缓慢低飞，叶片本身无细网无银斑，插一片生土豆在土表过夜就能看到透明幼虫；红蜘蛛藏在干热环境的叶背并结极细丝网，把白纸垫在叶下轻拍会出现会爬行的微小红褐小点；蓟马多见于新叶正面银白色刮痕配黑胡椒状小黑点粪便。</p></div></details>
+  </div>
+</section>
+<script type="application/json" id="pests-data">{"pests":[{"id":"fungus-gnats","clue":"flies","loc":"soil","risk":"soil","riskLabel":"土传 · 优先控湿","name":"小黑飞（蕈蚊）","latin":"Bradysia spp.","clueSummary":"潮湿土表爬行或贴盆缓慢低飞的微小黑色飞虫，常伴随长期未干透的泥炭土。","confirm":"切一片 5 mm 厚的生土豆片贴在土表静置一夜：若翌晨背面爬满 2–5 mm 半透明黑头小幼虫，即可 100% 确诊。","petSafe":"对猫狗最安全方案：先让表土 3–5 cm 彻底干透（不伤植物前提下），花盆边插黄色粘虫板抓成虫，再用 BTI 生物缓释颗粒（苏云金杆菌以色列亚种，对宠物和人完全无毒）泡水浇土 2–3 次杀灭幼虫。","timeline":["第 1 天：停止频繁浇水并倒空托盘，表土插黄板抓成虫，下次该浇水时用 BTI 水彻底浇透。","第 7 天：重复一次 BTI 浇土并检查换新黄板，若土表有腐烂落叶及时清理干净。","第 14–21 天：做第 3 轮 BTI 巩固并改用浸盆法（底部吸水）保持表土干燥；连续 7 天无新飞虫即根除。"],"mistake":"只靠喷洒叶面或往土里倒醋/洗洁精——成虫在土外飞、幼虫在土里啃腐殖质，盲目往湿土里浇液体只会让土更潮湿、爆更多小黑飞并诱发烂根。","keywords":"小黑飞 蕈蚊 黑虫 飞虫 土表 幼虫"},{"id":"spider-mites","clue":"webbing","loc":"underside","risk":"high","riskLabel":"高传染 · 立即隔离","name":"红蜘蛛（二斑叶螨）","latin":"Tetranychus urticae","clueSummary":"叶面出现密密麻麻失绿针尖小白点，叶背或叶柄分叉处可见极细白色丝网，暖气/干燥房高发。","confirm":"白纸轻拍测试：把一张纯白 A4 纸垫在发黄叶片下方轻弹 3 下；若纸上掉落极细红褐色或浅黄色微粒，且静置 10 秒后开始爬行，即为红蜘蛛。","petSafe":"对猫狗最安全方案：立刻隔离！先套塑料袋护住盆土，搬到淋浴间用微温水流重点强力冲洗叶背与叶腋（冲掉 80% 虫口与丝网），晾干后在阴凉处用无香钾盐杀虫皂全面喷透叶背，同时把周边湿度提升到 50%+。","timeline":["第 1 天：隔离病盆并彻底冲洗全株叶背，剪除严重黄化结网的老叶，阴凉处喷透杀虫皂并静置晾干。","第 5 天：高温干燥环境下螨卵 3–5 天就孵化！必须再次冲洗 + 喷透叶背与叶柄缝隙。","第 10 天 & 第 21 天：第 10 天完成第 3 轮处理；第 21 天再做一次白纸轻拍测试确认零爬行微粒再解除隔离。"],"mistake":"只朝叶面轻喷水雾而不冲洗叶背——短暂喷水既冲不掉藏在丝网下的螨虫，也提高不了持续湿度；另外在强光下喷油剂会瞬间烧叶。","keywords":"红蜘蛛 叶螨 丝网 白点 干热"},{"id":"mealybugs","clue":"cotton","loc":"joints","risk":"high","riskLabel":"高传染 · 易藏缝隙","name":"粉蚧（白色棉絮状介壳虫）","latin":"Pseudococcus spp.","clueSummary":"叶腋、茎节、新叶卷筒内或花盆边缘出现一团团白色棉絮/蜡粉状软虫，常伴随透明黏手蜜露。","confirm":"用牙签或棉签轻触白团：若像拉丝棉花一样有弹性且沾上 70% 酒精后立刻变深褐或溶解露出身躯，即可确诊为粉蚧（珍珠岩则是硬脆颗粒）。","petSafe":"对猫狗最安全方案：隔离病盆，用 70% 医用酒精棉签逐一精准点杀所有肉眼可见的白色虫团（酒精瞬间破蜡层灭虫、几分钟挥发不留残毒；带粉多肉切忌大面积喷洒以免洗掉白粉），随后温水冲洗叶面并在阴凉处喷一次钾盐杀虫皂。","timeline":["第 1 天：彻底隔离，翻开叶鞘、新叶卷筒和盆沿底边逐一酒精点擦，同时检查盆土表层有无根粉蚧。","第 7 天：粉蚧若虫极小会从缝隙爬出，再次用手电斜照检查所有茎节并酒精点杀 + 杀虫皂轻喷。","第 14–21 天：每周复检 1 次持续 3 周，连擦盆外壁与窗台托盘，确认无新棉絮再回归花架。"],"mistake":"只擦叶面却忘了检查花盆外壁凹槽、托盘底部和未展开的新叶卷心——粉蚧极擅长把卵囊藏在暗缝里导致反复爆发。","keywords":"粉蚧 白色棉絮 棉花 介壳虫 蜜露"},{"id":"scale","clue":"bumps","loc":"joints","risk":"medium","riskLabel":"中传染 · 硬壳难透药","name":"盾蚧与硬壳介壳虫","latin":"Coccoidea","clueSummary":"茎干、叶脉或叶背紧紧贴着棕色/米色椭圆小硬壳凸起，不会移动，下方叶片与桌面常发亮黏手。","confirm":"指甲轻刮测试：用指甲或湿棉签轻轻一推，硬壳会完整脱落且下方露出湿润浅色软体（不伤表皮），这就是介壳虫；若是植物自身木质化斑点或水肿瘤则推不动、强抠会撕裂叶肉。","petSafe":"对猫狗最安全方案：成虫蜡质硬壳挡水挡药，直接喷药几乎无效！必须先用 70% 酒精棉签或软毛旧牙刷人工刮除所有硬壳，再擦净下方蜜露防止煤污病，随后每隔 7 天在阴凉处喷无香杀虫皂专门消灭刚孵化的无壳若虫。","timeline":["第 1 天：隔离病盆，沿主茎、叶柄和主叶脉人工刮除全部硬壳，湿布擦掉所有黏腻蜜露。","第 7 天：检查有没有漏网硬壳或新出现的极小扁平嫩虫，全面喷施阴凉处杀虫皂。","第 14–21 天：第 14 天再查刮一次并补喷；因介壳虫发育慢，满 3–4 周无新凸起再放回原位。"],"mistake":"不人工刮壳就反复喷药——成虫的蜡质盾壳像防弹衣一样把药液挡在外面；同时别把木质茎正常皮孔误当介壳虫抠伤树皮。","keywords":"介壳虫 盾蚧 棕色硬壳 凸起 黏手 蜜露"},{"id":"thrips","clue":"silvery","loc":"underside","risk":"high","riskLabel":"高传染 · 会飞难缠","name":"蓟马","latin":"Thysanoptera","clueSummary":"新叶与嫩叶出现银白色或青铜色刮痕斑块、叶形扭曲畸形，斑块上散落极细黑胡椒状小黑点粪便。","confirm":"拿手机微距或手电细看银白刮痕附近：能看到 1–2 mm 细长条形（淡黄幼体或深褐成虫）、动作敏捷像微型米粒的小虫，加上不会擦掉的银色刮伤表皮和针尖黑粪点即可确诊。","petSafe":"对猫狗最安全方案：立即单间隔离并剪掉重度畸形的老叶/花苞（卵产在叶肉内部！）。用花洒彻底冲洗正反叶面，悬挂蓝色粘虫板监测成虫，每 5 天阴凉处喷透无香钾盐杀虫皂覆盖全部叶片与叶鞘；重症可考虑向植物专用的捕食螨（如斯氏钝绥螨，对宠物零毒）寻求生物防治。","timeline":["第 1 天：彻底隔离，剪除严重扭曲叶与花蕾（密封丢弃），淋浴强冲正反面 + 阴凉处喷透杀虫皂 + 挂蓝板。","第 5–6 天：叶肉里的卵孵化出幼体，必须做第 2 轮冲洗 + 喷皂，同时检查紧邻花架的其他龟背竹/蔓绿绒。","第 11 天 & 第 21 天：第 11 天第 3 轮处理 + 清理土表（部分蓟马在土表化蛹），第 21 天观察新展叶片光滑无银斑才算过关。"],"mistake":"因为成虫很小不容易看到就拖延隔离，或处理 1 次见好就收——蓟马把卵产在叶片组织里面且成虫会短距飞跳，不坚持 3 周极易传遍整屋天南星科植物。","keywords":"蓟马 银斑 银白色 刮痕 黑点 畸形 龟背竹"},{"id":"aphids","clue":"clusters","loc":"tips","risk":"medium","riskLabel":"中传染 · 聚堆嫩芽","name":"蚜虫","latin":"Aphidoidea","clueSummary":"成群扎堆趴在最嫩的新芽、花苞和茎尖上，梨形软体（绿、黑、黄或粉红色），常带白色蜕皮壳与黏手蜜露。","confirm":"翻开最新展开的嫩芽尖和花苞基部：若看到密密麻麻不爱动的小圆胖虫聚在一起，下方叶片还散落像头皮屑一样的白色空蜕皮壳，就是蚜虫。","petSafe":"对猫狗最安全方案：蚜虫体壁最娇嫩、最好清！隔离后直接在水槽或花洒下用凉水/微温水把嫩芽上的虫群彻底冲掉（水冲就能清掉 90%），再在阴凉处给嫩梢补喷一次无香钾盐杀虫皂，5–7 天复喷一次即可稳妥根除。","timeline":["第 1 天：隔离病盆，剪掉个别严重卷曲的残花，水流彻底冲净嫩芽与叶背，阴凉处喷一次杀虫皂。","第 6 天：检查新梢是否还有漏网个体（单只雌蚜即可孤雌繁殖），再次冲洗或补喷杀虫皂。","第 14 天：停施高氮肥避免催出过多娇嫩徒长芽吸引复发；连续一周嫩尖干净即可归位。"],"mistake":"一边除蚜虫一边猛施高氮液肥——高氮肥催出的柔嫩新梢含糖汁液最招蚜虫，会导致刚清完又反复回潮。","keywords":"蚜虫 腻虫 嫩芽 花苞 蜜露 绿虫 黑虫"},{"id":"whiteflies","clue":"moths","loc":"underside","risk":"high","riskLabel":"高传染 · 一碰成群飞","name":"白粉虱","latin":"Aleyrodidae","clueSummary":"轻碰花盆时从叶背呼啦飞起一群 1–2 mm 白色小飞蛾，叶背贴着半透明扁圆若虫且伴随发黏蜜露。","confirm":"轻摇枝叶 + 翻看叶背：一摇就炸起一群雪白微型飞虫，且翻开叶背可见米粒大小贴叶静止的浅黄/半透明小圆片若虫，即可确认是白粉虱（区别于只在土表爬的小黑飞）。","petSafe":"对猫狗最安全方案：趁清晨低温白粉虱不爱飞时，把花盆套袋移至浴室彻底冲洗叶背，或在叶边用小型手持吸尘器低档吸走飞虫，盆边挂黄色粘虫板抓成虫，再用无香钾盐杀虫皂每 5 天重点喷透叶背若虫与卵（连做 3–4 次）。","timeline":["第 1 天：隔离并在清晨喷冲洗净叶背，插好黄色粘虫板抓残余成虫，阴凉处喷透杀虫皂。","第 5 天：叶背半透明若虫和刚孵化的新成虫最易反弹，完成第 2 轮叶背喷皂并检查黄板。","第 10–21 天：第 10 天与第 15 天各补喷 1 次；第 21 天摇动枝叶无白虫飞起、叶背干净即可解除隔离。"],"mistake":"大白天直接把病盆在客厅端来端去或只喷叶正面——受惊的成虫会立刻四散飞到相邻所有盆栽上，而且 95% 的卵与若虫都躲在叶背。","keywords":"白粉虱 小白飞 飞蛾 叶背 蜜露"}],"labels":{"confirmTitle":"60 秒居家确诊测试","petSafeTitle":"猫狗与家庭安全优先方案（无刺激化学药）","timelineTitle":"为什么喷一次会复发？3 周断代清除时间线","mistakeTitle":"最容易翻车的避坑提醒","linksTitle":"配套诊断与养护工具","linkDiag":"多症状叠加？打开综合诊断向导","linkHumidity":"测房间干热与红蜘蛛风险（VPD 计算器）","linkGuide":"阅读室内病虫害隔离与防治全指南","statusFmt":"匹配到 {shown} / {total} 种常见室内害虫 · 当前查看：{name}","emptyTitle":"当前筛选下暂无完全匹配的害虫","emptyBody":"请点击「重置筛选」或放宽出没部位，也可以直接打开综合症状诊断向导排查非虫害原因（如盐霜、水肿或根腐）。","copied":"已复制当前虫害处理方案链接","pngSaved":"已导出 4:5 虫害清除方案卡（PNG）","pngEyebrow":"绿植养护指南 · 室内害虫安全清除卡","pngFooter":"plant-care-guide.xyz/pests.html · 3 周断代复查","stepLabel":"阶段","selectBtn":"查看 3 周方案","selectedBtn":"当前查看中"}}</script>
+<script defer src="js/share-card.js"></script>
+<script defer src="js/pests.js"></script>
+</div>
+</main>
+<section id="statsChoice" hidden aria-label="访问统计设置">
+<p>是否允许使用 Google Analytics 统计 Cookie？<a href="privacy.html">了解数据用途</a></p>
+<button type="button" value="no">拒绝统计 Cookie</button><button type="button" value="yes">允许统计 Cookie</button>
+</section>
+<footer class="footer"><small class="art-note">植物与养护配图由 AI 生成，仅供对照参考。</small><div class="endmark"><a class="wordmark" href="./"><img src="assets/sprig.svg" width="38" height="42" alt="">绿植养护指南</a><a class="directory-link" href="./#directory">养护速查目录</a></div>
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand">绿植养护指南</p>
+        <p class="footer__desc">帮助每一位植物新手轻松上手，让绿色生活触手可及。我们相信，每个人都能成为优秀的植物守护者。</p>
+      </div>
+      <div>
+        <p class="footer__title">快速链接</p>
+        <ul class="footer__links">
+          <li><a href="./">首页</a></li>
+          <li><a href="tools.html">免费工具箱</a></li>
+          <li><a href="quiz.html">5 步选植测试</a></li>
+          <li><a href="diagnose.html">症状综合诊断</a></li>
+          <li><a href="pests.html">虫害识别矩阵</a></li>
+          <li><a href="watering-calc.html">浇水周期计算</a></li>
+          <li><a href="calendar.html">月度养护日历</a></li>
+          <li><a href="soil-mix.html">配土配方生成</a></li>
+          <li><a href="compare.html">植物双株对比</a></li>
+          <li><a href="window-light.html">窗向光照匹配</a></li>
+          <li><a href="pet-safety.html">宠物安全自查</a></li>
+          <li><a href="garden.html">我的花园</a></li>
+          <li><a href="articles.html">文章列表</a></li>
+          <li><a href="encyclopedia.html">植物百科</a></li>
+          <li><a href="pest-article.html">病虫害</a></li>
+          <li><a href="about.html">关于我们</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">法律信息</p>
+        <ul class="footer__links">
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="credits.html">图片来源与版权</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">植物分类</p>
+        <ul class="footer__links">
+          <li><a href="category-foliage.html">观叶植物</a></li>
+          <li><a href="category-succulent.html">多肉仙人掌</a></li>
+          <li><a href="category-flowering.html">开花植物</a></li>
+          <li><a href="category-large-plants.html">大型绿植</a></li>
+          <li><a href="category-hydroponic.html">水培水生</a></li>
+          <li><a href="category-fern-special.html">蕨类与另类</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 绿植养护指南. 保留所有权利.</p>
+      <!-- Google 官方 CMP（Funding Choices）要求站点提供撤回同意的入口。
+           按钮默认 hidden：只有检测到 window.googlefc 才由 js/consent.js 显出来，
+           避免在 CMP 不可达的地区留下一个点了没反应的死按钮。 -->
+      <button type="button" class="footer__privacy" id="statsSettings">统计设置</button>
+      <button type="button" class="footer__privacy" id="privacySettings" hidden>隐私设置</button>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

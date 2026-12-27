@@ -256,6 +256,10 @@ class MockElement {
       if (s === 'form.findplant') return this.tagName === 'FORM' && this.className.split(/\s+/).includes('findplant');
       if (s === 'input[type="search"]') return this.tagName === 'INPUT' && this.type === 'search';
       if (s === 'a.edition-search-item') return this.tagName === 'A' && this.className.split(/\s+/).includes('edition-search-item');
+      const attrEq = s.match(/^\[([a-z0-9-]+)="([^"]*)"\]$/i);
+      if (attrEq) return this.attrs.get(attrEq[1]) === attrEq[2];
+      const attrOnly = s.match(/^\[([a-z0-9-]+)\]$/i);
+      if (attrOnly) return this.attrs.has(attrOnly[1]);
       return this.tagName === s.toUpperCase();
     });
   }
@@ -1890,6 +1894,54 @@ for (const lang of ['zh-CN', 'en', 'it']) {
     assert.equal(vcResult.dataset.tier, 'sitter');
     vcReset.click();
     assert.equal(new URL(vcWin.location.href).search, '');
+  }
+
+  // Indoor Pest Identifier & Safe Treatment Matrix (js/pests.js)
+  {
+    const psRoot = new MockElement('main');
+    const psForm = new MockElement('form', { id: 'ps-form' });
+    const psClue = new MockElement('select', { id: 'ps-clue', value: 'all' });
+    const psLoc = new MockElement('select', { id: 'ps-loc', value: 'all' });
+    const psQuery = new MockElement('input', { id: 'ps-query', value: '' });
+    const psStatus = new MockElement('output', { id: 'ps-status' });
+    const psCopy = new MockElement('button', { id: 'ps-copy' });
+    const psPng = new MockElement('button', { id: 'ps-png' });
+    const psCopyStatus = new MockElement('span', { id: 'ps-copy-status' });
+    const psReset = new MockElement('button', { id: 'ps-reset', hidden: true });
+    const psGrid = new MockElement('div', { id: 'ps-grid' });
+    const cardGnats = new MockElement('article', { attrs: { 'data-pest-card': 'fungus-gnats' } });
+    const btnGnats = new MockElement('button', { attrs: { 'data-select-pest': 'fungus-gnats' } });
+    cardGnats.append(btnGnats);
+    const cardMites = new MockElement('article', { attrs: { 'data-pest-card': 'spider-mites' } });
+    const btnMites = new MockElement('button', { attrs: { 'data-select-pest': 'spider-mites' } });
+    cardMites.append(btnMites);
+    psGrid.append(cardGnats, cardMites);
+    const psResult = new MockElement('section', { id: 'ps-result' });
+    const psData = new MockElement('script', {
+      id: 'pests-data',
+      textContent: JSON.stringify({
+        pests: [
+          { id: 'fungus-gnats', clue: 'flies', loc: 'soil', risk: 'soil', riskLabel: 'Soil', name: 'Fungus Gnats', latin: 'Bradysia', clueSummary: 'Tiny flies', confirm: 'Potato slice', petSafe: 'BTI + sticky traps', timeline: ['D1', 'D7', 'D14'], mistake: 'Overwatering', keywords: 'gnats soil' },
+          { id: 'spider-mites', clue: 'webbing', loc: 'underside', risk: 'high', riskLabel: 'High', name: 'Spider Mites', latin: 'Tetranychus', clueSummary: 'Fine webbing', confirm: 'Paper tap', petSafe: 'Shower + soap', timeline: ['D1', 'D5', 'D10'], mistake: 'Misting only', keywords: 'mites webbing' },
+        ],
+        labels: { statusFmt: '{shown}/{total}:{name}', selectBtn: 'View', selectedBtn: 'Viewing' },
+      }),
+    });
+    psForm.append(psClue, psLoc, psQuery, psStatus, psCopy, psPng, psCopyStatus, psReset);
+    psRoot.append(psForm, psGrid, psResult, psData);
+    const { context: psCtx, win: psWin } = makeSandbox(lang, psRoot);
+    runScript('js/pests.js', psCtx);
+    assert.equal(psResult.dataset.pest, 'fungus-gnats');
+    assert.equal(cardGnats.hidden, false);
+    assert.equal(cardMites.hidden, false);
+    psClue.value = 'webbing';
+    psClue.dispatchEvent(new MockEvent('change'));
+    assert.equal(cardGnats.hidden, true);
+    assert.equal(cardMites.hidden, false);
+    assert.equal(psResult.dataset.pest, 'spider-mites');
+    psReset.click();
+    assert.equal(psResult.dataset.pest, 'fungus-gnats');
+    assert.equal(new URL(psWin.location.href).search, '');
   }
 
   // Club embed citation card widget (js/tools-embed.js)

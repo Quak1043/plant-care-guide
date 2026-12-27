@@ -27,7 +27,7 @@ const { chromium } = require('playwright-core');
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
       assert.equal(await page.locator('#calculators .hub-card').count(), 14);
-      assert.equal(await page.locator('#planners .hub-card').count(), 10);
+      assert.equal(await page.locator('#planners .hub-card').count(), 11);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
       await page.locator('#embed-tool').selectOption('humidity');
       const embedVal = await page.locator('#embed-code').inputValue();
@@ -365,6 +365,36 @@ const { chromium } = require('playwright-core');
       assert.ok(vcPng.startsWith('data:image/png;base64,') && vcPng.length > 5000, `${prefix || 'zh'} vacation PNG export failed`);
       await page.locator('#vc-reset').click();
       assert.equal(new URL(page.url()).search, '');
+
+      // 11h. Indoor Pest Identifier & Safe Treatment Matrix at 320px (clue filter, / shortcut, PNG export, reload, reset)
+      await page.goto(`http://localhost/${prefix}pests.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} pests overflow`);
+      assert.equal(await page.locator('#ps-grid .ps-card').count(), 7);
+      assert.equal(await page.locator('#ps-result').getAttribute('data-pest'), 'fungus-gnats');
+      await page.locator('#ps-clue').selectOption('webbing');
+      assert.equal(await page.locator('#ps-grid .ps-card:not([hidden])').count(), 1);
+      assert.equal(await page.locator('#ps-result').getAttribute('data-pest'), 'spider-mites');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} pests result overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#ps-clue').inputValue(), 'webbing');
+      assert.equal(await page.locator('#ps-result').getAttribute('data-pest'), 'spider-mites');
+      await page.locator('#ps-png').click();
+      const psPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(psPng.startsWith('data:image/png;base64,') && psPng.length > 5000, `${prefix || 'zh'} pests PNG export failed`);
+      await page.locator('#ps-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      assert.equal(await page.locator('#ps-grid .ps-card:not([hidden])').count(), 7);
+      // Verify global "/" keyboard quick-search focuses #ps-query
+      await page.locator('h1').click();
+      await page.keyboard.press('/');
+      assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), 'ps-query');
+      await page.locator('#ps-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#ps-faq details.faq').first().evaluate((el) => el.open), true);
+
+      // 11i. Homepage authority proof bar & 320px zero-overflow check
+      await page.goto(`http://localhost/${prefix}index.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} homepage overflow`);
+      assert.equal(await page.locator('.proof-bar .proof-item').count(), 4);
 
       // 12. Category depth guide + trust pages at 320px (zero thin pages & zero overflow)
       await page.goto(`http://localhost/${prefix}category-air-plant.html`);

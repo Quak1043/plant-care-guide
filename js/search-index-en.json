@@ -548,9 +548,16 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 14 calculators, 10 wizards & 26 checks (50 tools)",
+    "sub": "Tool hub · 14 calculators, 11 wizards & 26 checks (51 tools)",
     "url": "en-tools.html",
-    "keywords": "free tools calculators hub 50 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation embed"
+    "keywords": "free tools calculators hub 51 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id embed"
+  },
+  {
+    "kind": "tool",
+    "title": "Indoor plant pest identifier & safe treatment matrix",
+    "sub": "Tool · 7 pests (gnats, mites, mealybugs, scale, thrips) & pet-safe plans",
+    "url": "en-pests.html",
+    "keywords": "pest identifier fungus gnats spider mites webbing mealybugs white cottony fuzz scale brown bumps thrips silvery streaks aphids whiteflies pet safe bti neem soap 3 week"
   },
   {
     "kind": "tool",
