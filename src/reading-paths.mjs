@@ -1,5 +1,6 @@
 import {pothosCheck} from './pothos-check.mjs';
 import {careCheck} from './care-checks.mjs';
+import {visualCheck} from './visual-checks.mjs';
 // A guide can be reached from its topic and from an adjacent decision.
 const paths=[
  ['pest-article leaf-specks soil-crust fertilizer-guide',
@@ -71,6 +72,7 @@ const comparisons={
   ]
 };
 export function compareGuide(html,id,i){
+ html=visualCheck(html,id,i);
  if(i===1 && id==='leaf-specks'){
    html=html.replace('</head>','<link rel="stylesheet" href="css/leaf-patterns.css"></head>');
    const leaf=marks=>`<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path fill="#26664b" d="M12 52Q1 8 57 6Q57 61 12 52"/><path d="M6 59L51 13M21 44L19 27M32 33L48 32M35 29L34 16" stroke="#abd49a" stroke-width="2" fill="none"/><g fill="#fadb66">${marks}</g></svg>`;

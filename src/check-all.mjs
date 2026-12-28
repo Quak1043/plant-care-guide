@@ -40,6 +40,7 @@ try {
 }
 
 const browserSpecs = [
+  ['Browser check: English visual diagnosis', 'src/check-visual.cjs'],
   ['Browser check: tapered pot soil volume (src/check-soil.cjs)', 'src/check-soil.cjs'],
   ['Browser check: pothos watering guide (src/check-pothos.cjs)', 'src/check-pothos.cjs'],
   ['Browser check: watering log & backups (src/check-water.cjs)', 'src/check-water.cjs'],

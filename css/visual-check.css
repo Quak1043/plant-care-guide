@@ -1,0 +1,28 @@
+#visual-check{margin:1rem auto 2rem;padding:clamp(12px,3vw,24px);background:var(--wash);color:var(--ink);border-radius:22px;border:1px solid var(--line);container-type:inline-size}
+#visual-check *{box-sizing:border-box}
+#visual-check small{font:700 .75rem/1.5 system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
+#visual-check h2{margin:.4rem 0;font:700 clamp(1.38rem,4vw,1.8rem)/1.16 var(--display)}
+#visual-check p{margin:.4rem 0 1rem;color:inherit;line-height:1.55;font-size:1rem}
+#visual-check .vc-list{display:grid;gap:10px;align-items:start}
+#visual-check details{padding:0;margin:0;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+#visual-check summary{display:flex;align-items:center;gap:10px;padding:10px;min-height:48px;cursor:pointer;list-style:none;border-radius:14px;font:650 1rem/1.3 system-ui;overflow-wrap:anywhere}
+#visual-check summary::-webkit-details-marker{display:none}
+#visual-check svg{background:#f5efdf;border-radius:12px;width:60px;height:60px;flex:none}
+#visual-check summary::after{content:"+";margin-left:auto;font-size:1.25rem}
+#visual-check details[open]>summary::after{content:"−"}
+#visual-check summary:hover,#visual-check details[open]>summary{background:#6aa97c22}
+#visual-check details[open]{border-color:var(--quiet)}
+#visual-check .vc-case>div{padding:12px}
+#visual-check h3{margin:0 0 12px;font:650 1.05rem/1.4 system-ui}
+#visual-check details details{border-radius:12px;margin-top:8px}
+#visual-check details details summary{font-size:.95rem}
+#visual-check details p{padding:0 12px;margin:12px 0}
+#visual-check a{display:flex;align-items:center;padding:10px 12px;min-height:48px;background:#19563e;color:white;border-radius:0 0 10px 10px;font:600 .94rem/1.4 system-ui;text-decoration:none}
+#visual-check a:hover{text-decoration:underline}
+#visual-check :focus-visible{outline:3px solid #b87c22;outline-offset:2px}
+@container(min-width:650px){
+  #visual-check .vc-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #visual-check .vc-case>summary{flex-direction:column;text-align:center;position:relative;min-height:168px;padding:16px}
+  #visual-check .vc-case>summary::after{position:absolute;top:10px;right:12px}
+  #visual-check svg{width:80px;height:80px}
+}
