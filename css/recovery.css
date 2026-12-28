@@ -49,3 +49,5 @@ body:has(.rx-modal[open]){overflow:hidden}
   body.rx-printing .rx-book{display:grid!important;background:#fff!important;padding:0!important;margin:0!important;color:#000!important}
   body.rx-printing .rx-book article{border:1px solid #888;break-inside:avoid;background:#fff!important;color:#000!important}
 }
+.rx-last{background:var(--soft);border-inline-start:3px solid #639577;padding:10px 12px;border-radius:8px;font-size:15px;max-height:9em;overflow:auto}
+@media(max-width:600px){.rx-modal form>button.rx-primary{position:sticky;bottom:0;box-shadow:0 0 0 6px var(--paper,#fff)}.rx-modal{scroll-padding-bottom:72px}.rx-modal form{padding-bottom:6px}}

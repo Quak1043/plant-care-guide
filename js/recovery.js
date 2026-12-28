@@ -282,6 +282,18 @@
      }catch{alert.textContent=L.warning;return;}
      modal.close();render(r.id);
    };
+   if(lang==='en'){
+     const last=r.log.at(-1);
+     if(last){
+       promptEl.after(el('div','Last check · '+pretty(last.day)+' · '+stateLabel(last.state)+(last.note?' — '+last.note:''),'rx-last'));
+       state.value=last.state==='Recovered'?'Watching':last.state;
+     }
+     const tip=el('div','If damage is spreading, reassess today. You can shorten the review interval below.','rx-last');
+     state.parentElement.after(tip);
+     const update=()=>{tip.hidden=state.value!=='Worse'};
+     state.addEventListener('change',update);
+     update();
+   }
    modal.showModal();
  }
 
@@ -376,13 +388,73 @@
    if(focus){focus.focus();focus.scrollIntoView({block:'nearest'});}
  }
 
+ // Use the chosen answer before broad symptom keywords (e.g. brown roots vs leaf edges).
+ const reviews={
+   'pothos-rescue':{
+     'Firm and springy':[3,'Leave the roots in place. Compare leaf posture and pot weight. If wilting spreads while the mix stays wet, check drainage.'],
+     'Soft or hollow':[1,'Check the stem at soil level for spreading softness or a sour smell. Avoid repeatedly lifting the root ball.'],
+     'Some roots remain':[1,'Check the drainage holes and empty any standing water. Record whether the stem base is still firm.'],
+     'No firm roots':[1,'Check any rescued node for softening. A firm section can take time to root. Keep the leaves out of the water.'],
+     'A firm node remains':[2,'Inspect the node and water clarity. Refresh cloudy water and record whether the cut end stays firm.'],
+     'Only loose leaves':[1,'Look along the remaining stem for a firm joint where a leaf was attached. A loose leaf alone cannot regrow a vine.']
+   },
+   'pothos-yellow':{
+     'Yes, still wet':[1,'Lift the pot again. If it stays heavy and another leaf wilts, inspect drainage and root firmness before watering.'],
+     'No, it feels light':[1,'Check the centre again and compare leaf posture. Count fresh yellow leaves separately from old ones.'],
+     'Dry throughout':[1,'Check that the centre absorbed water and the saucer is empty. Record whether limp blades have lifted.'],
+     'Still damp':[2,'Compare the dry margin with a photo. Note any new crisp edges and exposure to a heater or midday sun.'],
+     'Only the sunny side':[3,'Compare the window side with a shaded leaf. Look for fresh bleaching after filtering the sun.'],
+     'Both sides affected':[1,'Inspect both leaf undersides with a lens. Record moving specks or webbing and check nearby plants.']
+   },
+   'repotting-guide':{
+     'Loose mix remains':[7,'Record how long the current pot stays moist. One exposed root alone does not call for a larger pot.'],
+     'Mostly circling roots':[3,'Compare pot weight with the day it was watered. Note whether water reached the centre or ran down the sides.'],
+     'Yes, it dries fast':[3,'After moving up a size, compare the original root ball and new mix. Record which dries first.'],
+     'Centre stays wet':[1,'Check the drain holes and lift the pot. If the centre stays wet while leaves wilt, inspect root health before upsizing.'],
+     'Yes, after pruning':[1,'Check for fresh wilting or a soft stem base. Leave the remaining roots undisturbed if the plant is stable.'],
+     'No, roots are intact':[5,'Check moisture near the pot wall and in the original root ball. Note if the outer mix stays wet much longer.']
+   },
+   'watering-guide':{
+     'Damp below':[1,'Check at the same depth and lift the pot. Wait if the mix is still damp for this species.'],
+     'Dry below':[1,'Compare pot weight with today. Check whether moisture reached the centre if you watered.'],
+     'Dark damp crumbs':[1,'Repeat the skewer check at the same depth. Record whether the crumbs are lighter and less sticky.'],
+     'Almost nothing':[1,'Compare two points in the pot. Look for a dry core even if water passed through the drain hole.'],
+     'Still heavy':[1,'Empty any trapped water. If the pot remains heavy and leaves sag, check the drainage path.'],
+     'Much lighter':[1,'Record the weight after draining as a reference. Check leaf posture before deciding on more water.']
+   },
+   'lighting-guide':{
+     'Mostly wall':[7,'Compare the newest stem gap with the last one. Check for fresh scorch before moving closer again.'],
+     'Open sky':[1,'Record when the window casts shadows on the leaves in the morning and afternoon.'],
+     'Sharp edges':[1,'Repeat at midday. Note how long sharp shadows last and whether the blades heat up near the glass.'],
+     'Soft edges':[1,'Compare the shadow at leaf height with one near the window at the same hour.'],
+     'Sunny side only':[3,'Look for fresh pale areas on exposed leaves after shading. Existing bleached patches may persist.'],
+     'Both sides':[2,'Compare both sides of the plant for new marks. Inspect the undersides before reducing light.']
+   },
+   'pest-article':{
+     'Cottony clump':[2,'Check leaf joints and folded growth for fresh tufts. Keep the plant separate while you inspect its neighbours.'],
+     'Flat ring':[1,'Inspect the dry surface again. If a discoloured patch remains in the tissue, photograph its edge.'],
+     'Tiny rounded dots':[2,'Repeat the white paper test under the same leaf. Look for moving dots and fine webbing along the veins.'],
+     'Slender insects':[2,'Check folded growth for new silver scars or black flecks. Compare the number of moving insects.'],
+     'Raised bumps':[2,'Inspect the same vein and nearby stems. Record any new bumps or sticky residue.'],
+     'Flat discolouration':[2,'Compare the marked area with a photo. Count new spots and check whether the edge expanded.']
+   },
+   'leaf-specks':{
+     'Tiny yellow dots':[2,'Repeat the white paper test on the same leaf. Check for movement and fine threads along the veins.'],
+     'Pale patch near glass':[3,'Compare the shaded and exposed leaves for fresh bleaching after filtering strong sun.'],
+     'Yellow rim, brown centre':[2,'Compare spot width against the same ruler. Keep the plant separate if new spots appear.']
+   }
+ };
+
  if(enHost){
    for(const answer of enHost.querySelectorAll('.vc-case details, .leaf-key > details')){
      const parent=answer.closest('.vc-case'),label=(parent||answer).querySelector('summary span').textContent.trim();
      const action=answer.querySelector('p').textContent.trim();
      const choice=parent?answer.querySelector('summary').textContent.trim():'';
      const picked=pickTopic(label+' '+choice);
-     const fallback=picked.id==='general'?pickTopic(action):picked;
+     const plan=reviews[page.slice(3,-5)]?.[choice||label];
+     const fallback=plan?{days:plan[0],prompt:plan[1]}:
+       /cutting|propagation/i.test(label)?pickTopic('cutting'):
+       picked.id==='general'?pickTopic(action):picked;
      const box=el('div','','rx rx-plan');
      box.append(el('strong',L.recheckIn(fallback.days)),el('div',fallback.prompt),button(L.trackBtn,()=>{
        const title=document.querySelector('main h1').textContent.trim();
