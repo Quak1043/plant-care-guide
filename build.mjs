@@ -987,7 +987,7 @@ async function main() {
   };
 
   const generated = profiles(plants, pages, await read(join(SRC,'data','plant-notes.txt')), site, await read(join(SRC,'data','plant-practice.txt')));
-  await writeFile(join(ROOT,'js','garden.json'), JSON.stringify(plants.map(({id,nameZh,light,difficulty,care,categories,traits})=>({id,nameZh,light,difficulty,care,categories,traits}))));
+  await writeFile(join(ROOT,'js','garden.json'), JSON.stringify(plants.map(({id,slug,nameZh,nameLa,light,difficulty,care,categories,traits})=>({id,slug,nameZh,nameLa,light,difficulty,care,categories,traits}))));
   const pageFiles = existsSync(join(SRC, 'pages')) ? await readdir(join(SRC, 'pages')) : [];
   const sources = [...pageFiles, ...generated.keys()]
     .filter((name) => name.endsWith('.html') && name !== 'category.html')

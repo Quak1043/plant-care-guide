@@ -3,6 +3,7 @@
  const metaKey='garden:meta:v1';
  const rooms=new Set(['','living','bedroom','balcony','office','bathroom']);
  const healths=new Set(['','thriving','watch','recover']);
+ const emit=name=>{try{if(typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent(name));}catch{}};
  function read(){
    const raw=localStorage.getItem(key);
    const data=raw===null?{}:JSON.parse(raw);
@@ -42,6 +43,7 @@
      else if(isDate(date))latest[id]=date;
      else throw Error('Invalid date');
      localStorage.setItem(key,JSON.stringify(latest));
+     emit('garden:changed');
    },
    loadMeta(known){
      return Object.fromEntries(Object.entries(readMeta()).filter(([id])=>known(id)).map(([id,v])=>[id,cleanMeta(v)]));
@@ -52,6 +54,7 @@
      if(!clean.room&&!clean.note&&!clean.health)delete m[id];
      else m[id]=clean;
      localStorage.setItem(metaKey,JSON.stringify(m));
+     emit('garden:changed');
    },
    exportText(known){
      return JSON.stringify(this.load(known),null,2);
@@ -68,6 +71,7 @@
      }
      if(!imported&&skipped)throw Error('No valid entries');
      localStorage.setItem(key,JSON.stringify(latest));
+     emit('garden:changed');
      return {imported,skipped};
    },
    rememberFocus(list,fallback){
@@ -85,7 +89,11 @@
    },
    watch(refresh){
      window.addEventListener('storage',e=>{if(e.key===key||e.key===metaKey||e.key===null)refresh()});
+     window.addEventListener('garden:external',()=>refresh());
      window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+   },
+   notifyExternal(){
+     emit('garden:external');
    }
  };
 })();

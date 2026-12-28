@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plant-care-v21';
+const CACHE_VERSION = 'plant-care-v22';
 const CORE_SHELL = [
   './',
   'en-index.html',
@@ -100,8 +100,10 @@ const CORE_SHELL = [
   'css/visual-check.css',
   'css/finder.css',
   'css/recovery.css',
+  'css/garden-3d.css',
   'js/finder.js',
   'js/recovery.js',
+  'js/garden-3d.js',
   'js/reader.js',
   'js/care-check.js',
 ];

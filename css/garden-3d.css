@@ -1,0 +1,607 @@
+/* ==========================================================================
+   3D Isometric Room Garden Studio (zero-dependency pure CSS 3D + vanilla JS)
+   ========================================================================== */
+section.g3d#garden-3d{
+  --g3d-bg:#f4f3ea;
+  --g3d-card:#fff;
+  --g3d-ink:#163d2f;
+  --g3d-muted:#4e695c;
+  --g3d-line:#d3ddd0;
+  --g3d-accent:#1e6246;
+  --g3d-wall-l:#f8f5eb;
+  --g3d-wall-b:#ece8da;
+  --g3d-floor-a:#e7d4b5;
+  --g3d-floor-b:#ddc49e;
+  --g3d-slab-l:#c3a276;
+  --g3d-slab-r:#9f7f57;
+  --g3d-sky-top:#9fd5f5;
+  --g3d-sky-bot:#fff6dc;
+  --g3d-beam:rgba(255,244,196,.46);
+  --g3d-wood:#b98957;
+  --g3d-wood-dark:#8d6339;
+  --g3d-rug-a:#dce6d5;
+  --g3d-rug-b:#c3d4ba;
+  --rx:56deg;
+  --rz:44deg;
+  --sc:1;
+  margin:18px 0 26px;
+  padding:clamp(14px,2.5vw,22px);
+  background:var(--g3d-bg);
+  color:var(--g3d-ink);
+  border:1px solid var(--g3d-line);
+  border-radius:22px;
+  box-sizing:border-box;
+  font:15px/1.5 system-ui,sans-serif;
+  overflow-wrap:anywhere;
+}
+[data-theme=dark] section.g3d#garden-3d,section.g3d#garden-3d[data-mood=night]{
+  --g3d-bg:#14261f;
+  --g3d-card:#1b3329;
+  --g3d-ink:#e9f4df;
+  --g3d-muted:#b2cbbe;
+  --g3d-line:#375245;
+  --g3d-accent:#348a64;
+  --g3d-wall-l:#253f34;
+  --g3d-wall-b:#1c322a;
+  --g3d-floor-a:#5e4c3b;
+  --g3d-floor-b:#4f3f31;
+  --g3d-slab-l:#3d3024;
+  --g3d-slab-r:#2b2119;
+  --g3d-sky-top:#11223b;
+  --g3d-sky-bot:#294a6e;
+  --g3d-beam:rgba(255,214,140,.18);
+  --g3d-wood:#755333;
+  --g3d-wood-dark:#4f3721;
+  --g3d-rug-a:#2c4a3d;
+  --g3d-rug-b:#233d32;
+}
+.g3d[data-room=balcony]{
+  --g3d-floor-a:#e7cab0;
+  --g3d-floor-b:#dcb99b;
+  --g3d-beam:rgba(255,244,184,.54);
+  --g3d-rug-a:#e8dcc8;
+  --g3d-rug-b:#d9c8ac;
+}
+.g3d[data-room=bathroom]{
+  --g3d-wall-l:#eef4f1;
+  --g3d-wall-b:#e1ece8;
+  --g3d-floor-a:#dbe7e4;
+  --g3d-floor-b:#cbdcd7;
+  --g3d-rug-a:#c6dcd8;
+  --g3d-rug-b:#b4cfc9;
+}
+[data-theme=dark] .g3d[data-room=bathroom],.g3d[data-mood=night][data-room=bathroom]{
+  --g3d-wall-l:#1f3838;
+  --g3d-wall-b:#182e2e;
+  --g3d-floor-a:#294443;
+  --g3d-floor-b:#213938;
+}
+.g3d[data-room=bedroom]{
+  --g3d-wall-l:#f9f2e9;
+  --g3d-wall-b:#efe5d8;
+  --g3d-rug-a:#ebd9ca;
+  --g3d-rug-b:#dec6b2;
+}
+[data-theme=dark] .g3d[data-room=bedroom],.g3d[data-mood=night][data-room=bedroom]{
+  --g3d-wall-l:#2b3630;
+  --g3d-wall-b:#222c27;
+}
+.g3d[data-room=office]{
+  --g3d-wall-l:#f4f5ee;
+  --g3d-wall-b:#e7eae0;
+  --g3d-rug-a:#d7e0d8;
+  --g3d-rug-b:#c3d0c5;
+}
+[data-theme=dark] .g3d[data-room=office],.g3d[data-mood=night][data-room=office]{
+  --g3d-wall-l:#1e342d;
+  --g3d-wall-b:#172a24;
+}
+
+.g3d *{box-sizing:border-box}
+.g3d [hidden]{display:none!important}
+.g3d-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#garden-3d .g3d-head h2,#garden-3d .g3d-panel h3,#garden-3d strong{color:var(--g3d-ink)}
+#garden-3d .g3d-head h2{margin:0;font:700 clamp(21px,3vw,27px)/1.2 Georgia,"Noto Serif SC",serif}
+.g3d-sub{margin:3px 0 0;font-size:14px;color:var(--g3d-muted)}
+.g3d-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g3d-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--g3d-card);border:1px solid var(--g3d-line);color:var(--g3d-ink);font-size:13px;font-weight:650}
+.g3d-pill--warn{background:#ffe5bd;color:#7a380f;border-color:#e9be7d}
+[data-theme=dark] .g3d-pill--warn,.g3d[data-mood=night] .g3d-pill--warn{background:#5d3411;color:#ffe6bf;border-color:#8a511e}
+
+.g3d-rooms{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+#garden-3d .g3d-rooms button,#garden-3d .g3d-cam button,#garden-3d .g3d-btn{
+  font:600 13.5px/1.2 system-ui,sans-serif;
+  min-height:44px;
+  padding:7px 12px;
+  border-radius:11px;
+  border:1px solid var(--g3d-line);
+  background:var(--g3d-card);
+  color:var(--g3d-ink);
+  cursor:pointer;
+  margin:0;
+  box-shadow:none;
+  transition:transform .15s ease,background-color .15s ease,border-color .15s ease;
+}
+#garden-3d .g3d-rooms button[aria-pressed=true],#garden-3d .g3d-cam button[aria-pressed=true],#garden-3d .g3d-btn--primary{
+  background:var(--g3d-accent);
+  color:#fff;
+  border-color:transparent;
+}
+#garden-3d .g3d-rooms button:hover,#garden-3d .g3d-cam button:hover,#garden-3d .g3d-btn:hover{filter:brightness(.94)}
+.g3d :focus-visible{outline:3px solid #c48426;outline-offset:2px}
+
+.g3d-layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.92fr);gap:16px;align-items:start}
+
+/* ---- 3D Viewport & Stage ---- */
+.g3d-stage-wrap{
+  position:relative;
+  background:radial-gradient(ellipse at 32% 24%,rgba(255,248,220,.6),transparent 62%),
+             linear-gradient(180deg,rgba(255,255,255,.45),rgba(195,212,190,.28));
+  border:1px solid var(--g3d-line);
+  border-radius:18px;
+  overflow:hidden;
+}
+[data-theme=dark] .g3d-stage-wrap,.g3d[data-mood=night] .g3d-stage-wrap{
+  background:radial-gradient(ellipse at 30% 22%,rgba(74,126,104,.24),transparent 64%),
+             linear-gradient(180deg,#12241d,#0e1b16);
+}
+.g3d-viewport{
+  position:relative;
+  height:410px;
+  width:100%;
+  perspective:1100px;
+  perspective-origin:50% 42%;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.g3d-viewport.is-dragging{cursor:grabbing}
+.g3d-hint{
+  position:absolute;
+  top:10px;
+  left:12px;
+  z-index:5;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.78);
+  color:#25493a;
+  font-size:12px;
+  font-weight:600;
+  pointer-events:none;
+  backdrop-filter:blur(4px);
+}
+[data-theme=dark] .g3d-hint,.g3d[data-mood=night] .g3d-hint{
+  background:rgba(16,34,27,.76);
+  color:#cce3d4;
+}
+
+.g3d-room{
+  position:relative;
+  width:260px;
+  height:260px;
+  transform-style:preserve-3d;
+  transform:translateY(56px) scale(var(--sc)) rotateX(var(--rx)) rotateZ(var(--rz));
+  transition:transform .42s cubic-bezier(.22,.82,.28,1);
+}
+.g3d-viewport.is-dragging .g3d-room{transition:none}
+
+/* Floor + 3D extruded slab edges + drop shadow */
+.g3d-floor{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  background:
+    radial-gradient(ellipse at 24% 38%,var(--g3d-beam),transparent 66%),
+    repeating-linear-gradient(90deg,var(--g3d-floor-a) 0 22px,var(--g3d-floor-b) 22px 24px,var(--g3d-floor-a) 24px 44px);
+  box-shadow:0 36px 56px rgba(13,34,24,.28);
+  border-radius:4px;
+}
+.g3d[data-room=bathroom] .g3d-floor{
+  background:
+    radial-gradient(ellipse at 24% 38%,var(--g3d-beam),transparent 66%),
+    repeating-linear-gradient(0deg,transparent 0 25px,rgba(255,255,255,.35) 25px 26px),
+    repeating-linear-gradient(90deg,var(--g3d-floor-a) 0 25px,rgba(255,255,255,.35) 25px 26px);
+}
+.g3d-floor::before,.g3d-floor::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+}
+/* Front slab thickness (z: 0 -> -18) */
+.g3d-floor::before{
+  left:0;
+  top:100%;
+  width:260px;
+  height:18px;
+  background:linear-gradient(180deg,var(--g3d-slab-l),var(--g3d-slab-r));
+  transform-origin:top center;
+  transform:rotateX(-90deg);
+}
+/* Right slab thickness (z: 0 -> -18) */
+.g3d-floor::after{
+  left:100%;
+  top:0;
+  width:18px;
+  height:260px;
+  background:linear-gradient(90deg,var(--g3d-slab-r),var(--g3d-slab-l));
+  transform-origin:left center;
+  transform:rotateY(90deg);
+}
+
+/* Woven floor rug */
+.g3d-rug{
+  position:absolute;
+  left:44px;
+  top:114px;
+  width:152px;
+  height:110px;
+  border-radius:14px;
+  transform:translateZ(1.5px);
+  background:repeating-linear-gradient(45deg,var(--g3d-rug-a) 0 8px,var(--g3d-rug-b) 8px 16px);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.28),0 2px 8px rgba(0,0,0,.08);
+  pointer-events:none;
+}
+
+/* Left Wall (right edge on floor x=0, rises to z=+152; +Z sticks into room +X) */
+.g3d-wall-left{
+  position:absolute;
+  top:0;
+  left:-152px;
+  width:152px;
+  height:260px;
+  transform-origin:right center;
+  transform:rotateY(90deg);
+  transform-style:preserve-3d;
+  background:linear-gradient(270deg,var(--g3d-wall-l),rgba(0,0,0,.04));
+  border-left:2px solid rgba(255,255,255,.35);
+  pointer-events:none;
+}
+.g3d-window{
+  position:absolute;
+  right:46px;
+  top:52px;
+  width:84px;
+  height:144px;
+  border-radius:42px 4px 4px 42px;
+  background:linear-gradient(270deg,var(--g3d-sky-bot),var(--g3d-sky-top));
+  border:6px solid var(--g3d-wood);
+  box-shadow:inset 0 0 18px rgba(255,248,214,.65);
+  transform:translateZ(1px);
+  transform-style:preserve-3d;
+}
+.g3d-window::before,.g3d-window::after{
+  content:"";
+  position:absolute;
+  background:var(--g3d-wood);
+}
+.g3d-window::before{left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%)}
+.g3d-window::after{top:50%;left:0;right:0;height:4px;transform:translateY(-50%)}
+.g3d-sill{
+  position:absolute;
+  right:38px;
+  top:44px;
+  width:10px;
+  height:160px;
+  background:linear-gradient(270deg,var(--g3d-wood-dark),var(--g3d-wood));
+  border-radius:2px;
+  transform:translateZ(22px);
+  transform-style:preserve-3d;
+  box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+.g3d-sill::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:22px;
+  height:160px;
+  background:var(--g3d-wood);
+  transform-origin:left center;
+  transform:rotateY(90deg);
+}
+
+/* Back Wall (bottom edge on floor y=0, rises to z=+152; +Z sticks into room +Y) */
+.g3d-wall-back{
+  position:absolute;
+  top:-152px;
+  left:0;
+  width:260px;
+  height:152px;
+  transform-origin:bottom center;
+  transform:rotateX(-90deg);
+  transform-style:preserve-3d;
+  background:linear-gradient(0deg,var(--g3d-wall-b),rgba(0,0,0,.04));
+  border-top:2px solid rgba(255,255,255,.28);
+  pointer-events:none;
+}
+.g3d-shelf{
+  position:absolute;
+  left:34px;
+  bottom:72px;
+  width:124px;
+  height:10px;
+  background:linear-gradient(180deg,var(--g3d-wood),var(--g3d-wood-dark));
+  border-radius:2px;
+  transform:translateZ(22px);
+  transform-style:preserve-3d;
+  box-shadow:0 6px 12px rgba(0,0,0,.22);
+}
+.g3d-shelf::before{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:100%;
+  width:124px;
+  height:22px;
+  background:var(--g3d-wood);
+  transform-origin:bottom center;
+  transform:rotateX(90deg);
+}
+.g3d-frame{
+  position:absolute;
+  right:26px;
+  bottom:78px;
+  width:42px;
+  height:52px;
+  border:3px solid var(--g3d-wood-dark);
+  background:radial-gradient(circle at 50% 45%,#4b8864 0 12px,transparent 13px),#faf7ee;
+  border-radius:3px;
+  transform:translateZ(2px);
+  box-shadow:0 3px 8px rgba(0,0,0,.16);
+}
+[data-theme=dark] .g3d-frame,.g3d[data-mood=night] .g3d-frame{
+  background:radial-gradient(circle at 50% 45%,#69a882 0 12px,transparent 13px),#233c32;
+}
+
+/* 3D Wooden Side Console / Desk Block (sits cleanly on floor z: 0..30) */
+.g3d-table{
+  position:absolute;
+  left:156px;
+  top:18px;
+  width:86px;
+  height:62px;
+  transform:translateZ(30px);
+  transform-style:preserve-3d;
+  background:linear-gradient(135deg,var(--g3d-wood),var(--g3d-wood-dark));
+  border-radius:4px;
+  box-shadow:0 28px 18px rgba(15,34,24,.22);
+  pointer-events:none;
+}
+.g3d-table::before,.g3d-table::after{
+  content:"";
+  position:absolute;
+  background:var(--g3d-wood-dark);
+}
+.g3d-table::before{left:0;top:100%;width:86px;height:30px;background:linear-gradient(180deg,var(--g3d-wood-dark),#6a4828);transform-origin:top center;transform:rotateX(-90deg)}
+.g3d-table::after{left:100%;top:0;width:30px;height:62px;background:linear-gradient(90deg,#5a3c20,var(--g3d-wood-dark));transform-origin:left center;transform:rotateY(90deg)}
+
+/* Sunbeam glow plane across room */
+.g3d-sunbeam{
+  position:absolute;
+  left:12px;
+  top:52px;
+  width:155px;
+  height:142px;
+  transform:translateZ(2px) skewY(12deg);
+  background:linear-gradient(90deg,var(--g3d-beam),transparent 90%);
+  pointer-events:none;
+  border-radius:12px;
+}
+
+/* ---- 3D Upright Potted Plant Standees ---- */
+.g3d-plants{position:absolute;inset:0;transform-style:preserve-3d}
+.g3d-slot{
+  position:absolute;
+  left:0;
+  top:0;
+  transform-style:preserve-3d;
+  transform:translate3d(var(--x),var(--y),var(--z));
+  transition:transform .45s cubic-bezier(.22,.82,.28,1);
+}
+.g3d-slot::before{
+  content:"";
+  position:absolute;
+  left:-22px;
+  top:-13px;
+  width:44px;
+  height:26px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(12,30,22,.34),transparent 72%);
+  transform:translateZ(1px);
+  pointer-events:none;
+}
+#garden-3d button.g3d-plant{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  background:transparent;
+  border:0;
+  padding:0;
+  margin:0;
+  min-height:0;
+  border-radius:0;
+  box-shadow:none;
+  cursor:pointer;
+  color:var(--g3d-ink);
+  transform-origin:bottom center;
+  transform:translate(-50%,-100%) rotateZ(calc(var(--rz) * -1)) rotateX(calc(var(--rx) * -1));
+  transition:transform .42s cubic-bezier(.22,.82,.28,1),filter .2s ease;
+}
+.g3d-viewport.is-dragging #garden-3d button.g3d-plant,.g3d-viewport.is-dragging .g3d-plant{transition:none}
+#garden-3d button.g3d-plant:hover,#garden-3d button.g3d-plant[aria-pressed=true]{
+  background:transparent;
+  filter:drop-shadow(0 8px 14px rgba(17,58,41,.38));
+}
+.g3d-plant--ghost{opacity:.68}
+.g3d-plant--ghost:hover{opacity:1}
+
+.g3d-canopy{
+  position:relative;
+  width:var(--sz,56px);
+  height:var(--sz,56px);
+  border-radius:50% 50% 42% 42%;
+  overflow:hidden;
+  border:3px solid #fff;
+  background:#dfeadb;
+  box-shadow:0 4px 12px rgba(10,32,22,.24);
+  margin-bottom:-8px;
+  z-index:2;
+}
+.g3d-plant[aria-pressed=true] .g3d-canopy{
+  border-color:#e2a23b;
+  box-shadow:0 0 0 3px rgba(226,162,59,.45),0 6px 16px rgba(10,32,22,.34);
+}
+.g3d-plant[data-health=thriving] .g3d-canopy{border-color:#2e855c}
+.g3d-plant[data-health=watch] .g3d-canopy{border-color:#d88e28}
+.g3d-plant[data-health=recover] .g3d-canopy{border-color:#c44e3a}
+.g3d-canopy img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:0;
+  pointer-events:none;
+}
+
+.g3d-pot{
+  position:relative;
+  z-index:1;
+  width:calc(var(--sz,56px) * .62);
+  height:calc(var(--sz,56px) * .42);
+  background:linear-gradient(110deg,#cf764c 0%,#b85c36 62%,#8f4324 100%);
+  clip-path:polygon(6% 0,94% 0,82% 100%,18% 100%);
+  border-radius:0 0 6px 6px;
+}
+.g3d-pot::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:6px;
+  background:rgba(255,255,255,.22);
+}
+.g3d-pot--ceramic{background:linear-gradient(110deg,#7da88d 0%,#4f7e65 65%,#375d49 100%)}
+.g3d-pot--slate{background:linear-gradient(110deg,#647972 0%,#3d514b 65%,#283833 100%)}
+.g3d-pot--glass{background:linear-gradient(110deg,rgba(176,224,232,.85) 0%,rgba(125,186,200,.72) 100%)}
+
+.g3d-tag{
+  margin-top:3px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(255,255,255,.92);
+  color:#153b2d;
+  font-size:11.5px;
+  font-weight:700;
+  white-space:nowrap;
+  max-width:118px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  box-shadow:0 2px 6px rgba(0,0,0,.16);
+}
+[data-theme=dark] .g3d-tag,.g3d[data-mood=night] .g3d-tag{
+  background:rgba(18,38,30,.92);
+  color:#eaf5e2;
+}
+.g3d-alert{
+  position:absolute;
+  top:-8px;
+  right:-6px;
+  z-index:4;
+  min-width:20px;
+  height:20px;
+  padding:0 5px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:800;
+  color:#fff;
+  background:#c94c31;
+  box-shadow:0 2px 6px rgba(0,0,0,.28);
+}
+.g3d-alert--today{background:#c5841d}
+.g3d-alert--rx{background:#2d6eb5}
+.g3d-alert--safe{background:#24744e}
+
+.g3d-cam{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  padding:10px 12px;
+  border-top:1px solid var(--g3d-line);
+  background:rgba(255,255,255,.45);
+}
+[data-theme=dark] .g3d-cam,.g3d[data-mood=night] .g3d-cam{background:rgba(10,22,17,.45)}
+
+/* ---- Side Inspector Panel ---- */
+.g3d-panel{
+  background:var(--g3d-card);
+  border:1px solid var(--g3d-line);
+  border-radius:18px;
+  padding:16px;
+  display:grid;
+  gap:11px;
+}
+.g3d-panel-top{display:flex;gap:12px;align-items:center}
+.g3d-thumb{
+  width:68px;
+  height:68px;
+  border-radius:14px;
+  object-fit:cover;
+  flex:none;
+  border:1px solid var(--g3d-line);
+}
+.g3d-panel h3{margin:0;font:700 20px/1.2 Georgia,"Noto Serif SC",serif}
+.g3d-latin{font-size:13px;font-style:italic;color:var(--g3d-muted);margin:2px 0 0}
+.g3d-meta{display:flex;flex-wrap:wrap;gap:6px}
+.g3d-chip{padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:650;background:var(--g3d-bg);border:1px solid var(--g3d-line)}
+.g3d-chip--safe{background:#e1f3e7;color:#145234;border-color:#aed9bc}
+.g3d-chip--toxic{background:#fbe6e1;color:#822618;border-color:#e9b7ac}
+[data-theme=dark] .g3d-chip--safe,.g3d[data-mood=night] .g3d-chip--safe{background:#184531;color:#c7f2d6;border-color:#2b6c4e}
+[data-theme=dark] .g3d-chip--toxic,.g3d[data-mood=night] .g3d-chip--toxic{background:#4f211a;color:#ffd0c8;border-color:#7c362a}
+.g3d-note{margin:0;font-size:14px;color:var(--g3d-muted)}
+.g3d-form{display:grid;gap:8px;margin:0;padding:0;background:none}
+.g3d-form label{display:grid;gap:3px;font-size:13px;font-weight:650;margin:0}
+.g3d-form select,.g3d-form input{
+  font:inherit;
+  min-height:44px;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid var(--g3d-line);
+  background:var(--g3d-bg);
+  color:var(--g3d-ink);
+  width:100%;
+  max-width:100%;
+}
+.g3d-actions{display:flex;flex-wrap:wrap;gap:7px}
+.g3d-actions .g3d-btn,.g3d-actions a.g3d-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.g3d-status{margin:0;font-size:13.5px;font-weight:650;color:var(--g3d-accent);min-height:1.2em}
+.g3d-status:empty{display:none}
+.g3d-addbar{display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--g3d-line)}
+.g3d-addbar-row{display:flex;gap:8px;flex-wrap:wrap}
+.g3d-addbar select{flex:1 1 150px;min-width:0;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--g3d-line);background:var(--g3d-bg);color:var(--g3d-ink);font:inherit}
+
+@media(max-width:860px){
+  .g3d-layout{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .g3d{--sc:.82}
+  .g3d-viewport{height:330px}
+}
+@media(max-width:420px){
+  .g3d{--sc:.66;padding:12px}
+  .g3d-viewport{height:286px}
+  .g3d-cam button,.g3d-actions .g3d-btn{flex:1 1 calc(50% - 4px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .g3d-room,.g3d-slot,.g3d-plant{transition:none!important}
+}
+@media print{
+  .g3d{display:none!important}
+}

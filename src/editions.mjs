@@ -150,7 +150,7 @@ export async function editions(root,site,plants,pages,categories,built){
   <h2>${t('Potting mix by volume','Substrato in volume')}</h2><form id="mix"><label>${t('Total litres','Litri totali')}<input type="number" min=".01" step="any" value="5" required></label>
   ${['A','B','C'].map((x,n)=>`<label>${t(['Base mix','Aeration material','Bark'][n],['Terriccio','Materiale drenante','Corteccia'][n])} (${t('parts','parti')})<input type="number" min="0" step="any" required value="${n?1:2}"></label>`).join('')}
   <button>${t('Calculate','Calcola')}</button><output></output></form>
-  <script type="application/json" id="data">${JSON.stringify(Object.fromEntries(plants.map(p=>[p.id,{light:light(p),easy:p.difficulty==='新手',pet:p.traits?.pet||'caution',petLabel:petTag(p),drought:p.traits?.drought||'medium',water:p.categories.includes('hydroponic'),waterNote:notes.get(p.slug)[3+i],name:name(p.id),html:fields(p)+a(p.id),url:file(p.id,l)}])))}</script>`;
+  <script type="application/json" id="data">${JSON.stringify(Object.fromEntries(plants.map(p=>[p.id,{slug:p.slug,nameLa:p.nameLa,light:light(p),easy:p.difficulty==='新手',pet:p.traits?.pet||'caution',petLabel:petTag(p),drought:p.traits?.drought||'medium',size:p.traits?.size||'medium',water:p.categories.includes('hydroponic'),waterNote:notes.get(p.slug)[3+i],name:name(p.id),html:fields(p)+a(p.id),url:file(p.id,l)}])))}</script>`;
   const info={
    about:t(
     'Plant Care Guide is an independent, zero-paywall trilingual reference (Chinese, English, and Italian) built to help indoor growers make practical decisions from real room light, pot weight, soil moisture, and new leaf growth rather than rigid calendar rules.</p>'+
