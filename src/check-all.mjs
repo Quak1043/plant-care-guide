@@ -44,6 +44,7 @@ const browserSpecs = [
   ['Browser check: English visual symptom finder (src/check-finder.cjs)', 'src/check-finder.cjs'],
   ['Browser check: English recovery log & check-ins at 320px (src/check-recovery.cjs)', 'src/check-recovery.cjs'],
   ['Browser check: 3D Room Garden Studio across ZH/EN/IT at 320px (src/check-garden-3d.cjs)', 'src/check-garden-3d.cjs'],
+  ['Browser check: 3D Plant Care Mission & Growth Simulator (src/check-garden-sim.cjs)', 'src/check-garden-sim.cjs'],
   ['Browser check: tapered pot soil volume (src/check-soil.cjs)', 'src/check-soil.cjs'],
   ['Browser check: pothos watering guide (src/check-pothos.cjs)', 'src/check-pothos.cjs'],
   ['Browser check: watering log & backups (src/check-water.cjs)', 'src/check-water.cjs'],

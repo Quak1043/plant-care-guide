@@ -39,6 +39,8 @@
    removedMsg:n=>`已将「${n}」移出房间`,
    demoAdded:'已摆入 3 盆经典新手植物，点击任意花盆试试交互！',
    previewNote:'示例花盆（点击下方「一键摆入」或「放入 3D 房间」即可正式保存到本机）',
+   tabRoom:'🏡 我的 3D 房间',
+   tabSim:'🧪 3D 模拟养花任务',
  }:lang==='it'?{
    title:'Giardino 3D in stanza',
    sub:'Trascina per ruotare la stanza e clicca qualsiasi vaso per spostarlo, aggiornare lo stato o segnare il controllo.',
@@ -76,6 +78,8 @@
    removedMsg:n=>`${n} rimossa dalla stanza`,
    demoAdded:'3 piante aggiunte! Clicca un vaso o trascina la stanza.',
    previewNote:'Vaso di anteprima: clicca il pulsante sotto per salvare nel tuo giardino.',
+   tabRoom:'🏡 Stanza 3D',
+   tabSim:'🧪 Sfide & Simulatore 3D',
  }:{
    title:'3D Room Garden Studio',
    sub:'Drag to orbit the sunlit room, then click any potted plant to move spots, log health, or check off care.',
@@ -113,6 +117,8 @@
    removedMsg:n=>`Removed ${n} from the room`,
    demoAdded:'Added 3 starter plants! Drag the room or tap any pot.',
    previewNote:'Preview placeholder — click below to save into your personal garden.',
+   tabRoom:'🏡 My 3D Room',
+   tabSim:'🧪 3D Care Lab & Missions',
  };
 
  const el=(tag,text,props={})=>Object.assign(document.createElement(tag),text?{textContent:text}:{},props);
@@ -231,11 +237,16 @@
    mountAnchor.after(root);
 
    let rx=56,rz=44,activeCam='iso',activeRoom='',selectedId='',statusText='',nightMood=document.documentElement.getAttribute('data-theme')==='dark';
+   let activeMode='room',simVisual=null;
 
    root.innerHTML=`
      <div class="g3d-head">
        <div><h2 id="g3d-heading">${L.title}</h2><p class="g3d-sub">${L.sub}</p></div>
        <div class="g3d-badges" id="g3d-badges"></div>
+     </div>
+     <div class="g3d-tabs" role="tablist" aria-label="${L.title}" id="g3d-tabs">
+       <button type="button" role="tab" id="g3d-tab-room" aria-selected="true">${L.tabRoom}</button>
+       <button type="button" role="tab" id="g3d-tab-sim" aria-selected="false">${L.tabSim}</button>
      </div>
      <div class="g3d-rooms" role="group" aria-label="${L.roomLbl}" id="g3d-rooms"></div>
      <div class="g3d-layout">
@@ -255,7 +266,9 @@
          <div class="g3d-cam" id="g3d-cam"></div>
        </div>
        <div class="g3d-panel" id="g3d-panel"></div>
-     </div>`;
+       <div class="g3d-panel" id="g3d-sim-side" hidden></div>
+     </div>
+     <div id="g3d-sim-mount" hidden></div>`;
 
    const viewport=root.querySelector('#g3d-viewport');
    const plantsLayer=root.querySelector('#g3d-plants');
@@ -263,6 +276,10 @@
    const roomsEl=root.querySelector('#g3d-rooms');
    const camEl=root.querySelector('#g3d-cam');
    const panelEl=root.querySelector('#g3d-panel');
+   const simSide=root.querySelector('#g3d-sim-side');
+   const tabRoomBtn=root.querySelector('#g3d-tab-room');
+   const tabSimBtn=root.querySelector('#g3d-tab-sim');
+   const simMount=root.querySelector('#g3d-sim-mount');
 
    const applyAngles=()=>{
      root.style.setProperty('--rx',rx.toFixed(1)+'deg');
@@ -555,10 +572,82 @@
      panelEl.append(form,actions,st,renderAddSection());
    }
 
+   function setMode(mode){
+     activeMode=mode==='sim'?'sim':'room';
+     tabRoomBtn.setAttribute('aria-selected',String(activeMode==='room'));
+     tabSimBtn.setAttribute('aria-selected',String(activeMode==='sim'));
+     roomsEl.hidden=activeMode==='sim';
+     panelEl.hidden=activeMode==='sim';
+     simSide.hidden=activeMode!=='sim';
+     simMount.hidden=activeMode!=='sim';
+     if(activeMode==='room'){
+       root.style.setProperty('--g3d-beam-op','1');
+       root.style.setProperty('--g3d-temp-tint','transparent');
+       if(activeRoom)root.dataset.room=activeRoom;else delete root.dataset.room;
+       render();
+     }else if(simVisual){
+       renderSimStage(simVisual);
+     }
+     window.dispatchEvent(new CustomEvent('garden3d:mode',{detail:{mode:activeMode}}));
+   }
+   tabRoomBtn.onclick=()=>setMode('room');
+   tabSimBtn.onclick=()=>setMode('sim');
+
+   function renderSimStage(state){
+     simVisual=state;
+     if(activeMode!=='sim')return;
+     const p=catalog.get(state.plantId)||catalog.values().next().value;
+     if(state.room)root.dataset.room=state.room;else delete root.dataset.room;
+     const beamOp=Math.max(0.12,Math.min(1.15,(state.ppfd||120)/220));
+     root.style.setProperty('--g3d-beam-op',beamOp.toFixed(2));
+     const tint=state.temp<=13?'rgba(108,166,220,.16)':state.temp>=31?'rgba(232,124,52,.15)':'transparent';
+     root.style.setProperty('--g3d-temp-tint',tint);
+     badgesEl.replaceChildren();
+     badgesEl.append(
+       el('span',`${p.name} · Day ${state.day}/${state.totalDays}`,{className:'g3d-pill'}),
+       el('span',`${state.score}/100`,{className:'g3d-pill'+(state.score<65?' g3d-pill--warn':'')})
+     );
+     plantsLayer.replaceChildren();
+     const spot=state.room==='balcony'?[18,116,48]:state.room==='bedroom'?[92,16,82]:state.room==='office'?[198,48,31]:[122,158,2];
+     const slot=el('div','',{className:'g3d-slot'});
+     slot.style.setProperty('--x',spot[0]+'px');
+     slot.style.setProperty('--y',spot[1]+'px');
+     slot.style.setProperty('--z',spot[2]+'px');
+     slot.style.zIndex='400';
+     const btn=el('button','',{type:'button',className:'g3d-plant g3d-plant--sim'});
+     btn.dataset.plantId=p.id;
+     btn.dataset.simState=state.visualState||'stable';
+     btn.style.setProperty('--sz',(sizePx(p)+12)+'px');
+     btn.setAttribute('aria-pressed','true');
+     btn.setAttribute('aria-label',`${p.name} · ${state.score}/100`);
+     const canopy=el('span','',{className:'g3d-canopy'});
+     canopy.append(el('img','',{src:`assets/field/${p.id}.webp`,alt:'',width:76,height:76,decoding:'async'}));
+     const soilRing=el('span','',{className:'g3d-soil-ring'});
+     soilRing.dataset.wet=state.moisture<25?'dry':state.moisture>75?'soaked':'moist';
+     const pot=el('span','',{className:potClass(p)});
+     const tag=el('span',`${p.name} · ${state.score}%`,{className:'g3d-tag'});
+     if(state.visualState==='thriving'){
+       btn.append(el('span','🌱',{className:'g3d-sprout'}));
+     }else if(state.visualState==='critical'||state.visualState==='scorched'){
+       btn.append(el('span','!',{className:'g3d-alert'}));
+     }else if(state.visualState==='stressed'||state.visualState==='etiolated'){
+       btn.append(el('span','•',{className:'g3d-alert g3d-alert--today'}));
+     }
+     btn.append(canopy,soilRing,pot,tag);
+     slot.append(btn);
+     plantsLayer.append(slot);
+   }
+
    render();
-   window.addEventListener('garden:changed',()=>render());
+   window.garden3dStage={
+     root,panel:panelEl,simSide,simMount,catalog,lang,
+     setMode,renderSimStage,getMode:()=>activeMode,
+   };
+   window.dispatchEvent(new CustomEvent('garden3d:ready'));
+   if(location.hash==='#sim'||new URLSearchParams(location.search).get('mode')==='sim')setMode('sim');
+   window.addEventListener('garden:changed',()=>{if(activeMode==='room')render();});
    window.addEventListener('storage',e=>{
-     if(!e.key||e.key==='garden:v1'||e.key==='garden:meta:v1'||e.key==='plant-care.recovery.v1')render();
+     if(!e.key||e.key==='garden:v1'||e.key==='garden:meta:v1'||e.key==='plant-care.recovery.v1'){if(activeMode==='room')render();}
    });
  }
 

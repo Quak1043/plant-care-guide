@@ -143,7 +143,7 @@ export async function publishLayout(root,built,plants,pages,categories){
   const output=mobile(compareGuide(categoryDepth(checkpoint(plantDepth(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),{plant,plants,i,t,name,url}),{id,i,t,rows,url,name,plants,questions}),{id,i,t,url}),id,i),id,plant||current,t);
   let final=finder(output,{id,i,name,plants,articles,questions});
   if(id==='garden'){
-    final=final.replace('</head>','<link rel="stylesheet" href="css/garden-3d.css"><script defer src="js/garden-3d.js"></script></head>');
+    final=final.replace('</head>','<link rel="stylesheet" href="css/garden-3d.css"><link rel="stylesheet" href="css/garden-sim.css"><script defer src="js/garden-3d.js"></script><script defer src="js/garden-sim.js"></script></head>');
   }
   if(id==='garden'||(i===1&&(id==='leaf-specks'||output.includes('class="vc-case"')))||(i!==1&&(Boolean(plant)||Boolean(current)))){
     final=final.replace('</head>','<link rel="stylesheet" href="css/recovery.css"><script defer src="js/recovery.js"></script></head>');

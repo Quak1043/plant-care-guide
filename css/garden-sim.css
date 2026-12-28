@@ -1,0 +1,143 @@
+/* ==========================================================================
+   3D Plant Care Lab & Physiology Growth Simulator (garden-sim.css)
+   ========================================================================== */
+.gsim-missions{display:grid;gap:8px}
+.gsim-mission-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gsim-mission-head h3{margin:0;font:700 18px/1.25 Georgia,"Noto Serif SC",serif;color:var(--g3d-ink)}
+.gsim-stars{padding:3px 9px;border-radius:999px;background:var(--g3d-bg);border:1px solid var(--g3d-line);font-size:12.5px;font-weight:700;color:var(--g3d-accent)}
+.gsim-brief{margin:0;padding:10px 12px;border-radius:12px;background:var(--g3d-bg);border:1px solid var(--g3d-line);font-size:13.5px;line-height:1.5;color:var(--g3d-ink)}
+.gsim-brief strong{display:block;margin-bottom:3px}
+.gsim-controls{display:grid;gap:9px}
+.gsim-row{display:grid;gap:4px}
+.gsim-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:650}
+.gsim-val{font-variant-numeric:tabular-nums;color:var(--g3d-accent);font-weight:700}
+#garden-3d .gsim-controls input[type=range]{
+  width:100%;
+  min-height:32px;
+  accent-color:var(--g3d-accent);
+  cursor:pointer;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+#garden-3d .gsim-controls select{
+  font:inherit;
+  min-height:44px;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid var(--g3d-line);
+  background:var(--g3d-bg);
+  color:var(--g3d-ink);
+  width:100%;
+  max-width:100%;
+}
+.gsim-days{display:flex;gap:6px;flex-wrap:wrap}
+#garden-3d .gsim-days button{
+  font:650 13px/1 system-ui,sans-serif;
+  min-height:40px;
+  padding:6px 10px;
+  border-radius:9px;
+  border:1px solid var(--g3d-line);
+  background:var(--g3d-bg);
+  color:var(--g3d-ink);
+  cursor:pointer;
+  margin:0;
+}
+#garden-3d .gsim-days button[aria-pressed=true]{
+  background:var(--g3d-accent);
+  color:#fff;
+  border-color:transparent;
+}
+.gsim-cta-row{display:flex;gap:8px;flex-wrap:wrap}
+.gsim-cta-row button{flex:1 1 130px}
+
+/* ---- Bottom Full-Width Scientific Report ---- */
+.gsim-report{
+  margin-top:16px;
+  display:grid;
+  gap:14px;
+}
+.gsim-verdict{
+  padding:14px 16px;
+  border-radius:16px;
+  border:1.5px solid var(--g3d-line);
+  background:var(--g3d-card);
+  display:grid;
+  gap:6px;
+}
+.gsim-verdict[data-tier=pass],.gsim-verdict[data-tier=thriving]{border-color:#2d845b;background:rgba(45,132,91,.09)}
+.gsim-verdict[data-tier=warn]{border-color:#d48b28;background:rgba(212,139,40,.10)}
+.gsim-verdict[data-tier=fail]{border-color:#c64a36;background:rgba(198,74,54,.10)}
+.gsim-verdict-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gsim-verdict h3{margin:0;font:700 19px/1.25 Georgia,"Noto Serif SC",serif;color:var(--g3d-ink)}
+.gsim-score-pill{padding:4px 12px;border-radius:999px;font-size:14px;font-weight:800;background:var(--g3d-accent);color:#fff}
+.gsim-verdict[data-tier=warn] .gsim-score-pill{background:#c57b19}
+.gsim-verdict[data-tier=fail] .gsim-score-pill{background:#b83f2b}
+.gsim-verdict p{margin:0;font-size:14.5px;line-height:1.55;color:var(--g3d-ink)}
+
+.gsim-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gsim-metric{
+  padding:11px 12px;
+  border-radius:14px;
+  background:var(--g3d-card);
+  border:1px solid var(--g3d-line);
+  display:grid;
+  gap:4px;
+}
+.gsim-metric small{font-size:12px;color:var(--g3d-muted);font-style:normal}
+.gsim-metric strong{font-size:17px;font-variant-numeric:tabular-nums;color:var(--g3d-ink)}
+.gsim-metric span{font-size:12.5px;color:var(--g3d-muted)}
+
+.gsim-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;align-items:start}
+.gsim-box{
+  padding:14px 16px;
+  border-radius:16px;
+  background:var(--g3d-card);
+  border:1px solid var(--g3d-line);
+  display:grid;
+  gap:10px;
+}
+.gsim-box h4{margin:0;font:700 15.5px/1.3 system-ui,sans-serif;color:var(--g3d-ink)}
+.gsim-chart{width:100%;height:auto;display:block;overflow:visible}
+.gsim-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--g3d-muted)}
+.gsim-legend i{display:inline-block;width:12px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+.gsim-bars{display:grid;gap:9px}
+.gsim-bar-row{display:grid;gap:4px}
+.gsim-bar-head{display:flex;justify-content:space-between;font-size:13px;font-weight:650}
+.gsim-bar-track{height:9px;border-radius:999px;background:var(--g3d-bg);overflow:hidden;border:1px solid var(--g3d-line)}
+.gsim-bar-fill{height:100%;border-radius:999px;background:var(--g3d-accent);transition:width .35s ease}
+.gsim-bar-fill[data-lvl=mid]{background:#d28a24}
+.gsim-bar-fill[data-lvl=low]{background:#c34632}
+
+.gsim-list{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.5}
+.gsim-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.gsim-mile{
+  padding:10px 11px;
+  border-radius:12px;
+  background:var(--g3d-bg);
+  border:1px solid var(--g3d-line);
+  font-size:13px;
+  line-height:1.45;
+}
+.gsim-mile strong{display:block;color:var(--g3d-accent);margin-bottom:2px}
+
+.gsim-refs{
+  padding:12px 16px;
+  border-radius:16px;
+  background:var(--g3d-card);
+  border:1px solid var(--g3d-line);
+}
+.gsim-refs summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:4px 0;color:var(--g3d-ink)}
+.gsim-refs ol{margin:10px 0 4px;padding-left:20px;display:grid;gap:6px;font-size:13px;line-height:1.5;color:var(--g3d-muted)}
+
+@media(max-width:860px){
+  .gsim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gsim-split{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .gsim-grid{grid-template-columns:1fr}
+}
+@media print{
+  .gsim-report,#g3d-sim-side,#g3d-sim-mount{display:none!important}
+}
