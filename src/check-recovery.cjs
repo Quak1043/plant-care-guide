@@ -1,8 +1,11 @@
-// End-to-end verification for the English Plant Recovery Log (js/recovery.js + css/recovery.css)
-// Covers plant profiles, guides, leaf-specks, en-garden.html#recovery, .ics export, dark mode,
-// 320px zero-overflow, check-in updates, recovered state, deletion, and corrupt storage safety.
+// End-to-end verification for the Trilingual Plant Recovery Log v2 (js/recovery.js + css/recovery.css)
+// Covers EN visual checks, ZH/IT plant & guide inline trackers, My garden across ZH/EN/IT,
+// direct creation, .ics export, JSON backup export & safe merge-import, print archive mode,
+// dark mode, 320px zero-overflow, check-in updates, recovered state, deletion & corrupt storage safety.
 const { chromium } = require('playwright-core');
 const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 const assert = require('node:assert/strict');
 
 (async () => {
@@ -19,16 +22,20 @@ const assert = require('node:assert/strict');
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
       page.setDefaultTimeout(5000);
+      await page.addInitScript(() => {
+        window.__rxPrinted = 0;
+        window.print = () => { window.__rxPrinted += 1; };
+      });
       await page.route('**/*', (r) => {
         const u = new URL(r.request().url());
-        const filePath = u.pathname.slice(1);
-        if (u.hostname === 'localhost' && filePath && fs.existsSync(filePath)) {
+        const filePath = u.pathname.slice(1) || 'index.html';
+        if (u.hostname === 'localhost' && fs.existsSync(filePath)) {
           return r.fulfill({ path: filePath });
         }
         return r.abort();
       });
 
-      // 1. Start a recovery log on a plant profile (Pothos)
+      // 1. Start a recovery log on EN plant profile (Golden pothos)
       await page.goto('http://localhost/en-plant-pothos.html#visual-check');
       await page.evaluate(() => localStorage.clear());
       await page.reload();
@@ -65,35 +72,65 @@ const assert = require('node:assert/strict');
       assert.ok((await page.locator('#recovery').textContent()).includes('Desk English Ivy'));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow on leaf-specks at ${width}`);
 
-      // 3. Verify guide page injects .rx-plan cleanly
-      await page.goto('http://localhost/en-watering-guide.html#visual-check');
-      const guideCase = page.locator('#visual-check .vc-case').first();
-      await guideCase.locator(':scope > summary').click();
-      await guideCase.locator('details').first().locator('summary').click();
-      assert.equal(await guideCase.locator('.rx-plan button.rx-primary').first().isVisible(), true);
+      // 3. Cross-language continuity: ZH & IT plant/guide pages show inline tracker + shared Pothos record
+      await page.goto('http://localhost/plant-pothos.html');
+      assert.equal(await page.locator('.rx-plan--inline button.rx-primary').isVisible(), true, `ZH plant inline tracker missing at ${width}`);
+      assert.ok((await page.locator('#recovery').textContent()).includes('Golden pothos'), 'ZH pothos should show cross-language recovery log');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow on ZH pothos at ${width}`);
 
-      // 4. Open en-garden.html#recovery and verify both logs, check-in update, .ics download, dark mode & delete
+      await page.goto('http://localhost/watering-guide.html');
+      assert.equal(await page.locator('.rx-plan--inline button.rx-primary').isVisible(), true, `ZH guide inline tracker missing at ${width}`);
+
+      await page.goto('http://localhost/it-plant-pothos.html');
+      assert.equal(await page.locator('.rx-plan--inline button.rx-primary').isVisible(), true, `IT plant inline tracker missing at ${width}`);
+      assert.ok((await page.locator('#recovery').textContent()).includes('Golden pothos'), 'IT pothos should show cross-language recovery log');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow on IT pothos at ${width}`);
+
+      await page.goto('http://localhost/it-watering-guide.html');
+      assert.equal(await page.locator('.rx-plan--inline button.rx-primary').isVisible(), true, `IT guide inline tracker missing at ${width}`);
+
+      // 4. Open en-garden.html#recovery: verify both logs, dark mode, JSON export, print archive, .ics
       await page.goto('http://localhost/en-garden.html#recovery');
       await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
       const cards = page.locator('#recovery article');
       assert.equal(await cards.count(), 2, 'Expected 2 recovery logs in My garden');
       assert.equal(await page.locator('#recovery a[href*="en-plant-pothos.html"]').count(), 1);
       assert.equal(await page.locator('#recovery a[href*="en-leaf-specks.html"]').count(), 1);
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow on garden at ${width}`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow on en-garden at ${width}`);
 
-      // 5. Download .ics for the first card and validate intact RFC 5545 fields
-      const [download] = await Promise.all([
+      // 5. Export JSON backup & verify valid payload
+      const [jsonDl] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator('#rx-export').click(),
+      ]);
+      const jsonPath = await jsonDl.path();
+      const backupObj = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+      assert.equal(backupObj.version, 1);
+      assert.equal(backupObj.records.length, 2);
+
+      // 6. Test Print recovery archive mode (reveals #recovery, hides #sitter-sheet)
+      await page.locator('#rx-print').click();
+      assert.equal(await page.evaluate(() => window.__rxPrinted), 1);
+      assert.equal(await page.evaluate(() => document.body.classList.contains('rx-printing')), true);
+      await page.emulateMedia({ media: 'print' });
+      assert.equal(await page.locator('#recovery').isVisible(), true, 'Recovery archive should be visible in rx-printing mode');
+      assert.equal(await page.locator('#sitter-sheet').isVisible(), false, 'Sitter sheet should hide during recovery print');
+      await page.emulateMedia({ media: 'screen' });
+      await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+      assert.equal(await page.evaluate(() => document.body.classList.contains('rx-printing')), false);
+
+      // 7. Download .ics for first card & verify intact RFC 5545 fields
+      const [icsDl] = await Promise.all([
         page.waitForEvent('download'),
         cards.first().locator('button', { hasText: 'Calendar (.ics)' }).click(),
       ]);
-      const icsPath = await download.path();
-      const icsText = fs.readFileSync(icsPath, 'utf8');
-      assert.ok(icsText.includes('BEGIN:VCALENDAR'), 'Missing BEGIN:VCALENDAR');
-      assert.match(icsText, /DTSTART;VALUE=DATE:\d{8}/, 'DTSTART line was broken');
-      assert.ok(icsText.includes('SUMMARY:Plant review - '), 'Missing SUMMARY');
-      assert.ok(icsText.includes('END:VCALENDAR'), 'Missing END:VCALENDAR');
+      const icsText = fs.readFileSync(await icsDl.path(), 'utf8');
+      assert.ok(icsText.includes('BEGIN:VCALENDAR'));
+      assert.match(icsText, /DTSTART;VALUE=DATE:\d{8}/);
+      assert.ok(icsText.includes('SUMMARY:Plant review - '));
+      assert.ok(icsText.includes('END:VCALENDAR'));
 
-      // 6. Add a follow-up check-in and mark second card as Recovered
+      // 8. Add check-in & mark Recovered
       await cards.first().locator('button.rx-primary').click();
       await page.locator('dialog.rx-modal select[name="state"]').selectOption('Improving');
       await page.locator('dialog.rx-modal textarea[name="note"]').fill('No new specks on paper test.');
@@ -102,23 +139,55 @@ const assert = require('node:assert/strict');
 
       await page.locator('#recovery article').last().locator('button.rx-primary').click();
       await page.locator('dialog.rx-modal select[name="state"]').selectOption('Recovered');
-      assert.equal(await page.locator('dialog.rx-modal input[name="due"]').isDisabled(), true, 'Due date should disable when Recovered');
+      assert.equal(await page.locator('dialog.rx-modal input[name="due"]').isDisabled(), true);
       await page.locator('dialog.rx-modal button.rx-primary').click();
       assert.ok((await page.locator('#recovery').textContent()).includes('Recovered'));
 
-      // 7. Delete one record via confirm dialog
+      // 9. Delete one record, then restore via safe merge-import (plus verify corrupt import rejected safely)
       page.once('dialog', (d) => d.accept());
       await page.locator('#recovery article').first().locator('button', { hasText: 'Delete' }).click();
       assert.equal(await page.locator('#recovery article').count(), 1);
 
-      // 8. Corrupt storage safety: shows warning without throwing or overwriting
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rx-test-'));
+      const validFile = path.join(tmpDir, 'valid.json');
+      const badFile = path.join(tmpDir, 'bad.json');
+      fs.writeFileSync(validFile, JSON.stringify(backupObj));
+      fs.writeFileSync(badFile, '{not valid json');
+
+      await page.locator('#rx-import-file').setInputFiles(badFile);
+      await page.waitForFunction(() => document.querySelector('#rx-status')?.textContent.includes('Invalid backup'));
+      assert.equal(await page.locator('#recovery article').count(), 1, 'Corrupt import must not touch existing records');
+
+      await page.locator('#rx-import-file').setInputFiles(validFile);
+      await page.waitForFunction(() => document.querySelector('#rx-status')?.textContent.includes('Imported 2'));
+      assert.equal(await page.locator('#recovery article').count(), 2, 'Merge-import should restore deleted record without duplicating existing one');
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+
+      // 10. ZH & IT My Garden direct "+ New recovery log" creation + localized links at 320px
+      await page.goto('http://localhost/garden.html#recovery');
+      assert.equal(await page.locator('#recovery article').count(), 2);
+      await page.locator('#rx-new').click();
+      await page.locator('dialog.rx-modal input[name="plant"]').fill('客厅龟背竹');
+      await page.locator('dialog.rx-modal select[name="topic"]').selectOption('yellow');
+      await page.locator('dialog.rx-modal textarea[name="note"]').fill('控水并移近散射光窗边');
+      await page.locator('dialog.rx-modal button.rx-primary').click();
+      assert.equal(await page.locator('#recovery article').count(), 3);
+      assert.ok((await page.locator('#recovery').textContent()).includes('客厅龟背竹'));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow on ZH garden at ${width}`);
+
+      await page.goto('http://localhost/it-garden.html#recovery');
+      assert.equal(await page.locator('#recovery article').count(), 3);
+      assert.equal(await page.locator('#recovery a[href*="it-plant-pothos.html#care-case"]').count(), 1);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow on IT garden at ${width}`);
+
+      // 11. Corrupt storage safety: shows warning without throwing or overwriting
       await page.evaluate(() => localStorage.setItem('plant-care.recovery.v1', '{broken-json'));
       await page.reload();
-      assert.ok((await page.locator('#recovery').textContent()).includes('Storage unavailable'));
+      assert.ok((await page.locator('#recovery').textContent()).includes('non disponibile'));
       assert.equal(await page.evaluate(() => localStorage.getItem('plant-care.recovery.v1')), '{broken-json');
 
       assert.deepEqual(errors, [], `Page errors at ${width}: ${errors.join('; ')}`);
-      console.log(`recovery ${width}px passed`);
+      console.log(`recovery ${width}px (ZH/EN/IT + JSON + print) passed`);
       await ctx.close();
     }
   } finally {

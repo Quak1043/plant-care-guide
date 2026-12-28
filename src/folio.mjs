@@ -141,8 +141,8 @@ export async function publishLayout(root,built,plants,pages,categories){
   const page=readingPaths(discover(plant?profileNotes(rendered,plant,i):rendered,id,i),id,i,url,name,t);
   const linked=guideDepth(caseLinks(checkRoutes(page,id,i,url,t),id,i,name,url,t,topics[i]),{id,isArticle:Boolean(current),i,t,url});
   const output=mobile(compareGuide(categoryDepth(checkpoint(plantDepth(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),{plant,plants,i,t,name,url}),{id,i,t,rows,url,name,plants,questions}),{id,i,t,url}),id,i),id,plant||current,t);
-  let final=i===1?finder(output,id,name):output;
-  if(i===1 && (id==='garden'||id==='leaf-specks'||output.includes('class="vc-case"'))){
+  let final=finder(output,{id,i,name,plants,articles,questions});
+  if(id==='garden'||(i===1&&(id==='leaf-specks'||output.includes('class="vc-case"')))||(i!==1&&(Boolean(plant)||Boolean(current)))){
     final=final.replace('</head>','<link rel="stylesheet" href="css/recovery.css"><script defer src="js/recovery.js"></script></head>');
   }
   await writeFile(path,final);

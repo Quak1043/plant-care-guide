@@ -3,10 +3,12 @@
 .rx [hidden],.rx[hidden]{display:none!important}
 .rx button,.rx input,.rx textarea,.rx select{font:inherit;min-height:46px;padding:10px 12px;border:1px solid var(--line,#becdbd);border-radius:11px;color:inherit;background:var(--paper,#fff);box-sizing:border-box;max-width:100%;margin:0}
 .rx button{font-weight:650;cursor:pointer}
-.rx button:hover{filter:brightness(.93)}
+.rx button:hover:not(:disabled){filter:brightness(.93)}
+.rx button:disabled{opacity:.5;cursor:not-allowed}
 .rx button.rx-primary{background:var(--accent);color:white;border-color:transparent}
 .rx :focus-visible,.rx article:focus-visible{outline:3px solid #c28636;outline-offset:2px}
 .rx-plan{background:var(--soft);margin:12px 8px;padding:12px;border-radius:12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.rx-plan--inline{margin:16px auto;max-width:68ch;padding:14px 16px;border:1px solid var(--line,#becdbd)}
 .rx-plan strong,.rx-date,.rx-due{font-size:14px;letter-spacing:.02em}
 .rx-modal{width:min(460px,94vw);max-width:94vw;max-height:92dvh;background:var(--paper,#fff);color:var(--ink,#183c2c);border:1px solid var(--line,transparent);border-radius:22px;padding:18px;margin:auto;overscroll-behavior:contain}
 .rx-modal::backdrop{background:#071d18a8}
@@ -20,6 +22,9 @@ body:has(.rx-modal[open]){overflow:hidden}
 .rx-modal p,.rx-book p{margin:2px 0;font:inherit}
 .rx-modal small,.rx-book small{display:block;font:14px/1.45 system-ui;color:inherit}
 .rx-book{margin:18px 0;padding:clamp(12px,3vw,24px);background:var(--soft);border-radius:20px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.rx-toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.rx-status{margin:0;font-size:14px;font-weight:600;min-height:1.2em}
+.rx-status:empty{display:none}
 .rx-book article{background:var(--paper,#fff);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
 .rx-book h3{margin:0;font-size:21px}
 .rx-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -28,5 +33,19 @@ body:has(.rx-modal[open]){overflow:hidden}
 [data-theme=dark] .rx-due{background:#5c3410;color:#ffe6bf}
 .rx-book summary{cursor:pointer;padding:12px 0}
 .rx-book details p{padding:9px 0;border-top:1px solid var(--line,#ccc)}
-@media(max-width:500px){.rx-actions button{flex:1 1 100%}}
-@media print{.rx-plan button,.rx-modal,.rx-book{display:none!important}}
+@media(max-width:500px){.rx-actions button,.rx-toolbar button{flex:1 1 100%}}
+@media print{
+  .rx-plan,.rx-modal,.rx-book{display:none!important}
+  body.rx-printing header,body.rx-printing footer,body.rx-printing .mast,body.rx-printing .skip-link,
+  body.rx-printing .page-header,body.rx-printing .topic-nav,body.rx-printing .garden-dash,
+  body.rx-printing .garden-rooms,body.rx-printing .log-tools,body.rx-printing #sitter-sheet,
+  body.rx-printing #plan,body.rx-printing #schedule,body.rx-printing #mix,body.rx-printing #saved,
+  body.rx-printing #loading,body.rx-printing .kit,body.rx-printing .pair,
+  body.rx-printing main>h1,body.rx-printing main>p,body.rx-printing main>details,body.rx-printing main>h2,
+  body.rx-printing main>form,body.rx-printing main>ul,body.rx-printing .garden>section:not(#recovery),
+  body.rx-printing .garden>div:not(#recovery),body.rx-printing .garden>form,body.rx-printing .garden>ul,
+  body.rx-printing .rx-toolbar,body.rx-printing .rx-actions,body.rx-printing .rx-status,
+  body.rx-printing .rx-src-link{display:none!important}
+  body.rx-printing .rx-book{display:grid!important;background:#fff!important;padding:0!important;margin:0!important;color:#000!important}
+  body.rx-printing .rx-book article{border:1px solid #888;break-inside:avoid;background:#fff!important;color:#000!important}
+}
