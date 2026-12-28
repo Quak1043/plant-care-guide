@@ -6,15 +6,30 @@ const p=await b.newPage({viewport:{width,height:844},javaScriptEnabled:width!==3
 p.on('pageerror',e=>console.log(width,e.message));await p.route('**/*',r=>{let u=new URL(r.request().url()),path=u.pathname.slice(1);if(u.hostname!=='localhost'||!fs.existsSync(path))return r.abort();return r.fulfill({path})})
 const assert=require('node:assert/strict')
 p.setDefaultTimeout(4000)
-for(const slug of ['pothos-yellow','pothos-rescue','repotting-guide']){
+const slugs=Object.keys(JSON.parse(fs.readFileSync('src/data/guide-depth.json','utf8')))
+for(const slug of slugs){
  await p.goto('http://localhost/en-'+slug+'.html#visual-check')
+ if(slug==='leaf-specks'){
+  await p.goto('http://localhost/en-leaf-specks.html#yellow-spots')
+  const rows=p.locator('#yellow-spots summary')
+  assert.equal(await rows.count(),3)
+  for(const row of await rows.all())await row.press('Enter')
+  assert.equal(await p.locator('#yellow-spots details[open]').count(),3)
+  continue
+ }
  const box=p.locator('#visual-check'),cases=box.locator('.vc-case')
  assert.equal(await cases.count(),3)
- if(process.env.VISUAL_PREVIEW && width===320)await box.screenshot({path:'_build/shots/'+slug+'-closed.png'})
+ const preview=process.env.VISUAL_PREVIEW && ['watering-guide','lighting-guide','pest-article'].includes(slug)
+ if(preview && width!==390)await box.screenshot({path:'_build/shots/'+slug+width+'-closed.png'})
  for(const card of await cases.all()){
   const top=card.locator(':scope > summary')
   if(width<500)await top.tap()
   else await top.press('Enter')
+  const photo=top.locator('img')
+  if(await photo.count()){
+   await photo.evaluate(img=>img.decode())
+   assert(await photo.evaluate(img=>img.naturalWidth>0))
+  }
   assert.equal(await card.locator('details').count(),2)
   for(const choice of await card.locator('details').all()){
    const control=choice.locator('summary')
@@ -23,10 +38,13 @@ for(const slug of ['pothos-yellow','pothos-rescue','repotting-guide']){
    assert.equal(await card.locator('details[open]').count(),1)
    const link=choice.locator('a')
    assert(await link.isVisible())
+   if(['watering-guide','lighting-guide','pest-article'].includes(slug)){
+    assert(await link.evaluate(a=>!!document.querySelector(a.hash) || a.pathname!==location.pathname))
+   }
    const dest=new URL(await link.getAttribute('href'),p.url())
    assert(fs.readFileSync(dest.pathname.slice(1),'utf8').includes('id="'+dest.hash.slice(1)+'"'),dest.href)
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-   if(process.env.VISUAL_PREVIEW && width===320 && slug==='repotting-guide')await box.screenshot({path:'_build/shots/pot-open.png'})
+   if(preview && width===320 && slug==='watering-guide' && dest.hash==='#journal')await box.screenshot({path:'_build/shots/water-open.png'})
   }
   await top.press('Enter')
  }

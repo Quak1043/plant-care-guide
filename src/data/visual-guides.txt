@@ -1,0 +1,108 @@
+watering-guide|Does this pot need water?|For pots with drainage, compare two signs before you pour.
+Dry surface|Is the mix below still damp?|Damp below|Wait. A dry crust can hide a wet root ball.|Dry below|Lift the pot and compare its weight with the last time you watered.
+Skewer test|What sticks to a clean wooden skewer near the rim?|Dark damp crumbs|Hold off. Check again when the pot feels lighter.|Almost nothing|Try a second spot. If the pot is light and the plant is due, water slowly and let it drain.
+Pot weight|How does it compare with the same pot after draining?|Still heavy|Record a skipped watering. Empty the saucer and inspect drainage if wilting persists.|Much lighter|Confirm the centre has dried to the level this species needs. Log the reading before watering.
+lighting-guide|What reaches the leaves?|Check at leaf height during the brightest part of the day.
+Stretched stems|Can you see open sky from the newest leaves?|Mostly wall|Move closer to a bright opening in small steps and compare the next two leaf gaps.|Open sky|Compare light across the whole day. A bright moment can hide long hours in shade.
+Shadow test|What does your hand cast on white paper?|Sharp edges|Direct sun reaches this spot. Note the time and duration before moving a shade plant here.|Soft edges|Light is diffuse. Compare the same sheet closer to the window to judge how much the room cuts out.
+Faded patches|Are pale patches confined to sun-facing leaves?|Sunny side only|Try a sheer curtain during the strongest sun. Watch for fresh damage rather than waiting for old scars to fade.|Both sides|Inspect leaf undersides and compare new marks with the spotting guide before darkening the room.
+pest-article|What is on the leaf?|Set the pot apart. Check the same mark in daylight before treating.
+White tufts|Does a damp swab lift a cottony clump at a leaf joint?|Cottony clump|Inspect nearby joints for similar tufts and sticky residue. Keep the pot separate while checking for mealybugs.|Flat ring|Let the leaf dry. If the ring disappears and the tissue is green, compare with dried water marks.
+Moving specks|After tapping over white paper, what moves?|Tiny rounded dots|Use a lens under the leaf. Fine webbing and pale stippling together support a mite check.|Slender insects|Look inside folded growth for silvery scars and black dots. Compare with thrips before choosing treatment.
+Leaf undersides|What remains after a gentle rinse on a sturdy leaf?|Raised bumps|Inspect along veins for attached shells. Compare with scale before scraping anything off.|Flat discolouration|Do not scrub damaged tissue. Photograph the margin and check whether it expands or new spots appear.
+top10-plants|Which plant fits your routine?|Check your room before picking a plant.
+Plant position|Can the leaves see daylight from this spot?|Yes|Match direct sun hours to the plant before buying.|No|Choose a brighter location or plan a grow light first.
+Window space|Can the window open without clipping leaves?|Yes|Leave extra width for the next flush of growth.|No|Measure the open sash and choose a shorter plant or another shelf.
+Time away|Does a small pot dry before you return?|Often|Consider a drought-tolerant plant such as ZZ if the room suits it.|Rarely|Check drainage before choosing a larger pot that holds even more water.
+propagation-guide|Is this cutting ready?|For a trailing vine, check the stem before counting roots.
+Water cutting|Is the submerged stem still firm?|Firm|Keep leaves clear of the water and inspect the node.|Soft|Separate the cutting and look for healthy tissue above the damage.
+Find the node|Is there a joint on the stem below the leaf?|Yes|Keep that joint on the vine cutting. Remove any leaf that would sit underwater.|Only a leaf stalk|For pothos, take a stem section that includes a node.
+First pot|Will the roots fit without bending sharply?|Yes|Make a hole first and ease mix around the roots.|No|Use a deeper planting hole or a slightly deeper pot.
+article-detail|Is this plant ready to come home?|Compare two plants of the same kind at the nursery.
+Growing point|Is the centre firm and intact?|Yes|Inspect the undersides of nearby leaves before choosing.|Soft centre|Choose another specimen and avoid handling nearby plants.
+New leaves|Is damage repeated on the newest leaves?|Repeated|Inspect for pests and distorted growth before buying.|One old scar|Check that newer leaves have opened cleanly.
+First week|Can you keep it apart from your collection?|Yes|Give it suitable light and inspect the joints regularly.|No|Prepare a separate observation spot before bringing it home.
+fertilizer-guide|Is this feed ready to mix?|Use the product label and the actual volume of water.
+Label units|Does the label specify a liquid volume?|Millilitres|Use a dedicated graduated measure matched to the dose.|Grams|Use a suitable scale. A spoonful does not reliably convert mass to volume.
+Measuring the dose|Can you measure the calculated amount accurately?|Yes|Measure into the stated water volume and label the jug.|Too small|Calculate a larger batch at the same ratio if the label allows. Never round up by eye.
+White rim|Does residue keep returning after feeding?|Yes|Pause feeding and review water hardness and accumulated salts.|No|Record the amount and date before planning another feed.
+araceae-guide|How should the vine climb?|Follow the main stem from the soil upwards.
+Attachment point|Is the tie on a moving leaf stalk?|Yes|Release the stalk and find a firm section of main stem.|No|Leave room under the tie for the stem to thicken.
+Pole position|Do aerial roots face the support?|Yes|Keep the growing tip free and guide the next node towards the pole.|No|Adjust the support rather than twisting a mature stem.
+Bending a vine|Does the stem resist gentle movement?|Stiff|Support its current angle and train only new growth.|Flexible|Guide it in a broad curve with a loose soft tie.
+calathea-care|Why are the leaves curling?|Compare the same leaf at two times of day.
+Crisp edges|Are edges dry beside a heater or vent?|Yes|Move out of the air stream and compare the next leaf.|No|Check moisture below the surface before changing humidity.
+Evening movement|Does the leaf flatten again by morning?|Yes|Track the daily movement before adding water.|Still rolled|Check the pot weight and inspect the underside for mites.
+Deposits|Is there a crust on the rim too?|Yes|Review water hardness and feeding history before adding fertiliser.|No|Look for a pattern in sun exposure and drying between waterings.
+succulent-summer|What changed after the heat?|Inspect the centre before moving or watering the pot.
+Wet rosette|Is water trapped between the leaves?|Yes|Tilt gently to drain and let air circulate out of harsh sun.|No|Check the stem base and lower leaves for soft areas.
+Drainage|Is the inner pot standing in water?|Yes|Empty the outer container and let the inner pot drain freely.|No|Check the mix below the surface before assuming heat means thirst.
+Sun-facing mark|Is the patch dry and limited to one side?|Yes|Filter intense afternoon light and photograph the edge.|Soft or spreading|Separate the plant and inspect the base for decay.
+cactus-guide|Which cactus needs attention?|Start with the growth form rather than a fixed watering interval.
+Shape|Does it have flat jointed segments?|Yes|Check whether it is a forest cactus before applying a desert routine.|Round or ribbed|Inspect the newest growth and the dry-down time of the pot.
+Narrow crown|Are spine clusters farther apart at the tip?|Yes|Increase suitable light gradually and track the next growth.|No|Compare firmness at the base before changing water.
+Limp segments|Has dry mix pulled away from the pot wall?|Yes|For a thirsty Christmas cactus, rewet slowly and check that the centre absorbs water.|Still wet|Check drainage and root condition before adding more.
+phalaenopsis-care|What should stay after flowering?|Separate the flower spike from roots and new leaves.
+Spent spike|Is the spike dry along its whole length?|Yes|Trim the dead spike with clean tools, avoiding the crown.|Still green|Check plant vigour before deciding whether to keep it.
+Spike node|Is there a plump node below the last flower?|Yes|A healthy plant may branch here. Keep the node intact if you want to wait.|No|Let the plant focus on leaves and roots rather than forcing a second bloom.
+Bark and roots|Is the bark still wet in the centre?|Yes|Wait before soaking, even if exposed roots look silver.|Dry centre|Check root firmness and bark condition before watering and draining.
+bulb-flower-guide|Is the bulb on schedule?|Follow the requirements for the exact cultivar.
+Rooting|Can you see roots forming?|Yes|Compare progress with the expected cool period before adding warmth.|No|Check bulb firmness and the conditions specified on its packet.
+Chilling period|Was the bulb sold pre-chilled?|Yes|Use the supplier’s remaining indoor growing time.|No|Include any required cold period when working back from the target bloom date.
+Water level|Is the bulb base touching the water?|Yes|Lower the level so only established roots reach the water.|No|Check that growing roots can still reach moisture.
+large-plant-guide|Will a large plant fit here?|Think about moving and draining the plant as well as display.
+Canopy width|Will leaves block a doorway?|Yes|Mark the mature spread on the floor before choosing a spot.|No|Check that both sides of the canopy receive suitable light.
+Planter opening|Can you lift the inner pot straight out?|Yes|Keep a grip gap and test with the empty pot first.|No|Choose a wider opening without a narrow lip.
+Standing water|Can you safely empty the saucer?|Yes|Drain fully after watering and check again for late runoff.|No|Use a suction bulb or an accessible drain tray rather than tipping a heavy pot.
+fiddle-leaf-fig-care|Which leaves are falling?|Note where each fallen leaf grew before changing care.
+Leaf position|Is just one old lower leaf affected?|Yes|Check whether the growing tip remains active and monitor the next leaf.|Several leaves|Check root moisture and recent temperature or light changes together.
+Window side|Did the problem begin after moving the plant?|Yes|Mark the bright side and compare how quickly the pot dries in the new spot.|No|Inspect the backs of affected leaves and check for water trapped below.
+Growing tip|Is new growth opening normally?|Yes|Keep conditions steady and record whether leaf loss slows.|No|Review light and root health before feeding a stressed plant.
+hydroponic-guide|How is the root zone doing?|Look through the vessel before topping it up.
+Root texture|Are the roots firm despite their colour?|Yes|Note the current colour and compare new root tips later.|Soft or slimy|Separate suspect plants and clean the vessel before refilling.
+Jar opening|Can the roots slide out without snagging?|Yes|Mark the waterline so a falling level is easy to spot.|No|Choose a wider vessel before the roots branch further.
+Falling level|Is the water clear and odourless?|Yes|Top up to the established level without submerging extra stem.|No|Inspect roots and replace stale water instead of just topping up.
+aquatic-plant-guide|Is the basket at the right depth?|For a water lily, measure from the crown to the surface.
+Crown depth|Does the measurement match the cultivar label?|Yes|Check light and leaf reach before adjusting height.|Too deep|Raise the basket gradually on a stable support.
+Basket support|Does the basket rock when touched?|Yes|Use a wider stable base before changing water depth.|No|Measure again after the substrate has settled.
+Floating leaves|Do taller plants shade the leaves most of the day?|Yes|Track the shade across the day and find a brighter position if needed.|No|Review the variety’s depth and seasonal growth before adding feed.
+fern-care-guide|Why are frond tips drying?|Check the air and soil where the basket hangs.
+Basket height|Does it feel warmer above the shelf?|Yes|Compare drying time at a lower position away from rising heat.|No|Check airflow and the centre of the root ball.
+Draught test|Does a tissue strip flutter beside the fronds?|Yes|Redirect the vent or shift the basket out of the air stream.|No|Inspect soil moisture before assuming dry air.
+Fast runoff|Is there a gap around a dry root ball?|Yes|Rewet in small passes and confirm the centre takes up water.|No|Check for a wet core and blocked drainage before watering again.
+air-plant-guide|Can this air plant dry safely?|Check the mount and leaf bases before rinsing.
+Mount|Can the plant be removed without damage?|Yes|Take it off the mount for species-appropriate watering.|No|Keep the backing from trapping moisture at the base.
+Flowers|Is the plant in open bloom?|Yes|Keep open flowers dry while wetting the leaves as appropriate.|No|Check how tightly the leaves overlap before rinsing.
+After rinsing|Are droplets still caught in the centre?|Yes|Drain upside down with airflow before remounting.|No|Check the leaf bases once more before returning it to a tight holder.
+snake-soft|Why is the leaf bending?|Follow the crease down to the soil line.
+Leaf base|Is the base soft or translucent?|Yes|Pause watering and inspect for damage below the soil line.|Firm|Check for pressure damage higher up the leaf.
+Crease height|Does it line up with a latch or shelf edge?|Yes|Move the obstacle and check that the crease stays localised.|No|Compare the base of neighbouring leaves and check pot weight.
+Drainage holes|Is the lower mix still wet?|Yes|Empty standing water and check roots if softness spreads.|Dry|Check root firmness before deciding whether the plant can take up water.
+monstera-support|Where should the support go?|Follow one vine at a time from the pot rim.
+Main stem|Does the proposed tie point lead to a single leaf?|Yes|That is a leaf stalk. Move the tie to the main vine.|No|Look for a node and leave the emerging leaf free.
+Leaf sequence|Are the last three leaves on the same stem?|Yes|Compare the spacing and direction of those nodes.|No|Trace each vine separately before positioning the support.
+New leaf|Has the newest leaf hardened yet?|Yes|Compare its width with the previous two and note the light at the tip.|No|Wait for it to expand before judging size or changing the support.
+succulent-collapse|How far has the damage spread?|Look from the lowest leaves towards the centre.
+Lowest leaf|Is it dry and papery rather than wet?|Dry|Check that the stem remains firm before removing a loose spent leaf.|Wet|Separate the pot and inspect the next layer without squeezing the centre.
+Translucent tissue|Does the translucent area reach the stem?|Yes|Inspect the stem for soft tissue and keep the plant isolated.|No|Photograph the edge and watch whether the patch expands.
+Rosette base|Is the exposed tissue firm and clean?|Yes|Let the wound dry before trying to root a suitable healthy rosette.|No|Clean the blade between cuts and reassess whether sound tissue remains.
+orchid-buds|Why are buds dropping?|Compare unopened buds with the oldest flowers.
+Bud stage|Are unopened buds shrinking?|Yes|Check the overnight position and inspect the buds for pests.|Only old blooms|Watch the younger buds before changing watering or feeding.
+Cold glass|Is the spike trapped behind a curtain at night?|Yes|Keep buds on the room side away from cold glass and draughts.|No|Check recent moves and moisture in the middle of the bark.
+Paper test|Do slender specks move on the paper?|Yes|Separate the orchid and inspect folded petals with a lens.|No|Repeat on a different bud and review temperature swings.
+travel-water|Will the setup last while you are away?|Test with the actual pots before leaving.
+Trial run|Does the mix stay wet longer than usual?|Yes|Reduce water delivery and repeat the trial before departure.|No|Compare the dry-down interval with the length of the trip.
+Wick|Is the wick damp all the way to the pot?|Yes|Check the mix after a trial to rule out constant saturation.|No|Wet the wick and check contact at both ends before relying on it.
+Plant sitter|Do all tagged pots dry at the same rate?|No|Group plants by the check they need and mark which ones to skip.|Yes|Leave a moisture check for each group rather than a fixed amount per visit.
+bathroom-light|Can a plant live on this shelf?|Judge the spot with the door in its usual position.
+Daylight|Does daylight reach the leaves with the lamp off?|Yes|Check how much of the day the spot stays bright.|No|Use a suitable grow light or choose a room with daylight.
+Frosted window|Is the shelf much darker than the sill?|Yes|Move the plant nearer the light without pressing leaves against cold glass.|No|Compare light again at a different hour before choosing a species.
+Slow drying|Is the middle still wet after the edge dries?|Yes|Allow airflow and wait before watering again.|No|Check the plant’s moisture needs and the weight of the pot.
+soil-crust|What is the white layer?|Examine a loose sample away from the roots.
+Texture|Is it a hard ring rather than fluffy growth?|Hard ring|Review water hardness and feed residue on the rim.|Fluffy|Check moisture and airflow. Do not treat it as mineral residue without a closer look.
+Water drop test|Do the loose grains hold their shape?|Yes|Compare with perlite in the fresh mix before trying to remove it.|They dissolve|Soluble salts are possible. Check feeding records and the water source.
+Drainage|Does water run freely through the pot?|Yes|For a salt-sensitive plant due for watering, discard runoff rather than letting it soak back.|No|Clear the drainage path before attempting any flush.
+water-cloudy|Why is the jar cloudy?|Keep suspect cuttings separate while you compare.
+Jar bottom|Are leaves or loose debris underwater?|Yes|Remove submerged leaf material and rinse the vessel.|No|Check water clarity against an unused sample.
+Control glass|Does the same water turn cloudy without a cutting?|Yes|Check the water source and vessel before blaming the roots.|No|Inspect submerged nodes and remove loose decaying matter.
+Root texture|Are the discoloured roots firm?|Yes|Replace stale water and track whether the cloudiness returns.|Soft|Isolate the affected cutting and check for a healthy node above the damage.

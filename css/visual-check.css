@@ -8,6 +8,10 @@
 #visual-check summary{display:flex;align-items:center;gap:10px;padding:10px;min-height:48px;cursor:pointer;list-style:none;border-radius:14px;font:650 1rem/1.3 system-ui;overflow-wrap:anywhere}
 #visual-check summary::-webkit-details-marker{display:none}
 #visual-check svg{background:#f5efdf;border-radius:12px;width:60px;height:60px;flex:none}
+#visual-check .vc-photo{width:clamp(68px,23vw,100px);height:auto;flex:none;margin:0;border-radius:10px;display:block}
+#visual-check .vc-case[open]>summary:has(img){flex-wrap:wrap}
+#visual-check .vc-case[open]>summary img{width:100%;max-width:360px;margin:auto}
+#visual-check .vc-case[open]>summary span{max-width:calc(100% - 32px)}
 #visual-check summary::after{content:"+";margin-left:auto;font-size:1.25rem}
 #visual-check details[open]>summary::after{content:"−"}
 #visual-check summary:hover,#visual-check details[open]>summary{background:#6aa97c22}
@@ -25,4 +29,8 @@
   #visual-check .vc-case>summary{flex-direction:column;text-align:center;position:relative;min-height:168px;padding:16px}
   #visual-check .vc-case>summary::after{position:absolute;top:10px;right:12px}
   #visual-check svg{width:80px;height:80px}
+  #visual-check .vc-case>summary:has(img){padding:10px;min-height:0}
+  #visual-check .vc-case>summary .vc-photo{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--wash)}
+  #visual-check .vc-case>summary:has(img)::after{top:16px;right:16px;background:var(--paper);border-radius:50%;width:30px;line-height:30px}
+  #visual-check .vc-case>summary:has(img) span{max-width:100%;min-height:2.6em}
 }

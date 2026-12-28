@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 const checks = {
   'pothos-yellow': ['Which leaf looks familiar?', 'Look at the leaf, then check the pot before watering.', [
     ['limp','Soft and yellow','Is the pot heavy and the mix still wet below the surface?',
@@ -61,13 +62,42 @@ function sketch(kind) {
   return `<svg aria-hidden="true" width="72" height="72" viewBox="0 0 80 80">${art}</svg>`;
 }
 
+const rows=readFileSync(new URL('./data/visual-guides.txt', import.meta.url),'utf8').trim().split(/\r?\n/);
+const destinations={
+  'watering-guide':['#journal','Open watering log'],
+  'lighting-guide':['#lighting-check','Check your light'],
+  'pest-article':['#pest-atlas','Compare pest signs']
+};
+for(let n=0;n<rows.length;n+=4){
+  const [id,title,hint]=rows[n].split('|');
+  if(!hint || checks[id] || rows.length%4)throw Error('Invalid visual guide '+id);
+  const branches=rows.slice(n+1,n+4).map((row,j)=>{
+    const parts=row.split('|');
+    if(parts.length!==6 || parts.some(x=>!x.trim()))throw Error('Incomplete visual check '+id);
+    const [label,question,a,first,b,second]=parts;
+    const special={
+      'lighting-guide:2:1':['en-leaf-specks.html#yellow-spots','Compare spots'],
+      'pest-article:2:1':['en-leaf-specks.html#yellow-spots','Compare spots'],
+      'watering-guide:0:1':['#part-1','Check two depths']
+    };
+    const next=destinations[id] || [j===2?'#part-2':'#part-1',j===2?'See the next step':'Read the guide'];
+    const more=special[id+':'+j+':1'] || destinations[id] || [j===2?'#guide-faq':'#guide-deep',j===2?'Common questions':'See the checklist'];
+    return [j,label,question,[a,first,...next],[b,second,...more]];
+  });
+  checks[id]=[title,hint,branches];
+}
+
 export function visualCheck(html,id,i){
   if(i!==1 || !Object.hasOwn(checks,id))return html;
   const [title,hint,choices]=checks[id];
+  const photos=[...html.matchAll(/<img src="(assets\/field\/[^"]+)"[^>]*alt="([^"]+)"/g)];
   const cards=choices.map(([kind,label,question,...answers])=>{
+    const photo=typeof kind==='number'?photos[kind]:null;
+    if(typeof kind==='number' && !photo)throw Error('Missing guide photo '+id);
+    const icon=photo?`<img class="vc-photo" src="${photo[1]}" alt="${photo[2]}" width="84" height="66" decoding="async">`:sketch(kind);
     const options=answers.map(([answer,step,href,action])=>
       `<details name="answer-${kind}"><summary>${answer}</summary><p>${step}</p><a href="${href}">${action} →</a></details>`).join('');
-    return `<details class="vc-case"><summary>${sketch(kind)}<span>${label}</span></summary><div><h3>${question}</h3>${options}</div></details>`;
+    return `<details class="vc-case"><summary>${icon}<span>${label}</span></summary><div><h3>${question}</h3>${options}</div></details>`;
   }).join('');
   const panel=`<section id="visual-check" aria-labelledby="vc-heading"><small>Choose a picture</small><h2 id="vc-heading">${title}</h2><p>${hint}</p><div class="vc-list">${cards}</div></section>`;
   return html.replace('</head>','<link rel="stylesheet" href="css/visual-check.css"></head>')
