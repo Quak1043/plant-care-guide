@@ -129,6 +129,9 @@ export async function publishLayout(root,built,plants,pages,categories){
          :html.replace(/(<header class="page-header">[\s\S]*?)(<\/div>\s*<\/header>)/,'$1'+tree+'$2');
    if(html.split('id="plant-groups"').length!==2)throw Error('Missing plant directory '+lang);
   }
+  if(i===2 && id==='encyclopedia'){
+   html=html.replace('<label>Cerca in questo elenco', '<details id="casi-pratici"><summary>Foglie arrotolate, boccioli persi o foglie cadute?</summary><ul><li><a href="it-plant-peacock-calathea.html#caso">Calathea: confronta la stessa foglia di sera e al mattino</a></li><li><a href="it-plant-phalaenopsis.html#caso">Phalaenopsis: distingui i boccioli chiusi dai fiori a fine ciclo</a></li><li><a href="it-plant-fiddle.html#caso">Ficus lyrata: controlla cosa è cambiato dopo lo spostamento</a></li></ul></details>$&');
+  }
   const rendered=toolkit(addCalculators(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,name,t),id,i,url,t);
   const page=readingPaths(discover(plant?profileNotes(rendered,plant,i):rendered,id,i),id,i,url,name,t);
   const linked=guideDepth(caseLinks(checkRoutes(page,id,i,url,t),id,i,name,url,t,topics[i]),{id,isArticle:Boolean(current),i,t,url});

@@ -5,6 +5,7 @@
   const countEl = document.getElementById('pet-count');
   const clearBtn = document.getElementById('pet-clear');
   const swapPanel = document.getElementById('pet-swap-panel');
+  const auditPanel = document.getElementById('pet-audit-panel');
   if (!dataEl || !grid || !queryInput) return;
 
   let plants;
@@ -32,6 +33,199 @@
 
   const validStatuses = new Set(['all', 'safe', 'caution', 'toxic']);
   const validLights = new Set(['all', 'low', 'indirect', 'bright']);
+  const auditKey = 'pet:audit:v1';
+  let auditIds = [];
+
+  function loadAudit() {
+    try {
+      const raw = localStorage.getItem(auditKey);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) auditIds = [...new Set(arr.filter((id) => byId.has(id)))].slice(0, 30);
+    } catch {
+      auditIds = [];
+    }
+  }
+
+  function saveAudit() {
+    try {
+      if (auditIds.length) localStorage.setItem(auditKey, JSON.stringify(auditIds));
+      else localStorage.removeItem(auditKey);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function renderAudit() {
+    const selectedSet = new Set(auditIds);
+    for (const btn of grid.querySelectorAll('.pet-audit-toggle')) {
+      const id = btn.dataset.auditId || '';
+      const active = selectedSet.has(id);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.textContent = active
+        ? t('✓ 已在全屋盘点', '✓ In home audit', '✓ Nel controllo')
+        : t('+ 加入全屋盘点', '+ Add to home audit', '+ Aggiungi a controllo casa');
+    }
+    if (!auditPanel) return;
+    if (!auditIds.length) {
+      auditPanel.hidden = true;
+      auditPanel.dataset.count = '0';
+      auditPanel.dataset.toxic = '0';
+      auditPanel.replaceChildren();
+      return;
+    }
+    const items = auditIds.map((id) => byId.get(id)).filter(Boolean);
+    const safeList = items.filter((p) => p.pet === 'safe');
+    const cautionList = items.filter((p) => p.pet === 'caution');
+    const toxicList = items.filter((p) => p.pet === 'toxic');
+
+    auditPanel.hidden = false;
+    auditPanel.dataset.count = String(items.length);
+    auditPanel.dataset.toxic = String(toxicList.length);
+
+    const badge = document.createElement('span');
+    const badgeTone = toxicList.length ? 'autumn' : cautionList.length ? 'summer' : 'spring';
+    badge.className = `cal-season-badge cal-season-badge--${badgeTone}`;
+    badge.textContent = toxicList.length
+      ? t(`发现 ${toxicList.length} 盆有毒植物 · 需移高处或替换`, `${toxicList.length} toxic plant(s) flagged — move high or swap`, `${toxicList.length} pianta/e tossica/he — sposta in alto o sostituisci`)
+      : cautionList.length
+        ? t(`无明确毒性 · ${cautionList.length} 盆需防刺或核对品种`, `No confirmed toxins · ${cautionList.length} caution/spine check`, `Nessuna tossica nota · ${cautionList.length} da verificare`)
+        : t('全屋盘点通过 · 全部为 ASPCA 猫狗无毒品种', 'All clear · 100% ASPCA non-toxic to cats & dogs', 'Tutto sicuro · 100% non tossiche ASPCA');
+
+    const h2 = document.createElement('h2');
+    h2.textContent = t(
+      `我家宠物安全批量盘点（已选 ${items.length} 盆）`,
+      `My Home Pet-Safety Audit (${items.length} plants)`,
+      `Controllo sicurezza piante di casa (${items.length} piante)`
+    );
+
+    const stats = document.createElement('div');
+    stats.className = 'garden-dash';
+    const statRows = [
+      [safeList.length, t('ASPCA 无毒', 'Pet-safe', 'Sicure'), safeList.length ? 'garden-dash-card--today' : ''],
+      [cautionList.length, t('需核对/防刺', 'Caution', 'Cautela'), ''],
+      [toxicList.length, t('对猫狗有毒', 'Toxic', 'Tossiche'), toxicList.length ? 'garden-dash-card--warn' : ''],
+    ];
+    for (const [num, lbl, cls] of statRows) {
+      const box = document.createElement('div');
+      box.className = 'garden-dash-card' + (cls ? ' ' + cls : '');
+      const stg = document.createElement('strong');
+      stg.textContent = String(num);
+      const spn = document.createElement('span');
+      spn.textContent = lbl;
+      box.append(stg, spn);
+      stats.append(box);
+    }
+
+    const chips = document.createElement('div');
+    chips.className = 'sm-batch-pots';
+    for (const item of items) {
+      const chip = document.createElement('span');
+      chip.className = `sm-batch-chip pet-audit-chip--${item.pet}`;
+      const txt = document.createElement('span');
+      txt.textContent = `${item.name} · ${item.petLabel}`;
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'sm-batch-rm';
+      rm.textContent = '×';
+      rm.setAttribute('aria-label', `${t('移除', 'Remove', 'Rimuovi')} ${item.name}`);
+      rm.addEventListener('click', () => {
+        auditIds = auditIds.filter((id) => id !== item.id);
+        saveAudit();
+        renderAudit();
+      });
+      chip.append(txt, rm);
+      chips.append(chip);
+    }
+
+    const notes = [];
+    if (toxicList.length) {
+      const riskBox = document.createElement('article');
+      riskBox.className = 'cal-card diag-avoid';
+      const rh3 = document.createElement('h3');
+      rh3.textContent = t('重点隔离清单（请放到猫狗无法跳及的高处或替换为安全品种）', 'Priority action list (move out of reach or swap)', 'Azioni prioritarie (metti fuori portata o sostituisci)');
+      const rp = document.createElement('p');
+      rp.textContent = toxicList
+        .map((p) => {
+          const bestSwap = (p.swaps || []).map((id) => byId.get(id)?.name).filter(Boolean).slice(0, 2).join(' / ');
+          return `${p.name} (${p.lightLabel})${bestSwap ? t(` → 可换：${bestSwap}`, ` → safe swap: ${bestSwap}`, ` → alternativa: ${bestSwap}`) : ''}`;
+        })
+        .join('；');
+      riskBox.append(rh3, rp);
+      notes.push(riskBox);
+    }
+
+    const plainLines = [
+      `${h2.textContent} — ${badge.textContent}`,
+      ...items.map((p) => `- ${p.name} (${p.latin}): ${p.petLabel} · ${p.lightLabel}`),
+    ];
+
+    const statusLine = document.createElement('span');
+    statusLine.className = 'wl-copy-status';
+    statusLine.setAttribute('role', 'status');
+    statusLine.setAttribute('aria-live', 'polite');
+
+    const actions = document.createElement('div');
+    actions.className = 'wl-action-btns';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.id = 'pet-audit-copy';
+    copyBtn.className = 'pet-swap-btn';
+    copyBtn.textContent = t('复制全屋盘点报告', 'Copy audit report', 'Copia riepilogo');
+    copyBtn.addEventListener('click', async () => {
+      const txt = plainLines.join('\n');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(txt);
+          statusLine.textContent = t('已复制全屋宠物安全盘点报告', 'Home pet-safety audit copied', 'Riepilogo sicurezza copiato');
+          return;
+        }
+      } catch {}
+      statusLine.textContent = txt;
+    });
+
+    const pngBtn = document.createElement('button');
+    pngBtn.type = 'button';
+    pngBtn.id = 'pet-audit-png';
+    pngBtn.className = 'pet-swap-btn';
+    pngBtn.textContent = t('保存 4:5 盘点卡 (PNG)', 'Save 4:5 audit card (PNG)', 'Salva scheda PNG');
+    pngBtn.addEventListener('click', () => {
+      if (!window.plantShareCard) return;
+      const ok = window.plantShareCard.download({
+        filename: `home-pet-audit-${items.length}pots.png`,
+        eyebrow: t('绿植养护指南 · 全屋猫狗安全盘点卡', 'PLANT CARE GUIDE · HOME PET AUDIT', 'GUIDA ALLE PIANTE · CONTROLLO ANIMALI'),
+        title: `${items.length} ${t('盆植物盘点', 'Plants Audited', 'Piante verificate')}`,
+        subtitle: badge.textContent,
+        items: [
+          { tag: t('ASPCA 无毒', 'Safe', 'Sicure'), label: `${safeList.length}`, detail: safeList.map((p) => p.name).join(' · ') || '—' },
+          { tag: t('对猫狗有毒', 'Toxic', 'Tossiche'), label: `${toxicList.length}`, detail: toxicList.map((p) => p.name).join(' · ') || t('无有毒品种', 'None', 'Nessuna') },
+          { tag: t('需核对/防刺', 'Caution', 'Cautela'), label: `${cautionList.length}`, detail: cautionList.map((p) => p.name).join(' · ') || '—' },
+        ],
+        footerNote: t('plant-care-guide.xyz/pet-safety.html · ASPCA 参考', 'plant-care-guide.xyz/en-pet-safety.html · ASPCA ref', 'plant-care-guide.xyz/it-pet-safety.html · ASPCA'),
+      });
+      if (ok) statusLine.textContent = t('已导出 4:5 盘点卡（PNG）', 'Saved 4:5 Audit PNG card', 'Scheda controllo PNG salvata');
+    });
+
+    const printBtn = document.createElement('button');
+    printBtn.type = 'button';
+    printBtn.className = 'pet-swap-btn';
+    printBtn.setAttribute('data-print-sheet', '1');
+    printBtn.textContent = t('打印盘点单', 'Print audit sheet', 'Stampa scheda');
+
+    const clrBtn = document.createElement('button');
+    clrBtn.type = 'button';
+    clrBtn.id = 'pet-audit-clear';
+    clrBtn.className = 'clear-query';
+    clrBtn.textContent = t('清空盘点', 'Clear audit', 'Svuota');
+    clrBtn.addEventListener('click', () => {
+      auditIds = [];
+      saveAudit();
+      renderAudit();
+    });
+
+    actions.append(copyBtn, pngBtn, printBtn, clrBtn, statusLine);
+    auditPanel.replaceChildren(badge, h2, stats, chips, ...notes, actions);
+  }
 
   const state = { q: '', status: 'all', light: 'all', focusId: '' };
 
@@ -207,6 +401,17 @@
     });
   }
 
+  for (const btn of grid.querySelectorAll('.pet-audit-toggle')) {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.auditId || '';
+      if (!byId.has(id)) return;
+      if (auditIds.includes(id)) auditIds = auditIds.filter((x) => x !== id);
+      else auditIds = [...auditIds, id].slice(-30);
+      saveAudit();
+      renderAudit();
+    });
+  }
+
   for (const btn of grid.querySelectorAll('.pet-swap-btn')) {
     btn.addEventListener('click', () => {
       const id = btn.dataset.swapFor || '';
@@ -247,5 +452,7 @@
     // ignore URL parse errors
   }
 
+  loadAudit();
+  renderAudit();
   apply(false);
 })();

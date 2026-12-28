@@ -726,6 +726,9 @@ export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
               t('查看同光照安全替代 →', 'See same-light safe swaps →', 'Vedi alternative sicure →')
             )}</button>`
           : '';
+      const auditBtn = `<button type="button" class="pet-audit-toggle" data-audit-id="${item.id}" aria-pressed="false">${esc(
+        t('+ 加入全屋盘点', '+ Add to home audit', '+ Aggiungi a controllo casa')
+      )}</button>`;
       return `<article class="pet-card" data-id="${item.id}" data-pet="${item.pet}" data-light="${item.light}">
   <div class="pet-card__top">
     <span class="tile-pet tile-pet--${item.pet}">${esc(item.petLabel)}</span>
@@ -734,7 +737,7 @@ export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
   <h3><a href="${item.url}">${esc(item.name)}</a></h3>
   <p class="pet-latin"><i>${esc(item.latin)}</i></p>
   <p class="pet-card__note">${esc(item.note)}</p>
-  ${swapBtn}
+  <div class="pet-card__actions">${auditBtn}${swapBtn}</div>
 </article>`;
     })
     .join('\n');
@@ -782,6 +785,7 @@ export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
   </div>
 </section>
 <section id="pet-swap-panel" class="pet-swap-panel" aria-live="polite" hidden></section>
+<section id="pet-audit-panel" class="cal-spotlight pet-audit-panel" aria-live="polite" hidden></section>
 <section class="hub-section" id="pet-list">
   <h2>${esc(t('50 种常见室内植物猫狗安全清单', 'All 50 houseplants by cat & dog safety', 'Elenco di 50 piante per sicurezza animali'))}</h2>
   <div id="pet-grid" class="pet-grid">
@@ -805,6 +809,7 @@ ${faqs}
   </div>
 </section>
 <script type="application/json" id="pet-safety-data">${JSON.stringify(dataset).replace(/</g, '\\u003c')}</script>
+<script defer src="js/share-card.js"></script>
 <script defer src="js/pet-safety.js"></script>`;
 }
 

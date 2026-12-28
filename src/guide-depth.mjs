@@ -19,71 +19,73 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
 
   const hasExistingFaq = !i && html.includes('"@type": "FAQPage"');
   const checksHtml = entry.checklist.map((row) => `<li>${esc(row[i])}</li>`).join('');
-  const toolCta = id === 'bathroom-light'
-    ? `<p class="depth-swaps"><a href="${url('rooms')}?room=bathroom">${esc(
-        t('按卫生间与暗走廊微气候筛植物 →', 'Filter bathroom & dim-room plants →', 'Filtra piante per bagno e poca luce →')
-      )}</a> · <a href="${url('grow-light')}">${esc(
-        t('补光灯高度与时长计算器 →', 'LED Grow-Light Calculator →', 'Calcolatore lampada LED →')
-      )}</a></p>`
-    : id === 'lighting-guide'
-      ? `<p class="depth-swaps"><a href="${url('window-light')}">${esc(
-          t('用窗向光照匹配器测算你家窗位 →', 'Test your exact window in the Window-Light Plant Matcher →', 'Calcola la tua finestra con lo strumento Luce finestra →')
-        )}</a> · <a href="${url('grow-light')}">${esc(
-          t('补光灯高度与时长计算器 →', 'LED Grow-Light Calculator →', 'Calcolatore lampada LED →')
-        )}</a></p>`
-    : id === 'repotting-guide'
-      ? `<p class="depth-swaps"><a href="${url('repot-check')}">${esc(
-          t('先用换盆时机打分器判断是否真的该换盆 →', 'Score whether your plant is ready to repot →', 'Valuta se è il momento di rinvasare →')
-        )}</a> · <a href="${url('soil-mix')}">${esc(
-          t('生成精准配土升数配方 →', 'Generate potting mix litres →', 'Genera ricetta substrato →')
-        )}</a></p>`
-    : ['succulent-summer', 'cactus-guide', 'phalaenopsis-care', 'araceae-guide'].includes(id)
-      ? `<p class="depth-swaps"><a href="${url('soil-mix')}">${esc(
-          t('用室内植物配土配方生成器按升数算出精准基质比例 →', 'Generate exact potting mix litres & ratios by plant group →', 'Calcola le proporzioni esatte del substrato in litri →')
-        )}</a></p>`
-      : ['pest-article', 'leaf-specks'].includes(id)
-        ? `<p class="depth-swaps"><a href="${url('pests')}">${esc(
-            t('按视觉线索秒查 7 大室内害虫与 3 周宠物安全清除方案 →', 'Match 7 indoor pests by visual clues & get a pet-safe 3-week plan →', 'Identifica 7 parassiti per indizi visivi con piano sicuro in 3 settimane →')
-          )}</a> · <a href="${url('diagnose')}">${esc(
-            t('综合症状诊断向导 →', 'Symptom Diagnosis Wizard →', 'Diagnosi guidata sintomi →')
-          )}</a></p>`
-      : ['pothos-yellow', 'soil-crust'].includes(id)
-        ? `<p class="depth-swaps"><a href="${url('diagnose')}">${esc(
-            t('多症状叠加？用症状与虫害综合诊断向导排序排查 →', 'Multiple symptoms? Run the Interactive Symptom Diagnosis Wizard →', 'Più sintomi insieme? Avvia la Diagnosi guidata sintomi →')
-          )}</a></p>`
-        : id === 'watering-guide'
-          ? `<p class="depth-swaps"><a href="${url('watering-calc')}">${esc(
-              t('用 50 种室内植物浇水周期计算器按花盆材质与季节测算检查间隔 →', 'Estimate your pot’s exact check interval in the 50-Plant Watering Calculator →', 'Calcola il ritmo di controllo con il Calcolatore annaffiature (50 piante) →')
-            )}</a></p>`
-          : ['calathea-care', 'fern-care-guide'].includes(id)
-            ? `<p class="depth-swaps"><a href="${url('humidity')}">${esc(
-                t('用室内植物湿度与 VPD 计算器测暖气/空调房焦边风险 →', 'Check your room’s brown-tip risk in the Humidity & VPD Calculator →', 'Verifica il rischio punte secche con il Calcolatore umidità e VPD →')
-              )}</a></p>`
-            : id === 'propagation-guide'
-              ? `<p class="depth-swaps"><a href="${url('propagate')}">${esc(
-                  t('用 50 种室内植物繁殖与生根时间线规划器查切口晾干与见根天数 →', 'Compute exact callous wait & rooting days in the 50-Plant Propagation Planner →', 'Calcola tempi di cicatrizzazione e radicazione per 50 piante →')
-                )}</a></p>`
-              : id === 'fertilizer-guide'
-                ? `<p class="depth-swaps"><a href="${url('feed-calc')}">${esc(
-                    t('用施肥与 NPK 营养规划器查安全稀释倍率与淋洗周期 →', 'Plan safe NPK ratios, winter holds & flush cadence →', 'Pianifica NPK sicuro, pause invernali e lavaggi →')
-                  )}</a></p>`
-                : id === 'travel-water'
-                  ? `<p class="depth-swaps"><a href="${url('vacation')}">${esc(
-                      t('用出差假期留守养护规划器测续航天数与棉绳导水方案 →', 'Estimate solo vacation survival days & cotton-wick steps →', 'Calcola i giorni di autonomia in vacanza e la guida stoppino →')
-                    )}</a></p>`
-            : id === 'top10-plants'
-              ? `<p class="depth-swaps"><a href="${url('rooms')}">${esc(
-                  t('按卧室/客厅/办公桌/北窗筛选 50 种植物 →', 'Match best plants by room (bedroom, office, hallway) →', 'Trova le migliori piante per ogni stanza →')
-                )}</a> · <a href="${url('quiz')}">${esc(
-                  t('30 秒 5 步选植小测试 →', '30-second 5-Step Plant Quiz →', 'Test in 5 passi →')
-                )}</a></p>`
-            : id === 'article-detail'
-              ? `<p class="depth-swaps"><a href="${url('acclimate')}">${esc(
-                  t('刚买回家的植物怎么过前 30 天？用新株缓苗隔离规划器 →', 'Just brought a new plant home? Run the 30-Day Acclimation Planner →', 'Nuova pianta appena comprata? Usa il Piano primi 30 giorni →')
-                )}</a> · <a href="${url('quiz')}">${esc(
-                  t('5 步选植小测试 →', '5-Step Plant Quiz →', 'Test in 5 passi →')
-                )}</a></p>`
-              : '';
+  const toolRoutes = {
+    'bathroom-light': [
+      [url('rooms') + '?room=bathroom', t('按卫生间与暗走廊微气候筛植物', 'Filter bathroom & dim-room plants', 'Filtra piante per bagno e poca luce')],
+      [url('grow-light'), t('补光灯高度与时长计算器', 'LED Grow-Light Calculator', 'Calcolatore lampada LED')],
+    ],
+    'lighting-guide': [
+      [url('window-light'), t('窗向光照匹配器测算窗位', 'Window-Light Plant Matcher', 'Abbinamento luce finestra')],
+      [url('grow-light'), t('补光灯高度与时长计算器', 'LED Grow-Light Calculator', 'Calcolatore lampada LED')],
+    ],
+    'repotting-guide': [
+      [url('repot-check'), t('换盆时机与安全口径打分器', 'Repotting Readiness Scorer', 'Verifica prontezza rinvaso')],
+      [url('soil-mix'), t('配土配方与多盆采购生成器', 'Potting Mix & Batch Shopping List', 'Ricetta substrato multi-vaso')],
+    ],
+    'succulent-summer': [[url('soil-mix') + '?preset=succulent', t('多肉高颗粒配土配方生成器', 'Succulent Potting Mix Generator', 'Ricetta substrato succulente')]],
+    'cactus-guide': [[url('soil-mix') + '?preset=succulent', t('仙人掌高颗粒配土生成器', 'Cactus Potting Mix Generator', 'Ricetta substrato cactus')]],
+    'phalaenopsis-care': [[url('soil-mix') + '?preset=orchid', t('蝴蝶兰无土松树皮配方生成器', 'Orchid Bark Mix Generator', 'Ricetta corteccia orchidee')]],
+    'araceae-guide': [[url('soil-mix') + '?preset=aroid', t('天南星科粗透气配土生成器', 'Chunky Aroid Mix Generator', 'Ricetta substrato aracee')]],
+    'pest-article': [
+      [url('pests'), t('7 大室内害虫视觉识别与 3 周清除矩阵', '7-Pest Identifier & 3-Week Plan', 'Identificatore 7 parassiti')],
+      [url('diagnose') + '?symptom=pests', t('综合症状诊断向导', 'Symptom Diagnosis Wizard', 'Diagnosi guidata sintomi')],
+    ],
+    'leaf-specks': [
+      [url('pests'), t('7 大室内害虫识别与安全清除矩阵', '7-Pest Identifier & Safe Matrix', 'Identificatore 7 parassiti')],
+      [url('diagnose') + '?symptom=pests', t('综合症状诊断向导', 'Symptom Diagnosis Wizard', 'Diagnosi guidata sintomi')],
+    ],
+    'pothos-yellow': [[url('diagnose'), t('黄叶与症状综合诊断向导', 'Symptom Diagnosis Wizard', 'Diagnosi guidata sintomi')]],
+    'pothos-rescue': [[url('repot-check'), t('烂根换盆应急评估与安全口径', 'Emergency Root-Rot Repot Scorer', 'Valutazione rinvaso emergenza')]],
+    'soil-crust': [
+      [url('feed-calc'), t('NPK 施肥与淋洗除盐霜规划器', 'NPK Fertiliser & Salt-Flush Planner', 'Piano concime e lavaggio sali')],
+      [url('diagnose'), t('症状综合诊断向导', 'Symptom Diagnosis Wizard', 'Diagnosi guidata sintomi')],
+    ],
+    'watering-guide': [[url('watering-calc'), t('50 种室内植物浇水周期计算器', '50-Plant Watering Calculator', 'Calcolatore annaffiature (50 piante)')]],
+    'calathea-care': [[url('humidity'), t('湿度与 VPD 焦边风险计算器', 'Humidity & VPD Risk Calculator', 'Calcolatore umidità e VPD')]],
+    'fern-care-guide': [[url('humidity'), t('湿度与 VPD 干热风险计算器', 'Humidity & VPD Risk Calculator', 'Calcolatore umidità e VPD')]],
+    'propagation-guide': [[url('propagate'), t('50 种室内植物繁殖与生根时间线', '50-Plant Propagation Planner', 'Guida tempi di propagazione')]],
+    'fertilizer-guide': [[url('feed-calc'), t('室内植物施肥与 NPK 营养规划器', 'Fertiliser & NPK Feeding Planner', 'Piano concimazione e NPK')]],
+    'travel-water': [[url('vacation'), t('出差假期室内植物留守规划器', 'Vacation Plant Survival Planner', 'Piano piante in vacanza')]],
+    'top10-plants': [
+      [url('rooms'), t('按卧室/客厅/办公桌/北窗选植物', 'Room-by-Room Plant Planner', 'Guida piante per stanza')],
+      [url('quiz'), t('30 秒 5 步选植小测试', '5-Step Plant Finder Quiz', 'Test scelta pianta in 5 passi')],
+    ],
+    'article-detail': [
+      [url('acclimate'), t('新买植物前 30 天缓苗隔离规划器', 'New Plant 30-Day Acclimation Planner', 'Piano ambientamento 30 giorni')],
+      [url('quiz'), t('5 步选植小测试', '5-Step Plant Finder Quiz', 'Test scelta pianta in 5 passi')],
+    ],
+    'snake-soft': [[url('diagnose') + '?group=succulent', t('软叶与烂根综合诊断向导', 'Succulent & Soft-Leaf Diagnosis', 'Diagnosi foglie molli')]],
+    'succulent-collapse': [[url('diagnose') + '?group=succulent', t('多肉化水与黑腐诊断向导', 'Succulent Collapse Diagnosis', 'Diagnosi marciume succulente')]],
+    'fiddle-leaf-fig-care': [[url('rooms') + '?room=living', t('客厅大型绿植选位与光照匹配', 'Living Room Floor-Plant Planner', 'Guida grandi piante soggiorno')]],
+    'large-plant-guide': [[url('rooms') + '?room=living', t('客厅大型绿植与宠物安全规划', 'Living Room Plant Planner', 'Guida piante per soggiorno')]],
+    'monstera-support': [[url('propagate') + '?plant=plant-monstera', t('龟背竹繁殖与生根时间线', 'Monstera Propagation Timeline', 'Tempi propagazione Monstera')]],
+    'orchid-buds': [[url('acclimate') + '?group=orchid', t('带花苞兰花前 30 天防掉苞缓苗', 'Orchid 30-Day Acclimation Plan', 'Ambientamento orchidee 30 giorni')]],
+    'air-plant-guide': [[url('watering-calc') + '?plant=plant-tillandsia', t('空气凤梨浸泡与晾干周期测算', 'Air Plant Soak Calculator', 'Calcolo immersione Tillandsia')]],
+    'hydroponic-guide': [[url('propagate'), t('50 种植物水插生根与转土时间线', 'Water Propagation Timeline', 'Tempi radicazione in acqua')]],
+    'water-cloudy': [[url('diagnose') + '?group=water', t('水培浑浊与烂根排查向导', 'Hydroponic Troubleshooting Wizard', 'Diagnosi idrocoltura')]],
+    'aquatic-plant-guide': [[url('watering-calc') + '?plant=plant-water-lily', t('水生植物补水与换水节奏', 'Aquatic Care Interval Tool', 'Ritmo cure piante acquatiche')]],
+    'bulb-flower-guide': [[url('calendar'), t('12 个月季节球根与室内养护日历', '12-Month Seasonal Care Calendar', 'Calendario cure mensili')]],
+  };
+  const routeList = toolRoutes[id] || [[url('tools'), t('打开全部 53 款免费养护工具', 'Open all 53 free plant tools', 'Apri tutti i 53 strumenti gratuiti')]];
+  const toolCta = `<p class="depth-swaps">${routeList.map(([href, label]) => `<a href="${href}">${esc(label)} →</a>`).join(' · ')}</p>`;
+  const tldrBlock = `<aside class="guide-tldr" aria-label="${esc(t('10 秒核心结论与配套工具', '10-second summary & companion tool', 'Sintesi rapida in 10 secondi'))}">
+  <p class="guide-tldr__head"><strong>${esc(t('10 秒速查结论', '10-second takeaway', 'In sintesi (10 sec)'))}</strong></p>
+  <ul class="guide-tldr__list">
+    <li><strong>${esc(t('先做这一步：', 'Check this first: ', 'Primo controllo: '))}</strong>${esc(entry.checklist[0][i])}</li>
+    <li><strong>${esc(t('最易踩坑：', 'Avoid this mistake: ', 'Errore da evitare: '))}</strong>${esc(entry.mistakes[i])}</li>
+  </ul>
+  <div class="guide-tldr__cta">${routeList.map(([href, label]) => `<a class="diag-link" href="${href}">${esc(label)} →</a>`).join('')}</div>
+</aside>`;
 
   let faqBlock = '';
   let faqScript = '';
@@ -134,6 +136,11 @@ ${faqHtml}
 </section>`;
 
   let out = html.replace('<section class="case-links">', `${section}\n<section class="case-links">`);
+  if (out.includes('<article class="guide">')) {
+    out = out.replace('<article class="guide">', `${tldrBlock}\n<article class="guide">`);
+  } else if (/<article class="prose(?: quick)?">/.test(out)) {
+    out = out.replace(/<article class="prose(?: quick)?">/, (m) => `${tldrBlock}\n${m}`);
+  }
   if (faqScript) out = out.replace('</head>', `${faqScript}\n</head>`);
   return out;
 }

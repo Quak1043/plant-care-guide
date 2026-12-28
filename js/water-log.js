@@ -44,8 +44,13 @@
   summary.setAttribute('role', 'status');
   summary.hidden = true;
 
+  const trendBox = document.createElement('div');
+  trendBox.id = 'waterTrend';
+  trendBox.className = 'water-trend';
+  trendBox.hidden = true;
+
   controls.append(label, backup, importBtn, importInput);
-  list.before(controls, summary);
+  list.before(controls, summary, trendBox);
 
   filter.onchange = () => display();
   backup.onclick = () => {
@@ -99,6 +104,8 @@
     if (!visible.length) {
       summary.hidden = true;
       summary.textContent = '';
+      trendBox.hidden = true;
+      trendBox.replaceChildren();
       return;
     }
     const today = localToday();
@@ -110,12 +117,18 @@
         : tr(`${ago} 天前`, `${ago}d ago`, `${ago} g fa`);
 
     const singlePot = filter.value || (potNames.length === 1 ? potNames[0] : '');
+    trendBox.hidden = true;
+    trendBox.replaceChildren();
     if (singlePot) {
       const uniqueDays = [...new Set(visible.map((r) => r.day))].sort();
       const gaps = [];
+      const spans = [];
       for (let idx = 1; idx < uniqueDays.length; idx += 1) {
         const diff = dayNumber(uniqueDays[idx]) - dayNumber(uniqueDays[idx - 1]);
-        if (diff > 0) gaps.push(diff);
+        if (diff > 0) {
+          gaps.push(diff);
+          spans.push({ from: uniqueDays[idx - 1].slice(5), to: uniqueDays[idx].slice(5), days: diff });
+        }
       }
       let intervalPart = '';
       if (gaps.length) {
@@ -130,6 +143,46 @@
                 ` · avg interval ${formatNumber(avg)} days (${min}–${max}d)`,
                 ` · intervallo medio ${formatNumber(avg)} giorni (${min}–${max} g)`
               );
+        if (spans.length >= 2) {
+          const recent = spans.slice(-8);
+          const peak = Math.max(...recent.map((s) => s.days), 1);
+          const lastGap = recent[recent.length - 1].days;
+          const delta = Math.round((lastGap - avg) * 10) / 10;
+          const trendNote =
+            delta <= -1.5
+              ? tr(`近期变干加快（最近 ${lastGap} 天，比均值快 ${formatNumber(Math.abs(delta))} 天）`, `Drying faster lately (last ${lastGap}d, ${formatNumber(Math.abs(delta))}d shorter than avg)`, `Asciuga più in fretta (ultimo ${lastGap} g, -${formatNumber(Math.abs(delta))} g rispetto alla media)`)
+              : delta >= 1.5
+                ? tr(`近期变干放缓（最近 ${lastGap} 天，比均值慢 ${formatNumber(delta)} 天）`, `Drying slower lately (last ${lastGap}d, +${formatNumber(delta)}d longer than avg)`, `Asciuga più lentamente (ultimo ${lastGap} g, +${formatNumber(delta)} g rispetto alla media)`)
+                : tr(`干湿节奏稳定（均值 ${formatNumber(avg)} 天）`, `Steady drying rhythm (avg ${formatNumber(avg)}d)`, `Ritmo regolare (media ${formatNumber(avg)} g)`);
+
+          const head = document.createElement('p');
+          head.className = 'water-trend__head';
+          head.textContent = tr('实测浇水间隔趋势：', 'Observed interval trend: ', 'Andamento intervalli: ') + trendNote;
+
+          const bars = document.createElement('div');
+          bars.className = 'water-trend__bars';
+          for (const sp of recent) {
+            const row = document.createElement('div');
+            row.className = 'water-trend__row';
+            const lbl = document.createElement('span');
+            lbl.className = 'water-trend__lbl';
+            lbl.textContent = `${sp.from} → ${sp.to}`;
+            const track = document.createElement('span');
+            track.className = 'water-trend__track';
+            const fill = document.createElement('span');
+            fill.className = 'water-trend__fill';
+            const pct = Math.max(12, Math.round((sp.days / peak) * 100));
+            fill.setAttribute('style', `width:${pct}%`);
+            track.append(fill);
+            const val = document.createElement('strong');
+            val.className = 'water-trend__val';
+            val.textContent = tr(`${sp.days} 天`, `${sp.days}d`, `${sp.days} g`);
+            row.append(lbl, track, val);
+            bars.append(row);
+          }
+          trendBox.replaceChildren(head, bars);
+          trendBox.hidden = false;
+        }
       }
       summary.textContent = tr(
         `${singlePot}：${visible.length} 次检查 · 最近 ${latest}（${agoText}）${intervalPart}`,
@@ -262,6 +315,7 @@
     } catch {
       backup.disabled = false;
       summary.hidden = true;
+      trendBox.hidden = true;
       status.textContent = tr(
         '无法读取本地记录，请检查浏览器的网站存储权限。',
         'Cannot read browser storage',

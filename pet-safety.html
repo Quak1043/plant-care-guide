@@ -245,6 +245,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   </div>
 </section>
 <section id="pet-swap-panel" class="pet-swap-panel" aria-live="polite" hidden></section>
+<section id="pet-audit-panel" class="cal-spotlight pet-audit-panel" aria-live="polite" hidden></section>
 <section class="hub-section" id="pet-list">
   <h2>50 种常见室内植物猫狗安全清单</h2>
   <div id="pet-grid" class="pet-grid">
@@ -256,7 +257,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-pothos.html">绿萝</a></h3>
   <p class="pet-latin"><i>Epipremnum aureum</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-pothos">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-pothos" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-pothos">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-snake" data-pet="toxic" data-light="low">
   <div class="pet-card__top">
@@ -266,7 +267,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-snake.html">虎皮兰</a></h3>
   <p class="pet-latin"><i>Sansevieria trifasciata</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-snake">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-snake" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-snake">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-monstera" data-pet="toxic" data-light="indirect">
   <div class="pet-card__top">
@@ -276,7 +277,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-monstera.html">龟背竹</a></h3>
   <p class="pet-latin"><i>Monstera deliciosa</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-monstera">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-monstera" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-monstera">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-spider" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -286,7 +287,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-spider.html">吊兰</a></h3>
   <p class="pet-latin"><i>Chlorophytum comosum</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-spider" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-fiddle" data-pet="toxic" data-light="bright">
   <div class="pet-card__top">
@@ -296,7 +297,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-fiddle.html">琴叶榕</a></h3>
   <p class="pet-latin"><i>Ficus lyrata</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-fiddle">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-fiddle" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-fiddle">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-succulent" data-pet="caution" data-light="bright">
   <div class="pet-card__top">
@@ -306,7 +307,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-succulent.html">多肉</a></h3>
   <p class="pet-latin"><i>Succulent</i></p>
   <p class="pet-card__note">条目涵盖多个科属，请按具体品种标签核对猫狗安全性。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-succulent">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-succulent" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-succulent">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-lucky-bamboo" data-pet="toxic" data-light="indirect">
   <div class="pet-card__top">
@@ -316,7 +317,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-lucky-bamboo.html">富贵竹</a></h3>
   <p class="pet-latin"><i>Dracaena sanderiana</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-lucky-bamboo">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-lucky-bamboo" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-lucky-bamboo">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-dracaena" data-pet="toxic" data-light="low">
   <div class="pet-card__top">
@@ -326,7 +327,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-dracaena.html">巴西铁树</a></h3>
   <p class="pet-latin"><i>Dracaena fragrans</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-dracaena">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-dracaena" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-dracaena">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-english-ivy" data-pet="toxic" data-light="indirect">
   <div class="pet-card__top">
@@ -336,7 +337,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-english-ivy.html">常春藤</a></h3>
   <p class="pet-latin"><i>Hedera helix</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-english-ivy">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-english-ivy" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-english-ivy">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-bird-of-paradise" data-pet="toxic" data-light="bright">
   <div class="pet-card__top">
@@ -346,7 +347,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-bird-of-paradise.html">天堂鸟</a></h3>
   <p class="pet-latin"><i>Strelitzia reginae</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-bird-of-paradise">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-bird-of-paradise" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-bird-of-paradise">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-zz" data-pet="toxic" data-light="low">
   <div class="pet-card__top">
@@ -356,7 +357,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-zz.html">金钱树</a></h3>
   <p class="pet-latin"><i>Zamioculcas zamiifolia</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-zz">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-zz" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-zz">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-evergreen" data-pet="toxic" data-light="indirect">
   <div class="pet-card__top">
@@ -366,7 +367,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-evergreen.html">万年青</a></h3>
   <p class="pet-latin"><i>Dieffenbachia</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-evergreen">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-evergreen" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-evergreen">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-orchid" data-pet="caution" data-light="indirect">
   <div class="pet-card__top">
@@ -376,7 +377,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-orchid.html">兰花</a></h3>
   <p class="pet-latin"><i>Orchidaceae</i></p>
   <p class="pet-card__note">条目涵盖多个科属，请按具体品种标签核对猫狗安全性。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-orchid">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-orchid" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-orchid">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-fern" data-pet="caution" data-light="low">
   <div class="pet-card__top">
@@ -386,7 +387,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-fern.html">蕨类</a></h3>
   <p class="pet-latin"><i>Fern</i></p>
   <p class="pet-card__note">波士顿蕨、铁线蕨等真蕨对猫狗无毒，但需核对非天门冬属（如文竹/武竹）。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-fern">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-fern" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-fern">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-fortune" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -396,7 +397,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-fortune.html">发财树</a></h3>
   <p class="pet-latin"><i>Pachira aquatica</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-fortune" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-peacock-calathea" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -406,7 +407,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-peacock-calathea.html">孔雀竹芋</a></h3>
   <p class="pet-latin"><i>Calathea makoyana</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-peacock-calathea" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-watermelon-peperomia" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -416,7 +417,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-watermelon-peperomia.html">西瓜皮椒草</a></h3>
   <p class="pet-latin"><i>Peperomia argyraea</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-watermelon-peperomia" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-rubber-plant" data-pet="toxic" data-light="bright">
   <div class="pet-card__top">
@@ -426,7 +427,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-rubber-plant.html">橡皮树</a></h3>
   <p class="pet-latin"><i>Ficus elastica</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-rubber-plant">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-rubber-plant" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-rubber-plant">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-parlor-palm" data-pet="safe" data-light="low">
   <div class="pet-card__top">
@@ -436,7 +437,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-parlor-palm.html">袖珍椰子</a></h3>
   <p class="pet-latin"><i>Chamaedorea elegans</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-parlor-palm" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-hoya" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -446,7 +447,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-hoya.html">球兰</a></h3>
   <p class="pet-latin"><i>Hoya carnosa</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-hoya" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-pachyphytum" data-pet="caution" data-light="bright">
   <div class="pet-card__top">
@@ -456,7 +457,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-pachyphytum.html">桃蛋</a></h3>
   <p class="pet-latin"><i>Graptopetalum amethystinum</i></p>
   <p class="pet-card__note">尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-pachyphytum">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-pachyphytum" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-pachyphytum">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-bear-paw" data-pet="toxic" data-light="bright">
   <div class="pet-card__top">
@@ -466,7 +467,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-bear-paw.html">熊童子</a></h3>
   <p class="pet-latin"><i>Cotyledon tomentosa</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-bear-paw">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-bear-paw" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-bear-paw">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-haworthia" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -476,7 +477,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-haworthia.html">玉露</a></h3>
   <p class="pet-latin"><i>Haworthia cooperi</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-haworthia" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-golden-barrel" data-pet="caution" data-light="bright">
   <div class="pet-card__top">
@@ -486,7 +487,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-golden-barrel.html">金琥</a></h3>
   <p class="pet-latin"><i>Echinocactus grusonii</i></p>
   <p class="pet-card__note">尖刺易造成宠物口腔或爪垫物理刺伤，请摆在猫狗接触不到的位置。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-golden-barrel">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-golden-barrel" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-golden-barrel">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-dragon-bone" data-pet="caution" data-light="bright">
   <div class="pet-card__top">
@@ -496,7 +497,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-dragon-bone.html">量天尺</a></h3>
   <p class="pet-latin"><i>Hylocereus undatus</i></p>
   <p class="pet-card__note">尖刺易造成宠物口腔或爪垫物理刺伤，请摆在猫狗接触不到的位置。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-dragon-bone">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-dragon-bone" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-dragon-bone">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-turtle-back" data-pet="toxic" data-light="indirect">
   <div class="pet-card__top">
@@ -506,7 +507,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-turtle-back.html">龟甲龙</a></h3>
   <p class="pet-latin"><i>Dioscorea elephantipes</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-turtle-back">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-turtle-back" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-turtle-back">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-aloe" data-pet="toxic" data-light="bright">
   <div class="pet-card__top">
@@ -516,7 +517,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-aloe.html">芦荟</a></h3>
   <p class="pet-latin"><i>Aloe vera</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-aloe">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-aloe" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-aloe">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-lithops" data-pet="safe" data-light="bright">
   <div class="pet-card__top">
@@ -526,7 +527,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-lithops.html">生石花</a></h3>
   <p class="pet-latin"><i>Lithops</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-lithops" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-phalaenopsis" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -536,7 +537,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-phalaenopsis.html">蝴蝶兰</a></h3>
   <p class="pet-latin"><i>Phalaenopsis</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-phalaenopsis" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-dendrobium" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -546,7 +547,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-dendrobium.html">石斛兰</a></h3>
   <p class="pet-latin"><i>Dendrobium</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-dendrobium" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-hyacinth" data-pet="toxic" data-light="bright">
   <div class="pet-card__top">
@@ -556,7 +557,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-hyacinth.html">风信子</a></h3>
   <p class="pet-latin"><i>Hyacinthus orientalis</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-hyacinth">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-hyacinth" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-hyacinth">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-jasmine" data-pet="safe" data-light="bright">
   <div class="pet-card__top">
@@ -566,7 +567,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-jasmine.html">茉莉</a></h3>
   <p class="pet-latin"><i>Jasminum sambac</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-jasmine" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-gardenia" data-pet="toxic" data-light="indirect">
   <div class="pet-card__top">
@@ -576,7 +577,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-gardenia.html">栀子花</a></h3>
   <p class="pet-latin"><i>Gardenia jasminoides</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-gardenia">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-gardenia" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-gardenia">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-areca-palm" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -586,7 +587,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-areca-palm.html">散尾葵</a></h3>
   <p class="pet-latin"><i>Dypsis lutescens</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-areca-palm" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-yucca" data-pet="toxic" data-light="bright">
   <div class="pet-card__top">
@@ -596,7 +597,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-yucca.html">荷兰铁</a></h3>
   <p class="pet-latin"><i>Yucca elephantipes</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-yucca">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-yucca" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-yucca">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-water-lily" data-pet="caution" data-light="bright">
   <div class="pet-card__top">
@@ -606,7 +607,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-water-lily.html">睡莲</a></h3>
   <p class="pet-latin"><i>Nymphaea</i></p>
   <p class="pet-card__note">尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-water-lily">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-water-lily" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-water-lily">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-pennywort" data-pet="caution" data-light="bright">
   <div class="pet-card__top">
@@ -616,7 +617,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-pennywort.html">铜钱草</a></h3>
   <p class="pet-latin"><i>Hydrocotyle vulgaris</i></p>
   <p class="pet-card__note">尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-pennywort">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-pennywort" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-pennywort">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-tillandsia" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -626,7 +627,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-tillandsia.html">空气凤梨</a></h3>
   <p class="pet-latin"><i>Tillandsia</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-tillandsia" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-sundew" data-pet="safe" data-light="bright">
   <div class="pet-card__top">
@@ -636,7 +637,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-sundew.html">捕蝇草</a></h3>
   <p class="pet-latin"><i>Dionaea muscipula</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-sundew" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-moss" data-pet="safe" data-light="low">
   <div class="pet-card__top">
@@ -646,7 +647,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-moss.html">白发藓</a></h3>
   <p class="pet-latin"><i>Leucobryum glaucum</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-moss" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-peace-lily" data-pet="toxic" data-light="low">
   <div class="pet-card__top">
@@ -656,7 +657,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-peace-lily.html">白掌</a></h3>
   <p class="pet-latin"><i>Spathiphyllum wallisii</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-peace-lily">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-peace-lily" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-peace-lily">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-christmas-cactus" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -666,7 +667,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-christmas-cactus.html">蟹爪兰</a></h3>
   <p class="pet-latin"><i>Schlumbergera truncata</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-christmas-cactus" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-pilea" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -676,7 +677,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-pilea.html">镜面草</a></h3>
   <p class="pet-latin"><i>Pilea peperomioides</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-pilea" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-jade" data-pet="toxic" data-light="bright">
   <div class="pet-card__top">
@@ -686,7 +687,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-jade.html">玉树</a></h3>
   <p class="pet-latin"><i>Crassula ovata</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-jade">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-jade" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-jade">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-string-of-pearls" data-pet="toxic" data-light="bright">
   <div class="pet-card__top">
@@ -696,7 +697,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-string-of-pearls.html">佛珠</a></h3>
   <p class="pet-latin"><i>Curio rowleyanus</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-string-of-pearls">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-string-of-pearls" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-string-of-pearls">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-heartleaf-philodendron" data-pet="toxic" data-light="low">
   <div class="pet-card__top">
@@ -706,7 +707,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-heartleaf-philodendron.html">心叶蔓绿绒</a></h3>
   <p class="pet-latin"><i>Philodendron hederaceum</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-heartleaf-philodendron">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-heartleaf-philodendron" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-heartleaf-philodendron">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-prayer-plant" data-pet="safe" data-light="indirect">
   <div class="pet-card__top">
@@ -716,7 +717,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-prayer-plant.html">豹纹竹芋</a></h3>
   <p class="pet-latin"><i>Maranta leuconeura</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-prayer-plant" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
 <article class="pet-card" data-id="plant-string-of-hearts" data-pet="caution" data-light="bright">
   <div class="pet-card__top">
@@ -726,7 +727,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-string-of-hearts.html">爱之蔓</a></h3>
   <p class="pet-latin"><i>Ceropegia woodii</i></p>
   <p class="pet-card__note">尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-string-of-hearts">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-string-of-hearts" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-string-of-hearts">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-anthurium" data-pet="toxic" data-light="indirect">
   <div class="pet-card__top">
@@ -736,7 +737,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-anthurium.html">红掌</a></h3>
   <p class="pet-latin"><i>Anthurium andraeanum</i></p>
   <p class="pet-card__note">对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。</p>
-  <button type="button" class="pet-swap-btn" data-swap-for="plant-anthurium">查看同光照安全替代 →</button>
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-anthurium" aria-pressed="false">+ 加入全屋盘点</button><button type="button" class="pet-swap-btn" data-swap-for="plant-anthurium">查看同光照安全替代 →</button></div>
 </article>
 <article class="pet-card" data-id="plant-cast-iron-plant" data-pet="safe" data-light="low">
   <div class="pet-card__top">
@@ -746,7 +747,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   <h3><a href="plant-cast-iron-plant.html">一叶兰</a></h3>
   <p class="pet-latin"><i>Aspidistra elatior</i></p>
   <p class="pet-card__note">对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。</p>
-  
+  <div class="pet-card__actions"><button type="button" class="pet-audit-toggle" data-audit-id="plant-cast-iron-plant" aria-pressed="false">+ 加入全屋盘点</button></div>
 </article>
   </div>
 </section>
@@ -770,6 +771,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
   </div>
 </section>
 <script type="application/json" id="pet-safety-data">[{"id":"plant-pothos","name":"绿萝","latin":"Epipremnum aureum","search":"绿萝 Epipremnum aureum 绿萝 魔鬼藤 黄金葛 pothos 耐阴 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"low","lightLabel":"耐阴","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-pothos.html","swaps":["plant-cast-iron-plant","plant-spider","plant-parlor-palm","plant-dendrobium"]},{"id":"plant-snake","name":"虎皮兰","latin":"Sansevieria trifasciata","search":"虎皮兰 Sansevieria trifasciata 虎皮兰 虎尾兰 千岁兰 snake 耐阴 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"low","lightLabel":"耐阴","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-snake.html","swaps":["plant-cast-iron-plant","plant-hoya","plant-spider","plant-parlor-palm"]},{"id":"plant-monstera","name":"龟背竹","latin":"Monstera deliciosa","search":"龟背竹 Monstera deliciosa 龟背竹 蓬莱蕉 monstera 散射光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-monstera.html","swaps":["plant-fortune","plant-areca-palm","plant-spider","plant-watermelon-peperomia"]},{"id":"plant-spider","name":"吊兰","latin":"Chlorophytum comosum","search":"吊兰 Chlorophytum comosum 吊兰 挂兰 钓兰 spider 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-spider.html","swaps":[]},{"id":"plant-fiddle","name":"琴叶榕","latin":"Ficus lyrata","search":"琴叶榕 Ficus lyrata 琴叶榕 大琴叶榕 fiddle 强光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"bright","lightLabel":"强光","drought":"medium","droughtLabel":"中等耐旱","easy":false,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-fiddle.html","swaps":["plant-fortune","plant-areca-palm","plant-jasmine","plant-spider"]},{"id":"plant-succulent","name":"多肉","latin":"Succulent","search":"多肉 Succulent 多肉植物 多肉 景天科 succulent 强光 需核对或防刺","pet":"caution","petLabel":"需核对或防刺","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"条目涵盖多个科属，请按具体品种标签核对猫狗安全性。","url":"plant-succulent.html","swaps":["plant-lithops","plant-haworthia","plant-watermelon-peperomia","plant-jasmine"]},{"id":"plant-lucky-bamboo","name":"富贵竹","latin":"Dracaena sanderiana","search":"富贵竹 Dracaena sanderiana 富贵竹 转运竹 开运竹 lucky bamboo 散射光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"indirect","lightLabel":"散射光","drought":"low","droughtLabel":"喜湿 / 水养","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-lucky-bamboo.html","swaps":["plant-prayer-plant","plant-watermelon-peperomia","plant-haworthia","plant-tillandsia"]},{"id":"plant-dracaena","name":"巴西铁树","latin":"Dracaena fragrans","search":"巴西铁树 Dracaena fragrans 巴西铁树 香龙血树 巴西木 dracaena 耐阴 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"low","lightLabel":"耐阴","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-dracaena.html","swaps":["plant-fortune","plant-parlor-palm","plant-areca-palm","plant-cast-iron-plant"]},{"id":"plant-english-ivy","name":"常春藤","latin":"Hedera helix","search":"常春藤 Hedera helix 常春藤 洋常春藤 english ivy 散射光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"indirect","lightLabel":"散射光","drought":"low","droughtLabel":"喜湿 / 水养","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-english-ivy.html","swaps":["plant-peacock-calathea","plant-spider","plant-hoya","plant-dendrobium"]},{"id":"plant-bird-of-paradise","name":"天堂鸟","latin":"Strelitzia reginae","search":"天堂鸟 Strelitzia reginae 天堂鸟 鹤望兰 bird of paradise 强光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"bright","lightLabel":"强光","drought":"medium","droughtLabel":"中等耐旱","easy":false,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-bird-of-paradise.html","swaps":["plant-fortune","plant-areca-palm","plant-jasmine","plant-spider"]},{"id":"plant-zz","name":"金钱树","latin":"Zamioculcas zamiifolia","search":"金钱树 Zamioculcas zamiifolia 金钱树 雪铁芋 泽米芋 zz 耐阴 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"low","lightLabel":"耐阴","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-zz.html","swaps":["plant-cast-iron-plant","plant-hoya","plant-spider","plant-parlor-palm"]},{"id":"plant-evergreen","name":"万年青","latin":"Dieffenbachia","search":"万年青 Dieffenbachia 万年青 粉黛万年青 evergreen 散射光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-evergreen.html","swaps":["plant-spider","plant-dendrobium","plant-hoya","plant-fortune"]},{"id":"plant-orchid","name":"兰花","latin":"Orchidaceae","search":"兰花 Orchidaceae 兰花 蝴蝶兰 国兰 orchid 散射光 需核对或防刺","pet":"caution","petLabel":"需核对或防刺","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":false,"note":"条目涵盖多个科属，请按具体品种标签核对猫狗安全性。","url":"plant-orchid.html","swaps":["plant-watermelon-peperomia","plant-tillandsia","plant-christmas-cactus","plant-pilea"]},{"id":"plant-fern","name":"蕨类","latin":"Fern","search":"蕨类 Fern 蕨类 铁线蕨 波士顿蕨 fern 耐阴 需核对或防刺","pet":"caution","petLabel":"需核对或防刺","light":"low","lightLabel":"耐阴","drought":"low","droughtLabel":"喜湿 / 水养","easy":true,"note":"波士顿蕨、铁线蕨等真蕨对猫狗无毒，但需核对非天门冬属（如文竹/武竹）。","url":"plant-fern.html","swaps":["plant-cast-iron-plant","plant-moss","plant-peacock-calathea","plant-spider"]},{"id":"plant-fortune","name":"发财树","latin":"Pachira aquatica","search":"发财树 Pachira aquatica 发财树 瓜栗 马拉巴栗 fortune 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-fortune.html","swaps":[]},{"id":"plant-peacock-calathea","name":"孔雀竹芋","latin":"Calathea makoyana","search":"孔雀竹芋 Calathea makoyana 孔雀竹芋 马克奥竹芋 peacock calathea 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"low","droughtLabel":"喜湿 / 水养","easy":false,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-peacock-calathea.html","swaps":[]},{"id":"plant-watermelon-peperomia","name":"西瓜皮椒草","latin":"Peperomia argyraea","search":"西瓜皮椒草 Peperomia argyraea 西瓜皮椒草 西瓜椒草 watermelon peperomia 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-watermelon-peperomia.html","swaps":[]},{"id":"plant-rubber-plant","name":"橡皮树","latin":"Ficus elastica","search":"橡皮树 Ficus elastica 橡皮树 印度榕 黑金刚 rubber plant 强光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"bright","lightLabel":"强光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-rubber-plant.html","swaps":["plant-fortune","plant-areca-palm","plant-jasmine","plant-spider"]},{"id":"plant-parlor-palm","name":"袖珍椰子","latin":"Chamaedorea elegans","search":"袖珍椰子 Chamaedorea elegans 袖珍椰子 矮生椰子 客厅棕榈 parlor palm 耐阴 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"low","lightLabel":"耐阴","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-parlor-palm.html","swaps":[]},{"id":"plant-hoya","name":"球兰","latin":"Hoya carnosa","search":"球兰 Hoya carnosa 球兰 蜡兰 樱花葛 hoya 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-hoya.html","swaps":[]},{"id":"plant-pachyphytum","name":"桃蛋","latin":"Graptopetalum amethystinum","search":"桃蛋 Graptopetalum amethystinum 桃蛋 桃之卵 醉美人 pachyphytum 强光 需核对或防刺","pet":"caution","petLabel":"需核对或防刺","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离。","url":"plant-pachyphytum.html","swaps":["plant-lithops","plant-haworthia","plant-watermelon-peperomia","plant-jasmine"]},{"id":"plant-bear-paw","name":"熊童子","latin":"Cotyledon tomentosa","search":"熊童子 Cotyledon tomentosa 熊童子 熊掌多肉 bear paw 强光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-bear-paw.html","swaps":["plant-lithops","plant-haworthia","plant-watermelon-peperomia","plant-jasmine"]},{"id":"plant-haworthia","name":"玉露","latin":"Haworthia cooperi","search":"玉露 Haworthia cooperi 玉露 姬玉露 冰灯玉露 haworthia 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-haworthia.html","swaps":[]},{"id":"plant-golden-barrel","name":"金琥","latin":"Echinocactus grusonii","search":"金琥 Echinocactus grusonii 金琥 金虎 象牙球 golden barrel 强光 需核对或防刺","pet":"caution","petLabel":"需核对或防刺","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"尖刺易造成宠物口腔或爪垫物理刺伤，请摆在猫狗接触不到的位置。","url":"plant-golden-barrel.html","swaps":["plant-lithops","plant-haworthia","plant-watermelon-peperomia","plant-jasmine"]},{"id":"plant-dragon-bone","name":"量天尺","latin":"Hylocereus undatus","search":"量天尺 Hylocereus undatus 量天尺 霸王鞭 火龙果苗 dragon bone 强光 需核对或防刺","pet":"caution","petLabel":"需核对或防刺","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"尖刺易造成宠物口腔或爪垫物理刺伤，请摆在猫狗接触不到的位置。","url":"plant-dragon-bone.html","swaps":["plant-lithops","plant-fortune","plant-jasmine","plant-areca-palm"]},{"id":"plant-turtle-back","name":"龟甲龙","latin":"Dioscorea elephantipes","search":"龟甲龙 Dioscorea elephantipes 龟甲龙 象脚薯蓣 turtle back 散射光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"indirect","lightLabel":"散射光","drought":"high","droughtLabel":"极耐旱","easy":false,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-turtle-back.html","swaps":["plant-haworthia","plant-watermelon-peperomia","plant-tillandsia","plant-christmas-cactus"]},{"id":"plant-aloe","name":"芦荟","latin":"Aloe vera","search":"芦荟 Aloe vera 芦荟 库拉索芦荟 不夜城芦荟 aloe 强光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-aloe.html","swaps":["plant-lithops","plant-haworthia","plant-watermelon-peperomia","plant-jasmine"]},{"id":"plant-lithops","name":"生石花","latin":"Lithops","search":"生石花 Lithops 生石花 屁股花 石头花 lithops 强光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":false,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-lithops.html","swaps":[]},{"id":"plant-phalaenopsis","name":"蝴蝶兰","latin":"Phalaenopsis","search":"蝴蝶兰 Phalaenopsis 蝴蝶兰 蝶兰 phalaenopsis 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":false,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-phalaenopsis.html","swaps":[]},{"id":"plant-dendrobium","name":"石斛兰","latin":"Dendrobium","search":"石斛兰 Dendrobium 石斛兰 石斛 铁皮石斛 dendrobium 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":false,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-dendrobium.html","swaps":[]},{"id":"plant-hyacinth","name":"风信子","latin":"Hyacinthus orientalis","search":"风信子 Hyacinthus orientalis 风信子 洋水仙 五色水仙 hyacinth 强光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"bright","lightLabel":"强光","drought":"low","droughtLabel":"喜湿 / 水养","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-hyacinth.html","swaps":["plant-sundew","plant-lithops","plant-jasmine","plant-prayer-plant"]},{"id":"plant-jasmine","name":"茉莉","latin":"Jasminum sambac","search":"茉莉 Jasminum sambac 茉莉花 茉莉 香魂 jasmine 强光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"bright","lightLabel":"强光","drought":"low","droughtLabel":"喜湿 / 水养","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-jasmine.html","swaps":[]},{"id":"plant-gardenia","name":"栀子花","latin":"Gardenia jasminoides","search":"栀子花 Gardenia jasminoides 栀子花 栀子 黄栀子 gardenia 散射光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"indirect","lightLabel":"散射光","drought":"low","droughtLabel":"喜湿 / 水养","easy":false,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-gardenia.html","swaps":["plant-peacock-calathea","plant-spider","plant-hoya","plant-dendrobium"]},{"id":"plant-areca-palm","name":"散尾葵","latin":"Dypsis lutescens","search":"散尾葵 Dypsis lutescens 散尾葵 黄椰子 凤尾竹 areca palm 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-areca-palm.html","swaps":[]},{"id":"plant-yucca","name":"荷兰铁","latin":"Yucca elephantipes","search":"荷兰铁 Yucca elephantipes 荷兰铁 巨丝兰 象脚丝兰 yucca 强光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-yucca.html","swaps":["plant-lithops","plant-fortune","plant-jasmine","plant-areca-palm"]},{"id":"plant-water-lily","name":"睡莲","latin":"Nymphaea","search":"睡莲 Nymphaea 睡莲 子午莲 水浮莲 water lily 强光 需核对或防刺","pet":"caution","petLabel":"需核对或防刺","light":"bright","lightLabel":"强光","drought":"low","droughtLabel":"喜湿 / 水养","easy":true,"note":"尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离。","url":"plant-water-lily.html","swaps":["plant-jasmine","plant-peacock-calathea","plant-sundew","plant-spider"]},{"id":"plant-pennywort","name":"铜钱草","latin":"Hydrocotyle vulgaris","search":"铜钱草 Hydrocotyle vulgaris 铜钱草 金钱草 过路黄 pennywort 强光 需核对或防刺","pet":"caution","petLabel":"需核对或防刺","light":"bright","lightLabel":"强光","drought":"low","droughtLabel":"喜湿 / 水养","easy":true,"note":"尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离。","url":"plant-pennywort.html","swaps":["plant-sundew","plant-lithops","plant-jasmine","plant-prayer-plant"]},{"id":"plant-tillandsia","name":"空气凤梨","latin":"Tillandsia","search":"空气凤梨 Tillandsia 空气凤梨 空气草 铁兰 tillandsia 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-tillandsia.html","swaps":[]},{"id":"plant-sundew","name":"捕蝇草","latin":"Dionaea muscipula","search":"捕蝇草 Dionaea muscipula 捕蝇草 食虫草 维纳斯捕蝇草 sundew 强光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"bright","lightLabel":"强光","drought":"low","droughtLabel":"喜湿 / 水养","easy":false,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-sundew.html","swaps":[]},{"id":"plant-moss","name":"白发藓","latin":"Leucobryum glaucum","search":"白发藓 Leucobryum glaucum 白发藓 苔藓 cushion moss moss 耐阴 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"low","lightLabel":"耐阴","drought":"low","droughtLabel":"喜湿 / 水养","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-moss.html","swaps":[]},{"id":"plant-peace-lily","name":"白掌","latin":"Spathiphyllum wallisii","search":"白掌 Spathiphyllum wallisii 白掌 一帆风顺 白鹤芋 和平百合 peace lily 耐阴 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"low","lightLabel":"耐阴","drought":"low","droughtLabel":"喜湿 / 水养","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-peace-lily.html","swaps":["plant-cast-iron-plant","plant-moss","plant-peacock-calathea","plant-spider"]},{"id":"plant-christmas-cactus","name":"蟹爪兰","latin":"Schlumbergera truncata","search":"蟹爪兰 Schlumbergera truncata 蟹爪兰 圣诞仙人掌 锦上添花 christmas cactus 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-christmas-cactus.html","swaps":[]},{"id":"plant-pilea","name":"镜面草","latin":"Pilea peperomioides","search":"镜面草 Pilea peperomioides 镜面草 翠屏草 一点金 硬币草 pilea 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-pilea.html","swaps":[]},{"id":"plant-jade","name":"玉树","latin":"Crassula ovata","search":"玉树 Crassula ovata 玉树 燕子掌 厚脸皮 玻璃翠 jade 强光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-jade.html","swaps":["plant-jasmine","plant-hoya","plant-lithops","plant-spider"]},{"id":"plant-string-of-pearls","name":"佛珠","latin":"Curio rowleyanus","search":"佛珠 Curio rowleyanus 佛珠 情人泪 珍珠吊兰 绿之铃 string of pearls 强光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":false,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-string-of-pearls.html","swaps":["plant-jasmine","plant-hoya","plant-lithops","plant-spider"]},{"id":"plant-heartleaf-philodendron","name":"心叶蔓绿绒","latin":"Philodendron hederaceum","search":"心叶蔓绿绒 Philodendron hederaceum 心叶蔓绿绒 心叶喜林芋 绿心蔓绿绒 心叶藤 heartleaf philodendron 耐阴 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"low","lightLabel":"耐阴","drought":"medium","droughtLabel":"中等耐旱","easy":true,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-heartleaf-philodendron.html","swaps":["plant-cast-iron-plant","plant-spider","plant-parlor-palm","plant-dendrobium"]},{"id":"plant-prayer-plant","name":"豹纹竹芋","latin":"Maranta leuconeura","search":"豹纹竹芋 Maranta leuconeura 豹纹竹芋 红脉竹芋 祈祷花 兔脚竹芋 prayer plant 散射光 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"indirect","lightLabel":"散射光","drought":"low","droughtLabel":"喜湿 / 水养","easy":false,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-prayer-plant.html","swaps":[]},{"id":"plant-string-of-hearts","name":"爱之蔓","latin":"Ceropegia woodii","search":"爱之蔓 Ceropegia woodii 爱之蔓 心心相印 吊金钱 串心藤 string of hearts 强光 需核对或防刺","pet":"caution","petLabel":"需核对或防刺","light":"bright","lightLabel":"强光","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"尚缺权威猫狗毒理记录或易引起肠胃不适，建议与宠物保持距离。","url":"plant-string-of-hearts.html","swaps":["plant-jasmine","plant-hoya","plant-lithops","plant-spider"]},{"id":"plant-anthurium","name":"红掌","latin":"Anthurium andraeanum","search":"红掌 Anthurium andraeanum 红掌 花烛 安祖花 火鹤花 anthurium 散射光 对猫狗有毒","pet":"toxic","petLabel":"对猫狗有毒","light":"indirect","lightLabel":"散射光","drought":"medium","droughtLabel":"中等耐旱","easy":false,"note":"对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。","url":"plant-anthurium.html","swaps":["plant-spider","plant-dendrobium","plant-hoya","plant-fortune"]},{"id":"plant-cast-iron-plant","name":"一叶兰","latin":"Aspidistra elatior","search":"一叶兰 Aspidistra elatior 一叶兰 蜘蛛抱蛋 箬叶 大叶万年青 cast iron plant 耐阴 对猫狗安全","pet":"safe","petLabel":"对猫狗安全","light":"low","lightLabel":"耐阴","drought":"high","droughtLabel":"极耐旱","easy":true,"note":"对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。","url":"plant-cast-iron-plant.html","swaps":[]}]</script>
+<script defer src="js/share-card.js"></script>
 <script defer src="js/pet-safety.js"></script>
 </div>
 </main>

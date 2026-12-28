@@ -81,7 +81,11 @@ const featured={
 };
 export function discover(html,id,i){
  let title,desc;
- if(id==='index'){
+ if(id==='leaf-specks' && i===1){
+   title='Yellow spots on houseplant leaves: mites, sunburn or leaf spot?';
+   desc='Compare tiny yellow dots, pale patches facing a window and brown spots with yellow edges. Use a white paper test to check for mites before treating.';
+   html=html.replace('<h1>A white paper test for pests</h1>','<h1>What causes yellow spots on houseplant leaves?</h1>');
+ }else if(id==='index'){
    [title,desc]=home[i];
  }else if(featured[id]){
    [title,desc]=featured[id][i];

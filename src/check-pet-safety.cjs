@@ -89,6 +89,19 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.locator('#pet-grid .pet-card:not([hidden])').count(), 50);
       assert.equal(await page.locator('#pet-swap-panel').isHidden(), true);
 
+      // 2b. Home Multi-Plant Pet-Safety Batch Auditor at 320px (add toxic + safe -> verify stats, PNG export & clear)
+      await page.locator('[data-audit-id="plant-monstera"]').click();
+      await page.locator('[data-audit-id="plant-cast-iron-plant"]').click();
+      assert.equal(await page.locator('#pet-audit-panel').isVisible(), true);
+      assert.equal(await page.locator('#pet-audit-panel').getAttribute('data-count'), '2');
+      assert.equal(await page.locator('#pet-audit-panel').getAttribute('data-toxic'), '1');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} pet-audit overflow`);
+      await page.locator('#pet-audit-png').click();
+      const petAuditPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(petAuditPng.startsWith('data:image/png;base64,') && petAuditPng.length > 5000, `${prefix || 'zh'} pet-audit PNG export failed`);
+      await page.locator('#pet-audit-clear').click();
+      assert.equal(await page.locator('#pet-audit-panel').isHidden(), true);
+
       // 3. Plant profile depth section + pre-filled tool strip + clickable FAQs + safe-swap link at 320px
       await page.goto(`http://localhost/${prefix}plant-monstera.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} monstera depth overflow`);
@@ -118,9 +131,11 @@ const { chromium } = require('playwright-core');
       await page.locator('#wl-reset').click();
       assert.equal(new URL(page.url()).search, '');
 
-      // 5. Guide depth section + checklist + clickable FAQs at 320px
+      // 5. Guide 10-second verdict card + depth section + checklist + clickable FAQs at 320px
       await page.goto(`http://localhost/${prefix}lighting-guide.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} lighting-guide depth overflow`);
+      assert.equal(await page.locator('.guide-tldr').count(), 1);
+      assert.ok((await page.locator('.guide-tldr__cta a').count()) >= 1, `${prefix || 'zh'} guide-tldr missing direct tool link`);
       assert.equal(await page.locator('#guide-deep .guide-checklist li').count(), 3);
       assert.equal(await page.locator('#guide-faq details.faq').count(), 3);
       await page.locator('#guide-faq details.faq summary').first().click();

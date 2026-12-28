@@ -71,6 +71,23 @@ const comparisons={
   ]
 };
 export function compareGuide(html,id,i){
+ if(i===1 && id==='leaf-specks'){
+   const key=`<section class="care-check" id="yellow-spots">
+<h2>Which pattern matches your leaf?</h2>
+<p>Check the same mark from both sides in daylight. Photograph it beside a ruler. A whole leaf turning evenly yellow calls for a different check: <a href="en-watering-guide.html">compare pot weight and soil moisture</a>.</p>
+<h3>Many tiny yellow pinpricks</h3>
+<p>Look underneath the dotted area with a magnifier, especially along veins. Fine strands and moving specks make mites more likely. Set the plant apart and <a href="#specks-check">try the white paper test</a>. A single empty sheet cannot rule out mites.</p>
+<h3>A broad pale patch on the window side</h3>
+<p>Did you move the pot into direct sun or take down a curtain? Compare an exposed leaf with one shaded by another leaf. If only exposed tissue has turned pale and papery, filter the strongest sun and <a href="en-lighting-guide.html">check the light at leaf height</a>.</p>
+<h3>A brown centre with a yellow rim</h3>
+<p>Keep the foliage dry and separate the plant if spots are spreading. Compare the photo with the same leaf in two days. A widening edge or fresh spots on nearby leaves warrant a closer look. A yellow rim alone cannot distinguish a bacterial infection from a fungal one. Ask a plant clinic before choosing a treatment.</p>
+<p><strong>Example.</strong> If a pothos has one bleached patch facing the glass and fresh pinpricks on a shaded vine, inspect the vine separately. Moving the pot may reduce sun exposure but will not control mites.</p>
+<p>Further reading: <a href="https://extension.umd.edu/resource/diagnose-indoor-plant-problems">University of Maryland Extension’s indoor plant diagnostic guide</a>.</p></section>`;
+   html=html.replace('<section class="care-check" id="next-check">',key+'$&');
+ }
+ if(i===1 && id==='pest-article'){
+   html=html.replace('<section class="care-check" id="next-check">','<p>Seeing yellow marks instead? <a href="en-leaf-specks.html#yellow-spots">Compare mite stippling, sun damage and spreading leaf spots</a>.</p>$&');
+ }
  if(id==='pothos-yellow'||id==='pothos-rescue'){
    html=html.replace(/<section class="care-check" id="next-check"[\s\S]*?<\/section>/,match=>match+pothosCheck(i));
  }

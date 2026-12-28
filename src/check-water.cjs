@@ -39,16 +39,19 @@ await form.locator('button').click()
 assert.equal((await stored())[0].pot,'Green')
 assert.deepEqual((await stored()).slice(1),rows.slice(1))
 
-// Safe JSON merge import, idempotent dedupe, interval summary, invalid guard & corruption recovery
+// Safe JSON merge import, idempotent dedupe, interval summary, visual trend bars, invalid guard & corruption recovery
 const backupPayload=JSON.stringify([
  {pot:'Monstera',day:'2026-01-06',soil:'Dry 3cm',action:'Watered'},
  {pot:'Monstera',day:'2026-01-13',soil:'Dry 3cm',action:'Watered'},
+ {pot:'Monstera',day:'2026-01-23',soil:'Dry 3cm',action:'Watered'},
  {pot:'BadFuture',day:'2099-01-01',soil:'Dry'}
 ])
 await p.locator('#water-import-file').setInputFiles({name:'water-backup.json',mimeType:'application/json',buffer:Buffer.from(backupPayload)})
 await filter.selectOption('Monstera')
-assert.equal(await list.count(),2)
+assert.equal(await list.count(),3)
 assert.match(await p.locator('#waterSummary').innerText(),/7/)
+assert.equal(await p.locator('#waterTrend').isVisible(),true)
+assert.equal(await p.locator('#waterTrend .water-trend__row').count(),2)
 const beforeDedupe=(await stored()).length
 await p.locator('#water-import-file').setInputFiles({name:'water-backup.json',mimeType:'application/json',buffer:Buffer.from(backupPayload)})
 assert.equal((await stored()).length,beforeDedupe)
