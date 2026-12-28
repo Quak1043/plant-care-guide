@@ -14,6 +14,11 @@
    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===type)));
    if(!q&&!type&&!browse){results.replaceChildren(...initial);get('.dx-status').textContent='';return}
    const matches=rows.filter(r=>(!type||r.plant===(type===1))&&r.texts.some(text=>words.every(w=>text.includes(w))));
+   // An exact species lookup should lead to its profile, ahead of related guides.
+   if(clean(q)){
+     const exact=r=>r.plant && (clean(r.title)===clean(q)||clean(r.key)===clean(q));
+     matches.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+   }
    get('.dx-status').textContent=matches.length?matches.length+' checks found':'No matches. Try a shorter name or clear the filters.';
    results.replaceChildren(...matches.map(r=>{
      const a=initial[0].cloneNode(true),img=a.querySelector('img');

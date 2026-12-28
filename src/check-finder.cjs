@@ -17,6 +17,7 @@ const {chromium}=require('playwright-core'),fs=require('fs'),assert=require('nod
  for(const [query,target] of [['yellow leaves','pothos-yellow'],['root rot','pothos-rescue'],['monstera','plant-monstera'],['brown tips','plant-spider'],['yellow spots','leaf-specks']]){
    await input.fill(query);
    const urls=await links.evaluateAll(as=>as.map(a=>a.href));
+   if(query==='monstera')assert(urls[0].includes('en-plant-monstera.html#visual-check'));
    assert(urls.some(x=>x.includes('/en-'+target+'.html#')),query+' '+urls);
  }
  await input.fill('zzzz');assert.equal(await links.count(),0);
