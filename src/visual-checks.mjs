@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-const checks = {
+export const checks = {
   'pothos-yellow': ['Which leaf looks familiar?', 'Look at the leaf, then check the pot before watering.', [
     ['limp','Soft and yellow','Is the pot heavy and the mix still wet below the surface?',
       ['Yes, still wet','Empty the saucer and hold off watering. If the vine keeps wilting in damp soil, check root firmness.','#pothos-check','Check watering and roots'],

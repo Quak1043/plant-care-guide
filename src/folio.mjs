@@ -1,3 +1,4 @@
+import {finder} from './finder.mjs';
 import {readingPaths,compareGuide} from './reading-paths.mjs';
 import {checkpoint} from './checkpoints.mjs';
 import {checkRoutes} from './check-routes.mjs';
@@ -139,6 +140,7 @@ export async function publishLayout(root,built,plants,pages,categories){
   const rendered=toolkit(addCalculators(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,name,t),id,i,url,t);
   const page=readingPaths(discover(plant?profileNotes(rendered,plant,i):rendered,id,i),id,i,url,name,t);
   const linked=guideDepth(caseLinks(checkRoutes(page,id,i,url,t),id,i,name,url,t,topics[i]),{id,isArticle:Boolean(current),i,t,url});
-  await writeFile(path,mobile(compareGuide(categoryDepth(checkpoint(plantDepth(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),{plant,plants,i,t,name,url}),{id,i,t,rows,url,name,plants,questions}),{id,i,t,url}),id,i),id,plant||current,t));
+  const output=mobile(compareGuide(categoryDepth(checkpoint(plantDepth(plantSearch(linked,{id,plant,plants,i,t,name,url,questions}),{plant,plants,i,t,name,url}),{id,i,t,rows,url,name,plants,questions}),{id,i,t,url}),id,i),id,plant||current,t);
+  await writeFile(path,i===1?finder(output,id,name):output);
  }
 }
