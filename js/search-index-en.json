@@ -569,9 +569,23 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 14 calculators, 11 wizards & 26 checks (51 tools)",
+    "sub": "Tool hub · 14 calculators, 13 wizards & 26 checks (53 tools)",
     "url": "en-tools.html",
-    "keywords": "free tools calculators hub 51 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id embed"
+    "keywords": "free tools calculators hub 53 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id rooms acclimate embed"
+  },
+  {
+    "kind": "tool",
+    "title": "Room-by-room houseplant finder & microclimate planner",
+    "sub": "Tool · Best plants for bedroom, living room, bathroom, office & hallway",
+    "url": "en-rooms.html",
+    "keywords": "best bedroom plants bathroom plants office desk plants living room floor plants kitchen windowsill dim hallway north window low light pet safe rooms"
+  },
+  {
+    "kind": "tool",
+    "title": "New plant first-30-day acclimation & quarantine planner",
+    "sub": "Tool · Should I repot right away? 14-day quarantine & shipped rescue",
+    "url": "en-acclimate.html",
+    "keywords": "new houseplant acclimation quarantine 14 days should i repot right away ikea nursery shipped plant wilted shock mesh plug first 30 days"
   },
   {
     "kind": "tool",

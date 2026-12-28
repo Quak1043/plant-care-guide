@@ -871,6 +871,17 @@ function renderShortcodes(html, ctx) {
     .replace(/\{\{feedCalcHub\}\}/g, () => renderFeedCalcHub(0, (k) => `${k}.html`, (zh) => zh))
     .replace(/\{\{vacationHub\}\}/g, () => renderVacationHub(0, (k) => `${k}.html`, (zh) => zh))
     .replace(/\{\{pestsHub\}\}/g, () => renderPestsHub(0, (k) => `${k}.html`, (zh) => zh))
+    .replace(/\{\{roomsHub\}\}/g, () =>
+      renderRoomsHub(
+        0,
+        (k) => `${k}.html`,
+        (zh) => zh,
+        plants,
+        (id) => plants.find((p) => p.id === id)?.nameZh || id,
+        (p) => p.light
+      )
+    )
+    .replace(/\{\{acclimateHub\}\}/g, () => renderAcclimateHub(0, (k) => `${k}.html`, (zh) => zh))
     .replace(/\{\{breadcrumb\}\}/g, () => renderBreadcrumb(page, site));
 
   out = fill(out, {
@@ -952,6 +963,8 @@ import { renderRepotCheckHub, repotCheckFaqs } from './src/repot-check.mjs';
 import { renderFeedCalcHub, feedCalcFaqs } from './src/feed-calc.mjs';
 import { renderVacationHub, vacationFaqs } from './src/vacation.mjs';
 import { renderPestsHub, pestsFaqs } from './src/pests.mjs';
+import { renderRoomsHub, roomsFaqs } from './src/rooms.mjs';
+import { renderAcclimateHub, acclimateFaqs } from './src/acclimate.mjs';
 import { writeLlmsTxt } from './src/llms.mjs';
 async function main() {
   const site = await readJSON(join(SRC, 'data', 'site.json'));
@@ -1012,6 +1025,8 @@ async function main() {
     if (merged.id === 'feed-calc') merged.faq = feedCalcFaqs(0);
     if (merged.id === 'vacation') merged.faq = vacationFaqs(0);
     if (merged.id === 'pests') merged.faq = pestsFaqs(0);
+    if (merged.id === 'rooms') merged.faq = roomsFaqs(0);
+    if (merged.id === 'acclimate') merged.faq = acclimateFaqs(0);
 
     const canonical = merged.id === 'home' ? `${site.url}/` : `${site.url}/${merged.file}`;
     const ogImageKey = merged.image || 'hero';

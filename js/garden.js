@@ -18,6 +18,7 @@ const addDays = (iso, days) => {
   return dt.toISOString().slice(0, 10);
 };
 const ROOM_LABELS = { '': '全部房间', living: '客厅', bedroom: '卧室', balcony: '阳台 / 窗台', office: '书房 / 办公桌', bathroom: '卫生间' };
+const HEALTH_LABELS = { '': '', thriving: '状态良好', watch: '需留意', recover: '缓苗 / 隔离观察' };
 
 $('recipe').oninput = () => $('recipe').querySelector('output').value = '';
 $('recipe').onsubmit = e => {
@@ -84,8 +85,9 @@ function start(plants) {
     const existing=entries[id];
     $('when').min=localDate();
     $('when').value=existing>=localDate()?existing:'';
-    const info=meta[id]||{room:'',note:''};
+    const info=meta[id]||{room:'',note:'',health:''};
     if($('room'))$('room').value=info.room||'';
+    if($('health'))$('health').value=info.health||'';
     if($('note'))$('note').value=info.note||'';
   }
   const dashBar=el('div','',{id:'garden-summary',className:'garden-dash'});
@@ -151,11 +153,12 @@ function start(plants) {
     } else {
       for (const [id,date] of sorted) {
         const p=byId.get(id);
-        const info=meta[id]||{room:'',note:''};
+        const info=meta[id]||{room:'',note:'',health:''};
         const roomSuffix=info.room?' · '+ROOM_LABELS[info.room]:'';
+        const healthSuffix=info.health?' · '+HEALTH_LABELS[info.health]:'';
         const card=el('article','',{className:'sitter-card'});
         card.append(
-          el('h3', p.nameZh + roomSuffix + (date ? ' · 下次检查：'+date : ' · 按盆土状态检查')),
+          el('h3', p.nameZh + roomSuffix + healthSuffix + (date ? ' · 下次检查：'+date : ' · 按盆土状态检查')),
           el('p', '光照：'+p.light+' · 宠物安全：'+petText(p)),
           el('p', '浇水要点：'+(p.care?.浇水||'土干再浇，避免积水'))
         );
@@ -210,12 +213,13 @@ function start(plants) {
     $('saved').textContent=(writable?'':'存储不可用，修改仅在本页有效。')+'已收藏 '+sorted.length+' 种植物'+(overdueCount?'（'+overdueCount+' 盆已过期）':'');
     for (const [id,date] of visible) {
       const p=byId.get(id);
-      const info=meta[id]||{room:'',note:''};
+      const info=meta[id]||{room:'',note:'',health:''};
       const li=el('li','');
       if(date&&date<todayStr)li.className='garden-item--overdue';
       else if(date===todayStr)li.className='garden-item--today';
       li.append(link(p),' · '+(date?(date<todayStr?'已过期 ':date===todayStr?'今天 ':'')+date:'未安排日期'));
       if(info.room)li.append(' ',el('span',ROOM_LABELS[info.room],{className:'garden-room-tag'}));
+      if(info.health)li.append(' ',el('span',HEALTH_LABELS[info.health],{className:'garden-health-tag garden-health-tag--'+info.health}));
       li.append(button('改期',()=>focusPlant(p),'改期 '+p.nameZh));
       if(date) li.append(button('导出日历',()=>calendar(p,date),'导出日历 '+p.nameZh),button('完成检查',()=>{entries[id]='';save(id);if($('target').value===id)dateForTarget();},'完成检查 '+p.nameZh));
       li.append(
@@ -273,7 +277,7 @@ function start(plants) {
     e.preventDefault();
     const id=$('target').value;
     entries[id]=$('when').value;
-    if(store.setMeta)try{store.setMeta(id,{room:$('room')?.value||'',note:$('note')?.value||''});}catch{}
+    if(store.setMeta)try{store.setMeta(id,{room:$('room')?.value||'',health:$('health')?.value||'',note:$('note')?.value||''});}catch{}
     save(id);
   };
   $('loading').hidden=true;

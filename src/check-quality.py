@@ -599,7 +599,15 @@ def main() -> int:
         ps_cards = ps_html.count('data-pest-card="')
         if 'id="pests-data"' not in ps_html or 'src="js/pests.js"' not in ps_html or '"FAQPage"' not in ps_html or 'class="cal-table ps-table"' not in ps_html or ps_faqs < 4 or ps_cards != 7:
             fail("hubs", f"{prefix}pests.html missing pests-data, script, 7 cards, table, FAQPage JSON-LD or 4 visible FAQs")
-        for app_slug in ("tools", "pet-safety", "window-light", "grow-light", "humidity", "propagate", "repot-check", "feed-calc", "vacation", "pests", "diagnose", "calendar", "soil-mix", "watering-calc", "compare", "quiz", "garden"):
+        rm_html = (ROOT / f"{prefix}rooms.html").read_text("utf8")
+        rm_faqs = rm_html.count('class="faq"')
+        if 'id="rooms-data"' not in rm_html or 'src="js/rooms.js"' not in rm_html or '"FAQPage"' not in rm_html or 'class="cal-table rm-table"' not in rm_html or rm_faqs < 4:
+            fail("hubs", f"{prefix}rooms.html missing rooms-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
+        ac_html = (ROOT / f"{prefix}acclimate.html").read_text("utf8")
+        ac_faqs = ac_html.count('class="faq"')
+        if 'id="acclimate-data"' not in ac_html or 'src="js/acclimate.js"' not in ac_html or '"FAQPage"' not in ac_html or 'class="cal-table ac-table"' not in ac_html or ac_faqs < 4:
+            fail("hubs", f"{prefix}acclimate.html missing acclimate-data, script, table, FAQPage JSON-LD or 4 visible FAQs")
+        for app_slug in ("tools", "pet-safety", "window-light", "grow-light", "humidity", "propagate", "repot-check", "feed-calc", "vacation", "pests", "rooms", "acclimate", "diagnose", "calendar", "soil-mix", "watering-calc", "compare", "quiz", "garden"):
             app_html = (ROOT / f"{prefix}{app_slug}.html").read_text("utf8")
             if '"WebApplication"' not in app_html:
                 fail("webapp-schema", f"{prefix}{app_slug}.html missing WebApplication JSON-LD")
@@ -693,12 +701,12 @@ def main() -> int:
         fail("llms", "missing root llms.txt")
     else:
         llms_txt = llms_path.read_text("utf8")
-        for needle in ("https://plant-care-guide.xyz/en-tools.html", "https://plant-care-guide.xyz/en-grow-light.html", "https://plant-care-guide.xyz/en-humidity.html", "https://plant-care-guide.xyz/en-propagate.html", "https://plant-care-guide.xyz/en-repot-check.html", "https://plant-care-guide.xyz/en-feed-calc.html", "https://plant-care-guide.xyz/en-vacation.html", "https://plant-care-guide.xyz/en-pests.html", "ASPCA"):
+        for needle in ("https://plant-care-guide.xyz/en-tools.html", "https://plant-care-guide.xyz/en-grow-light.html", "https://plant-care-guide.xyz/en-humidity.html", "https://plant-care-guide.xyz/en-propagate.html", "https://plant-care-guide.xyz/en-repot-check.html", "https://plant-care-guide.xyz/en-feed-calc.html", "https://plant-care-guide.xyz/en-vacation.html", "https://plant-care-guide.xyz/en-pests.html", "https://plant-care-guide.xyz/en-rooms.html", "https://plant-care-guide.xyz/en-acclimate.html", "ASPCA"):
             if needle not in llms_txt:
                 fail("llms", f"llms.txt missing expected entry: {needle}")
 
     indexnow_src = (ROOT / "src/indexnow.py").read_text("utf8")
-    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'grow-light'", "'humidity'", "'propagate'", "'repot-check'", "'feed-calc'", "'vacation'", "'pests'", "'tools-embed'", "'share-card'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
+    for tracked in ("'garden-store'", "'pet-safety'", "'window-light'", "'grow-light'", "'humidity'", "'propagate'", "'repot-check'", "'feed-calc'", "'vacation'", "'pests'", "'rooms'", "'acclimate'", "'tools-embed'", "'share-card'", "'diagnose'", "'calendar-guide'", "'soil-mix'", "'watering-calc'", "'compare'", "'quiz'"):
         if tracked not in indexnow_src:
             fail("indexnow-tools", f"src/indexnow.py missing {tracked} in tracked tool scripts")
 

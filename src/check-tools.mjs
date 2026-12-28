@@ -1944,6 +1944,86 @@ for (const lang of ['zh-CN', 'en', 'it']) {
     assert.equal(new URL(psWin.location.href).search, '');
   }
 
+  // Room-by-Room Plant Planner (js/rooms.js)
+  {
+    const rmRoot = new MockElement('main');
+    const rmForm = new MockElement('form', { id: 'rm-form' });
+    const rmRoom = new MockElement('select', { id: 'rm-room', value: 'bedroom' });
+    const rmPet = new MockElement('select', { id: 'rm-pet', value: 'all' });
+    const rmCare = new MockElement('select', { id: 'rm-care', value: 'all' });
+    const rmStatus = new MockElement('output', { id: 'rm-status' });
+    const rmCopy = new MockElement('button', { id: 'rm-copy' });
+    const rmPng = new MockElement('button', { id: 'rm-png' });
+    const rmCopyStatus = new MockElement('span', { id: 'rm-copy-status' });
+    const rmReset = new MockElement('button', { id: 'rm-reset', hidden: true });
+    const rmResult = new MockElement('section', { id: 'rm-result' });
+    const rmData = new MockElement('script', {
+      id: 'rooms-data',
+      textContent: JSON.stringify({
+        rooms: [
+          { id: 'bedroom', label: 'Bedroom', short: 'Bedroom', badge: 'Calm', climate: 'Dry', avoid: 'Wet', bestLights: ['low', 'indirect'], preferSizes: ['medium'], preferDrought: ['high'], preferHumidity: ['low'], picks: ['plant-cast-iron-plant', 'plant-snake'] },
+          { id: 'hallway', label: 'Hallway', short: 'Hallway', badge: 'Low light', climate: 'Dim', avoid: 'Sun', bestLights: ['low'], preferSizes: ['medium'], preferDrought: ['high'], preferHumidity: ['low'], picks: ['plant-cast-iron-plant', 'plant-parlor-palm', 'plant-snake'] },
+        ],
+        plants: [
+          { id: 'plant-cast-iron-plant', name: 'Cast Iron Plant', latin: 'Aspidistra elatior', url: 'en-plant-cast-iron-plant.html', waterUrl: 'en-watering-calc.html', light: 'low', lightLabel: 'Low', easy: true, pet: 'safe', petNote: 'Safe', drought: 'high', humidity: 'low', size: 'medium' },
+          { id: 'plant-parlor-palm', name: 'Parlour Palm', latin: 'Chamaedorea elegans', url: 'en-plant-parlor-palm.html', waterUrl: 'en-watering-calc.html', light: 'low', lightLabel: 'Low', easy: true, pet: 'safe', petNote: 'Safe', drought: 'medium', humidity: 'medium', size: 'compact' },
+          { id: 'plant-snake', name: 'Snake Plant', latin: 'Sansevieria', url: 'en-plant-snake.html', waterUrl: 'en-watering-calc.html', light: 'low', lightLabel: 'Low', easy: true, pet: 'toxic', petNote: 'Toxic', drought: 'high', humidity: 'low', size: 'medium' },
+        ],
+        labels: { petLabels: { safe: 'Safe', toxic: 'Toxic' }, statusFmt: '{room}:{n}' },
+      }),
+    });
+    rmForm.append(rmRoom, rmPet, rmCare, rmStatus, rmCopy, rmPng, rmCopyStatus, rmReset);
+    rmRoot.append(rmForm, rmResult, rmData);
+    const { context: rmCtx, win: rmWin } = makeSandbox(lang, rmRoot);
+    runScript('js/rooms.js', rmCtx);
+    assert.equal(rmResult.dataset.room, 'bedroom');
+    assert.equal(rmResult.dataset.count, '3');
+    rmRoom.value = 'hallway';
+    rmPet.value = 'safe';
+    rmPet.dispatchEvent(new MockEvent('change'));
+    assert.equal(rmResult.dataset.room, 'hallway');
+    assert.equal(rmResult.dataset.count, '2');
+    rmReset.click();
+    assert.equal(rmResult.dataset.room, 'bedroom');
+    assert.equal(new URL(rmWin.location.href).search, '');
+  }
+
+  // New Plant 30-Day Acclimation Planner (js/acclimate.js)
+  {
+    const acRoot = new MockElement('main');
+    const acForm = new MockElement('form', { id: 'ac-form' });
+    const acGroup = new MockElement('select', { id: 'ac-group', value: 'foliage' });
+    const acSource = new MockElement('select', { id: 'ac-source', value: 'bigbox' });
+    const acState = new MockElement('select', { id: 'ac-state', value: 'healthy' });
+    const acPets = new MockElement('select', { id: 'ac-pets', value: 'none' });
+    const acStatus = new MockElement('output', { id: 'ac-status' });
+    const acCopy = new MockElement('button', { id: 'ac-copy' });
+    const acPng = new MockElement('button', { id: 'ac-png' });
+    const acCopyStatus = new MockElement('span', { id: 'ac-copy-status' });
+    const acReset = new MockElement('button', { id: 'ac-reset', hidden: true });
+    const acResult = new MockElement('section', { id: 'ac-result' });
+    const acData = new MockElement('script', {
+      id: 'acclimate-data',
+      textContent: JSON.stringify({
+        groups: [{ id: 'foliage', short: 'Foliage', waitDays: 14, lightNote: 'Soft', waterNote: 'Check' }],
+        sources: [{ id: 'bigbox', risk: 1 }, { id: 'shipped', risk: 2 }],
+        states: [{ id: 'healthy', urgent: false }, { id: 'soggy', urgent: true }],
+        labels: { verdictWait: 'Wait', verdictGentle: 'Gentle', verdictEmergency: 'Emergency', stepTitles: ['D1', 'D2', 'D8', 'D15'] },
+      }),
+    });
+    acForm.append(acGroup, acSource, acState, acPets, acStatus, acCopy, acPng, acCopyStatus, acReset);
+    acRoot.append(acForm, acResult, acData);
+    const { context: acCtx, win: acWin } = makeSandbox(lang, acRoot);
+    runScript('js/acclimate.js', acCtx);
+    assert.equal(acResult.dataset.verdict, 'wait');
+    acState.value = 'soggy';
+    acState.dispatchEvent(new MockEvent('change'));
+    assert.equal(acResult.dataset.verdict, 'emergency');
+    acReset.click();
+    assert.equal(acResult.dataset.verdict, 'wait');
+    assert.equal(new URL(acWin.location.href).search, '');
+  }
+
   // Club embed citation card widget (js/tools-embed.js)
   {
     const emRoot = new MockElement('main');

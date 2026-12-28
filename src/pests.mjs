@@ -338,7 +338,7 @@ ${tableRows}
 </section>
 <section class="hub-section hub-note" id="ps-more-tools">
   <h2>${esc(t('延伸排查与环境防复发工具', 'Rule out non-pest issues & prevent flare-ups', 'Escludi altre cause e previeni ricadute'))}</h2>
-  <p><a href="${url('diagnose')}">${esc(t('打开症状与虫害综合诊断向导 →', 'Open Interactive Symptom Diagnosis Wizard →', 'Apri la Diagnosi guidata sintomi →'))}</a> · <a href="${url('humidity')}">${esc(t('湿度与 VPD 计算器（测红蜘蛛干热风险）→', 'Humidity & VPD Calculator (spider-mite dry-air risk) →', 'Calcolatore umidità e VPD (rischio ragnetto rosso) →'))}</a> · <a href="${url('tools')}">${esc(t('全部 51 款免费工具 →', 'All 51 free tools →', 'Tutti i 51 strumenti gratuiti →'))}</a></p>
+  <p><a href="${url('diagnose')}">${esc(t('打开症状与虫害综合诊断向导 →', 'Open Interactive Symptom Diagnosis Wizard →', 'Apri la Diagnosi guidata sintomi →'))}</a> · <a href="${url('humidity')}">${esc(t('湿度与 VPD 计算器（测红蜘蛛干热风险）→', 'Humidity & VPD Calculator (spider-mite dry-air risk) →', 'Calcolatore umidità e VPD (rischio ragnetto rosso) →'))}</a> · <a href="${url('tools')}">${esc(t('全部 53 款免费工具 →', 'All 53 free tools →', 'Tutti i 53 strumenti gratuiti →'))}</a></p>
 </section>
 <section class="faq-section" id="ps-faq">
   <h2>${esc(t('室内植物除虫与宠物安全常见问题', 'Indoor pest identification & safe treatment FAQ', 'Domande frequenti su parassiti e rimedi sicuri'))}</h2>

@@ -293,6 +293,26 @@ export function renderToolsHub(i, url, t) {
       ),
     },
     {
+      href: url('rooms'),
+      badge: t('6 大空间选植', '6-room planner', '6 stanze'),
+      title: t('按房间选植与微气候规划器（卧室/客厅/卫生间/北窗）', 'Room-by-room houseplant finder & microclimate planner', 'Guida piante per stanza e microclima'),
+      desc: t(
+        '按卧室、客厅、带窗卫生间、书房办公桌、厨房窗台与北窗暗走廊微气候，结合 19 种 ASPCA 猫狗安全筛选全站 50 种植物。',
+        'Match the best of 50 houseplants for bedroom, living room, humid bathroom, office desk, kitchen sill, or dim north hallway with ASPCA pet-safe filtering.',
+        'Scegli tra 50 piante per camera da letto, soggiorno, bagno, scrivania, cucina o corridoio a nord con filtro sicurezza animali ASPCA.'
+      ),
+    },
+    {
+      href: url('acclimate'),
+      badge: t('前 30 天缓苗', 'First 30 days', 'Primi 30 giorni'),
+      title: t('新买与网购植物前 30 天缓苗隔离规划器', 'New plant first-30-day acclimation & quarantine planner', 'Piano ambientamento e quarantena 30 giorni'),
+      desc: t(
+        '按植物品类、花圃/宜家/网购快递渠道与到手盆土干湿，生成 4 阶段缓苗步骤、14 天防虫隔离与烂根应急拦截。',
+        'Get a 4-phase 30-day acclimation and 14-day quarantine timeline for nursery, big-box, or mail-order plants—with instant soggy-root rescue alerts.',
+        'Ottieni un piano in 4 fasi con quarantena di 14 giorni per piante da vivaio, supermercato o spedizione online, con avvisi anti-marciume.'
+      ),
+    },
+    {
       href: url('pests'),
       badge: t('7 大害虫矩阵', '7-pest matrix', '7 parassiti'),
       title: t('室内植物虫害识别与安全清除矩阵', 'Indoor plant pest identifier & safe treatment matrix', 'Identificatore parassiti e piano sicuro in 3 settimane'),
@@ -403,13 +423,33 @@ export function renderToolsHub(i, url, t) {
     items: [
       {
         id: 'tools',
-        title: t('绿植养护指南 · 51 款免费室内植物工具箱', 'Plant Care Guide · 51 Free Houseplant Tools', 'Guida alle Piante · 51 Strumenti Gratuiti'),
+        title: t('绿植养护指南 · 53 款免费室内植物工具箱', 'Plant Care Guide · 53 Free Houseplant Tools', 'Guida alle Piante · 53 Strumenti Gratuiti'),
         desc: t(
-          '免费无注册的 51 款室内植物计算器（配土、浇水、补光、湿度 VPD、繁殖、换盆、施肥、出行）、7 大虫害识别矩阵、ASPCA 宠物安全与 26 项症状自查。',
-          '51 free, ad-free houseplant tools (potting mix, watering, grow light, VPD, propagation, repotting, NPK, travel, 7-pest ID), ASPCA pet safety & 26 checks.',
-          '51 strumenti gratuiti senza pubblicità (substrato, annaffiature, LED, VPD, talee, rinvaso, concime, vacanze, 7 parassiti), sicurezza ASPCA e 26 diagnosi.'
+          '免费无注册的 53 款室内植物工具（多盆配土采购、浇水、补光、VPD、繁殖、换盆、施肥、出行、7 大虫害、按房选植、新株缓苗）与 ASPCA 宠物安全。',
+          '53 free, ad-free houseplant tools (multi-pot potting mix, watering, LED, VPD, propagation, repotting, NPK, travel, 7-pest ID, room planner, 30-day acclimation) & ASPCA pet safety.',
+          '53 strumenti gratuiti senza pubblicità (substrato multi-vaso, annaffiature, LED, VPD, talee, rinvaso, concime, vacanze, parassiti, stanze, primi 30 giorni) e sicurezza ASPCA.'
         ),
         url: absUrl('tools'),
+      },
+      {
+        id: 'rooms',
+        title: t('按房间选植与微气候规划器（卧室/客厅/卫生间/北窗）', 'Room-by-Room Houseplant Finder & Microclimate Planner', 'Guida Piante per Stanza (6 Ambienti · 50 Specie)'),
+        desc: t(
+          '按 6 大居家空间微气候与 19 种 ASPCA 猫狗安全筛选 50 种室内植物，附房间避坑指南与 4:5 分享卡。',
+          'Match the best of 50 houseplants for bedroom, living room, bathroom, office, kitchen, or dim hallway with ASPCA pet-safe filters.',
+          'Abbina le migliori tra 50 piante per camera, soggiorno, bagno, ufficio, cucina o corridoio a nord con filtro sicurezza ASPCA.'
+        ),
+        url: absUrl('rooms'),
+      },
+      {
+        id: 'acclimate',
+        title: t('新买与网购植物前 30 天缓苗隔离规划器', 'New Houseplant 30-Day Acclimation & Quarantine Planner', 'Piano Ambientamento Nuova Pianta (30 Giorni)'),
+        desc: t(
+          '按购买来源与盆土干湿状态生成 4 阶段缓苗步骤、14 天防虫隔离清单与换盆时机建议。',
+          'Generate a 4-phase 30-day acclimation & 14-day pest quarantine timeline for nursery, IKEA, or shipped plants.',
+          'Piano in 4 fasi per i primi 30 giorni di una nuova pianta: quarantena 14 giorni, luce graduale e quando rinvasare.'
+        ),
+        url: absUrl('acclimate'),
       },
       {
         id: 'pests',

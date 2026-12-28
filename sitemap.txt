@@ -39,6 +39,8 @@ https://plant-care-guide.xyz/leaf-specks.html
 https://plant-care-guide.xyz/water-cloudy.html
 https://plant-care-guide.xyz/tools.html
 https://plant-care-guide.xyz/pests.html
+https://plant-care-guide.xyz/rooms.html
+https://plant-care-guide.xyz/acclimate.html
 https://plant-care-guide.xyz/grow-light.html
 https://plant-care-guide.xyz/humidity.html
 https://plant-care-guide.xyz/propagate.html
@@ -131,6 +133,7 @@ https://plant-care-guide.xyz/category-ornamental-fern.html
 https://plant-care-guide.xyz/category-air-plant.html
 https://plant-care-guide.xyz/category-moss-mini.html
 https://plant-care-guide.xyz/en-about.html
+https://plant-care-guide.xyz/en-acclimate.html
 https://plant-care-guide.xyz/en-air-plant-guide.html
 https://plant-care-guide.xyz/en-aquatic-plant-guide.html
 https://plant-care-guide.xyz/en-araceae-guide.html
@@ -222,6 +225,7 @@ https://plant-care-guide.xyz/en-propagation-guide.html
 https://plant-care-guide.xyz/en-quiz.html
 https://plant-care-guide.xyz/en-repot-check.html
 https://plant-care-guide.xyz/en-repotting-guide.html
+https://plant-care-guide.xyz/en-rooms.html
 https://plant-care-guide.xyz/en-snake-soft.html
 https://plant-care-guide.xyz/en-soil-crust.html
 https://plant-care-guide.xyz/en-soil-mix.html
@@ -263,6 +267,7 @@ https://plant-care-guide.xyz/en-category-ornamental-fern.html
 https://plant-care-guide.xyz/en-category-air-plant.html
 https://plant-care-guide.xyz/en-category-moss-mini.html
 https://plant-care-guide.xyz/it-about.html
+https://plant-care-guide.xyz/it-acclimate.html
 https://plant-care-guide.xyz/it-air-plant-guide.html
 https://plant-care-guide.xyz/it-aquatic-plant-guide.html
 https://plant-care-guide.xyz/it-araceae-guide.html
@@ -354,6 +359,7 @@ https://plant-care-guide.xyz/it-propagation-guide.html
 https://plant-care-guide.xyz/it-quiz.html
 https://plant-care-guide.xyz/it-repot-check.html
 https://plant-care-guide.xyz/it-repotting-guide.html
+https://plant-care-guide.xyz/it-rooms.html
 https://plant-care-guide.xyz/it-snake-soft.html
 https://plant-care-guide.xyz/it-soil-crust.html
 https://plant-care-guide.xyz/it-soil-mix.html

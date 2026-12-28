@@ -2,6 +2,7 @@
  const key='garden:v1';
  const metaKey='garden:meta:v1';
  const rooms=new Set(['','living','bedroom','balcony','office','bathroom']);
+ const healths=new Set(['','thriving','watch','recover']);
  function read(){
    const raw=localStorage.getItem(key);
    const data=raw===null?{}:JSON.parse(raw);
@@ -16,10 +17,11 @@
    }catch{return {};}
  }
  function cleanMeta(entry){
-   if(!entry||typeof entry!=='object')return {room:'',note:''};
+   if(!entry||typeof entry!=='object')return {room:'',note:'',health:''};
    const room=typeof entry.room==='string'&&rooms.has(entry.room)?entry.room:'';
    const note=typeof entry.note==='string'?entry.note.trim().slice(0,80):'';
-   return {room,note};
+   const health=typeof entry.health==='string'&&healths.has(entry.health)?entry.health:'';
+   return {room,note,health};
  }
  function isDate(value){
    if(value==='')return true;
@@ -47,7 +49,7 @@
    setMeta(id,info){
      const m=readMeta();
      const clean=cleanMeta(info);
-     if(!clean.room&&!clean.note)delete m[id];
+     if(!clean.room&&!clean.note&&!clean.health)delete m[id];
      else m[id]=clean;
      localStorage.setItem(metaKey,JSON.stringify(m));
    },

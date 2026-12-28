@@ -213,6 +213,7 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
 <p>选一盆植物，安排一次检查。到时摸土、看根或观察水位，再决定是否浇水。需要通知时，把日历文件导入手机或电脑日历并允许提醒。</p>
 <form id="schedule"><div class="pair"><label>植物<select id="target"></select></label><label>检查日期<input type="date" id="when" required></label>
 <label>摆放房间（可选）<select id="room"><option value="">未分类</option><option value="living">客厅</option><option value="bedroom">卧室</option><option value="balcony">阳台 / 窗台</option><option value="office">书房 / 办公桌</option><option value="bathroom">卫生间</option></select></label>
+<label>长势状态（可选）<select id="health"><option value="">常规</option><option value="thriving">状态良好</option><option value="watch">需留意（黄叶/缺光）</option><option value="recover">缓苗 / 隔离观察</option></select></label>
 <label>单盆备注（可选）<input type="text" id="note" maxlength="80" placeholder="如：14cm 红陶盆 · 南窗 1 米"></label></div>
 <button class="btn btn-primary">保存检查日期</button></form>
 <p id="saved" role="status"></p><ul id="tasks"></ul>
@@ -245,6 +246,8 @@ try{if(localStorage.getItem('statsChoice')==='yes')gtag('consent','update',{anal
           <li><a href="quiz.html">5 步选植测试</a></li>
           <li><a href="diagnose.html">症状综合诊断</a></li>
           <li><a href="pests.html">虫害识别矩阵</a></li>
+          <li><a href="rooms.html">按房间选植</a></li>
+          <li><a href="acclimate.html">新株 30 天缓苗</a></li>
           <li><a href="watering-calc.html">浇水周期计算</a></li>
           <li><a href="calendar.html">月度养护日历</a></li>
           <li><a href="soil-mix.html">配土配方生成</a></li>

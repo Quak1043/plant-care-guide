@@ -25,14 +25,17 @@ const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('nod
   const state=()=>zh.evaluate(()=>JSON.parse(localStorage.getItem('garden:v1')));
   await save(zh,'plant-pothos','2031-02-01');
   await en.locator('#saved li').waitFor();
-  // Verify room tag, custom pot note, summary dashboard & cross-tab sync
+  // Verify room tag, health badge, custom pot note, summary dashboard & cross-tab sync
   await en.locator('#first').selectOption('plant-aloe');
   await en.locator('#day').fill('2031-03-01');
   await en.locator('#room').selectOption('balcony');
+  await en.locator('#health').selectOption('recover');
   await en.locator('#note').fill('14cm terracotta south sill');
   await en.locator('#plan').evaluate(f=>f.requestSubmit());
   await it.locator('#saved li').nth(1).waitFor();
   await zh.waitForFunction(()=>document.getElementById('tasks')?.textContent.includes('14cm terracotta south sill'));
+  assert.equal(await zh.locator('#tasks .garden-health-tag--recover').count(),1);
+  assert.equal(await it.locator('#saved .garden-health-tag--recover').count(),1);
   assert.equal(await zh.locator('#garden-summary .garden-dash-card').count(),4);
   assert.ok((await it.locator('#garden-rooms .facet-pill').count())>=2);
   // Test room filter hides non-matching plant, then reset to All rooms

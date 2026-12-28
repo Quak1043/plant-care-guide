@@ -4,6 +4,8 @@
   const resultBox = document.getElementById('sm-result');
   const statusOut = document.getElementById('sm-status');
   const pngBtn = document.getElementById('sm-png');
+  const addBatchBtn = document.getElementById('sm-add-batch');
+  const batchBox = document.getElementById('sm-batch');
   const copyListBtn = document.getElementById('sm-copy-list');
   const copyLinkBtn = document.getElementById('sm-copy-link');
   const copyStatus = document.getElementById('sm-copy-status');
@@ -29,8 +31,154 @@
 
   const validClimates = new Set(['balanced', 'humid', 'dry']);
   const defaults = { preset: 'aroid', vol: 5, climate: 'balanced' };
+  const batchKey = 'soilmix:batch:v1';
   let lastPlainText = '';
   let lastRender = null;
+  let batch = [];
+
+  function loadBatch() {
+    try {
+      const raw = localStorage.getItem(batchKey);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) {
+        batch = arr
+          .filter((x) => x && presetMap.has(x.preset) && Number.isFinite(Number(x.vol)) && Number(x.vol) > 0)
+          .slice(0, 20);
+      }
+    } catch {
+      batch = [];
+    }
+  }
+
+  function saveBatch() {
+    try {
+      if (batch.length) localStorage.setItem(batchKey, JSON.stringify(batch));
+      else localStorage.removeItem(batchKey);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function renderBatch() {
+    if (!batchBox) return;
+    if (!batch.length) {
+      batchBox.hidden = true;
+      batchBox.dataset.pots = '0';
+      batchBox.dataset.litres = '0';
+      batchBox.replaceChildren();
+      return;
+    }
+    batchBox.hidden = false;
+    const totalVol = batch.reduce((sum, entry) => sum + entry.vol, 0);
+    const totalQuarts = fmtNum(totalVol * 1.05669, 1);
+    batchBox.dataset.pots = String(batch.length);
+    batchBox.dataset.litres = fmtNum(totalVol, 1);
+
+    const totalsByColor = new Map();
+    for (const entry of batch) {
+      const recipe = presetMap.get(entry.preset);
+      if (!recipe) continue;
+      const items = adjustIngredients(recipe.ingredients, entry.climate || 'balanced');
+      for (const item of items) {
+        const litres = (entry.vol * item.pct) / 100;
+        totalsByColor.set(item.color, (totalsByColor.get(item.color) || 0) + litres);
+      }
+    }
+
+    const h2 = document.createElement('h2');
+    h2.textContent = (labels.batchTitle || 'Multi-pot shopping list ({pots} pots · {vol} L)')
+      .replace('{pots}', String(batch.length))
+      .replace('{vol}', fmtNum(totalVol, 1))
+      .replace('{quarts}', totalQuarts);
+
+    const lead = document.createElement('p');
+    lead.textContent = labels.batchLead || '';
+
+    const potsWrap = document.createElement('div');
+    potsWrap.className = 'sm-batch-pots';
+    batch.forEach((entry, idx) => {
+      const recipe = presetMap.get(entry.preset);
+      const chip = document.createElement('span');
+      chip.className = 'sm-batch-chip';
+      const txt = document.createElement('span');
+      txt.textContent = `${recipe ? recipe.shortLabel : entry.preset} · ${fmtNum(entry.vol, 1)} L`;
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'sm-batch-rm';
+      rm.textContent = '×';
+      rm.setAttribute('aria-label', `${labels.batchRemove || 'Remove'} ${txt.textContent}`);
+      rm.addEventListener('click', () => {
+        batch.splice(idx, 1);
+        saveBatch();
+        renderBatch();
+      });
+      chip.append(txt, rm);
+      potsWrap.append(chip);
+    });
+
+    const shopGrid = document.createElement('div');
+    shopGrid.className = 'sm-ing-grid';
+    const plainBatch = [
+      `${labels.batchHeader || 'Multi-Pot Shopping List'} (${batch.length} · ${fmtNum(totalVol, 1)} L / ~${totalQuarts} qt)`,
+    ];
+    const order = ['base', 'drain', 'bark', 'grit', 'compost'];
+    for (const color of order) {
+      const litres = totalsByColor.get(color);
+      if (!litres || litres <= 0.001) continue;
+      const pct = Math.round((litres / totalVol) * 100);
+      const cups = litres / 0.236588;
+      const catName = (labels.batchCats && labels.batchCats[color]) || color;
+      const amountTxt = (labels.amountFmt || '{l} L (~{cups} cups)')
+        .replace('{l}', fmtNum(litres, 2))
+        .replace('{cups}', fmtNum(cups, 1));
+      plainBatch.push(`- ${catName}: ${amountTxt}`);
+
+      const card = document.createElement('article');
+      card.className = 'sm-ing-card';
+      const top = document.createElement('div');
+      top.className = 'sm-ing-top';
+      const badge = document.createElement('span');
+      badge.className = `sm-pct sm-pct--${color}`;
+      badge.textContent = `${pct}%`;
+      const amt = document.createElement('strong');
+      amt.className = 'sm-amt';
+      amt.textContent = amountTxt;
+      top.append(badge, amt);
+      const h3 = document.createElement('h3');
+      h3.textContent = catName;
+      card.append(top, h3);
+      shopGrid.append(card);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'wl-action-btns';
+    const copyB = document.createElement('button');
+    copyB.type = 'button';
+    copyB.id = 'sm-batch-copy';
+    copyB.className = 'pet-swap-btn';
+    copyB.textContent = labels.batchCopy || 'Copy shopping list';
+    copyB.addEventListener('click', () => copyText(plainBatch.join('\n'), labels.batchCopied || 'Copied'));
+
+    const printB = document.createElement('button');
+    printB.type = 'button';
+    printB.className = 'pet-swap-btn';
+    printB.setAttribute('data-print-sheet', '1');
+    printB.textContent = labels.batchPrint || 'Print shopping list';
+
+    const clearB = document.createElement('button');
+    clearB.type = 'button';
+    clearB.id = 'sm-batch-clear';
+    clearB.className = 'clear-query';
+    clearB.textContent = labels.batchClear || 'Clear batch';
+    clearB.addEventListener('click', () => {
+      batch = [];
+      saveBatch();
+      renderBatch();
+    });
+
+    actions.append(copyB, printB, clearB);
+    batchBox.replaceChildren(h2, lead, potsWrap, shopGrid, actions);
+  }
 
   function clampVol(raw) {
     const n = Number(raw);
@@ -89,7 +237,7 @@
 
   function fmtNum(n, digits = 2) {
     const fixed = n.toFixed(digits);
-    return fixed.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+    return fixed.replace(/\.0+$/, '').replace(/(\.\d*[1-9])0+$/, '$1');
   }
 
   function syncUrl(st) {
@@ -316,6 +464,23 @@
     });
   }
 
+  if (addBatchBtn) {
+    addBatchBtn.addEventListener('click', () => {
+      const st = readState();
+      const recipe = presetMap.get(st.preset);
+      if (!recipe) return;
+      batch.push({ preset: st.preset, vol: st.vol, climate: st.climate });
+      if (batch.length > 20) batch = batch.slice(-20);
+      saveBatch();
+      renderBatch();
+      if (copyStatus) {
+        copyStatus.textContent = (labels.batchAdded || 'Added {name}')
+          .replace('{name}', recipe.shortLabel)
+          .replace('{vol}', fmtNum(st.vol, 1));
+      }
+    });
+  }
+
   if (copyListBtn) {
     copyListBtn.addEventListener('click', () => copyText(lastPlainText, labels.copiedList || lastPlainText));
   }
@@ -339,5 +504,7 @@
     applyState(defaults);
   }
 
+  loadBatch();
   render(false);
+  renderBatch();
 })();

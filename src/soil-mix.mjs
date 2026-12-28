@@ -351,6 +351,22 @@ export function renderSoilMixHub(i, url, t) {
       pngFooter: t('免费三语室内植物配土工具 · 8 套科属配方按湿度微调', 'Free trilingual potting mix generator · 8 recipes by humidity', 'Generatore gratuito ricette substrato · 8 formule'),
       listHeader: t('【室内植物配土清单】', 'Houseplant Potting Mix Recipe', 'Ricetta substrato piante da interno'),
       statusFmt: t('{name} · 总量 {vol} L · {note}', '{name} · {vol} L · {note}', '{name} · {vol} L · {note}'),
+      batchTitle: t('多盆换盆统一采购清单（共 {pots} 盆 · 合计 {vol} L / ~{quarts} 夸脱）', 'Multi-pot shopping list ({pots} pots · {vol} L / ~{quarts} qt total)', 'Lista acquisti multi-vaso ({pots} vasi · {vol} L / ~{quarts} qt totali)'),
+      batchLead: t('合并你计划一起换盆的多种植物配土用量，去花市或网购一次买齐不浪费：', 'Combined material totals across every pot in your repotting batch—buy the right bag sizes in one trip:', 'Totali combinati per tutti i vasi che vuoi rinvasare insieme: acquista i sacchi giusti in una sola volta:'),
+      batchAdded: t('已将「{name} ({vol} L)」加入下方多盆采购清单', 'Added “{name} ({vol} L)” to the multi-pot shopping list below', 'Aggiunto “{name} ({vol} L)” alla lista multi-vaso qui sotto'),
+      batchCopy: t('复制合并采购单', 'Copy combined shopping list', 'Copia lista acquisti'),
+      batchCopied: t('已复制多盆合并采购清单', 'Combined shopping list copied', 'Lista acquisti combinata copiata'),
+      batchClear: t('清空清单', 'Clear batch', 'Svuota lista'),
+      batchPrint: t('打印采购单', 'Print shopping list', 'Stampa lista'),
+      batchRemove: t('移除', 'Remove', 'Rimuovi'),
+      batchHeader: t('【多盆换盆基质合并采购单】', 'Multi-Pot Potting Mix Shopping List', 'Lista acquisti substrati multi-vaso'),
+      batchCats: {
+        base: t('基础保水土（泥炭土 / 椰糠 / 通用营养土）', 'Base soil (Peat-free potting mix / coco coir)', 'Substrato base (Terriccio / fibra di cocco)'),
+        drain: t('轻质透气颗粒（珍珠岩 / 浮石）', 'Aeration grit (Perlite / pumice)', 'Materiale drenante (Perlite / pomice)'),
+        bark: t('粗结构树皮（发酵松树皮 / 兰花树皮 / 椰壳块）', 'Chunky bark (Orchid / pine bark / coco husks)', 'Corteccia (Corteccia di pino / chip di cocco)'),
+        grit: t('无机粗颗粒（火山岩 / 麦饭石 / 粗河沙）', 'Mineral grit (Coarse sand / volcanic pumice / grit)', 'Inerti minerali (Sabbia grossa / lapillo / quarzo)'),
+        compost: t('缓释有机改良（蚯蚓粪 / 腐叶土）', 'Organic amendment (Worm castings / compost)', 'Ammendante organico (Humus di lombrico / compost)'),
+      },
     },
   };
 
@@ -422,6 +438,7 @@ export function renderSoilMixHub(i, url, t) {
       t('已按 5 L 天南星科标准配比换算，随时调整上方条件实时更新。', 'Calculated for 5 L chunky aroid mix—adjust any field above to recalculate.', 'Calcolato per 5 L di substrato per aracee: modifica i campi sopra per aggiornare.')
     )}</output>
     <div class="wl-action-btns">
+      <button type="button" id="sm-add-batch" class="pet-swap-btn">${esc(t('+ 加入多盆采购单', '+ Add to shopping list', '+ Aggiungi a lista acquisti'))}</button>
       <button type="button" id="sm-png" class="pet-swap-btn">${esc(t('保存配方图 (.png)', 'Save recipe card (.png)', 'Salva scheda (.png)'))}</button>
       <button type="button" class="pet-swap-btn" data-print-sheet="1">${esc(t('打印配方单', 'Print sheet', 'Stampa scheda'))}</button>
       <button type="button" id="sm-copy-list" class="pet-swap-btn">${esc(t('复制配土清单', 'Copy mixing list', 'Copia lista ingredienti'))}</button>
@@ -435,6 +452,7 @@ export function renderSoilMixHub(i, url, t) {
   <h2>${esc(presets[0].label)}</h2>
   <p>${esc(presets[0].why)}</p>
 </section>
+<section id="sm-batch" class="cal-spotlight sm-batch" hidden aria-live="polite"></section>
 <section class="hub-section" id="sm-table-section">
   <h2>${esc(t('8 大室内植物标准配土比例速查表', 'All 8 standard houseplant potting mix ratios', 'Tutte le 8 proporzioni standard per piante da interno'))}</h2>
   <p>${esc(

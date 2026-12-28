@@ -31,6 +31,8 @@
           { "label": "5 步选植测试", "href": "quiz.html" },
           { "label": "症状综合诊断", "href": "diagnose.html" },
           { "label": "虫害识别矩阵", "href": "pests.html" },
+          { "label": "按房间选植", "href": "rooms.html" },
+          { "label": "新株 30 天缓苗", "href": "acclimate.html" },
           { "label": "浇水周期计算", "href": "watering-calc.html" },
           { "label": "月度养护日历", "href": "calendar.html" },
           { "label": "配土配方生成", "href": "soil-mix.html" },

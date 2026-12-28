@@ -15,11 +15,15 @@ if(get('plan')){
   const roomLabels=it
     ?{'':'Tutte le stanze',living:'Soggiorno',bedroom:'Camera da letto',balcony:'Balcone / davanzale',office:'Studio / scrivania',bathroom:'Bagno'}
     :{'':'All rooms',living:'Living room',bedroom:'Bedroom',balcony:'Balcony / sill',office:'Office / desk',bathroom:'Bathroom'};
+  const healthLabels=it
+    ?{'':'',thriving:'In salute',watch:'Da monitorare',recover:'In ripresa / quarantena'}
+    :{'':'',thriving:'Thriving',watch:'Watch closely',recover:'Recovering / quarantine'};
   const syncDay=()=>{
     const existing=saved[first.value]||'';
     day.value=existing&&(!day.min||existing>=day.min)?existing:'';
-    const info=meta[first.value]||{room:'',note:''};
+    const info=meta[first.value]||{room:'',note:'',health:''};
     if(get('room'))get('room').value=info.room||'';
+    if(get('health'))get('health').value=info.health||'';
     if(get('note'))get('note').value=info.note||'';
   };
   const fail=()=>get('status').textContent=it?'Salvataggio non disponibile':'Storage unavailable';
@@ -143,12 +147,13 @@ if(get('plan')){
     }else{
       for(const [id,date] of list){
         const entry=data[id];
-        const info=meta[id]||{room:'',note:''};
+        const info=meta[id]||{room:'',note:'',health:''};
         const roomSuffix=info.room?' · '+(roomLabels[info.room]||info.room):'';
+        const healthSuffix=info.health?' · '+(healthLabels[info.health]||info.health):'';
         const card=document.createElement('article');
         card.className='sitter-card';
         const h3=document.createElement('h3');
-        h3.textContent=entry.name+roomSuffix+(date?(it?' · Prossimo controllo: ':' · Next check: ')+date:'');
+        h3.textContent=entry.name+roomSuffix+healthSuffix+(date?(it?' · Prossimo controllo: ':' · Next check: ')+date:'');
         const metaEl=document.createElement('p');
         const petTxt=entry.petLabel||(entry.pet==='safe'?(it?'Sicura per animali':'Pet-safe'):entry.pet==='toxic'?(it?'Tossica per animali':'Toxic to pets'):(it?'Verifica specie o spine':'Check species / spines'));
         metaEl.textContent=(entry.light||'')+' · '+petTxt;
@@ -216,7 +221,7 @@ if(get('plan')){
     exportBtn.disabled=!list.length;
     icsAllBtn.disabled=!list.some(([,date])=>Boolean(date));
     for(const [id,date] of visible){
-      const info=meta[id]||{room:'',note:''};
+      const info=meta[id]||{room:'',note:'',health:''};
       const item=document.createElement('li'),link=document.createElement('a'),remove=document.createElement('button');
       if(date&&date<todayStr)item.className='garden-item--overdue';
       else if(date===todayStr)item.className='garden-item--today';
@@ -238,6 +243,12 @@ if(get('plan')){
         tag.className='garden-room-tag';
         tag.textContent=roomLabels[info.room]||info.room;
         item.append(tag,' ');
+      }
+      if(info.health){
+        const htag=document.createElement('span');
+        htag.className='garden-health-tag garden-health-tag--'+info.health;
+        htag.textContent=healthLabels[info.health]||info.health;
+        item.append(htag,' ');
       }
       item.append(change,remove);
       if(date){
@@ -282,7 +293,7 @@ if(get('plan')){
   };
   second.onchange=()=>get('secondInfo').innerHTML=data[second.value].html;
   first.onchange();second.onchange();render();
-  get('plan').onsubmit=e=>{e.preventDefault();saved[first.value]=day.value;if(store.setMeta)try{store.setMeta(first.value,{room:get('room')?.value||'',note:get('note')?.value||''});}catch{}save(first.value);if(writable)get('status').textContent=(it?'Salvata · ':'Saved · ')+data[first.value].name;};
+  get('plan').onsubmit=e=>{e.preventDefault();saved[first.value]=day.value;if(store.setMeta)try{store.setMeta(first.value,{room:get('room')?.value||'',health:get('health')?.value||'',note:get('note')?.value||''});}catch{}save(first.value);if(writable)get('status').textContent=(it?'Salvata · ':'Saved · ')+data[first.value].name;};
   get('calendar').onclick=()=>{
     if(!day.checkValidity()){day.reportValidity();return;}
     if(!day.value){day.required=true;day.reportValidity();day.required=false;return;}

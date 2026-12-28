@@ -20,8 +20,10 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
   const hasExistingFaq = !i && html.includes('"@type": "FAQPage"');
   const checksHtml = entry.checklist.map((row) => `<li>${esc(row[i])}</li>`).join('');
   const toolCta = id === 'bathroom-light'
-    ? `<p class="depth-swaps"><a href="${url('grow-light')}">${esc(
-        t('无窗或暗房间要装灯？用补光灯高度与时长计算器测算 →', 'Adding a lamp? Use the LED Grow-Light Height & Hours Calculator →', 'Vuoi aggiungere una lampada? Usa il Calcolatore lampada LED →')
+    ? `<p class="depth-swaps"><a href="${url('rooms')}?room=bathroom">${esc(
+        t('按卫生间与暗走廊微气候筛植物 →', 'Filter bathroom & dim-room plants →', 'Filtra piante per bagno e poca luce →')
+      )}</a> · <a href="${url('grow-light')}">${esc(
+        t('补光灯高度与时长计算器 →', 'LED Grow-Light Calculator →', 'Calcolatore lampada LED →')
       )}</a></p>`
     : id === 'lighting-guide'
       ? `<p class="depth-swaps"><a href="${url('window-light')}">${esc(
@@ -69,9 +71,17 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
                   ? `<p class="depth-swaps"><a href="${url('vacation')}">${esc(
                       t('用出差假期留守养护规划器测续航天数与棉绳导水方案 →', 'Estimate solo vacation survival days & cotton-wick steps →', 'Calcola i giorni di autonomia in vacanza e la guida stoppino →')
                     )}</a></p>`
-            : ['top10-plants', 'article-detail'].includes(id)
-              ? `<p class="depth-swaps"><a href="${url('quiz')}">${esc(
-                  t('不知道第一盆买什么？做 30 秒「5 步选植小测试」直接出 Top 3 →', 'Still undecided? Take our 30-second 5-Step Houseplant Finder Quiz →', 'Ancora indeciso? Fai il Test in 5 passi per trovare la tua pianta ideale →')
+            : id === 'top10-plants'
+              ? `<p class="depth-swaps"><a href="${url('rooms')}">${esc(
+                  t('按卧室/客厅/办公桌/北窗筛选 50 种植物 →', 'Match best plants by room (bedroom, office, hallway) →', 'Trova le migliori piante per ogni stanza →')
+                )}</a> · <a href="${url('quiz')}">${esc(
+                  t('30 秒 5 步选植小测试 →', '30-second 5-Step Plant Quiz →', 'Test in 5 passi →')
+                )}</a></p>`
+            : id === 'article-detail'
+              ? `<p class="depth-swaps"><a href="${url('acclimate')}">${esc(
+                  t('刚买回家的植物怎么过前 30 天？用新株缓苗隔离规划器 →', 'Just brought a new plant home? Run the 30-Day Acclimation Planner →', 'Nuova pianta appena comprata? Usa il Piano primi 30 giorni →')
+                )}</a> · <a href="${url('quiz')}">${esc(
+                  t('5 步选植小测试 →', '5-Step Plant Quiz →', 'Test in 5 passi →')
                 )}</a></p>`
               : '';
 

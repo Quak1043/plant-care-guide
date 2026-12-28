@@ -533,6 +533,18 @@ html:is([lang=en],[lang=it]) main .cat-depth{width:100%}
 [data-theme=dark] .garden-dash-card--today strong{color:#9be2bc}
 .garden-rooms{display:flex;flex-wrap:wrap;gap:8px;margin:.5rem 0 .9rem}
 .garden-room-tag{display:inline-block;padding:.12rem .55rem;border-radius:999px;background:var(--wash);border:1px solid var(--line);font-size:.78rem;font-weight:600;color:var(--ink);vertical-align:middle}
+.garden-health-tag{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.76rem;font-weight:700;vertical-align:middle}
+.garden-health-tag--thriving{background:#dff2e6;color:#165238}
+.garden-health-tag--watch{background:#f8ecd2;color:#6b4506}
+.garden-health-tag--recover{background:#fae3e0;color:#82221c}
+[data-theme=dark] .garden-health-tag--thriving{background:#1c3b2e;color:#9be2bc}
+[data-theme=dark] .garden-health-tag--watch{background:#4a3918;color:#f5deb0}
+[data-theme=dark] .garden-health-tag--recover{background:#4d2420;color:#f9cbc6}
+.sm-batch{border-style:dashed}
+.sm-batch-pots{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0 1rem}
+.sm-batch-chip{display:inline-flex;align-items:center;gap:6px;padding:.3rem .4rem .3rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--wash);font-size:.86rem;font-weight:600;color:var(--ink)}
+.sm-batch-rm{min-width:26px;min-height:26px;padding:0;border:0;border-radius:50%;background:var(--paper);color:var(--ink);font-size:1rem;line-height:1;cursor:pointer}
+.sm-batch-rm:hover{background:var(--ink);color:var(--sheet)}
 .garden-note-line{display:block;margin-top:.25rem;font-size:.86rem;color:var(--quiet);overflow-wrap:anywhere}
 .garden-item--overdue{border-left:3px solid #b45309;padding-left:.55rem}
 .garden-item--today{border-left:3px solid #2d6a4f;padding-left:.55rem}

@@ -98,9 +98,21 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 14 calculators, 11 wizards & 26 checks (51 tools)', 'Raccolta strumenti · 14 calcolatori, 11 guide e 26 verifiche (51)'),
+        sub: t('Tool hub · 14 calculators, 13 wizards & 26 checks (53 tools)', 'Raccolta strumenti · 14 calcolatori, 13 guide e 26 verifiche (53)'),
         url: url('tools'),
-        keywords: t('free tools calculators hub 51 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id embed', 'strumenti gratuiti calcolatori 51 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze parassiti'),
+        keywords: t('free tools calculators hub 53 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id rooms acclimate embed', 'strumenti gratuiti calcolatori 53 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze parassiti stanze ambientamento'),
+      },
+      {
+        title: t('Room-by-room houseplant finder & microclimate planner', 'Guida piante per stanza e microclima'),
+        sub: t('Tool · Best plants for bedroom, living room, bathroom, office & hallway', 'Strumento · Migliori piante per camera, soggiorno, bagno, ufficio e nord'),
+        url: url('rooms'),
+        keywords: t('best bedroom plants bathroom plants office desk plants living room floor plants kitchen windowsill dim hallway north window low light pet safe rooms', 'piante camera da letto bagno scrivania ufficio soggiorno cucina davanzale corridoio nord poca luce sicure animali stanze'),
+      },
+      {
+        title: t('New plant first-30-day acclimation & quarantine planner', 'Piano ambientamento e quarantena nuova pianta (30 giorni)'),
+        sub: t('Tool · Should I repot right away? 14-day quarantine & shipped rescue', 'Strumento · Rinvasare subito? Quarantena 14 giorni e salvataggio spedizione'),
+        url: url('acclimate'),
+        keywords: t('new houseplant acclimation quarantine 14 days should i repot right away ikea nursery shipped plant wilted shock mesh plug first 30 days', 'nuova pianta ambientamento quarantena 14 giorni rinvasare subito vivaio ikea spedizione shock radici primi 30 giorni'),
       },
       {
         title: t('Indoor plant pest identifier & safe treatment matrix', 'Identificatore parassiti e piano sicuro in 3 settimane'),

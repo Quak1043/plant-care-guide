@@ -27,7 +27,7 @@ const { chromium } = require('playwright-core');
       await page.goto(`http://localhost/${prefix}tools.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} tools hub overflow`);
       assert.equal(await page.locator('#calculators .hub-card').count(), 14);
-      assert.equal(await page.locator('#planners .hub-card').count(), 11);
+      assert.equal(await page.locator('#planners .hub-card').count(), 13);
       assert.equal(await page.locator('#symptom-checks .hub-checks li').count(), 26);
       await page.locator('#embed-tool').selectOption('humidity');
       const embedVal = await page.locator('#embed-code').inputValue();
@@ -184,6 +184,17 @@ const { chromium } = require('playwright-core');
       await page.locator('#sm-png').click();
       const smPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
       assert.ok(smPng.startsWith('data:image/png;base64,') && smPng.length > 5000, `${prefix || 'zh'} soil-mix PNG export failed`);
+      // Multi-pot batch shopping list: add 2 pots -> verify combined litres, reload persistence & clear
+      await page.locator('#sm-add-batch').click();
+      await page.locator('#sm-preset').selectOption('aroid');
+      await page.locator('#sm-pot').selectOption('6');
+      await page.locator('#sm-add-batch').click();
+      assert.equal(await page.locator('#sm-batch').isVisible(), true);
+      assert.equal(await page.locator('#sm-batch').getAttribute('data-pots'), '2');
+      assert.equal(await page.locator('#sm-batch').getAttribute('data-litres'), '18');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} soil-mix batch overflow`);
+      await page.locator('#sm-batch-clear').click();
+      assert.equal(await page.locator('#sm-batch').isHidden(), true);
       await page.locator('#sm-reset').click();
       assert.equal(new URL(page.url()).search, '');
       await page.locator('#sm-faq details.faq summary').first().click();
@@ -391,7 +402,46 @@ const { chromium } = require('playwright-core');
       await page.locator('#ps-faq details.faq summary').first().click();
       assert.equal(await page.locator('#ps-faq details.faq').first().evaluate((el) => el.open), true);
 
-      // 11i. Homepage authority proof bar & 320px zero-overflow check
+      // 11i. Room-by-Room Houseplant Finder & Microclimate Planner at 320px
+      await page.goto(`http://localhost/${prefix}rooms.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} rooms overflow`);
+      assert.equal(await page.locator('#rm-result').getAttribute('data-room'), 'bedroom');
+      await page.locator('#rm-room').selectOption('hallway');
+      await page.locator('#rm-pet').selectOption('safe');
+      const hallwayPets = await page.locator('#rm-result .wl-match-card').evaluateAll((els) => els.map((e) => e.dataset.pet));
+      assert.ok(hallwayPets.length >= 2 && hallwayPets.every((v) => v === 'safe'), `${prefix || 'zh'} rooms pet-safe filter leaked non-safe plants: ${hallwayPets}`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} rooms result overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#rm-room').inputValue(), 'hallway');
+      assert.equal(await page.locator('#rm-pet').inputValue(), 'safe');
+      await page.locator('#rm-png').click();
+      const rmPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(rmPng.startsWith('data:image/png;base64,') && rmPng.length > 5000, `${prefix || 'zh'} rooms PNG export failed`);
+      await page.locator('#rm-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#rm-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#rm-faq details.faq').first().evaluate((el) => el.open), true);
+
+      // 11j. New Plant 30-Day Acclimation & Quarantine Planner at 320px
+      await page.goto(`http://localhost/${prefix}acclimate.html`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} acclimate overflow`);
+      assert.equal(await page.locator('#ac-result').getAttribute('data-verdict'), 'wait');
+      await page.locator('#ac-state').selectOption('soggy');
+      await page.locator('#ac-pets').selectOption('pets');
+      assert.equal(await page.locator('#ac-result').getAttribute('data-verdict'), 'emergency');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} acclimate result overflow`);
+      await page.reload();
+      assert.equal(await page.locator('#ac-state').inputValue(), 'soggy');
+      assert.equal(await page.locator('#ac-pets').inputValue(), 'pets');
+      await page.locator('#ac-png').click();
+      const acPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
+      assert.ok(acPng.startsWith('data:image/png;base64,') && acPng.length > 5000, `${prefix || 'zh'} acclimate PNG export failed`);
+      await page.locator('#ac-reset').click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.locator('#ac-faq details.faq summary').first().click();
+      assert.equal(await page.locator('#ac-faq details.faq').first().evaluate((el) => el.open), true);
+
+      // 11k. Homepage authority proof bar & 320px zero-overflow check
       await page.goto(`http://localhost/${prefix}index.html`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 320), `${prefix || 'zh'} homepage overflow`);
       assert.equal(await page.locator('.proof-bar .proof-item').count(), 4);
