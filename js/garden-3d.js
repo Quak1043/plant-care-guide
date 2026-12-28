@@ -624,7 +624,9 @@
      canopy.append(el('img','',{src:`assets/field/${p.id}.webp`,alt:'',width:76,height:76,decoding:'async'}));
      const soilRing=el('span','',{className:'g3d-soil-ring'});
      soilRing.dataset.wet=state.moisture<25?'dry':state.moisture>75?'soaked':'moist';
-     const pot=el('span','',{className:potClass(p)});
+     const potCls=state.potVisual==='terracotta'?'g3d-pot':state.potVisual==='ceramic'?'g3d-pot g3d-pot--ceramic':state.potVisual==='slate'?'g3d-pot g3d-pot--slate':state.potVisual==='glass'?'g3d-pot g3d-pot--glass':potClass(p);
+     const pot=el('span','',{className:potCls});
+     pot.dataset.potType=state.potVisual||'auto';
      const tag=el('span',`${p.name} · ${state.score}%`,{className:'g3d-tag'});
      if(state.visualState==='thriving'){
        btn.append(el('span','🌱',{className:'g3d-sprout'}));

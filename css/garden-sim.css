@@ -32,6 +32,11 @@
   max-width:100%;
 }
 .gsim-days{display:flex;gap:6px;flex-wrap:wrap}
+.gsim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gsim-share-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.gsim-copy-status{font-size:13px;font-weight:650;color:var(--g3d-accent)}
+.gsim-copy-status:empty{display:none}
+@media(max-width:460px){.gsim-pair{grid-template-columns:1fr}}
 #garden-3d .gsim-days button{
   font:650 13px/1 system-ui,sans-serif;
   min-height:40px;

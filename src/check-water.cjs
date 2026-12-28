@@ -59,6 +59,7 @@ await p.locator('#water-import-file').setInputFiles({name:'broken.json',mimeType
 assert.equal((await stored()).length,beforeDedupe)
 await p.evaluate(key=>localStorage.setItem(key,'{corrupted'),key)
 await p.locator('#water-import-file').setInputFiles({name:'recover.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([{pot:'Pothos',day:'2026-02-01',soil:'Light'}]))})
+await p.waitForFunction(k=>{try{return JSON.parse(localStorage.getItem(k)).length===1}catch{return false}},key)
 assert.equal((await stored()).length,1)
 assert.equal((await stored())[0].pot,'Pothos')
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=320))
