@@ -1,0 +1,45 @@
+.leaf-key {
+  margin: 2rem auto;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid #79978380;
+  border-radius: 20px;
+  background: #749d7410;
+  scroll-margin-top: 6rem;
+}
+.leaf-key .leaf-hint { font-size: .94em; margin-bottom: 1em }
+.leaf-key details {
+  margin: .6rem 0;
+  border: 1px solid #79978380;
+  border-radius: 14px;
+  background: Canvas;
+  color: CanvasText;
+}
+.leaf-key summary {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 48px 1fr 22px;
+  gap: .6rem;
+  align-items: center;
+  padding: .7rem;
+  font-weight: 650;
+  line-height: 1.35;
+  list-style: none;
+  border-radius: inherit;
+}
+.leaf-key summary::-webkit-details-marker { display:none }
+.leaf-key summary svg { width:48px; height:48px }
+.leaf-key summary::after { content: "+"; font-size: 1.4em; text-align:center }
+.leaf-key details[open] summary::after { content: "−" }
+.leaf-key details[open] summary, .leaf-key summary:hover { background:#7ab99026 }
+.leaf-key summary:focus-visible { outline:3px solid currentColor; outline-offset:2px }
+.leaf-key details p { padding: .8rem 1rem; margin:0; color:inherit }
+.leaf-key details a { color:inherit; text-decoration:underline }
+#yellow-spots details { padding:0; margin:.6rem 0 }
+#yellow-spots details p { margin:0; padding:14px; line-height:1.55 }
+#yellow-spots summary { margin:0; line-height:1.35; font-size:1rem }
+#yellow-spots h2 { margin-top:0 }
+@media(max-width:480px){
+  #yellow-spots summary { grid-template-columns:42px 1fr 16px; padding:10px; gap:8px }
+  #yellow-spots summary svg { width:42px; height:42px }
+  #yellow-spots p {font-size:1rem; line-height:1.55}
+}

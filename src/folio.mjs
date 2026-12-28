@@ -109,7 +109,11 @@ export async function publishLayout(root,built,plants,pages,categories){
   }
   if(i && id==='articles')html=html.replace(/<li><a href="([a-z]+-[^"#]+\.html)">([^<]+)<\/a><\/li>/g,(all,href,title)=>{
    const p=articles.find(x=>url(x.id)===href);
-   return p?`<li><a class="story" href="${href}">${photo(p.image,title)}<strong>${title}</strong></a></li>`:all;
+   if(i===1 && p?.id==='leaf-specks'){
+     title='Yellow spots on leaves of houseplants: mites, sunburn or leaf spot?';
+     href+='#yellow-spots';
+    }
+    return p?`<li><a class="story" href="${href}">${photo(p.image,title)}<strong>${title}</strong></a></li>`:all;
   });
   html=html.replace(/<footer( class="footer")?>/,'<footer$1><div class="endmark">'+logo+'</div>');
   if(html.match(/<h1[ >]/g)?.length!==1)throw Error(item.file);

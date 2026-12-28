@@ -72,16 +72,20 @@ const comparisons={
 };
 export function compareGuide(html,id,i){
  if(i===1 && id==='leaf-specks'){
-   const key=`<section class="care-check" id="yellow-spots">
+   html=html.replace('</head>','<link rel="stylesheet" href="css/leaf-patterns.css"></head>');
+   const leaf=marks=>`<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path fill="#26664b" d="M12 52Q1 8 57 6Q57 61 12 52"/><path d="M6 59L51 13M21 44L19 27M32 33L48 32M35 29L34 16" stroke="#abd49a" stroke-width="2" fill="none"/><g fill="#fadb66">${marks}</g></svg>`;
+   const dots=[[20,24],[25,28],[24,19],[32,22],[38,17],[42,23],[29,36],[40,39],[35,43],[46,30],[19,36],[27,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('');
+   const key=`<section id="yellow-spots" class="leaf-key">
 <h2>Which pattern matches your leaf?</h2>
-<p>Check the same mark from both sides in daylight. Photograph it beside a ruler. A whole leaf turning evenly yellow calls for a different check: <a href="en-watering-guide.html">compare pot weight and soil moisture</a>.</p>
-<h3>Many tiny yellow pinpricks</h3>
+<p>Check both sides in daylight. Take a photo beside a ruler.</p>
+<p class="leaf-hint">Tap a pattern to compare signs.</p>
+<details><summary>${leaf(dots)}<span>Tiny yellow dots</span></summary>
 <p>Look underneath the dotted area with a magnifier, especially along veins. Fine strands and moving specks make mites more likely. Set the plant apart and <a href="#specks-check">try the white paper test</a>. A single empty sheet cannot rule out mites.</p>
-<h3>A broad pale patch on the window side</h3>
+</details><details><summary>${leaf('<path fill="#f4df9f" d="M26 17Q35 10 54 9L50 24Q39 23 37 31L29 26Z"/>')}<span>Pale patch near glass</span></summary>
 <p>Did you move the pot into direct sun or take down a curtain? Compare an exposed leaf with one shaded by another leaf. If only exposed tissue has turned pale and papery, filter the strongest sun and <a href="en-lighting-guide.html">check the light at leaf height</a>.</p>
-<h3>A brown centre with a yellow rim</h3>
+</details><details><summary>${leaf('<circle cx="27" cy="27" r="10"/><circle fill="#783f26" cx="27" cy="27" r="6"/><circle cx="41" cy="39" r="6"/><circle fill="#783f26" cx="41" cy="39" r="3"/>')}<span>Yellow rim, brown centre</span></summary>
 <p>Keep the foliage dry and separate the plant if spots are spreading. Compare the photo with the same leaf in two days. A widening edge or fresh spots on nearby leaves warrant a closer look. A yellow rim alone cannot distinguish a bacterial infection from a fungal one. Ask a plant clinic before choosing a treatment.</p>
-<p><strong>Example.</strong> If a pothos has one bleached patch facing the glass and fresh pinpricks on a shaded vine, inspect the vine separately. Moving the pot may reduce sun exposure but will not control mites.</p>
+</details><p><strong>Whole leaf turning yellow?</strong> <a href="en-watering-guide.html">Check pot weight and soil moisture</a>.</p><p><strong>Example.</strong> If a pothos has one bleached patch facing the glass and fresh pinpricks on a shaded vine, inspect the vine separately. Moving the pot may reduce sun exposure but will not control mites.</p>
 <p>Further reading: <a href="https://extension.umd.edu/resource/diagnose-indoor-plant-problems">University of Maryland Extension’s indoor plant diagnostic guide</a>.</p></section>`;
    html=html.replace('<section class="care-check" id="next-check">',key+'$&');
  }
