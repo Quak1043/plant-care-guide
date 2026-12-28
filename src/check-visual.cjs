@@ -7,7 +7,8 @@ p.on('pageerror',e=>console.log(width,e.message));await p.route('**/*',r=>{let u
 const assert=require('node:assert/strict')
 p.setDefaultTimeout(4000)
 const slugs=Object.keys(JSON.parse(fs.readFileSync('src/data/guide-depth.json','utf8')))
-for(const slug of slugs){
+const plants=Object.keys(JSON.parse(fs.readFileSync('src/data/profile-practice.json','utf8')))
+for(const slug of [...plants,...slugs]){
  await p.goto('http://localhost/en-'+slug+'.html#visual-check')
  if(slug==='leaf-specks'){
   await p.goto('http://localhost/en-leaf-specks.html#yellow-spots')
@@ -19,7 +20,7 @@ for(const slug of slugs){
  }
  const box=p.locator('#visual-check'),cases=box.locator('.vc-case')
  assert.equal(await cases.count(),3)
- const preview=process.env.VISUAL_PREVIEW && ['watering-guide','lighting-guide','pest-article'].includes(slug)
+ const preview=process.env.VISUAL_PREVIEW && ['plant-pothos','watering-guide','lighting-guide','pest-article'].includes(slug)
  if(preview && width!==390)await box.screenshot({path:'_build/shots/'+slug+width+'-closed.png'})
  for(const card of await cases.all()){
   const top=card.locator(':scope > summary')
@@ -44,6 +45,7 @@ for(const slug of slugs){
    const dest=new URL(await link.getAttribute('href'),p.url())
    assert(fs.readFileSync(dest.pathname.slice(1),'utf8').includes('id="'+dest.hash.slice(1)+'"'),dest.href)
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   if(preview && width===320 && slug==='plant-pothos' && dest.hash==='#care-case')await box.screenshot({path:'_build/shots/plant-open.png'})
    if(preview && width===320 && slug==='watering-guide' && dest.hash==='#journal')await box.screenshot({path:'_build/shots/water-open.png'})
   }
   await top.press('Enter')

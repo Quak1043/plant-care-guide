@@ -78,3 +78,123 @@ hoya
 Leafless runner|Is the runner flexible with intact nodes?|Keep it and offer a loose support. Leaves may develop along it later.|Check where dry tissue ends before removing any part of the vine.
 Flower spur|Is there a short, firm stub where flowers fell?|Keep the spur intact. It may flower again.|Inspect nearby nodes before pruning a longer bare runner.
 Training a vine|Does it bend easily towards the support?|Use a wide loop and leave nodes exposed.|Support its current angle and guide only the new flexible section.
+pachyphytum
+Fallen leaves|Did several full leaves detach after handling?|Protect the rosette from knocks and check that the stem is firm.|Inspect the joints for translucent tissue and check how long the mix stays damp.
+Powdery coating|Is there a fingerprint-shaped gap in the coating?|Handle the pot rather than the leaves. Avoid rubbing away more protective bloom.|Look for raised cottony tufts at the joints before assuming the coating is natural.
+Leaf cutting|Is the base of the fallen leaf intact and firm?|Let the wound dry and lay the leaf on airy mix without burying it.|Choose an intact leaf. A crushed or missing base is unlikely to form a new rosette.
+bear-paw
+Wet leaves|Is moisture trapped between the furry paws?|Shelter the pot from rain and give the leaves room to dry.|Check lower moisture separately before watering the mix.
+After rain|Are neighbouring plants pressing against the wet foliage?|Space them apart and empty any standing runoff.|Inspect the leaf joints for softness while the plant dries.
+Green claws|Are new leaf pairs widely spaced and thin?|Improve light gradually and compare new growth rather than forcing red tips.|Keep conditions steady if the leaves are plump and compact. Colour varies.
+haworthia
+Dull windows|Does the plant feel loose while the leaves are shrinking?|Inspect the roots before giving a prolonged soak.|Compare leaf windows in diffuse light and check the lower mix.
+One pale side|Is the fading strongest on the window side?|Filter harsh direct light and watch the next inner leaves.|Check whether the whole rosette is losing firmness rather than just changing colour.
+Loose rosette|Are most roots hollow or soft?|Clear decayed material and assess the firm base before rerooting.|Keep firm roots intact and settle the plant into a stable airy mix.
+golden-barrel
+Pointed crown|Is the newest growth narrowing towards the top?|Compare the newest spine clusters with older ones and review light exposure.|Track the outline over time rather than changing care for one uneven rib.
+Spine spacing|Are the newest clusters noticeably farther apart?|Introduce stronger suitable light gradually to avoid scorching the crown.|Check for shading on one side before moving the plant.
+Brown patch|Is the boundary expanding or turning soft?|Keep the cactus separate and seek a diagnosis before watering again.|Use nearby spine clusters as landmarks in a follow-up photo. Avoid probing the skin.
+dragon-bone
+Leaning cactus|Does the container lift on one side under the stem’s weight?|Stabilise the whole pot before moving the heavy stem.|Check that the support is anchored independently of the tender tip.
+Support tie|Is a thin tie cutting into the ridged stem?|Support the weight first, then replace the tie with a broad soft loop.|Leave room for thickening and check the tie after each growth flush.
+Aerial roots|Do the root nubs face the post?|Keep that side close to the support so roots can attach.|Move the post towards the roots rather than twisting a stiff stem.
+turtle-back
+Yellowing vine|Is the caudex firm while the entire vine slows down?|Check for a seasonal rest and reduce watering as active growth stops.|Inspect any softening or expanding dark area before treating this as dormancy.
+Growing tip|Is the tip still producing fresh leaves?|Keep supporting active growth and check root moisture before changing care.|Track whether the vine gradually dies back while the caudex remains firm.
+New shoot|Is a bud pushing through the top of the caudex?|Place a slender support beside the shoot without touching the bud.|Leave the crown clear and wait for signs of growth before increasing water.
+aloe
+Offsets|Is the pup still tightly joined to the parent?|Check whether it has independent roots before attempting separation.|Inspect the detached base for healthy roots and let any wound dry.
+Pup roots|Can you see roots belonging to the pup itself?|Keep those roots intact if separating and use a draining pot sized to them.|Leave the pup attached so it can establish roots first.
+Thin new leaves|Are central leaves longer and paler than the outer ones?|Acclimate the aloe to brighter light in stages and assess the next leaf.|If the base is soft rather than stretched, inspect drainage before watering.
+lithops
+Wrinkled sides|Is a new pair visible in the central split?|Let the emerging pair draw moisture from the old leaves.|Check the growth stage and firmness before interpreting wrinkles as thirst.
+Old leaf pair|Are the outer leaves still fleshy around a new pair?|Hold off watering while the outer pair is being absorbed. Do not peel it off.|Once papery, reassess active growth and the dry mix before watering.
+Uneven heads|Are different heads at different stages of splitting?|Track each head separately. Avoid soaking the whole pot for one wrinkled pair.|Use the shared growth stage and recent conditions to guide the next check.
+phalaenopsis
+Silver roots|Are only the exposed roots silver?|Check the inner bark or moss before deciding to soak the pot.|Check whether roots inside are firm and whether the centre has dried.
+Damp moss|Does the centre still feel damp under dry bark?|Wait and let the pot drain freely. Keep water out of the crown.|If roots are firm and the mix is nearly dry, water thoroughly and drain.
+New tip|Does it look round and smooth rather than flattened?|It may be a root. Leave room for it to extend without tying it.|A flattened mitten-like tip may be a spike. Wait until it lengthens before training.
+dendrobium
+Leafless cane|Is the old cane firm despite losing leaves?|Keep it as a reserve for future growth. Check the hybrid’s seasonal habits.|Inspect the base for spreading softness before removing any tissue.
+Older growth|Are fresh shoots emerging beside the older canes?|Protect the young tips and retain sound older canes.|Identify the type of Dendrobium before deciding whether it needs a seasonal rest.
+Cane plantlet|Does the small plant have several roots of its own?|If separating, protect its roots and choose a small pot suited to the orchid.|Keep it attached until its root system can support it.
+hyacinth
+Short flower stem|Is the flower cluster opening while still low among the leaves?|Choose a bright cool spot away from heating vents. Do not pull the stem.|Track root and shoot progress before increasing warmth.
+Forcing glass|Is the base of the bulb sitting in water?|Lower the water so roots can reach it while the bulb stays clear.|Check that the roots still reach the water as the level falls.
+Early colour|Has the bulb been moved into a very warm room?|Move it away from direct heat to slow rapid opening.|Review the cooling period for the next batch rather than chilling an open bloom.
+jasmine
+No buds|Is the plant making long shoots with few flowers?|Track direct light at the tips and check when they were last pruned.|Check active growth and root condition before adding bloom feed.
+Shoot light|Do the growing tips spend most of the day in shade?|Increase direct light gradually where suitable and compare new growth.|Review frequent tip pruning and excess nitrogen before increasing light further.
+Spent blooms|Is a healthy outward-facing bud visible below the spent cluster?|If shaping after bloom, cut just above that bud.|Trace the shoot back to a strong leaf pair before choosing a cut.
+gardenia
+Yellow blades|Are the youngest leaves pale between green veins?|Check root-zone drainage and acidity before choosing an iron treatment.|Compare older leaves and root moisture before assuming iron deficiency.
+Green veins|Does the mix stay saturated after watering?|Restore drainage and assess roots first. Stressed roots can limit nutrient uptake.|Test substrate pH before adding any acidifying product.
+Dropped buds|Is the original root ball much drier than the outer mix?|Water the dry core gently when due and confirm it rewets evenly.|Check for cold draughts and abrupt changes in light or moisture.
+areca-palm
+Spotted stalks|Do similar dark freckles repeat across several firm stalks?|Compare the marks in side light before trying to remove them.|Inspect the localised area for raised shells or sticky deposits.
+Brown tips|Are exposed fronds drier than sheltered ones?|Move the fronds clear of hot airflow and check the next emerging tips.|Review water quality, salt deposits and moisture throughout the root ball.
+Raised marks|Can you see distinct raised bumps along the stalk?|Inspect nearby leaf joints for scale and keep the palm separate while checking.|Flat markings on otherwise healthy stalks may be natural. Track changes in a photo.
+yucca
+Cut trunk|Is the trunk below the sealed top firm?|Look for new growth from the sides rather than removing the seal.|Inspect the base and drainage for signs of decay before watering again.
+Bleached blades|Did fading start on the sunny side after a move?|Filter the strongest sun and reacclimate in small steps.|Check whether older leaves are yellowing while the lower mix stays wet.
+Sealed top|Can you see side shoots below the wax?|Leave the cap intact and give the new shoots space.|Check trunk firmness and light. Do not pry off a sound protective seal.
+water-lily
+Pads but no flowers|Do the pads receive the light recommended for this variety?|Compare crown depth with the cultivar label before changing nutrition.|Track shadows through the day and find a brighter suitable position.
+Basket depth|Is the crown deeper than the recommended range?|Raise the basket on a stable platform and measure again.|Check for crowding at the surface before adjusting depth further.
+Shaded pads|Are taller plants blocking the brightest hours?|Open a light path or move the basket within its depth range.|Review seasonal growth and the age of the plant before adding feed.
+pennywort
+Afternoon droop|Does the plant recover as the day cools?|Track heat and the rate of water loss in the shallow tray.|Inspect moisture around the runners and look for softened stems.
+Water level|Has the level fallen well below the morning mark?|Restore the normal level and check for rapid evaporation or a leak.|Check whether the shallow tray is overheating in afternoon sun.
+Green film|Is surface algae covering the runners?|Lift loose film gently without pulling up rooted joints.|Monitor new leaves and clear decaying debris before it accumulates.
+tillandsia
+After flowering|Is a smaller rosette growing beside the parent?|Keep the pup attached while it gains size. The parent may decline gradually.|Inspect the base for firmness before attributing leaf loss to ageing.
+Water trapped|Are there still droplets deep in the leaf bases?|Drain upside down with airflow. Dry the holder before remounting.|Check the mount for trapped dampness where the base rests.
+Young pup|Is it still much smaller than the parent?|Keep the pup attached and avoid forcing the rosettes apart.|You can leave a healthy offset in the clump. Check airflow between the rosettes.
+sundew
+Black trap|Is just one old trap turning black?|Leave green tissue intact and check the centre for new traps.|Review the water source, season and condition of the growing point.
+New traps|Is fresh growth emerging from a firm centre?|Track the size of the next traps and avoid triggering them for testing.|Check whether seasonal dormancy is expected before trying to stimulate growth.
+Shrinking traps|Have you been using ordinary mineral-rich tap water?|Switch to distilled or suitable rainwater and review mineral buildup.|Check direct light and the season before changing the feeding routine.
+moss
+Fogged glass|Does condensation obscure the jar all day?|Vent briefly and check for free water collecting at the bottom.|Compare morning and afternoon condensation before adding water.
+Damp cushion|Does the moss stay glossy wet after airing?|Reduce misting and check that the base is not flooded.|Inspect beneath a loose edge to check whether the cushion is drying from below.
+Lifting edges|Is there an air gap above a damp base?|Press the edge gently back into contact without flattening the cushion.|If the base is dry, moisten it lightly and avoid saturating the jar.
+peace-lily
+Drooping leaves|Is the pot light and the root ball dry?|Water slowly until the mix is evenly damp. Drain the saucer and check posture later today.|If the pot feels heavy, empty the cover pot and inspect drainage before watering again.
+Dry surface|Is the mix still wet a finger depth down?|Wait and check again below the surface tomorrow.|Compare the pot weight with its weight after watering to confirm it needs a drink.
+Green flowers|Is only the oldest white spathe turning green?|This is normal aging. Clip the spent stalk at the base when it browns.|If new spathes stay green, check the light level and cultivar before changing fertilizer.
+christmas-cactus
+Dropped buds|Did you move the plant after buds formed?|Give it a stable spot away from drafts and leave its orientation unchanged.|Check for sudden drying or standing water during bud development.
+Wrinkled pads|Is the base soft while the mix stays damp?|Check for decaying roots. Save firm green tip segments if the base is collapsing.|If pads are firm but reddish on the window side, filter afternoon sun.
+Loose segment|Does the piece have two or three firm pads and a clean joint?|Let the joint dry over, then set the bottom end shallowly in airy mix.|Choose a healthy tip and twist gently at a joint. Discard mushy tissue.
+pilea
+Sloping stem|Is the crown leaning toward a single window?|Turn the pot a quarter turn weekly and watch the direction of new growth.|Check that the root ball is stable before supporting a top-heavy stem.
+Cupped leaves|Do the cups appear mainly against hot glass?|Move back from midday heat and compare the next leaf.|Check moisture below the surface and inspect young leaves for insects.
+Small pups|Does the pup have fine roots and several leaves?|Separate with a clean blade, keeping the roots attached, and pot snugly.|Keep it connected to the mother plant until roots develop.
+jade
+Falling leaves|Are fallen leaves soft and translucent?|Pause watering and inspect the stem base and roots for soft tissue.|Check for a recent cold draft or abrupt move into strong sun.
+Soft lower leaf|Is the mix dry throughout and the leaf slightly flexible?|Water thoroughly and let the pot drain completely.|If soil is damp, let it dry before testing again. Firm leaves can wait.
+White dots|Do the dots wipe away like fine crystals?|Try lower-mineral water and check whether new leaves stay clean.|Look for cottony clusters at joints and isolate if insects are present.
+string-of-pearls
+Bare top|Do the trailing strands shade the crown?|Arrange the pot so bright filtered light reaches the surface from above.|Inspect the strand bases for dark, soft sections before layering healthy tips.
+Shrinking beads|Are the clear windows narrow and the soil dry throughout?|Water evenly and drain. Check whether the beads regain firmness.|If beads are collapsing in wet soil, check for damaged roots before watering.
+Sparse strands|Can a healthy vine reach the soil without pulling?|Coil it loosely and pin a few nodes to the surface, keeping beads exposed.|Let a tip lengthen first. Avoid bending brittle stems under tension.
+heartleaf-philodendron
+Long gaps|Are new leaves smaller as the vine stretches?|Guide the tip toward brighter indirect light and compare the next two nodes.|Check for a bare older section that a rooted tip could fill.
+Brown tissue|Is it a dry papery sleeve beside a healthy leaf?|Leave the spent sheath alone until it slips away easily.|If the stem itself feels soft, check drainage and inspect nearby nodes.
+Rooting a tip|Is there a node with a small brown nub on the cutting?|Place the node in water with the leaf above the surface.|Take a new cutting just below a node. A leaf alone cannot make a new vine.
+prayer-plant
+Folded leaves|Do the leaves reopen by morning?|Evening folding is normal. Compare leaf position at the same time each day.|Check midday heat and soil moisture if the blades stay tightly curled.
+Crisp tips|Is the mix evenly moist despite dry edges?|Move away from heater airflow and try low-mineral water. Judge new tips.|If the root ball is dry, rewet evenly and drain before adjusting humidity.
+Crowded base|Can you see a separate shoot with its own roots?|Ease the rooted clump apart gently when growth is active.|Keep the crown together until a shoot has an independent root system.
+string-of-hearts
+Faded pattern|Are new hearts pale and spaced farther apart?|Increase light gradually and compare the next stretch of vine.|Compare with mature leaves and check the sun-facing side for bleached patches.
+Round bumps|Are pale beads firmly attached at stem nodes?|These may be aerial tubers. Rest one on the mix to start a new root point.|Check loose cottony material for pests before bringing vines near other plants.
+Wet crown|Does the shallow pot stay heavy long after watering?|Clear the drain hole and check for compacted mix under the tubers.|If the crown is firm, wait for the mix to dry before watering again.
+anthurium
+No flowers|Is the plant making healthy leaves in a dim spot?|Try brighter filtered window light and monitor the next growth cycle.|If growth has stopped, inspect root condition before adding feed.
+Green spathe|Is an older red spathe gradually losing color?|Let it age naturally and remove the stalk when spent.|Check the cultivar and compare newly opened spathes after they mature.
+Exposed roots|Are the thick roots firm with pale growing tips?|Leave healthy aerial roots exposed or guide them gently toward loose bark.|Inspect soft roots inside the pot and check that water drains through the mix.
+cast-iron-plant
+Torn blades|Are splits confined to leaves beside a walkway?|Move the pot clear of passing feet. Existing splits will remain.|Look for chewing damage or tight folds on leaves as they unfurl.
+Dull surface|Does a damp cloth restore the dark green sheen?|Support each blade as you wipe it with plain water.|Inspect the undersides for moving specks if pale stippling remains.
+No shoots|Is the rhizome firm near the soil surface?|Allow time for slow growth and provide gentle indirect light.|If it feels soft, check for persistent moisture and avoid burying the crown.

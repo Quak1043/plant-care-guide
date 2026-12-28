@@ -34,3 +34,4 @@
   #visual-check .vc-case>summary:has(img)::after{top:16px;right:16px;background:var(--paper);border-radius:50%;width:30px;line-height:30px}
   #visual-check .vc-case>summary:has(img) span{max-width:100%;min-height:2.6em}
 }
+@media print{#visual-check{display:none!important}}

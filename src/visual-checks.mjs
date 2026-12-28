@@ -87,6 +87,21 @@ for(let n=0;n<rows.length;n+=4){
   checks[id]=[title,hint,branches];
 }
 
+const plantRows=readFileSync(new URL('./data/plant-checks.txt',import.meta.url),'utf8').trim().split(/\r?\n/);
+const links=[['#care-case','See the care example'],['#care-deep','Review daily care'],['#plant-faq','Common questions']];
+if(plantRows.length!==200)throw Error('Expected 50 plant checks');
+for(let n=0;n<plantRows.length;n+=4){
+  const id='plant-'+plantRows[n];
+  if(Object.hasOwn(checks,id))throw Error('Duplicate '+id);
+  const choices=plantRows.slice(n+1,n+4).map((row,k)=>{
+    const fields=row.split('|');
+    if(fields.length!==4 || fields.some(x=>!x.trim()) || /[<>&]/.test(row))throw Error('Invalid check '+id);
+    const [label,question,yes,no]=fields;
+    return [k,label,question,['Yes',yes,...links[k]],['No',no,...links[k]]];
+  });
+  checks[id]=['What do you notice?', 'Choose the closest match, then check one detail.',choices];
+}
+
 export function visualCheck(html,id,i){
   if(i!==1 || !Object.hasOwn(checks,id))return html;
   const [title,hint,choices]=checks[id];
@@ -99,7 +114,10 @@ export function visualCheck(html,id,i){
       `<details name="answer-${kind}"><summary>${answer}</summary><p>${step}</p><a href="${href}">${action} →</a></details>`).join('');
     return `<details class="vc-case"><summary>${icon}<span>${label}</span></summary><div><h3>${question}</h3>${options}</div></details>`;
   }).join('');
-  const panel=`<section id="visual-check" aria-labelledby="vc-heading"><small>Choose a picture</small><h2 id="vc-heading">${title}</h2><p>${hint}</p><div class="vc-list">${cards}</div></section>`;
+  const plant=id.startsWith('plant-');
+  const marker=plant?'<a class="plant-jump"':'<aside class="guide-tldr"';
+  if(!html.includes(marker))throw Error('Missing check location '+id);
+  const panel=`<section id="visual-check" aria-labelledby="vc-heading"><small>${plant?'Plant check':'Choose a picture'}</small><h2 id="vc-heading">${title}</h2><p>${hint}</p><div class="vc-list">${cards}</div></section>`;
   return html.replace('</head>','<link rel="stylesheet" href="css/visual-check.css"></head>')
-    .replace('<aside class="guide-tldr"',panel+'<aside class="guide-tldr"');
+    .replace(marker,panel+marker);
 }
