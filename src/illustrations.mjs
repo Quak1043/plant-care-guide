@@ -22,7 +22,7 @@ export function illustrate(html,id,i,articles,name,plants){
  const paths=Object.fromEntries([...articles,...plants].map(a=>[a.image.split("/").pop(),a.id]));
  const src=k=>'assets/field/'+k+'.webp';
  const key=k=>k==='card-monstera'?(id==='category-palm-tree'?'plant-areca-palm':'plant-monstera'):k==='cat-fern-special'?'plant-fern':assets.has(k)?k:paths[k];
- const label=['AI 示意图','AI illustration','Illustrazione IA'][i];
+ const label=['示意图','Illustration','Illustrazione'][i];
  function step(n){
   const key=n?id+'-step-'+n:id;
   if(!assets.has(key)||!plan.captions[n][i])throw Error('Missing illustration '+key+' '+i);
@@ -85,5 +85,5 @@ export function illustrate(html,id,i,articles,name,plants){
  }
  return html.replace(/<meta property="og:image:(?:width|height)"[^>]*>\s*/g,'').replace(/<link rel="preload" as="image" [^>]*assets\/hero-[^>]*>/g,'<link rel="preload" as="image" href="assets/field/hero.webp">')
  .replace(/https:\/\/plant-care-guide\.xyz\/assets\/(?:encyclopedia\/)?([\w-]+?)-\d+\.jpg/g,(_,old)=>'https://plant-care-guide.xyz/'+src(assets.has(id)?id:key(old)))
- .replace('<div class="endmark">','<small class="art-note">'+['植物与养护配图由 AI 生成，仅供对照参考。','AI-generated plant and care illustrations are for reference only.','Le immagini di piante e cure sono generate con IA e hanno scopo illustrativo.'][i]+'</small><div class="endmark">');
+ .replace('<div class="endmark">','<small class="art-note">'+['植物与养护示意图仅供对照参考，请结合实际叶片与盆土状态判断。','Botanical and care illustrations are for visual reference alongside real leaf and soil checks.','Le illustrazioni botaniche e di cura hanno scopo illustrativo; verifica sempre foglie e substrato dal vivo.'][i]+'</small><div class="endmark">');
 }

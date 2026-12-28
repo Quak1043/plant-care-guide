@@ -328,10 +328,13 @@ assert previews==246 and 'msvalidate.01' in pages['/']
 print('Verified',previews,'social images and all content alt attributes')
 for path,source in pages.items():
     chinese=bool(re.search(r'<html[^>]+lang="zh',source))
-    for script in ('adsbygoogle.js','googletagmanager.com/gtag/js','fundingchoicesmessages.google.com'):
-        assert (script in source)==chinese,(path,script)
+    for script in ('adsbygoogle.js','fundingchoicesmessages.google.com'):
+        assert script in source,(path,script)
+    assert ('googletagmanager.com/gtag/js' in source)==chinese,(path,'gtag')
+    assert 'id="privacySettings"' in source,(path,'privacySettings')
 for prefix in ('','en-','it-'):
     notice=pages['/'+prefix+'privacy.html']
     assert prefix+'watering-guide.html#waterLog' in notice
+    assert 'policies.google.com/technologies/ads' in notice,(prefix,'ads-policy')
     assert 'id="waterLog"' in pages['/'+prefix+'watering-guide.html']
-print('Verified script scope and local storage links across all languages')
+print('Verified AdSense/CMP site-wide scope, GA4 scope, and privacy disclosures across all languages')

@@ -1,0 +1,80 @@
+pothos
+Bare vine|Is there a long leafless stretch near the pot?|Trace the vine back to a healthy node before pruning. Root a tip to refill the pot.|Check whether the newest leaf gaps are widening as the vine grows away from light.
+Yellow leaves|Is water trapped in the outer pot?|Empty it and let the inner pot drain. Check root firmness if yellowing continues.|Lift the pot and check below the surface before deciding whether to water.
+Water cutting|Can you see a stem joint below the leaf?|Place the node in water with the leaf blade above it.|Find a piece of vine with a node. A loose leaf stalk cannot grow a new pothos vine.
+snake
+Leaning fan|Is the whole plant rocking at soil level?|Check root anchorage before adding a stake or a larger pot.|Trace each leaning blade to its first bend.
+Folded blade|Does the crease line up with a shelf or latch?|Move the obstacle. Watch for softening rather than trying to flatten the crease.|Compare the firmness of the bent leaf with its neighbours at soil level.
+Soft base|Does the leaf feel mushy where it meets the soil?|Pause watering. Examine the rhizome and roots for soft tissue.|Check moisture near the drainage holes. A dry surface can hide a wet lower layer.
+monstera
+Leaning stem|Can you see aerial roots along one side of the main stem?|Put the support on that side and tie the stem loosely between nodes.|Trace each leaf stalk back to the main vine before choosing a tie point.
+Fewer splits|Are the last two fully opened leaves smaller as well?|Check light at the growing tip and whether the vine has a stable support.|Allow the next leaf to harden before judging a change in the pattern of splits.
+Aerial root|Does it curve towards the pot without resistance?|Guide the tip gently onto the mix without burying the stem.|Leave the root free. Forcing a hardened aerial root can snap it.
+spider
+Trailing babies|Is the plantlet still attached to its runner?|Set a small pot beside the parent so the baby can root while attached.|Look for short root buds under the rosette before choosing how to root it.
+Root buds|Does the plantlet hold in the mix with a gentle touch?|Once anchored and growing, separate it with clean scissors.|Keep the base in contact with lightly moist mix. Leave the crown above it.
+Brown tips|Is there a white ring along the pot rim?|Review mineral buildup and feeding before adding more fertiliser.|Compare the centre and edge of the root ball for uneven drying.
+fiddle
+Red freckles|Are the dots limited to a young expanding leaf?|Photograph it as it hardens. Review large swings in moisture before treating for pests.|Check mature leaf undersides for moving specks and note whether spots enlarge.
+Dropped leaves|Did leaf drop start after moving the pot?|Compare the old and new window exposure. Recheck how long the centre stays damp.|Check whether the loss is confined to one ageing lower leaf or affects several levels.
+Spreading marks|Has the same patch grown since the last photo?|Keep leaves dry and separate the plant while investigating the expanding lesion.|Track the next new leaf and keep moisture more consistent.
+succulent
+Open rosette|Are the youngest leaves spreading farther apart?|Check whether the centre has been shaded. Increase suitable light gradually.|Compare older outer leaves with the firm centre before changing the light.
+Thin lower leaves|Are only the oldest leaves dry and papery?|Watch for healthy central growth. One spent leaf alone is a poor watering signal.|If several leaves feel translucent or soft, inspect the stem before adding water.
+Long gaps|Is the bare stretch under the rosette getting longer?|Improve light in stages and judge the new growth. Old gaps will remain.|Check for normal loss of bottom leaves and keep a side-view photo for comparison.
+lucky-bamboo
+Cloudy vase|Is one cane softer at the base than its neighbours?|Separate that cane and rinse the vessel before returning firm stems.|Compare the source water with the vase and remove any submerged leaves.
+Waterline|Does water cover the leaf bases?|Lower the level to cover the roots while keeping foliage clear.|Mark the level after a refill and check that roots remain in contact with water.
+Suspect cane|Does cloudiness return around just one isolated cane?|Inspect its roots and base for decay before rejoining the arrangement.|Check the common water source and clean any film from the containers.
+dracaena
+Brown crown|Is only one crown affected in a multi-cane pot?|Trace it to its own cane and check firmness near the mix.|Compare shared conditions such as cold air, water quality and drainage.
+Uneven drying|Is the mix beside one cane much wetter?|Check for a compact inner plug there before watering the entire pot.|Use pot weight and lower moisture together to decide when to water.
+Water in the crown|Is moisture caught between the inner leaves?|Wick it away gently and water the mix directly next time.|Inspect the newest leaves for softness without pulling the central shoot.
+english-ivy
+Sparse vines|Is leaf loss concentrated against a wall?|Bring the basket clear of the wall and compare light on both sides.|Inspect several vines for stippling and check the middle of the pot.
+Speckled leaves|Do tiny dots move after tapping a leaf over paper?|Separate the ivy and magnify leaf undersides for mites or other pests.|Repeat with a second affected leaf. Compare dry edges with the pattern of fine dots.
+Shaded growth|Are inner leaf gaps longer than those at the front?|Give the back of the basket more diffuse light and track fresh growth.|Check whether warm air from a nearby vent reaches the thinning vines.
+bird-of-paradise
+Slow new leaf|Is the emerging spear still lengthening?|Keep its path clear and let it open on its own.|Check light and root-zone moisture before feeding or changing pots.
+Split blade|Do clean splits follow the side veins?|Leave the green blade in place. Give it room to move without brushing furniture.|Inspect irregular tears for rubbing or spreading discolouration.
+Rolled leaf|Is the outer edge trapped against glass or a shelf?|Move the obstruction without pulling the rolled blade.|Measure from the same point in a few days. Avoid prying the leaf open.
+zz
+Crowded pot|Is the nursery pot visibly distorted by firm rhizomes?|Check drainage and plan a slightly wider pot if the root mass is tight.|A crowded-looking canopy alone is no reason to disturb the rhizomes.
+Pale shoots|Is only the newest upright shoot light green?|Allow it to harden and darken. Check pot weight before watering.|Check older stalk bases for softness and the lower mix for prolonged wetness.
+Bulging sides|Is water unable to drain from the pot?|Inspect the exit holes and root mass before watering again.|If the plant is stable, measure the rhizome cluster before buying a replacement.
+evergreen
+Bare cane|Is the exposed cane firm below the leafy top?|Locate intact nodes and basal shoots before considering a cut.|Check for advancing softness at the soil line. Avoid skin contact with the sap.
+Leaf markings|Is the pattern similar on several mature blades?|Compare with the normal variegation of this cultivar before treating it.|Look closely at the underside of newly marked leaves for pests.
+Basal growth|Can you see a new shoot low on the cane?|Leave it exposed to light and protect it while handling the pot.|Locate a viable node before pruning. Wear gloves when handling cut stems.
+orchid
+Damp centre|Does the pot still feel heavy when the outer bark looks dry?|Check the central plug and wait if it remains wet.|Identify the orchid and its preferred drying interval before soaking.
+Potting medium|Is moisture held mainly in a dense moss core?|Judge moisture in that core separately from the outer bark.|Compare several pieces of bark for breakdown and check root firmness.
+Hidden plug|Do roots near the centre feel hollow or mushy?|Inspect for decayed roots and compacted material before repotting.|Avoid tearing apart sound roots just to remove a visible colour difference.
+fern
+Dark new tips|Are the tips on newly unrolling fronds turning black?|Inspect around the emerging curls for soggy debris and poor airflow.|Check exposed older fronds for drying near a vent or window.
+Basket moisture|Is the rim dry while the centre stays wet?|Check the centre before adding more water and assess drainage.|If the whole basket dries too quickly, compare conditions at a lower height.
+Crown debris|Are fallen pieces resting on new curls?|Lift loose debris carefully without pulling the young fronds.|Check whether air movement or direct sun reaches the delicate tips.
+fortune
+Unsteady canopy|Does the inner pot tip when the canopy shifts?|Stabilise the container and inspect the root mass before increasing soil volume.|Check each trunk separately for a change in firmness.
+Braided trunks|Is a tie biting into a swelling trunk?|Loosen the accessible tie carefully while supporting the stems.|Compare the bases at soil level and note any localised softness.
+Hidden root ball|Is the original plug wetter than the surrounding mix?|Wait before soaking again. Check whether runoff collects inside the planter.|If the plug stays dry, direct slow watering into it when the plant is due.
+peacock-calathea
+Midday curl|Does the blade flatten when direct light passes?|Filter the midday beam and compare the same leaf tomorrow.|Check for persistent rolling, dry mix or fine speckling underneath.
+Evening lift|Does the leaf change angle but stay flat?|Compare at the same hour tomorrow. Normal daily movement can look dramatic.|If the blade itself rolls, check the root zone and the air around it.
+Hot air|Can you feel a warm draught at leaf height?|Move the plant out of the air stream and watch new margins.|Compare pot weight with the last watering and check the leaf underside.
+watermelon-peperomia
+Puckered leaf|Is the blade still expanding?|Let it flatten before comparing the silver bands with older leaves.|Check whether the same distortion appears on successive leaves.
+Drooping stalks|Do stalk bases feel soft in damp soil?|Pause watering and inspect crown and root condition.|Lift the pot and confirm whether the centre is dry before watering.
+New distortion|Are several new blades puckered in the same way?|Inspect folded leaves for pests and review swings between wet and dry.|Photograph the one affected blade and track the next leaf.
+rubber-plant
+White rings|Do marks follow the outline of dried droplets?|Test one mark with a damp soft cloth and let it dry.|Inspect raised spots along veins and leaf joints before rubbing.
+Red sheath|Is a new blade emerging from the red cover?|Allow the sheath to release naturally as the blade extends.|Check for continued growth at the tip without peeling the cover.
+Wipe test|Does the mark disappear after the leaf dries?|Check the water used for wiping before treating for pests.|Inspect both surfaces with a lens. Avoid scrubbing permanent tissue damage.
+parlor-palm
+Mixed stems|Is just one stem declining in the clump?|Trace that stem to the soil and compare its growing tip with its neighbours.|Check shared root moisture and exposure to dry air.
+Dry ends|Is the central spear still green and upright?|Trim only completely dry ends if desired. Keep the spear intact.|Inspect the crown for moisture and decay without tugging the spear.
+Crowded base|Is loose debris wedged between stems?|Remove loose pieces to improve airflow without separating the palms.|Compare moisture around the outside and inside of the clump.
+hoya
+Leafless runner|Is the runner flexible with intact nodes?|Keep it and offer a loose support. Leaves may develop along it later.|Check where dry tissue ends before removing any part of the vine.
+Flower spur|Is there a short, firm stub where flowers fell?|Keep the spur intact. It may flower again.|Inspect nearby nodes before pruning a longer bare runner.
+Training a vine|Does it bend easily towards the support?|Use a wide loop and leave nodes exposed.|Support its current angle and guide only the new flexible section.

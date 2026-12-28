@@ -26,7 +26,7 @@ export async function writeLlmsTxt(root, site, plants, pages) {
   const lines = [
     '# Plant Care Guide (绿植养护指南 / Guida alle Piante)',
     '',
-    '> Independent, zero-paywall trilingual (English, Italian, Chinese) houseplant care handbook with 50 species profiles, 31 troubleshooting guides, 27 collections, and 53 free offline-capable browser calculators and symptom checkers. English and Italian editions carry zero ads and zero third-party analytics trackers. Pet toxicity data is cross-checked against ASPCA Animal Poison Control; care guidance references UMN Extension, Penn State Extension, UF/IFAS, and the American Orchid Society.',
+    '> Independent, zero-paywall trilingual (English, Italian, Chinese) houseplant care handbook with 50 species profiles, 31 troubleshooting guides, 27 collections, and 53 free offline-capable browser calculators and symptom checkers. All interactive tools require no account and run locally in the browser with offline PWA caching. Pet toxicity data is cross-checked against ASPCA Animal Poison Control; care guidance references UMN Extension, Penn State Extension, UF/IFAS, and the American Orchid Society.',
     '',
     '## Editions & Sitemaps',
     `- [English Home](${base}/en-index.html) | [Plant Encyclopedia (50 species)](${base}/care-en.html) | [Sitemap EN](${base}/sitemap-en.xml)`,

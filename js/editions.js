@@ -333,3 +333,21 @@ if(get('exposure')){
   if(get('pet-safe-only'))get('pet-safe-only').onchange=refresh;
   refresh();
 }
+const privacyBtn=get('privacySettings');
+if(privacyBtn){
+  const reveal=()=>{privacyBtn.hidden=false;};
+  if(window.googlefc){
+    reveal();
+  }else{
+    let attempts=0;
+    const timer=setInterval(()=>{
+      if(window.googlefc){clearInterval(timer);reveal();}
+      else if(++attempts>=20){clearInterval(timer);}
+    },250);
+  }
+  privacyBtn.addEventListener('click',()=>{
+    const api=window.googlefc;
+    if(!api?.callbackQueue?.push)return;
+    try{api.callbackQueue.push(api.showRevocationMessage);}catch{}
+  });
+}

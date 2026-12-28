@@ -51,3 +51,5 @@ header nav:not(.editions) a:first-child{background:url(../assets/favicon.svg) no
 .mast .theme-toggle .icon--sun{display:none}
 [data-theme=dark] .mast .theme-toggle .icon--sun{display:block}
 [data-theme=dark] .mast .theme-toggle .icon--moon{display:none}
+.footer__privacy{min-height:44px;padding:.35rem .9rem;margin:.4rem 0 0 .4rem;font-size:.86rem;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;cursor:pointer}
+.footer__privacy[hidden]{display:none}

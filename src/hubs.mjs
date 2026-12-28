@@ -426,8 +426,8 @@ export function renderToolsHub(i, url, t) {
         title: t('绿植养护指南 · 53 款免费室内植物工具箱', 'Plant Care Guide · 53 Free Houseplant Tools', 'Guida alle Piante · 53 Strumenti Gratuiti'),
         desc: t(
           '免费无注册的 53 款室内植物工具（多盆配土采购、浇水、补光、VPD、繁殖、换盆、施肥、出行、7 大虫害、按房选植、新株缓苗）与 ASPCA 宠物安全。',
-          '53 free, ad-free houseplant tools (multi-pot potting mix, watering, LED, VPD, propagation, repotting, NPK, travel, 7-pest ID, room planner, 30-day acclimation) & ASPCA pet safety.',
-          '53 strumenti gratuiti senza pubblicità (substrato multi-vaso, annaffiature, LED, VPD, talee, rinvaso, concime, vacanze, parassiti, stanze, primi 30 giorni) e sicurezza ASPCA.'
+          '53 free, no-login houseplant tools (multi-pot potting mix, watering, LED, VPD, propagation, repotting, NPK, travel, 7-pest ID, room planner, 30-day acclimation) & ASPCA pet safety.',
+          '53 strumenti gratuiti senza registrazione (substrato multi-vaso, annaffiature, LED, VPD, talee, rinvaso, concime, vacanze, parassiti, stanze, primi 30 giorni) e sicurezza ASPCA.'
         ),
         url: absUrl('tools'),
       },
@@ -564,7 +564,7 @@ export function renderToolsHub(i, url, t) {
     ],
     labels: {
       openCta: t('免费使用该工具', 'Open free tool', 'Apri strumento gratuito'),
-      cardNote: t('来自 Plant Care Guide · 免费免登录 · 支持离线使用', 'From Plant Care Guide · Free · Zero ads · Works offline', 'Da Guida alle Piante · Gratuito · Senza pubblicità · Offline'),
+      cardNote: t('来自 Plant Care Guide · 免费免登录 · 支持离线使用', 'From Plant Care Guide · Free · No login · Works offline', 'Da Guida alle Piante · Gratuito · Senza account · Offline'),
       copied: t('已复制 HTML 卡片代码，可直接粘贴到网站或公众号文章页', 'HTML card snippet copied—ready to paste into WordPress, Wix or any web page', 'Codice HTML copiato: pronto da incollare sul tuo sito o blog'),
     },
   };
@@ -575,8 +575,8 @@ export function renderToolsHub(i, url, t) {
   return `<p class="hub-lead">${esc(
     t(
       '全站所有室内植物计算器、宠物安全核查表、花园排程工具与症状自查均免费开放，无需注册登录；数据仅保存在你的浏览器本地，支持离线访问与结果链接分享。',
-      'Every calculator, pet-safety lookup, garden planner, and symptom check on Plant Care Guide is free, requires no account, works offline once visited, and stores your logs privately in your browser. English and Italian pages carry zero ads or tracking scripts.',
-      'Tutti i calcolatori, il controllo sicurezza animali, il diario del giardino e le verifiche sintomi sono gratuiti, senza account, consultabili offline e salvati solo nel tuo browser. Le pagine in inglese e italiano sono prive di pubblicità e tracker.'
+      'Every calculator, pet-safety lookup, garden planner, and symptom check on Plant Care Guide is free, requires no account, works offline once visited, and stores your logs privately in your browser.',
+      'Tutti i calcolatori, il controllo sicurezza animali, il diario del giardino e le verifiche sintomi sono gratuiti, senza account, consultabili offline e salvati solo localmente nel tuo browser.'
     )
   )}</p>
 <div class="hub-stats" aria-label="${esc(t('工具数量概览', 'Tool overview', 'Panoramica strumenti'))}">
