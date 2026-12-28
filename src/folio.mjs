@@ -19,12 +19,13 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {visual} from './visual.mjs';
 
-export async function publishLayout(root,built,plants,pages){
+export async function publishLayout(root,built,plants,pages,categories){
  const read=async n=>(await readFile(join(root,'src/data/locales',n+'.txt'),'utf8')).trim().split(/\r?\n/).map(x=>x.split('|'));
  const local=new Map([...(await read('plants')).map(([slug,...args])=>['plant-'+slug,args]),...(await read('articles')).map(([slug,...args])=>[slug,args])]);
  const rows=new Map((await read('checkpoints')).map(([id,...data])=>[id,data]));
  const questions=new Map((await read('plant-questions')).map(([slug,...row])=>['plant-'+slug,row]));
- const groups=(await read('categories')).slice(0,6);
+ const labels=new Map((await read('categories')).map(([slug,en,it])=>[slug,[en,it]]));
+ const groups=Array.from(labels,([slug,names])=>[slug,...names]).slice(0,6);
  const practice=JSON.parse(await readFile(join(root,'src/data/profile-practice.json'),'utf8'));
  const topics=[new Map((await readFile(join(root,'src/data/plant-practice.txt'),'utf8')).trim().split(/\r?\n/).map(line=>{
    const [slug,title]=line.split('|');
@@ -113,9 +114,21 @@ export async function publishLayout(root,built,plants,pages){
   html=html.replace(/<footer( class="footer")?>/,'<footer$1><div class="endmark">'+logo+'</div>');
   if(html.match(/<h1[ >]/g)?.length!==1)throw Error(item.file);
   const plant=plants.find(p=>p.id===id);
-  if(id==='index')html=html.replace('</main>',directory({articles,plants,groups,url,name,t})+'</main>');
+  const link=cat=>'<a href="'+url('category-'+cat.slug)+'">'+(i?labels.get(cat.slug)[i-1]:cat.name)+'</a>';
+  const subgroups=parent=>categories.filter(cat=>cat.parent===parent).map(link).join(' · ');
+  if(id==='index')html=html.replace('</main>',directory({articles,plants,groups,url,name,t,subgroups})+'</main>');
   html=html.replace('<div class="endmark">'+logo,'<div class="endmark">'+logo+'<a class="directory-link" href="'+url('index')+'#directory">'+t('养护速查目录','Care directory','Indice di consultazione')+'</a>')
     .replaceAll('href="index.html','href="./');
+  if(id==='encyclopedia'){
+   const label=t('按植物类别浏览','Browse by plant group','Esplora per gruppo');
+   const branches=categories.filter(cat=>cat.level===1).map(group=>{
+    return '<li><strong>'+link(group)+'</strong><br>'+subgroups(group.id)+'</li>';
+   });
+   const tree='<details id="plant-groups" style="line-height:1.9;overflow-wrap:anywhere"><summary>'+label+'</summary><ul>'+branches.join('')+'</ul></details>';
+   html=i?html.replace(/(<h1>[^<]+<\/h1>)<details>[\s\S]*?<\/details>/,'$1'+tree)
+         :html.replace(/(<header class="page-header">[\s\S]*?)(<\/div>\s*<\/header>)/,'$1'+tree+'$2');
+   if(html.split('id="plant-groups"').length!==2)throw Error('Missing plant directory '+lang);
+  }
   const rendered=toolkit(addCalculators(addTopics(illustrate(html,id,i,articles,name,plants),id,i,url,name,t),id,i,url,name,t),id,i,url,t);
   const page=readingPaths(discover(plant?profileNotes(rendered,plant,i):rendered,id,i),id,i,url,name,t);
   const linked=guideDepth(caseLinks(checkRoutes(page,id,i,url,t),id,i,name,url,t,topics[i]),{id,isArticle:Boolean(current),i,t,url});

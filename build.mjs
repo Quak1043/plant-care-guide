@@ -1400,7 +1400,7 @@ async function main() {
   const { editions } = await import('./src/editions.mjs');
   const moreUrls = await editions(ROOT,site,plants,pages,categories,built);
   const {publishLayout}=await import('./src/folio.mjs');
-  await publishLayout(ROOT,built,plants,pages);
+  await publishLayout(ROOT,built,plants,pages,categories);
   const urls = pageUrls + (catUrls ? '\n' + catUrls : '') + '\n' + moreUrls;
 
   const locations = Array.from(urls.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);

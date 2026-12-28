@@ -219,11 +219,19 @@ for prefix in ('','en-','it-'):
     start='/'+prefix+'index.html' if prefix else '/'
     directory=re.search(r'<section id="directory".*?</section>',pages[start],re.S)[0]
     links=re.findall(r'<a href="([^"]+)"',directory)
+    sublinks=[x for x in links if x.startswith(prefix+'category-')]
+    assert len(sublinks)==len(set(sublinks))==21,start
+    catalogue=pages['/'+(('care-'+prefix[:2]+'.html' if prefix else 'encyclopedia.html'))]
+    tree=catalogue.split('id="plant-groups"')[1].split('</details>')[0]
+    assert set(re.findall(r'href="([^"]+)"',tree))=={path[1:] for path in pages if path.startswith('/'+prefix+'category-')}
+    for target in sublinks:
+        assert '/'+target in pages
+    links=[x for x in links if x not in sublinks]
     assert len(links)==len(set(links))==81,start
     for target in links:
         assert re.match(r'^(en-|it-)?',target)[0]==prefix,target
         assert 'class="read-options"' in pages['/'+target],target
-print('213 direct links and language sitemap partitions verified')
+print('243 plant and article links plus 63 subcategory links and language sitemap partitions verified')
 
 direct_maps=re.findall(r'^Sitemap: (.+)$',(root/'robots.txt').read_text('utf8'),re.M)
 assert direct_maps[0]==urljoin(urls[0],'sitemap.xml?v=72d6546')
