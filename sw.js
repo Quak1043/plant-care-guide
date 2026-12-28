@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'plant-care-v19';
+const CACHE_VERSION = 'plant-care-v20';
 const CORE_SHELL = [
   './',
   'en-index.html',
@@ -97,6 +97,11 @@ const CORE_SHELL = [
   'js/search-index-it.json',
   'js/edition-search.js',
   'js/list-filter.js',
+  'css/visual-check.css',
+  'css/finder.css',
+  'css/recovery.css',
+  'js/finder.js',
+  'js/recovery.js',
   'js/reader.js',
   'js/care-check.js',
 ];
