@@ -15,6 +15,8 @@
   data.cases.forEach((item,index)=>{
    if(item[0]===sign.selectedIndex)detail.add(new Option(item[2],index));
   });
+  el('detail-choice-label').hidden=false;
+  detail.hidden=false;
   recommend();
  }
  sign.onchange=reset;
@@ -35,6 +37,8 @@
  const target=el(zh?'target':'first'),day=el(zh?'when':'day');
  let now,midnightTimer,manualMonth=false;
  for(let n=0;n<12;n++)month.add(new Option(new Intl.DateTimeFormat(lang,{month:'long'}).format(new Date(2024,n,1)),n));
+ el('care-month-label').hidden=false;
+ month.hidden=false;
  const localDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  function syncToday(){
   now=new Date();
@@ -57,6 +61,10 @@
  }
  function init(){
   plant.replaceChildren(...Array.from(target.options,o=>new Option(o.text,o.value)));
+  if(target.options.length){
+   el('care-plant-label').hidden=false;
+   plant.hidden=false;
+  }
   plant.value=target.value;
   el('apply-date').disabled=!plant.value;
   refresh();

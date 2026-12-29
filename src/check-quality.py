@@ -177,7 +177,7 @@ def main() -> int:
     sitemap_files = {urlsplit(u).path.lstrip("/") or "index.html" for u in sitemap_urls}
     html_files = sorted(p.name for p in ROOT.glob("*.html"))
 
-    orphans = sorted(set(html_files) - sitemap_files)
+    orphans = sorted(set(html_files) - sitemap_files - {"404.html"})
     missing = sorted(sitemap_files - set(html_files))
     if orphans:
         fail("inventory", f"Orphan HTML files not in sitemap: {orphans[:10]}")
@@ -199,7 +199,7 @@ def main() -> int:
 
         lang = (
             "en"
-            if (fname.startswith("en-") or fname == "care-en.html")
+            if (fname.startswith("en-") or fname in ("care-en.html", "404.html"))
             else ("it" if (fname.startswith("it-") or fname == "care-it.html") else "zh")
         )
         slug = re.sub(r"^(?:en|it)-", "", fname[:-5])
@@ -290,6 +290,8 @@ def main() -> int:
         for prop in ("og:type", "og:site_name", "og:locale", "og:title", "og:description", "og:url", "og:image"):
             if not meta_prop.get(prop):
                 fail("og-meta", f"{fname}: missing {prop}")
+        if not meta_prop.get("og:image:alt", "").strip():
+            fail("og-meta", f"{fname}: missing og:image:alt")
         if meta_prop.get("og:locale") and meta_prop["og:locale"] != expected_locales[lang]:
             fail("og-locale", f"{fname}: expected {expected_locales[lang]}, got {meta_prop['og:locale']}")
         og_img = meta_prop.get("og:image", "")
@@ -340,10 +342,23 @@ def main() -> int:
                     for q in node.get("mainEntity", []):
                         if not q.get("name") or not q.get("acceptedAnswer", {}).get("text"):
                             fail("json-ld-faq", f"{fname}: empty FAQPage Q/A")
+                if lang in ("en", "it") and ntype in ("WebSite", "Organization"):
+                    continue
                 if lang in ("en", "it"):
                     dumped = json.dumps(node, ensure_ascii=False)
                     if re.search(r"[\u4e00-\u9fff]", dumped):
                         fail("i18n-jsonld", f"{fname}: CJK leaked into JSON-LD ({ntype})")
+
+        if lang in ("en", "it"):
+            schema_types = {
+                node.get("@type")
+                for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)
+                for obj in [json.loads(block)]
+                for node in (obj if isinstance(obj, list) else obj.get("@graph", [obj]))
+                if isinstance(node, dict)
+            }
+            if not {"WebSite", "Organization"}.issubset(schema_types):
+                fail("json-ld-site", f"{fname}: missing WebSite or Organization JSON-LD")
 
         if is_article and not article_schema_found:
             fail("json-ld-article", f"{fname}: guide page missing Article JSON-LD")
@@ -360,7 +375,7 @@ def main() -> int:
                 fail("cat-depth", f"{fname}: category page expected >= 2 visible FAQs")
 
         # Whole-site thin-content guard (prevents AdSense low-value-content regressions)
-        if lang in ("en", "it"):
+        if lang in ("en", "it") and fname != "404.html":
             main_words = len(re.findall(r"[A-Za-z0-9\u00c0-\u024f'-]+", " ".join(p.main_text_chunks)))
             if main_words < 240:
                 fail("thin-content", f"{fname}: only {main_words} words in <main> (< 240)")
@@ -370,7 +385,7 @@ def main() -> int:
                 fail("thin-content", f"{fname}: only {main_chars} visible chars in <main> (< 600)")
 
         # i18n checks on EN / IT pages
-        if lang in ("en", "it"):
+        if lang in ("en", "it") and fname != "404.html":
             visible = re.sub(r"中文", "", " ".join(p.text_chunks))
             if re.search(r"[\u4e00-\u9fff]", visible):
                 sample = re.findall(r"[\u4e00-\u9fff][^<\n]{0,20}", visible)[:3]
@@ -552,7 +567,7 @@ def main() -> int:
 
     for fname in html_files:
         raw = (ROOT / fname).read_text("utf8")
-        if 'rel="manifest" href="manifest.webmanifest"' not in raw or 'src="js/pwa.js"' not in raw:
+        if fname != "404.html" and ('rel="manifest" href="manifest.webmanifest"' not in raw or 'src="js/pwa.js"' not in raw):
             fail("pwa", f"{fname}: missing manifest link or js/pwa.js")
         if re.match(r"^(?:en-|it-)?plant-", fname):
             if 'class="print-card"' not in raw or 'class="sitter-card-note"' not in raw:
@@ -689,12 +704,57 @@ def main() -> int:
 
     for prefix in ("", "en-", "it-"):
         garden = (ROOT / f"{prefix}garden.html").read_text("utf8")
+        for selector in ("detail-choice", "care-month", "care-plant"):
+            if f'id="{selector}-label" hidden' not in garden:
+                fail("garden-noscript", f"{prefix}garden.html: empty #{selector} is not hidden until JavaScript initializes it")
+        if "<noscript>" not in garden or "pests.html" not in garden and prefix == "" or f"{prefix}pests.html" not in garden:
+            fail("garden-noscript", f"{prefix}garden.html: missing static no-JavaScript resource links")
         pothos_href = f"{prefix}pothos-yellow.html#pothos-check"
         if f'href="{pothos_href}"' not in garden:
             fail("garden-link", f"{prefix}garden.html: missing #{pothos_href} in care-checks directory")
         privacy = (ROOT / f"{prefix}privacy.html").read_text("utf8")
         if not re.search(r'<a href="' + re.escape(f"{prefix}garden.html") + r'">[^<]+</a>[^<]{0,220}JSON', privacy):
             fail("privacy-backup", f"{prefix}privacy.html: garden section does not disclose JSON backup export/import")
+        if not re.search(r"theme|tema|主题", privacy, re.I):
+            fail("privacy-theme", f"{prefix}privacy.html: shared theme preference is not disclosed")
+        repotting = (ROOT / f"{prefix}repotting-guide.html").read_text("utf8")
+        if "<noscript>" not in repotting or "18" not in repotting or "12" not in repotting or "15" not in repotting:
+            fail("repotting-noscript", f"{prefix}repotting-guide.html: missing visible-form no-JavaScript example")
+        pest_article = (ROOT / f"{prefix}pest-article.html").read_text("utf8")
+        if f'href="{prefix}pests.html"' not in pest_article:
+            fail("pest-guide", f"{prefix}pest-article.html: missing link to the 7-pest identifier")
+
+    not_found = ROOT / "404.html"
+    if not_found.is_file():
+        not_found_html = not_found.read_text("utf8")
+        for needle in (
+            "https://plant-care-guide.xyz",
+            'name="viewport"',
+            'class="skip-link"',
+            "<main",
+            'href="/index.html"',
+            'href="/en-index.html"',
+            'href="/it-index.html"',
+            "data-theme",
+        ):
+            if needle not in not_found_html:
+                fail("404-page", f"404.html missing {needle}")
+        for href in re.findall(r'<(?:a|link)[^>]+href="([^"]+)"', not_found_html):
+            if not href.startswith(("/", "https://", "#")):
+                fail("404-page", f"404.html uses a non-root-relative link: {href}")
+        if "plantcareguide.com" in not_found_html or (ROOT / "404.jsonld").exists():
+            fail("404-page", "404 page contains the wrong domain or a redundant 404.jsonld")
+    else:
+        fail("404-page", "missing root 404.html")
+
+    if not (ROOT / "src/check-external-links.py").is_file():
+        fail("external-links", "missing src/check-external-links.py")
+    if not (ROOT / ".github/workflows/external-links.yml").is_file():
+        fail("external-links", "missing manual external link workflow")
+    else:
+        external_workflow = (ROOT / ".github/workflows/external-links.yml").read_text("utf8")
+        if "workflow_dispatch:" not in external_workflow or "schedule:" in external_workflow:
+            fail("external-links", "external link workflow must be manual-only")
 
     llms_path = ROOT / "llms.txt"
     if not llms_path.is_file():

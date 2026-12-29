@@ -29,6 +29,7 @@ function runStep(label, cmd, args) {
 
 runStep('Site structure, links & content gate (src/check-site.py)', 'python', ['-X', 'utf8', 'src/check-site.py']);
 runStep('Quality, a11y, SEO, OG & i18n gate (src/check-quality.py)', 'python', ['-X', 'utf8', 'src/check-quality.py']);
+runStep('External link status classification self-test (src/check-external-links.py)', 'python', ['-X', 'utf8', 'src/check-external-links.py', '--self-test']);
 runStep('JS syntax & interactive widget logic tests (src/check-tools.mjs)', process.execPath, ['src/check-tools.mjs']);
 
 let hasPlaywright = false;

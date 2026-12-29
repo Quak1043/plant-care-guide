@@ -84,6 +84,32 @@ const tools = [
           }
         }, [anchor, expectFn.toString()]);
       }
+      const gardenUrl = 'http://localhost/' + l + 'garden.html';
+      await Promise.all([p.goto(gardenUrl), fallback.goto(gardenUrl)]);
+      for (const label of ['detail-choice-label', 'care-month-label', 'care-plant-label']) {
+        assert.ok(await fallback.locator('#' + label).isHidden(), gardenUrl + ' empty selector label visible without JS');
+        assert.ok(await p.locator('#' + label).isVisible(), gardenUrl + ' selector did not initialize');
+      }
+      for (const selector of ['detail-choice', 'care-month', 'care-plant']) {
+        assert.ok((await p.locator('#' + selector + ' option').count()) > 0, gardenUrl + ' selector has no options');
+      }
+      assert.ok(await fallback.locator('noscript a').count() >= 3, gardenUrl + ' no-JS links missing');
+      assert.ok(await fallback.locator('#care-month').isHidden(), gardenUrl + ' empty month selector visible without JS');
+
+      const repotUrl = 'http://localhost/' + l + 'repotting-guide.html';
+      await Promise.all([p.goto(repotUrl), fallback.goto(repotUrl)]);
+      for (const id of ['pot-fit', 'soil-volume']) {
+        assert.ok(await p.locator('#' + id).isVisible(), repotUrl + ' calculator hidden with JS');
+        assert.ok(await fallback.locator('#' + id).isVisible(), repotUrl + ' calculator hidden without JS');
+      }
+      assert.ok(await fallback.locator('noscript').innerText().then(text => /18 cm|18厘米/.test(text) && /1[,.]9/.test(text)), repotUrl + ' no-JS example missing');
+
+      if (!l) {
+        await p.goto('http://localhost/404.html');
+        assert.equal(await p.locator('main').count(), 1);
+        assert.equal(await p.locator('nav[aria-label="Choose a language"] a').count(), 3);
+        assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= 320), '404 page overflows at 320px');
+      }
       assert.deepEqual(errors, [], 'pageerrors on ' + (l || 'zh'));
       console.log((l || 'zh-') + ' passed (' + tools.length + ' tools x 27)');
     }));

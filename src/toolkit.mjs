@@ -38,7 +38,10 @@ const pests=[
 export function toolkit(html,id,i,url,t){
  const options=arr=>arr.map((r,j)=>'<option value="'+j+'">'+r[i]+'</option>').join('');
  const atlas='<section class="kit" id="pest-atlas"><h2>'+t('病虫害图鉴','Pest identification','Guida ai parassiti')+'</h2><p>'+t('示意图仅供比对。先隔离可疑盆栽，再用放大镜确认。','Illustrations are clues. Separate suspect plants and verify with a lens.','Le illustrazioni sono indicative. Isola la pianta e verifica con una lente.')+'</p>'+pests.map((r,n)=>'<details><summary><svg aria-hidden="true" viewBox="0 0 80 54"><rect width="80" height="54" rx="9" fill="#668355"/><path d="M0 50L80 8" stroke="#aec57c" stroke-width="3"/>'+r[7]+'</svg>'+r[i]+'</summary><p>'+r[i+3]+'</p><a href="'+url(r[6])+(r[6]==='pest-article'?'#part-'+(i?1:[2,3,2,3,4][n]):'')+'">'+t('检查步骤','Inspection steps','Come controllare')+' →</a></details>').join('')+'</section>';
- if(id==='pest-article')return html.replace('<nav class="topic-next"',atlas+'<nav class="topic-next"');
+ if(id==='pest-article'){
+  const pestLink='<p><a href="'+url('pests')+'">'+t('打开七类常见害虫识别器 →','Open the 7-pest identifier →','Apri l’identificatore di 7 parassiti →')+'</a></p>';
+  return html.replace('<nav class="topic-next"',pestLink+atlas+'<nav class="topic-next"');
+ }
  if(id!=='garden')return html;
  const data={cases:[...cases,...extra].map(r=>[+r[0],url(r[1]),r[i+2],r[i+5]]),months:monthly.map(r=>r[i]),tips:Object.fromEntries(notes.map(r=>['plant-'+r[0],r[[2,4,5][i]]]))};
  const symptom=t('症状诊断','Symptom checker','Diagnosi'),light=t('光照匹配','Light finder','Luce'),month=t('月度养护','Monthly care','Cure mensili');
@@ -46,19 +49,20 @@ export function toolkit(html,id,i,url,t){
  const menu='<nav class="topic-nav kit-links" aria-label="'+t('工具导航','Garden tools','Strumenti del giardino')+'">'+nav.map(([key,label])=>'<a href="#'+key+'">'+label+'</a>').join('')+'<a href="'+url('repotting-guide')+'#pot-fit">'+t('试盆','Pot fit','Rinvaso')+'</a><a href="'+url('repotting-guide')+'#soil-volume">'+t('用土量','Soil volume','Litri di terriccio')+'</a><a href="'+url('fertilizer-guide')+'#dose">'+t('肥液换算','Fertiliser dose','Dose di concime')+'</a></nav>';
  const tools=`<section class="kit" id="diagnose"><h2>${symptom}</h2><div class="kit-row">
  <label>${t('最明显的症状','Main symptom','Sintomo principale')}<select id="sign-choice">${options(signs)}</select></label>
- <label>${t('再看一处','Second clue','Secondo indizio')}<select id="detail-choice"></select></label></div>
+ <label id="detail-choice-label" hidden>${t('再看一处','Second clue','Secondo indizio')}<select id="detail-choice" hidden></select></label></div>
  <div class="kit-answer" aria-live="polite"><strong id="clue"></strong><p id="advice"></p><a id="follow" href="${url(cases[0][1])}">${t('查看详细排查步骤','See the full guide','Leggi la guida')} →</a></div>${checkDirectory(i,url)}</section>
  <section class="kit" id="window-test"><h2>${light}</h2><label>${t('白天关灯，在叶片高度看白纸上的手影','With lights off, check your hand shadow on paper at leaf height','A luci spente osserva l’ombra della mano su carta all’altezza delle foglie')}
  <select id="shadow">${options([['有窗但影子很淡','Faint shadow near a window','Ombra debole vicino alla finestra'],['光线明亮，影子边缘柔和','Bright with soft shadows','Luce diffusa e ombre morbide'],['直射光形成清晰手影','Sharp shadow in direct sun','Ombra netta al sole'],['无窗且没有补光','No window or grow light','Senza finestra né lampada per piante']])}</select></label>
  <p>${t('早、中、晚各看一次。强光植物也要逐渐适应直射光。','Check morning, noon and afternoon. Introduce direct sun gradually.','Ripeti mattina, mezzogiorno e pomeriggio. Abitua le piante al sole gradualmente.')}</p>
  <button type="button" id="apply-light">${t('按光线筛选下方植物','Filter plants below','Filtra le piante qui sotto')}</button></section>`;
  const calendar=`<section class="kit" id="season-plan"><h2>${month}</h2><p>${t('按温带季节提供检查提示。以实际光照、温度和生长状态为准。','Seasonal prompts assume a temperate climate. Adjust for actual light, temperature and growth.','Indicazioni per climi temperati. Adattale a luce, temperatura e crescita reali.')}</p>
- <div class="kit-row"><label>${t('月份','Month','Mese')}<select id="care-month"></select></label><label>${t('地区','Hemisphere','Emisfero')}<select id="hemisphere">${options([['北半球','Northern','Nord'],['南半球','Southern','Sud']])}</select></label></div>
- <label>${t('选择植物','Choose a plant','Scegli una pianta')}<select id="care-plant"></select></label>
+ <div class="kit-row"><label id="care-month-label" hidden>${t('月份','Month','Mese')}<select id="care-month" hidden></select></label><label>${t('地区','Hemisphere','Emisfero')}<select id="hemisphere">${options([['北半球','Northern','Nord'],['南半球','Southern','Sud']])}</select></label></div>
+ <label id="care-plant-label" hidden>${t('选择植物','Choose a plant','Scegli una pianta')}<select id="care-plant" hidden></select></label>
  <div aria-live="polite" class="kit-answer"><p id="month-note"></p><p id="plant-note"></p></div>
  <p id="date-preview"></p><button id="apply-date" type="button">${t('带入下方日程，确认后保存','Fill in the schedule for review','Compila il calendario e verifica')}</button></section>`;
  const scripts='<script type="application/json" id="kit-data">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script><script defer src="js/kit.js"></script>';
  if(i)html=html.replace('<div class="pair">','<div class="pair" id="compare">').replace('<details><summary>',menu+tools+'<details id="choose" open><summary>').replace('<ul id="matches">','<label>'+t('','Routine','Abitudini')+'<select id="habit">'+options([['','Any','Tutte'],['','Often away','Spesso fuori casa'],['','Water culture','Coltura in acqua']])+'</select></label><ul id="matches">').replace('<form id="plan">',calendar+'<form id="plan">');
  else html=html.replace('<section id="choose">',menu+tools+'<section id="choose">').replace('<section id="plan">',calendar+'<section id="plan">');
- return html.replace('</main>',atlas+scripts+'</main>');
+ const fallback='<noscript><p>'+t('此页的下拉工具需要 JavaScript。你仍可直接使用','JavaScript is needed for the empty selectors. You can still browse','I menu a discesa richiedono JavaScript. Puoi comunque consultare')+' <a href="'+url('pests')+'">'+t('害虫识别器','the pest identifier','l’identificatore dei parassiti')+'</a>、<a href="'+url('encyclopedia')+'">'+t('植物百科','the plant encyclopedia','l’enciclopedia delle piante')+'</a> '+t('和静态','and the static','e il calendario statico')+' <a href="'+url('calendar')+'">'+t('月历','care calendar','delle cure')+'</a>.</p></noscript>';
+ return html.replace('</main>',fallback+atlas+scripts+'</main>');
 }
