@@ -148,6 +148,9 @@ export async function publishLayout(root,built,plants,pages,categories){
   if(id==='garden'||(i===1&&(id==='leaf-specks'||output.includes('class="vc-case"')))||(i!==1&&(Boolean(plant)||Boolean(current)))){
     final=final.replace('</head>','<link rel="stylesheet" href="css/recovery.css"><script defer src="js/recovery.js"></script></head>');
   }
+  // Presets are client-side form state, not distinct crawlable documents.
+  final=final.replace(/href="((?:(?:en|it)-)?(?:garden|soil-mix|watering-calc|diagnose|propagate|compare|rooms|acclimate|pet-safety|grow-light)\.html)\?([^"#]+)(?:#(compare|plan))?"/g,
+    (_,file,params,section)=>`href="${file}#prefill?${params}${section?'&amp;section='+section:''}"`);
   await writeFile(path,final);
  }
 }

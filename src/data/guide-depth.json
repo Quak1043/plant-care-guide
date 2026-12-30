@@ -2,9 +2,9 @@
   "watering-guide": {
     "checklist": [
       [
-        "同一盆浇透沥干后立刻掂重或电子秤记数，作为“满水基准”，下一次先掂重再决定是否摸土。",
-        "Lift or weigh each pot right after draining to set its “full” baseline before judging surface colour next week.",
-        "Solleva o pesa ogni vaso subito dopo lo sgrondo per fissare il peso di riferimento prima di valutare la superficie."
+        "浇水沥干后，取出内盆称重。下次仍用同一台秤，去掉托盘和套盆再比较。",
+        "Weigh the drained nursery pot without its saucer or decorative cover. Keep the same setup for the next reading.",
+        "Pesa il vaso interno dopo lo sgrondo, senza sottovaso né coprivaso. Ripeti la pesata nelle stesse condizioni."
       ],
       [
         "沿着远离主茎的盆壁插入干木签 5–8 cm，拔出看是否沾湿土屑，避开被表土假干误导。",
@@ -18,9 +18,9 @@
       ]
     ],
     "mistakes": [
-      "最常见的浇水失误不是忘了浇，而是按“每周固定一天”给不同大小、不同窗位的盆统统来一点浅水。少量勤浇会让上层泥土长霉、下层根团长期缺水或闷腐；正确做法永远是因盆定间隔、该浇时一次慢浇润透并彻底沥干。",
-      "The biggest indoor watering mistake is running on a fixed weekly schedule or giving small sips every few days. Shallow sips leave lower roots parched while keeping the collar soggy and fungus-gnat friendly; instead, wait until each pot hits its target dryness, soak slowly until runoff clears, and drain thoroughly.",
-      "L’errore più comune è bagnare a calendario fisso o dare piccoli sorsi ogni pochi giorni. Bagnature superficiali lasciano asciutte le radici profonde e mantengono fradicio il colletto: attendi invece il grado di asciutto giusto per ogni vaso, bagna lentamente fino allo sgrondo e svuota il sottovaso."
+      "重量变化只能说明失水量。浇水前再看根团内部是否已干到适合这个品种的程度。",
+      "A change in weight shows water loss. Check the mix at root level before deciding whether this species needs a drink.",
+      "La variazione di peso indica quanta acqua è andata persa. Controlla il terriccio all’altezza delle radici prima di decidere se la specie ha bisogno d’acqua."
     ],
     "faq": [
       {
@@ -57,6 +57,18 @@
           "敞口静置 24 小时能让水温回到室温并散掉部分游离氯，但无法去除氯胺、钙镁水垢和氟化物。对孔雀竹芋、吊兰、龙血树、捕蝇草等敏感植物，直接改用过滤水、雨水或蒸馏水效果更明显。",
           "Resting water 24 hours brings it to room temperature and lets free chlorine dissipate, though it does not remove chloramine, fluoride, or hard minerals. For sensitive plants—calatheas, spider plants, dracaenas, or Venus flytraps—use rainwater, filtered, or distilled water instead.",
           "Decantare 24 ore porta l’acqua a temperatura ambiente e riduce il cloro libero, ma non elimina calcare, fluoro o clorammine. Per specie sensibili come calatea, falangio, dracaena o dionea usa acqua piovana, filtrata o distillata."
+        ]
+      },
+      {
+        "q": [
+          "花盆轻了 180 克，就该补 180 毫升水吗？",
+          "My pot lost 180 g. Should I pour in 180 ml?",
+          "Il vaso pesa 180 g in meno. Devo versare 180 ml?"
+        ],
+        "a": [
+          "不能直接换算成浇水量。假设沥干后重 920 克，今天是 740 克，差值约等于 180 毫升水的重量，但盆心可能仍湿。记录这个品种真正需要浇水时的重量，连续比较几个周期。换盆或换土后重新建立基准。",
+          "The difference between 920 g after draining and 740 g today is about the mass of 180 ml of water. The centre could still be damp. Record the weight when a root-level check shows this plant is ready, and compare several cycles. Start a fresh baseline after repotting.",
+          "Tra 920 g dopo lo sgrondo e 740 g oggi ci sono 180 g, circa il peso di 180 ml d’acqua. Il centro può essere ancora umido. Annota il peso quando la zolla raggiunge il grado di asciugatura adatto alla specie. Confronta più cicli e riparti dopo un rinvaso."
         ]
       }
     ]
@@ -312,9 +324,9 @@
   "repotting-guide": {
     "checklist": [
       [
-        "换盆前用试盆间隙与用土量计算器核对尺寸：新盆直径通常只比原根团大 2–4 cm（大落地盆 4–5 cm）。",
-        "Check clearances first with our pot-fit and soil-volume calculators: step up just 2–4 cm wider than the root ball (4–5 cm for floor trees).",
-        "Verifica le misure con i nostri calcolatori: scegli un vaso più largo di soli 2–4 cm rispetto alla zolla (4–5 cm per grandi piante)."
+        "量根团最宽处和新盆同一高度的内径。把两者的差除以二，得到每侧能填新土的宽度。",
+        "Measure the root ball at its widest point and the inside of the pot at that height. Halve the difference to find the space for fresh mix on each side.",
+        "Misura la larghezza massima della zolla e il diametro interno del vaso alla stessa altezza. Dividi la differenza per due per trovare lo spazio laterale per il terriccio."
       ],
       [
         "保持植株原有的埋土深度，绝不要把茎基部或叶心埋进新土下方。",
@@ -322,15 +334,15 @@
         "Mantieni la stessa profondità originale del colletto senza mai interrare la base dei fusti o delle foglie."
       ],
       [
-        "换盆后移到柔和散射光处缓苗 1–2 周并暂停施肥；多肉和仙人掌换盆后晾根 5–7 天再浇水。",
-        "Shelter newly repotted plants in bright indirect light for 1–2 weeks with no fertiliser; wait 5–7 days before watering freshly repotted cacti or succulents.",
-        "Tieni le piante appena rinvasate in luce diffusa per 1–2 settimane senza concime; per cactus e succulente attendi 5–7 giorni prima di bagnare."
+        "换盆后分别检查旧土和新土的湿度。根部有新伤口的多肉先按品种和伤口情况决定首次浇水时间。",
+        "Check the old core and the fresh outer mix separately. For a succulent with cut roots, factor in wound drying and species needs before the first watering.",
+        "Controlla separatamente la vecchia zolla e il terriccio nuovo. Per le succulente con radici tagliate valuta la cicatrizzazione e le esigenze della specie prima di bagnare."
       ]
     ],
     "mistakes": [
-      "换盆最致命的两个错误是一次性“跳级”换进超大花盆，以及对健康根系暴力冲水洗根。多余无根湿土会长期闷住根系引发烂根，而暴力洗掉所有健康须根则会导致严重萎蔫；只有在发现大面积软腐烂根或严重根粉蚧时才需要彻底清旧土。",
-      "Two common repotting errors cause weeks of decline: jumping straight into a massive pot and aggressively washing healthy soil off intact roots. Extra unrooted compost stays wet and suffocates roots, while stripping fine root hairs causes heavy wilt; strip old soil completely only when treating rot or root pests.",
-      "Due errori classici rovinano il rinvaso: passare a un vaso troppo grande e lavare via con forza tutta la terra da radici sane. Il terriccio in eccesso resta fradicio e soffoca le radici; rimuovi tutto il vecchio substrato solo in caso di marciume o parassiti radicali."
+      "盆口够宽，底部却可能过窄。试放根团，确认底部不会挤压根系，原土面也不会被埋住。",
+      "A generous rim can hide a narrow base. Test the fit without forcing the roots down or burying the crown.",
+      "Un bordo largo può nascondere una base stretta. Prova la zolla senza comprimere le radici o interrare il colletto."
     ],
     "faq": [
       {
@@ -367,6 +379,18 @@
           "常规升级换盆最好等到春夏生长季（新根长得快、恢复稳）；但如果冬季遇到烂根、花盆摔裂或土里长满根粉蚧，则必须立刻抢救换盆，只是换后务必控水保暖并摆到最亮窗位。",
           "Routine upsizing is safest in spring or early summer when roots rebound fast. Emergency repotting—for root rot, a cracked pot, or root pests—can be done anytime; just keep the plant warm, bright, and slightly drier while it recovers.",
           "I rinvasi di routine riescono meglio tra primavera e inizio estate. In caso di emergenza (marciume radicale, vaso rotto o parassiti) puoi rinvasare anche in inverno, tenendo poi la pianta al caldo, alla luce e con poca acqua."
+        ]
+      },
+      {
+        "q": [
+          "12 厘米根团放进 16 厘米花盆，两侧各有多少空隙？",
+          "Will a 12 cm root ball fit a pot marked 16 cm?",
+          "Una zolla da 12 cm entra in un vaso da 16 cm?"
+        ],
+        "a": [
+          "若根团所在高度的内径确实是 16 厘米，居中放置后每侧有 2 厘米。若 16 厘米是盆口外径，实际内径只有 13 厘米，每侧就只剩 0.5 厘米。先用直尺在对应高度复核，再判断是否需要换盆。",
+          "If the inside measures 16 cm where the root ball sits, centring it leaves 2 cm on each side. A tapered pot sold by its outside rim might measure only 13 cm inside at that level. That leaves just 0.5 cm per side. Measure across the pot where the roots will actually sit.",
+          "Con 16 cm interni all’altezza della zolla centrata restano 2 cm per lato. Se la misura commerciale indica il bordo esterno, in un vaso conico il diametro interno a quel livello potrebbe essere di soli 13 cm. Resterebbero appena 0,5 cm per lato. Misura dove si troveranno le radici."
         ]
       }
     ]
@@ -436,25 +460,25 @@
   "pest-article": {
     "checklist": [
       [
-        "一旦发现可疑斑点、细网、白絮或黏腻蜜露，立刻把这盆搬离其他植物并单独放在易擦拭的托盘上。",
-        "Isolate any suspect pot onto its own tray immediately so crawling or flying pests cannot cross onto neighbouring foliage.",
-        "Isola subito il vaso sospetto su un vassoio separato per impedire ai parassiti di passare alle piante vicine."
+        "把可疑盆栽移到单独的托盘上，拍下叶腋、叶背和土表，检查原来与它接触的盆栽。",
+        "Move the suspect plant to its own tray. Photograph a leaf joint, the underside and the soil surface. Check plants whose leaves touched it.",
+        "Metti la pianta sospetta su un sottovaso separato. Fotografa un nodo, il retro di una foglia e la superficie del terriccio. Controlla le piante che la toccavano."
       ],
       [
-        "在清理或用药前先做白纸拍打并用手机微距拍照，分清红蜘蛛、介壳虫、粉蚧、蓟马还是小黑飞再对症处理。",
-        "Tap leaves over white paper and zoom in with your phone camera to separate spider mites, scale, mealybugs, thrips, and fungus gnats before choosing a treatment.",
-        "Scuoti le foglie su carta bianca e ingrandisci con il telefono per distinguere ragnetto rosso, cocciniglia, tripidi e sciaridi prima di trattare."
+        "轻拍到白纸上便于发现活动的小虫。对于不移动的凸点，用放大镜沿叶脉检查，留意是否有蜜露或成团的蜡质物。",
+        "Tap over white paper for moving pests. For bumps that stay put, inspect along the veins with a lens and look for sticky droplets or waxy tufts.",
+        "Picchietta sopra carta bianca per vedere gli insetti mobili. Per i rilievi immobili usa una lente lungo le nervature e cerca gocce appiccicose o ciuffi cerosi."
       ],
       [
-        "所有虫害都需要连续 3–4 轮、每隔 5–7 天复查补治，打断虫卵孵化的下一代周期，确认三周无新增活虫再归位。",
-        "Repeat cleaning or label-approved treatment every 5–7 days for 3–4 rounds to break the egg-hatch cycle before returning the pot to your shelf.",
-        "Ripeti pulizia o trattamento ogni 5–7 giorni per 3–4 cicli per interrompere la schiusa delle uova prima di rimettere la pianta con le altre."
+        "复查同一处叶腋和一片新叶。记录活虫或新损伤，不能只看旧斑是否消失。",
+        "Revisit the same joint and one new leaf. Record live pests or fresh damage. Old scars can remain after an infestation has cleared.",
+        "Ricontrolla lo stesso nodo e una foglia nuova. Annota parassiti vivi o danni recenti. Le vecchie cicatrici possono rimanere anche dopo la scomparsa dei parassiti."
       ]
     ],
     "mistakes": [
-      "治虫复发率高的头号原因是“只清理一次就以为好了”。绝大多数杀虫皂或清水冲洗只能清除成虫，无法消灭藏在叶腋或土里的虫卵，一周后新虫孵化便卷土重来；另一个常见踩坑是在强光直射下喷洒印楝油或肥皂水，直接把叶片晒黑灼伤。",
-      "The main reason indoor pests bounce back is treating just once: sprays and wipes knock down adults while eggs hatch a week later. The second common mistake is spraying insecticidal soap or horticultural oil in direct sun or high heat, which scorches delicate leaves overnight.",
-      "La causa principale delle recidive è fare un solo intervento: si eliminano gli adulti ma le uova schiudono una settimana dopo. Evita inoltre di spruzzare saponi o oli al sole diretto o con forte caldo per non bruciare le foglie."
+      "白纸上没落下东西，不代表没有介壳虫。先辨认虫体，不要对所有植物套用同一个喷施周期。",
+      "A clean paper test can miss attached scale. Identify the pest before deciding whether to treat or repeat a treatment.",
+      "Un foglio rimasto pulito può non rivelare le cocciniglie aderenti. Identifica prima il parassita e poi valuta se trattare o ripetere il trattamento."
     ],
     "faq": [
       {
@@ -464,9 +488,9 @@
           "Servono pesticidi chimici forti per eliminare ragnetto rosso o cocciniglia in casa?"
         ],
         "a": [
-          "轻中度感染通常不需要。强力温水冲洗叶背、75% 酒精棉签点杀粉蚧/介壳虫，配合合规园艺杀虫皂每 5–7 天连续处理 3–4 轮，在室内既安全（对人和宠物风险低得多）又非常有效。",
-          "Usually not for mild-to-moderate outbreaks. Thorough lukewarm leaf-underside showers, rubbing-alcohol swabs on mealybugs/scale, and label-rate insecticidal soap repeated every 5–7 days for 3–4 weeks clear most home infestations safely.",
-          "Di solito no nei casi lievi o medi. Risciacqui mirati sotto le foglie, tamponamenti con alcol su cocciniglie e sapone molle ogni 5–7 giorni per 3–4 settimane risolvono gran parte dei problemi in sicurezza."
+          "先隔离植株。叶片结实且能耐水洗时，可冲洗叶背再检查残留虫体。若需使用产品，核对标签是否适用于室内、这种植物和目标害虫，按标签规定的间隔处理。不要因旧斑仍在就重复喷施。",
+          "Start with isolation. If the foliage tolerates rinsing, wash the undersides and inspect again. If a product is needed, check its label for indoor use, the plant and the target pest. Follow its application interval. Old scars alone are no reason to repeat treatment.",
+          "Isola la pianta. Se tollera il lavaggio, sciacqua il retro delle foglie e controlla di nuovo. Se serve un prodotto, verifica in etichetta uso in interni, pianta e parassita. Rispetta gli intervalli indicati. Le vecchie cicatrici da sole non giustificano un altro trattamento."
         ]
       },
       {
@@ -1800,9 +1824,9 @@
   "leaf-specks": {
     "checklist": [
       [
-        "同时挑老叶、新叶与外观正常的邻叶，先用湿软布轻擦光滑叶面排除水垢灰尘（毛叶与白粉多肉不擦）。",
-        "Check an old leaf, new leaf, and healthy neighbour—wiping one smooth blade with a damp cloth first to rule out mineral water spots (skip fuzzy or powdery leaves).",
-        "Controlla una foglia vecchia, una nuova e una sana vicina, pulendo prima una foglia liscia con panno umido per escludere aloni d’acqua."
+        "找两片同龄的叶子，一片朝窗、一片背光。先看黄点是否集中在受光面，再翻到叶背沿叶脉查找活动的小点。",
+        "Compare two leaves of similar age, one facing the window and one shaded. Map the yellow dots, then check both undersides along the veins for movement.",
+        "Confronta due foglie della stessa età, una verso il vetro e una in ombra. Osserva dove compaiono i puntini gialli e cerca movimento lungo le nervature sul retro."
       ],
       [
         "在叶片下方垫干净白纸轻拍，用手机微距或放大镜看移动小点：圆点带细网多为红蜘蛛，细长爬虫伴银斑黑点多为蓟马。",
@@ -1816,9 +1840,9 @@
       ]
     ],
     "mistakes": [
-      "面对叶片小白点最容易犯两个误判：一是只拍一次白纸没看到虫就判定“不是虫害”（蓟马幼虫常藏在未展开的新叶卷筒或花苞里，一次拍打很容易漏网）；二是把红蜘蛛和蓟马混为一谈，只提高湿度却不管钻进新芽产卵的蓟马。",
-      "Two missteps let leaf pests spread: assuming a single empty paper tap clears the plant (thrips hide deep inside unfurling leaf rolls and flowers), and treating thrips with humidity alone as if they were spider mites. Match the pest first, then repeat inspections across multiple leaves.",
-      "Due errori facilitano la diffusione: fidarsi di una sola prova negativa su carta (i tripidi si nascondono nelle foglie giovani arrotolate) e trattare i tripidi solo aumentando l’umidità come per il ragnetto rosso."
+      "一次白纸轻拍没有虫，不能排除虫害。一片叶也可能同时有晒斑和虫害，分开记录两种斑纹。",
+      "An empty paper test can miss pests. Track pinpricks separately from bleached patches, even on the same leaf.",
+      "Un test negativo sul foglio bianco non esclude i parassiti. Segui separatamente puntini e chiazze scolorite anche sulla stessa foglia."
     ],
     "faq": [
       {
@@ -1855,6 +1879,18 @@
           "已经受损的老叶疤痕不会消失。判断虫害是否彻底清除的唯一标准，是标记一片受害边界拍照对比，同时确认后续展开的 2–3 片新叶完全光滑洁净、白纸测试连续数周零活虫。",
           "Existing feeding scars remain permanent. Confirm eradication by photographing a marked vein border and verifying that the next 2–3 new leaves emerge spotless with zero moving pests on repeat paper taps.",
           "Le cicatrici sulle foglie già colpite restano. La guarigione si verifica controllando che le 2–3 foglie nuove successive nascano intatte e che non compaiano più insetti mobili su carta bianca."
+        ]
+      },
+      {
+        "q": [
+          "两天后黄点还在，怎么知道有没有恶化？",
+          "Yellow spots are still there after two days. How can I tell if they are spreading?",
+          "Dopo due giorni vedo ancora i punti gialli. Come capisco se aumentano?"
+        ],
+        "a": [
+          "用叶脉交叉处作定位点，固定角度和光线拍照。例如原有四个黄点仍在原位，但另一侧出现一排新针点，就算旧斑没变大也值得检查叶背。若只是同一处斑心由黄变褐，记录外缘是否扩展。单凭变色不能判定病因。",
+          "Use a fork in a vein as a landmark. Compare photos taken in the same light and at the same angle. Four unchanged dots plus a new line of pinpricks across the vein warrant another underside check. If only the centres darken, compare the outer edges. Colour change alone cannot identify the cause.",
+          "Usa una biforcazione della nervatura come riferimento. Confronta foto scattate con la stessa luce e angolazione. Se oltre ai quattro punti iniziali compare una fila nuova oltre la nervatura, ricontrolla il retro. Se scurisce solo il centro, confronta i margini. Il colore da solo non identifica la causa."
         ]
       }
     ]

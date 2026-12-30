@@ -4,7 +4,7 @@ if(get('plan')){
   const data=JSON.parse(get('data').textContent);
   const first=get('first'),second=get('second'),day=get('day');
   const store=window.gardenStore;
-  const params=new URLSearchParams(location.search);
+  const params=new URLSearchParams(location.hash?.startsWith('#prefill?') ? location.hash.slice('#prefill?'.length) : location.search);
   first.value=Object.hasOwn(data,params.get('plant'))?params.get('plant'):first.value;
   second.selectedIndex=first.selectedIndex===0?1:0;
   if(Object.hasOwn(data,params.get('other')))second.value=params.get('other');
@@ -287,7 +287,7 @@ if(get('plan')){
     syncDay();
     for(const link of document.querySelectorAll('.editions a')){
       const url=new URL(link.href);
-      url.searchParams.set('plant',first.value);
+      url.hash='prefill?plant='+encodeURIComponent(first.value);
       link.href=url.href;
     }
   };

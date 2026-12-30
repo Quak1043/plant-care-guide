@@ -244,6 +244,7 @@
     if (typeof history === 'undefined' || !history.replaceState) return;
     try {
       const next = new URL(location.href);
+      if (next.hash.startsWith('#prefill?')) next.hash = '';
       if (st.preset !== defaults.preset) next.searchParams.set('preset', st.preset);
       else next.searchParams.delete('preset');
       if (st.vol !== defaults.vol) next.searchParams.set('vol', String(st.vol));
@@ -489,7 +490,9 @@
   }
 
   try {
-    const params = new URL(location.href).searchParams;
+    const params = location.hash?.startsWith('#prefill?')
+      ? new URLSearchParams(location.hash.slice('#prefill?'.length))
+      : new URL(location.href).searchParams;
     const restored = { ...defaults };
     const p = params.get('preset');
     if (p && presetMap.has(p)) restored.preset = p;

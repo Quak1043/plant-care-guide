@@ -1,5 +1,5 @@
 from pathlib import Path
-from urllib.parse import urljoin,urlsplit,unquote
+from urllib.parse import urljoin,urlsplit,unquote,parse_qs
 from xml.etree import ElementTree as ET
 import re,json,html
 root=Path(__file__).resolve().parents[1]
@@ -45,14 +45,28 @@ for u in urls:
     title=re.search('<title>(.*?)</title>',s).group(1)
     assert title not in titles,title
     titles.add(title)
+    assert len(re.findall(r'"@type"\s*:\s*"FAQPage"',s))<=1,u
     for data in re.findall('<script type="application/ld\\+json">(.*?)</script>',s,re.S):
         json.loads(data)
     for href in re.findall('(?:href|src)="(.*?)"',s):
         v=urlsplit(urljoin(u,html.unescape(href)))
         if v.netloc!=urlsplit(u).netloc: continue
         path='/' if v.path=='/index.html' else v.path
+        if path in pages and v.query and re.fullmatch(r'/(?:en-|it-)?(?:garden|soil-mix|watering-calc|diagnose|propagate|compare|rooms|acclimate|pet-safety|grow-light)\.html',path):
+            raise AssertionError('Use client-side prefill for tool links: '+href)
         if path not in pages:
             if not (root/path.lstrip('/')).is_file(): bad.add(href)
+        elif v.fragment.startswith('prefill?'):
+            opts=parse_qs(v.fragment.split('?',1)[1],strict_parsing=True)
+            tool=re.sub(r'^/(en-|it-)?','',path).removesuffix('.html')
+            allowed={'garden':'plant other section','compare':'a b','diagnose':'group symptom','soil-mix':'preset',
+                     'rooms':'room','acclimate':'group','pet-safety':'plant status','watering-calc':'plant',
+                     'grow-light':'plant','propagate':'plant'}
+            assert opts and tool in allowed and set(opts)<=set(allowed[tool].split()),href
+            assert not v.query and all(len(values)==1 and re.fullmatch('[a-z0-9-]+',values[0]) for values in opts.values()),href
+            for key, [value] in opts.items():
+                if key=='section': assert value in ('plan','compare') and 'id="'+value+'"' in pages[path],href
+                if key in ('plant','other','a','b') and tool!='grow-light': assert '/'+value+'.html' in pages,href
         elif v.fragment and 'id="'+unquote(v.fragment)+'"' not in pages[path]:
             bad.add(href)
 print(len(pages), 'pages',len(bad),'unresolved',sorted(bad)[:15])
@@ -282,6 +296,8 @@ for slug,target,*labels in rows:
         block=page.split('id="next-check">')[1].split('</section>')[0]
         assert label in block and 'href="'+prefix+target+'.html"' in block,slug
         if slug.startswith('category-'):
+            assert '<h2>'+label+'</h2><p>' in block,slug
+            assert 'href="'+prefix+slug+'.html#next-check">'+label+'</a>' in pages['/'+prefix+target+'.html'],slug
             assert label in re.search('<title>(.*?)</title>',page)[1]
             related={prefix+p['id']+'.html#care-case' for p in plants if slug[9:] in p['categories']}
             assert related and related==set(re.findall('href="([^"]+#care-case)"',block)),slug

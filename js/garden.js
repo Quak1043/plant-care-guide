@@ -56,7 +56,7 @@ function calendar(p, date) {
 function start(plants) {
   const store=window.gardenStore;
   const byId = new Map(plants.map(p=>[p.id,p]));
-  const params=new URLSearchParams(location.search);
+  const params=new URLSearchParams(location.hash?.startsWith('#prefill?') ? location.hash.slice('#prefill?'.length) : location.search);
   let entries={}, meta={}, activeRoom='', writable=true;
   const known=id=>byId.has(id);
   function load(){
@@ -282,7 +282,7 @@ function start(plants) {
   };
   $('loading').hidden=true;
   dateForTarget(); render(); recommend(); compare();
-  const section=location.hash.slice(1);
+  const section=params.get('section') || location.hash.slice(1);
   if(['plan','compare','mix','choose'].includes(section)) $(section).scrollIntoView();
 }
 fetch('js/garden.json').then(r=>r.json()).then(start).catch(()=>{

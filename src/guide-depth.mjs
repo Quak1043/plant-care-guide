@@ -17,7 +17,7 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
     throw new Error('Missing case-links anchor on guide ' + id);
   }
 
-  const hasExistingFaq = !i && html.includes('"@type": "FAQPage"');
+  const hasExistingFaq = /"@type"\s*:\s*"FAQPage"/.test(html);
   const checksHtml = entry.checklist.map((row) => `<li>${esc(row[i])}</li>`).join('');
   const toolRoutes = {
     'bathroom-light': [
@@ -89,7 +89,7 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
 
   let faqBlock = '';
   let faqScript = '';
-  if (!hasExistingFaq) {
+  {
     const faqItems = entry.faq.map((item) => ({ q: item.q[i], a: item.a[i] }));
     const faqHtml = faqItems
       .map(
@@ -141,6 +141,6 @@ ${faqHtml}
   } else if (/<article class="prose(?: quick)?">/.test(out)) {
     out = out.replace(/<article class="prose(?: quick)?">/, (m) => `${tldrBlock}\n${m}`);
   }
-  if (faqScript) out = out.replace('</head>', `${faqScript}\n</head>`);
+  if (!hasExistingFaq && faqScript) out = out.replace('</head>', `${faqScript}\n</head>`);
   return out;
 }

@@ -233,6 +233,7 @@
     if (typeof history === 'undefined' || !history.replaceState) return;
     try {
       const next = new URL(location.href);
+      if (next.hash.startsWith('#prefill?')) next.hash = '';
       const setOrDel = (k, v, def) => {
         if (v && v !== def) next.searchParams.set(k, v);
         else next.searchParams.delete(k);
@@ -436,7 +437,9 @@
   }
 
   try {
-    const params = new URL(location.href).searchParams;
+    const params = location.hash?.startsWith('#prefill?')
+      ? new URLSearchParams(location.hash.slice('#prefill?'.length))
+      : new URL(location.href).searchParams;
     const q = params.get('q') || '';
     const status = params.get('status') || 'all';
     const light = params.get('light') || 'all';

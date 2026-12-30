@@ -55,6 +55,7 @@
     if (typeof history === 'undefined' || !history.replaceState) return;
     try {
       const next = new URL(location.href);
+      if (next.hash.startsWith('#prefill?')) next.hash = '';
       for (const [k, def] of Object.entries(defaults)) {
         if (st[k] !== def) next.searchParams.set(k, st[k]);
         else next.searchParams.delete(k);
@@ -255,7 +256,9 @@
   }
 
   try {
-    const params = new URL(location.href).searchParams;
+    const params = location.hash?.startsWith('#prefill?')
+      ? new URLSearchParams(location.hash.slice('#prefill?'.length))
+      : new URL(location.href).searchParams;
     const restored = { ...defaults };
     if (gMap.has(params.get('group'))) restored.group = params.get('group');
     if (sMap.has(params.get('source'))) restored.source = params.get('source');

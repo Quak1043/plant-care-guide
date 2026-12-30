@@ -1,3 +1,13 @@
+import {readFileSync} from 'node:fs';
+const notes=readFileSync(new URL('./data/locales/group-observations.txt',import.meta.url),'utf8').trim().split(/\r?\n/);
+const comparisons=new Map();
+for(let n=0;n<notes.length;n+=4){
+ const slug='category-'+notes[n];
+ const translations=notes.slice(n+1,n+4);
+ if(comparisons.has(slug)||translations.length!==3||translations.some(note=>!note.trim()||/[<>&]/.test(note)))throw Error('Invalid comparison '+slug);
+ comparisons.set(slug,translations);
+}
+
 // An editorial row pairs one observation with a specific follow-up guide.
 export function checkpoint(html,{id,i,t,rows,url,name,plants,questions}){
  const row=rows.get(id);
@@ -19,12 +29,22 @@ export function checkpoint(html,{id,i,t,rows,url,name,plants,questions}){
        return open+JSON.stringify(obj,null,2)+close;
      });
    const list='<ul>'+cases.join('')+'</ul>';
-   const panel=wrap('<h2>'+text+'</h2>'+(cases.length>4?'<details><summary>'+t('展开植物案例','Browse plant cases','Consulta i casi')+' ('+cases.length+')</summary>'+list+'</details>':list));
+   const observation=comparisons.get(id)?.[i];
+   if(!observation)throw Error('Missing comparison '+id);
+   const panel=wrap('<h2>'+text+'</h2><p>'+observation+'</p>'+(cases.length>4?'<details><summary>'+t('展开植物案例','Browse plant cases','Consulta i casi')+' ('+cases.length+')</summary>'+list+'</details>':list));
    return i?html.replace('<div class="grid">',panel+'<div class="grid">'):html.replace(/(<div class="section-head">\s*)?<h2>该分类植物<\/h2>/,heading=>panel+heading);
  }
  const profile=id.startsWith('plant-');
  const heading=profile?t('下次复查时','At your next check','Al prossimo controllo'):t('动手前先确认','Before you start','Prima di iniziare');
- const panel=wrap('<h2>'+heading+'</h2><p>'+text+'</p>');
+ const examples=[];
+ if(!profile){
+   for(const slug of comparisons.keys()){
+     const [target,...labels]=rows.get(slug);
+     if(target===id)examples.push('<li><a href="'+url(slug)+'#next-check">'+labels[i]+'</a></li>');
+   }
+ }
+ const list=examples.length?'<ul>'+examples.join('')+'</ul>':'';
+ const panel=wrap('<h2>'+heading+'</h2><p>'+text+'</p>'+list);
  if(profile)return html.replace('<section class="plant-sources">',panel+'<section class="plant-sources">');
  return html.replace(/<article class="(?:guide|prose(?: quick)?)">[\s\S]*?<\/article>/,article=>{
    const anchor=article.match(/(?:<section>\s*)?<h2\b[^>]*>/)?.[0];

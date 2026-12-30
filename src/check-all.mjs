@@ -41,6 +41,7 @@ try {
 }
 
 const browserSpecs = [
+  ['Browser check: localized tool presets and old query links', 'src/check-prefills.cjs'],
   ['Browser check: English visual diagnosis', 'src/check-visual.cjs'],
   ['Browser check: English visual symptom finder (src/check-finder.cjs)', 'src/check-finder.cjs'],
   ['Browser check: English recovery log & check-ins at 320px (src/check-recovery.cjs)', 'src/check-recovery.cjs'],
