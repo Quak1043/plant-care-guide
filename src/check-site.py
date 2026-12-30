@@ -188,6 +188,18 @@ print('Garden tools and diagnostic routes checked in three languages')
 # Species references and practical observations across all three editions.
 practice=json.loads((root/'src/data/profile-practice.json').read_text('utf8'))
 assert set(practice)==set(profiles)
+depth=json.loads((root/'src/data/plant-depth.json').read_text('utf8'))
+spot_notes=json.loads((root/'src/data/leaf-observations.json').read_text('utf8'))
+assert set(depth)==set(practice)
+assert len({r['season'][1] for r in depth.values()})==len(depth)
+for key,entry in depth.items():
+    markup=pages['/en-'+key+'.html']
+    assert html.escape(entry['season'][1],quote=False) in markup and entry['seasonTitleEn'] in markup,key
+for slug,notes in spot_notes.items():
+    path='en-plant-'+slug+'.html'
+    assert all(v in pages['/'+path] for v in notes),slug
+    assert any('href="'+path+'#leaf-check"' in pages['/'+start+'.html'] for start in ('en-articles','care-en','en-leaf-specks')),slug
+print(len(depth),'English seasonal notes and',len(spot_notes),'linked leaf comparisons checked')
 original=set()
 for plant,record in practice.items():
     for i,prefix in enumerate(('en-','it-','')):

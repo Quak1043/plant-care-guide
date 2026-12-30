@@ -88,6 +88,9 @@ export function compareGuide(html,id,i){
 </details><details><summary>${leaf('<circle cx="27" cy="27" r="10"/><circle fill="#783f26" cx="27" cy="27" r="6"/><circle cx="41" cy="39" r="6"/><circle fill="#783f26" cx="41" cy="39" r="3"/>')}<span>Yellow rim, brown centre</span></summary>
 <p>Keep the foliage dry and separate the plant if spots are spreading. Compare the photo with the same leaf in two days. A widening edge or fresh spots on nearby leaves warrant a closer look. A yellow rim alone cannot distinguish a bacterial infection from a fungal one. Ask a plant clinic before choosing a treatment.</p>
 </details><p><strong>Whole leaf turning yellow?</strong> <a href="en-watering-guide.html">Check pot weight and soil moisture</a>.</p><p><strong>Example.</strong> If a pothos has one bleached patch facing the glass and fresh pinpricks on a shaded vine, inspect the vine separately. Moving the pot may reduce sun exposure but will not control mites.</p>
+<h3>Which part of the leaf changed?</h3>
+<p>On a patterned leaf, compare the marks with a second blade. See how the markings follow the veins on a <a href="en-plant-peacock-calathea.html#leaf-check">peacock plant</a>, interrupt a stripe on a <a href="en-plant-spider.html#leaf-check">spider plant</a> or appear beside a vein on a <a href="en-plant-prayer-plant.html#leaf-check">prayer plant</a>.</p>
+<p>For a single patch, check the edge first. A <a href="en-plant-monstera.html#leaf-check">crease along a monstera split</a>, a <a href="en-plant-rubber-plant.html#leaf-check">ring on a rubber plant</a> and a <a href="en-plant-phalaenopsis.html#leaf-check">pale oval on a moth orchid</a> each call for a different check.</p>
 <p>Further reading: <a href="https://extension.umd.edu/resource/diagnose-indoor-plant-problems">University of Maryland Extension’s indoor plant diagnostic guide</a>.</p></section>`;
    html=html.replace('<section class="care-check" id="next-check">',key+'$&');
  }
@@ -113,6 +116,14 @@ export function compareGuide(html,id,i){
 }
 export function readingPaths(html,id,i,url,name,t){
  const label=t('按症状和场景查找','Find a guide by situation','Trova la guida per situazione');
+ if(i===1 && id==='articles'){
+   const lead='<section class="care-check"><h2>Yellow spots on houseplant leaves</h2><p>Start with a patch of green tissue. If new dots cross it, <a href="en-leaf-specks.html#yellow-spots">compare three spot patterns</a>. If the entire blade is fading, check <a href="en-pothos-yellow.html#wet-or-dry">moisture inside the pot</a>.</p><p>See the difference on <a href="en-plant-pothos.html#leaf-check">variegated pothos</a>, <a href="en-plant-areca-palm.html#leaf-check">areca palm leaflets</a> and <a href="en-plant-english-ivy.html#leaf-check">trailing ivy</a>.</p></section>';
+   return html.replace('<div class="topics">',lead+'$&');
+ }
+ if(i===1 && id==='encyclopedia'){
+   const cases='<section class="care-check"><h2>Which leaves changed first?</h2><p>On new growth, compare <a href="en-plant-fiddle.html#leaf-check">red freckles on a fiddle-leaf fig</a> with <a href="en-plant-gardenia.html#leaf-check">yellow tissue between green veins on a gardenia</a>. On older growth, trace <a href="en-plant-peace-lily.html#leaf-check">a single yellow peace lily leaf</a> back to its fan.</p></section>';
+   return html.replace('<details id="plant-groups"',cases+'<details id="plant-groups"');
+ }
  if(id==='index'){
    const links=paths.map(({ids,copy})=>'<a href="'+url(ids[0])+'">'+copy[i]+'</a>').join('');
    const block='<nav class="guide-choices" aria-label="'+label+'"><h2>'+label+'</h2><div>'+links+'</div></nav>';

@@ -2,6 +2,18 @@
 
 [中文](https://plant-care-guide.xyz/) · [English](https://plant-care-guide.xyz/en-index.html) · [Italiano](https://plant-care-guide.xyz/it-index.html)
 
+## Yellow spots on houseplant leaves
+
+Choose the closest observation in the [English plant encyclopedia](https://plant-care-guide.xyz/care-en.html). If the plant is unfamiliar, start with the [three-pattern leaf guide](https://plant-care-guide.xyz/en-leaf-specks.html#yellow-spots).
+
+| What you see | First comparison |
+| --- | --- |
+| New dots beside a cream patch | [Pothos · compare the same vein in two photos](https://plant-care-guide.xyz/en-plant-pothos.html#leaf-check) |
+| Freckles on a palm | [Areca palm · separate stalk marks from leaflet damage](https://plant-care-guide.xyz/en-plant-areca-palm.html#leaf-check) |
+| Pale specks on trailing foliage | [English ivy · compare the rim and the growing tip](https://plant-care-guide.xyz/en-plant-english-ivy.html#leaf-check) |
+| Yellow tissue with green veins | [Gardenia · compare young and mature leaves](https://plant-care-guide.xyz/en-plant-gardenia.html#leaf-check) |
+| One yellow blade after a wilt | [Peace lily · trace it to the right fan](https://plant-care-guide.xyz/en-plant-peace-lily.html#leaf-check) |
+
 ## 叶片有白点，先检查哪里？ / White spots on leaves / Macchie bianche sulle foglie
 
 - 中文 · 留一个白点作对照，再用湿棉签轻擦另一个。[看擦拭结果](https://plant-care-guide.xyz/pest-article.html#compare) · [对照虫害图鉴](https://plant-care-guide.xyz/pest-article.html#pest-atlas)

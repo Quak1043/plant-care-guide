@@ -1,3 +1,4 @@
+import {profileSummary} from './references.mjs';
 const hubs=[
  ['室内植物百科｜50 种植物的浇水、光照与常见问题','按植物名称、学名或症状查找 50 种植物的养护方法。对照叶片、根系和新芽，判断卷叶、掉叶或不开花时先检查什么。'],
  ['Houseplant care guide | 50 plants by name or symptom','Search 50 plant profiles by common name, botanical name or symptom. Check watering and light needs, then examine causes of leaf curl, brown tips or missing blooms.'],
@@ -62,7 +63,7 @@ export function plantSearch(html,{id,plant,plants,i,t,name,url,questions}){
    title=t(common+'养护｜',common+' care | ',common+' | ')+question;
    const body=html.match(/<h2 id="care-case">.*?<\/h2>\s*<p>(.*?)<\/p>/s)[1].replace(/<[^>]+>/g,'');
    const subject=['Fern','Succulent'].includes(plant.nameLa)?common:plant.nameLa;
-   desc=snippet(subject+' · '+body,i);
+   desc=(i===1 && profileSummary(id)) || snippet(subject+' · '+body,i);
 
    const target=url('encyclopedia');
    const jump='<a class="plant-jump" href="#care-case">'+question+' ↓</a>';

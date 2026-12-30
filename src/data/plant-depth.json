@@ -2,7 +2,7 @@
   "plant-pothos": {
     "season": [
       "春夏生长期（18–28°C）每 5–10 天视盆重与表土深层干湿浇透一次，每月施一次半浓度通用观叶液肥；秋冬降温低于 15°C、日照变短后，把浇水间隔拉长到 10–14 天并停肥，避免冷湿烂根和暖气口直吹。",
-      "During active spring and summer growth (18–28°C), water thoroughly once the top 2–3 cm dries and the pot feels light, feeding monthly at half strength. In autumn and winter when days shorten or rooms dip near 15°C, stretch intervals to 10–14 days, pause fertiliser, and keep vines clear of cold glass or radiator blasts.",
+      "A pothos can have warm roots and a cold trailing tip. After a cold night, trace any dark, limp blades back along the vine. If damage stops where the stem clears the glass, move the tip away and watch the next leaf. If several vines turn yellow from the pot outward, lift the inner pot and check for water trapped underneath. As days shorten, let the upper mix dry a little before the next soak.",
       "In primavera ed estate (18–28°C) bagna a fondo quando i primi 2–3 cm asciugano e il vaso si alleggerisce, concimando una volta al mese a mezza dose. In autunno e inverno, con meno luce o temperature intorno ai 15°C, dirada a 10–14 giorni, sospendi il concime ed evita spifferi freddi o termosifoni."
     ],
     "propagation": [
@@ -24,7 +24,7 @@
         ],
         "a": [
           "不要按固定天数浇水，而要等表土下 2–3 cm 变干且提盆明显变轻再浇透。春夏明亮窗边通常 5–8 天一次，冬季或光线较暗的客厅可能 10–14 天才需要补水。",
-          "Water by dryness rather than a fixed calendar: wait until the top 2–3 cm of mix dries and the pot feels noticeably lighter. Near a bright spring window that is often every 5–8 days, whereas in a dim room or winter it may stretch to 10–14 days.",
+          "Check just below the surface and lift the inner pot. When the upper mix is dry and the pot feels lighter, water until excess drains out. A hanging vine in a sunny room and a pot on a shaded shelf can dry at different rates. Use the same two checks on each.",
           "Regolati sull’asciugatura del substrato, non sul calendario: attendi che i primi 2–3 cm siano asciutti e il vaso risulti leggero. Vicino a una finestra luminosa in estate servono circa 5–8 giorni, in inverno o con poca luce anche 10–14 giorni."
         ]
       },
@@ -52,12 +52,13 @@
           "Le radici cresciute in acqua devono adattarsi al terriccio. Nei primi 10–14 giorni mantieni il substrato leggermente e uniformemente umido senza ristagni, in luce diffusa e senza concimare finché riparte la crescita."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "A vine on a cold windowsill"
   },
   "plant-snake": {
     "season": [
       "春夏温暖期（18–30°C）根团从上到下彻底干透后再浇透，通常 2–3 周一次，每月可施极淡平衡液肥；秋冬低于 15°C 生长几乎停滞，可减至 4–6 周少量给水一次并停肥，保持 10°C 以上安全越冬。",
-      "In warm spring and summer growth (18–30°C), water thoroughly only after the mix dries all the way to the bottom—often every 2–3 weeks—and feed lightly every 4–6 weeks. In cool autumn and winter, cut back to every 4–6 weeks, stop feeding, and keep temperatures above 10°C.",
+      "A wide snake plant pot can look dry across the top while the mix beneath the rhizomes is still wet. Lift it and look through a drainage hole before reaching for the watering can. In a cool room, wait for the lower mix to dry too. In brighter months, check more often as new spears push up. A soft base needs attention even when the leaf tip looks thirsty.",
       "In primavera ed estate (18–30°C) bagna a fondo solo a terriccio completamente asciutto fino al fondo, di solito ogni 2–3 settimane, concimando leggermente ogni 4–6 settimane. In inverno dirada a 4–6 settimane, sospendi il concime e resta sopra i 10°C."
     ],
     "propagation": [
@@ -107,12 +108,13 @@
           "Scegli un vaso stabile, non troppo profondo e con fori, largo solo 2–4 cm più della zolla. Le radici sono superficiali e un vaso troppo profondo trattiene umidità sul fondo favorendo il marciume."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "How deep is the dry layer?"
   },
   "plant-monstera": {
     "season": [
       "春夏生长期（20–30°C）每 7–10 天待上层 3–5 cm 干爽后浇透，配合每 2–4 周一次观叶液肥，新叶抽展迅速；秋冬低于 16°C 后减水至 10–14 天一次并停肥，远离低于 12°C 的冷窗玻璃。",
-      "During active spring and summer growth (20–30°C), water deeply when the top 3–5 cm dries—typically every 7–10 days—and feed every 2–4 weeks. In autumn and winter, slow watering to every 10–14 days, pause fertiliser, and shield foliage from cold window draughts below 12°C.",
+      "Mark the pot’s window side before the days shorten. A monstera can turn a long leaf stalk toward the light while its climbing stem stays in place. Keep that stalk free of ties. If the next blade is smaller and the pot stays heavy longer, improve daylight before feeding more. Once the upper mix dries, water evenly around the root ball and let the excess run out.",
       "In primavera ed estate (20–30°C) bagna a fondo quando i primi 3–5 cm sono asciutti (ogni 7–10 giorni) e concima ogni 2–4 settimane. In autunno e inverno dirada a 10–14 giorni, sospendi il concime e proteggi le foglie sotto i 12°C."
     ],
     "propagation": [
@@ -162,12 +164,13 @@
           "Rinvasa ogni primavera le piante giovani e ogni 2 anni quelle mature, aumentando il diametro di soli 3–5 cm. Usa un substrato arioso per aracee: circa 50% terriccio universale, 25% corteccia di pino e 25% perlite o pomice."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "When the newest leaf turns toward the window"
   },
   "plant-spider": {
     "season": [
       "春夏生长期（16–26°C）每 5–7 天待表土变干再浇透，每月施一次淡观叶肥，匍匐茎会源源不断抽出小吊兰；秋冬低于 15°C 生长放慢，延长至 8–12 天浇一次并停肥，避免肉质储水根受冷积水。",
-      "In spring and summer (16–26°C), water thoroughly every 5–7 days as the top layer dries and feed lightly once a month to encourage arching runners. In autumn and winter, reduce watering to every 8–12 days and stop feeding so fleshy tuberous roots do not sit cold and wet.",
+      "Take the basket down to water. If water pours through immediately, wait a moment and feel the centre. A dry core can mean the mix has pulled from the wall. Rewet slowly in passes. If the centre wets evenly but the basket soon feels light again, check for a mass of fleshy roots in the growing season. During darker weeks, check the basket by hand before repeating a summer soak.",
       "In primavera ed estate (16–26°C) bagna ogni 5–7 giorni a superficie asciutta e concima leggermente una volta al mese per stimolare gli stoloni. In autunno e inverno dirada a 8–12 giorni e sospendi il concime per proteggere le radici carnose."
     ],
     "propagation": [
@@ -217,12 +220,13 @@
           "Di solito la pianta è ancora giovane, riceve poca luce o vive in un vaso troppo grande. Spostala in luce diffusa più intensa e lascia che le radici riempiano un po’ il vaso: a maturità produrrà gli stoloni."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "A thirsty basket or a pot full of roots?"
   },
   "plant-fiddle": {
     "season": [
       "春夏活跃期（20–30°C）每 7–10 天待上层 4–5 cm 干爽后一次浇透并倒空托盘，每月施观叶均衡液肥，同时每两周转盆 90° 让树冠受光均匀；秋冬低于 18°C 生长放缓，拉长至 12–16 天浇水并停肥，严守 15°C 以上、远离冷风与暖气直吹。",
-      "In warm spring and summer growth (20–30°C), water thoroughly every 7–10 days once the top 4–5 cm dries, drain saucers completely, feed monthly, and rotate 90° fortnightly for balanced growth. In autumn and winter, extend intervals to 12–16 days, stop fertilising, and keep above 15°C away from vents.",
+      "Take a photo when a blade opens and another once it stiffens. Tiny red freckles confined to soft new tissue can become less conspicuous as the leaf expands. A spreading brown margin on several mature leaves needs a separate check. In lower winter light, compare the moisture in the old root ball and the outer mix. In spring, keep moisture more even as growth resumes without leaving the pot standing in water.",
       "In primavera ed estate (20–30°C) bagna a fondo ogni 7–10 giorni quando i primi 4–5 cm asciugano, svuota il sottovaso, concima ogni mese e ruota il vaso di 90° ogni due settimane. In inverno dirada a 12–16 giorni, sospendi il concime e resta sopra i 15°C lontano dalle correnti."
     ],
     "propagation": [
@@ -268,16 +272,17 @@
         ],
         "a": [
           "烂根常表现为中下部叶片大片发黑发褐、边缘模糊并伴随湿重盆土和落叶；缺水或空气过干多是从叶缘或叶尖出现脆干浅褐色焦边，且盆土干轻。务必先探底土湿度再决定停水或补水。",
-          "Root rot typically shows dark brown-black blotches on lower or inner leaves alongside heavy, damp soil and sudden leaf drop. Dryness produces crisp, tan margins on a light pot. Always check deep soil moisture before acting.",
+          "A crisp edge on a light pot suggests checking for a dry core. A heavy pot that stays wet, combined with wilting, warrants a drainage check. A dark blotch by itself cannot establish root rot. If separate spots enlarge or develop yellow margins, keep the foliage dry, separate the plant and compare dated photos before choosing a treatment.",
           "Il marciume radicale causa chiazze bruno-nere estese sulle foglie basse con terriccio umido e pesante; la sete o l’aria secca producono bordi secchi e chiari su vaso leggero. Controlla sempre il terreno in profondità."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Reading a new leaf as it expands"
   },
   "plant-succulent": {
     "season": [
       "多数莲座型景天科多肉（如拟石莲花属）在春秋温和期（12–25°C）生长最快，干透浇透并给足 4 小时以上光照；盛夏高于 32°C 与严冬低于 5°C 进入半休眠，必须大幅减少水量、避免正午闷热直晒与淋雨。",
-      "Most rosette succulents (such as Echeveria) grow fastest in mild spring and autumn (12–25°C) with 4+ hours of direct sun and soak-and-dry watering. Above 32°C in midsummer or below 5°C in winter, slow growth calls for shade from fierce heat, strong airflow, and sparing water.",
+      "Look down on the growing point and then across the pot rim. A flat but compact rosette differs from one with a lengthening bare stem between leaves. If the centre stretches in weak light, improve exposure gradually. Let the mix dry before watering. When moving a rosette outside again, begin in bright shade and check the sun-facing side for pale scars before increasing exposure.",
       "Gran parte delle succulente a rosetta (come le Echeveria) cresce al meglio in primavera e autunno (12–25°C) con almeno 4 ore di sole diretto e bagnature a substrato asciutto. Sopra i 32°C estivi o sotto i 5°C invernali rallentano e vanno bagnate pochissimo."
     ],
     "propagation": [
@@ -327,12 +332,13 @@
           "In appartamento, con poca ventilazione, usa 50–70% di inerti minerali (pomice, lapillo, perlite grossa) e 30–50% di terriccio; in stanze umide sali al 70–80% così che il vaso asciughi in pochi giorni."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "A rosette that opens out in winter"
   },
   "plant-lucky-bamboo": {
     "season": [
       "春夏温暖期（20–28°C）每 7–10 天彻底洗瓶换一次过滤水或晾置 24 小时的清水，每月可滴 1–2 滴极稀水培专用肥；秋冬低于 16°C 生长放缓，改 10–14 天换水并停肥，避免贴近低于 12°C 的窗玻璃或热风口。",
-      "In spring and summer (20–28°C), rinse the vase and replace water every 7–10 days using filtered or rested water, adding just 1–2 drops of dilute hydroponic feed monthly. In autumn and winter, change water every 10–14 days, pause fertiliser, and keep canes above 12°C away from heating vents.",
+      "In a clear vase, mark a line just above the roots and check it more often during warm weather. Top-ups replace evaporated water but leave dissolved minerals behind. When changing the water, rinse the container and inspect the canes at the old waterline for soft patches. Keep leaves away from cold glass in winter. For a cane in potting mix, test below the surface and drain the pot after watering.",
       "In primavera ed estate (20–28°C) lava il vaso e cambia l’acqua ogni 7–10 giorni con acqua filtrata o decantata, aggiungendo 1–2 gocce di concime idroponico molto diluito al mese. In inverno cambia l’acqua ogni 10–14 giorni, sospendi il concime e resta sopra i 12°C."
     ],
     "propagation": [
@@ -382,12 +388,13 @@
           "Le Dracaena sono sensibili a fluoro, cloro e sali minerali dell’acqua di rubinetto, che si accumulano sulle punte causando bruciature. Passare ad acqua filtrata, piovana o distillata riduce nettamente l’ingiallimento."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Use the roots to set the waterline"
   },
   "plant-dracaena": {
     "season": [
       "春夏生长期（18–28°C）每 7–12 天待上层 3–5 cm 干透后浇透并清空托盘，每 6–8 周施极稀薄液肥一次；秋冬降温至 15–18°C 时延长至 2–3 周浇水一次并停肥，避免室内温度跌破 10°C 导致冷害褐斑。",
-      "In spring and summer (18–28°C), water thoroughly every 7–12 days once the top 3–5 cm dries, draining saucers completely, and feed lightly every 6–8 weeks. In autumn and winter, stretch to every 2–3 weeks, pause fertiliser, and keep away from draughts below 10°C.",
+      "Compare the newest three blades with older leaves below the crown. A brown tip that was there before the heating came on tells you little about today’s air. Move the plant out of the hot draft, keep the mix from staying wet and follow new tips. If they also brown, review fertiliser and water quality. Leaving water overnight does not remove dissolved salts.",
       "In primavera ed estate (18–28°C) bagna a fondo ogni 7–12 giorni quando asciugano i primi 3–5 cm, svuota il sottovaso e concima leggermente ogni 6–8 settimane. In autunno e inverno dirada a 2–3 settimane, sospendi il concime ed evita temperature sotto i 10°C."
     ],
     "propagation": [
@@ -437,12 +444,13 @@
           "Sì. In primavera o estate taglia il fusto con lama pulita all’altezza desiderata, tieni il vaso in luce diffusa e bagna con moderazione finché spuntano nuovi germogli sotto il taglio (4–8 settimane). Puoi anche radicare la cima."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "What the next set of tips can tell you"
   },
   "plant-english-ivy": {
     "season": [
       "春夏生长期（15–24°C）偏好凉爽通风与明亮散射光，表土刚变干即浇透、每周检查叶背防红蜘蛛，每月薄肥一次；冬季尤其喜偏凉（10–18°C）胜过干燥暖气房，切忌挂在暖气上方，拉长浇水至 5–8 天一次并停肥。",
-      "In spring and summer (15–24°C), keep English ivy in cool, bright indirect light with good airflow, watering as the surface dries, feeding lightly once a month, and rinsing leaves periodically against spider mites. In winter it thrives cooler (10–18°C) away from dry radiators, with less frequent water and no fertiliser.",
+      "In winter, feel the air behind a hanging basket while the heater runs. The wall side may be warm and still even in a cool room. Move the basket off the wall, inspect the undersides of pale leaves and check the root ball before watering. During active growth, keep the mix lightly moist and let excess drain. Only one side drying quickly is a reason to compare the two sides at the next check.",
       "In primavera ed estate (15–24°C) coltiva l’edera in luogo fresco e luminoso con aria in movimento, bagnando appena la superficie asciuga e concimando leggermente ogni mese. In inverno preferisce ambienti freschi (10–18°C) lontani dai termosifoni, con bagnature più rade e senza concime."
     ],
     "propagation": [
@@ -492,12 +500,13 @@
           "Spesso cresce più sana e con meno parassiti su un balcone ombreggiato e ventilato che in casa riscaldata. Abituala gradualmente in 1–2 settimane con clima mite, proteggi i vasi piccoli dal gelo forte e contieni i tralci."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "A warm room can hide a dry pocket"
   },
   "plant-bird-of-paradise": {
     "season": [
       "春夏活跃期（20–30°C）需要每天 4 小时以上明亮光照或柔和直射光，表土干 3–4 cm 后浇透并每 2–4 周施一次均衡或高钾液肥；秋冬日照缩短、室温降到 14–18°C 时，浇水拉长至 12–16 天一次并停肥，避免积水烂肉质粗根。",
-      "During warm spring and summer growth (20–30°C), give 4+ hours of bright light or gentle sun, water thoroughly when the top 3–4 cm dries, and feed every 2–4 weeks. In autumn and winter (14–18°C), stretch watering to every 12–16 days, stop fertilising, and keep above 10°C.",
+      "A rolled leaf can rise above the rest of the canopy into hotter, drier air. Check for a vent, a curtain or contact with glass at that height. Photograph the tip against a fixed point on the wall to track movement without pulling the blade open. In a bright growing period, check the large pot at more than one depth. Reduce watering frequency when the pot starts taking longer to lighten.",
       "In primavera ed estate (20–30°C) offri almeno 4 ore di luce intensa o sole dolce, bagna a fondo quando asciugano i primi 3–4 cm e concima ogni 2–4 settimane. In inverno (14–18°C) dirada a 12–16 giorni, sospendi il concime e resta sopra i 10°C."
     ],
     "propagation": [
@@ -547,12 +556,13 @@
           "Le piante giovani si rinvasano ogni 1–2 primavere, mentre gli esemplari grandi stanno meglio con radici un po’ raccolte per 2–3 anni: limita l’intervento al rinnovo dei primi 5 cm di terriccio ogni primavera finché le radici riempiono il vaso."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Give a new spear room to open"
   },
   "plant-zz": {
     "season": [
       "春夏生长期（18–28°C）每 2–3 周待深层盆土完全干透再浇透，可隔月施一次半浓度观叶肥促进新笋芽抽出；秋冬低温弱光期拉长至 4–6 周浇一次并停肥，避免地下块茎在冷湿泥土里发软腐烂。",
-      "In spring and summer (18–28°C), water thoroughly every 2–3 weeks once the mix dries deep down and feed lightly every 6–8 weeks to support fresh shoots. In autumn and winter, stretch watering to every 4–6 weeks, pause fertiliser, and keep above 10°C so underground rhizomes never sit cold and damp.",
+      "A flush of new ZZ stems may finish all at once. The lack of a new spear after that flush is a poor reason to feed or water again. Compare the weight of the pot with its drained weight and wait for the mix to dry through. In winter, take the inner pot out of its sleeve to check the base. A soft, darkening stalk at soil level warrants a closer root inspection.",
       "In primavera ed estate (18–28°C) bagna a fondo ogni 2–3 settimane a terriccio asciutto in profondità e concima leggermente ogni 6–8 settimane. In autunno e inverno dirada a 4–6 settimane, sospendi il concime e resta sopra i 10°C per evitare il marciume dei rizomi."
     ],
     "propagation": [
@@ -602,12 +612,13 @@
           "Annaffiature e substrato sono identici: asciugatura completa tra un’annaffiatura e l’altra. Alla varietà Raven serve però luce diffusa più intensa affinché i germogli verde chiaro diventino nero-violacei."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "The shoots stopped but the pot is still heavy"
   },
   "plant-evergreen": {
     "season": [
       "春夏生长期（20–28°C）每 5–8 天待表土下 2 cm 变干即浇透，保持柔和明亮散射光与每月一次均衡观叶液肥；秋冬低于 18°C 后延长至 10–14 天浇一次并停肥，切忌低温低于 12°C 导致斑叶发黑倒伏。",
-      "In spring and summer (20–28°C), water thoroughly every 5–8 days when the top 2 cm dries, keeping foliage in bright filtered light and feeding monthly. In autumn and winter, stretch intervals to 10–14 days, stop feeding, and maintain warmth above 12°C to prevent cold blackening.",
+      "On dumb cane, note which leaf turns yellow first and whether the growing tip keeps opening. One shaded bottom leaf can age as an upper leaf expands. Several leaves fading together after a cold night call for a check of drafts and root moisture. In active growth, water when the upper mix starts to dry and let the pot drain. When light falls, check the centre before using the same routine.",
       "In primavera ed estate (20–28°C) bagna a fondo ogni 5–8 giorni quando i primi 2 cm sono asciutti, con luce filtrata e concime mensile. In autunno e inverno dirada a 10–14 giorni, sospendi il concime e resta sopra i 12°C."
     ],
     "propagation": [
@@ -657,12 +668,13 @@
           "La base marcia non recupera, ma se più in alto il fusto è ancora sodo e chiaro puoi tagliarlo con guanti bene sopra la zona scura, lasciare asciugare qualche ora e far radicare la cima sana."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "A yellow lower leaf on a cane"
   },
   "plant-orchid": {
     "season": [
       "多数常见室内附生兰（如蝴蝶兰、文心兰）春夏活跃期（20–28°C）需柔和散射光、良好通风与薄肥勤施（每周至每两周 1/4 浓度兰花肥）；秋末初冬适度拉大昼夜温差（约 5–8°C）并拉长浇水间隔，往往能促发来年花箭。",
-      "Most common indoor epiphytic orchids grow actively in spring and summer (20–28°C) with filtered light, brisk airflow, and weak weekly-to-fortnightly orchid feed (quarter strength). In autumn and winter, slightly cooler nights (a 5–8°C drop) and longer drying intervals often trigger flower spikes.",
+      "Check the label and the growing medium together. Fine roots in packed moss and thick roots in loose bark can dry at very different rates on the same sill. Lift each pot after draining and again when the centre starts to dry. Adjust to the orchid’s growth cycle. A cool rest suitable for some cane orchids can harm a warm-growing moth orchid.",
       "Gran parte delle orchidee epifite da interno cresce attivamente tra primavera ed estate (20–28°C) con luce filtrata, buona aria e concime per orchidee a un quarto di dose. Tra autunno e inverno notti leggermente più fresche (5–8°C in meno) e bagnature più rade stimolano spesso gli steli floreali."
     ],
     "propagation": [
@@ -712,12 +724,13 @@
           "Corteccia e sfagno si degradano in 1,5–2 anni diventando compatti, acidi e poveri d’aria. Sostituiscili in primavera dopo la fioritura quando il substrato si sbriciola, odora di muffa o resta bagnato troppo a lungo."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Read the pot before choosing a routine"
   },
   "plant-fern": {
     "season": [
       "春夏活跃期（16–24°C）保持盆土像拧干的海绵般均匀微润，放在柔和散射光处并每 4 周施极稀薄液肥，空气湿度维持在 50% 以上最不易焦尖；秋冬暖气房极干燥，需远离风口、略减浇水频率但仍不可干透板结，并暂停施肥。",
-      "In spring and summer (16–24°C), keep potting mix evenly moist like a wrung-out sponge, give gentle indirect light, feed monthly at quarter strength, and keep humidity above 50%. In dry heated winters, move away from radiators, ease watering slightly without letting the root ball dry solid, and pause fertiliser.",
+      "Part the fronds and feel the mix at the outer edge and near the centre. A dry rim beside a moist centre often shows where warm air crosses the basket. Turn off the draft or move the basket, then moisten the dry area evenly. For a Boston fern, aim for a lightly moist root ball through active growth. In cooler months, check that the inner pot drains before adding more.",
       "In primavera ed estate (16–24°C) mantieni il terriccio uniformemente umido come una spugna strizzata, con luce diffusa, umidità sopra il 50% e concime mensile molto diluito. In inverno allontana dai termosifoni, riduci leggermente l’acqua senza far seccare la zolla e sospendi il concime."
     ],
     "propagation": [
@@ -767,12 +780,13 @@
           "File regolari e simmetriche di puntini marroni polverosi sotto le fronde mature sono di norma sori (spore), del tutto normali e sani. Le cocciniglie compaiono invece in modo irregolare, si staccano intere e lasciano residui appiccicosi."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "The rim dries first in a hanging basket"
   },
   "plant-fortune": {
     "season": [
       "春夏生长期（20–30°C）摆在明亮散射光处，待上层大半干透且提盆变轻后再浇透（约 7–12 天一次），每月施一次淡观叶肥；秋冬降温低于 16°C 后大幅拉长浇水至 2–3 周一次并停肥，严防低于 10°C 冷害掉叶。",
-      "In spring and summer (20–30°C), keep in bright indirect light, water deeply every 7–12 days once the upper mix dries well, and feed monthly at half strength. In autumn and winter, cut back to every 2–3 weeks, pause fertiliser, and keep above 10°C to avoid sudden leaf drop.",
+      "Compare each money tree trunk just above the potting mix. A single stem with a soft base can hide among several firm ones. If the braid is tight, look under the foliage for a tie cutting into new bark. In bright months, check the upper mix before a thorough watering. In winter, remove any decorative wrapping around the nursery pot so you can see if water is collecting.",
       "In primavera ed estate (20–30°C) tienila in luce diffusa intensa, bagna a fondo ogni 7–12 giorni quando la parte alta del terriccio asciuga bene e concima una volta al mese a mezza dose. In inverno dirada a 2–3 settimane, sospendi il concime e resta sopra i 10°C."
     ],
     "propagation": [
@@ -822,12 +836,13 @@
           "Rami sottili e allungati indicano poca luce. Avvicina la pianta a una finestra luminosa con luce filtrata, ruota il vaso ogni due settimane e in primavera accorcia gli apici filati sopra un nodo per infoltire la chioma."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Check the individual trunks in a braid"
   },
   "plant-peacock-calathea": {
     "season": [
       "春夏活跃期（20–28°C）需柔和散射光、55% 以上空气湿度和微润不积水的疏松腐殖土，用过滤水或雨水浇灌，每月施 1/4 浓度观叶肥；秋冬远离冷玻璃与暖气出风口，保持 16°C 以上、略延缓浇水但切忌彻底干透，并暂停施肥。",
-      "In spring and summer (20–28°C), provide soft indirect light, 55%+ humidity, lightly damp airy mix watered with filtered or rainwater, and quarter-strength feed monthly. In autumn and winter, keep above 16°C away from radiators and cold glass, ease watering slightly without letting the root ball dry out, and stop fertilising.",
+      "Use a patterned stripe as a reference and photograph the blade before and after the brightest part of the day. A temporary curl on the window side may ease with a sheer curtain. Edges staying rolled the next morning warrant a root moisture check. Keep the mix lightly damp without a full saucer. During heating season, compare leaves facing a vent with those sheltered by the rest of the plant.",
       "In primavera ed estate (20–28°C) offri luce diffusa morbida, umidità sopra il 55%, terriccio arioso leggermente umido con acqua filtrata o piovana e concime a un quarto di dose al mese. In inverno resta sopra i 16°C lontano dai termosifoni e sospendi il concime."
     ],
     "propagation": [
@@ -877,12 +892,13 @@
           "Sì, se i rizomi sotterranei sono ancora sodi e chiari. Elimina le foglie secche, tieni il vaso al caldo (20°C+) in luce diffusa e mantieni il substrato appena umido senza eccedere finché spuntano nuovi germogli arrotolati."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Follow the leaf through a full day"
   },
   "plant-watermelon-peperomia": {
     "season": [
       "春夏生长期（18–26°C）摆在明亮散射光窗台，等表土下 2–3 cm 干透且盆变轻再浇透，每月施一次半浓度观叶液肥；秋冬低于 16°C 后拉长浇水间隔至 10–14 天并停肥，避免肉质细根与叶柄基部受冷烂掉。",
-      "In spring and summer (18–26°C), place in bright indirect light, water deeply once the top 2–3 cm dries and the pot feels light, and feed monthly at half strength. In autumn and winter, stretch watering to every 10–14 days, pause fertiliser, and keep above 12°C to protect fine roots.",
+      "Lift one leaf to look at the surface near the base. A canopy of overlapping blades can hide damp mix long after the exposed edge looks dry. Let the upper layer dry and check the weight before watering. In a dim winter position, allow more time between checks. When growth picks up, compare the next two blades for size and shape before deciding whether a puckered older leaf matters.",
       "In primavera ed estate (18–26°C) coltivala in luce diffusa intensa, bagna a fondo quando i primi 2–3 cm asciugano e concima mensilmente a mezza dose. In inverno dirada a 10–14 giorni, sospendi il concime e resta sopra i 12°C per proteggere le radici sottili."
     ],
     "propagation": [
@@ -932,12 +948,13 @@
           "Sono le sue normali infiorescenze a spiga, segno che la pianta sta bene. Puoi lasciarle oppure tagliarle alla base se preferisci concentrare le energie sulle foglie."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "A slow pot under a dense canopy"
   },
   "plant-rubber-plant": {
     "season": [
       "春夏生长期（18–30°C）摆在明亮窗户旁（可耐温和晨光），表土下 3–4 cm 干爽后一次浇透，每月施观叶液肥一次；秋冬低于 16°C 生长停滞，延长浇水至 10–14 天一次并停肥，严防低于 10°C 冻伤落叶。",
-      "In spring and summer (18–30°C), give bright light with gentle morning sun, water thoroughly when the top 3–4 cm dries, and feed monthly. In autumn and winter, slow to every 10–14 days, pause fertiliser, and keep foliage away from cold windows below 10°C.",
+      "A red sheath may dry to a papery strip as a new blade opens. Leave it to release on its own. If a tip has stopped moving in winter, check for cold glass and a slow-drying pot before increasing water. When fresh leaves appear in spring, clean older blades with plain water so you can tell new pale dots from old spray marks.",
       "In primavera ed estate (18–30°C) offri luce intensa o sole del mattino, bagna a fondo quando i primi 3–4 cm asciugano e concima ogni mese. In autunno e inverno dirada a 10–14 giorni, sospendi il concime ed evita temperature sotto i 10°C."
     ],
     "propagation": [
@@ -987,12 +1004,13 @@
           "Le cause principali sono troppa acqua che soffoca le radici, spifferi freddi o spostamenti improvvisi. Controlla a 5 cm di profondità: se la terra è umida e pesante ferma l’acqua e aumenta la luce; se è del tutto secca bagna bene."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Watch the sheath at the growing tip"
   },
   "plant-parlor-palm": {
     "season": [
       "春夏生长期（18–26°C）每 7–10 天待表土变干后浇透并倒空托盘，每 6–8 周施一次半浓度观叶肥即可；秋冬降温至 15–18°C 时拉长至 10–14 天浇水并停肥，避免暖气直吹导致干尖和红蜘蛛。",
-      "In spring and summer (18–26°C), water thoroughly every 7–10 days once the soil surface dries, draining saucers well, and feed lightly every 6–8 weeks. In autumn and winter, stretch watering to every 10–14 days, pause fertiliser, and keep away from dry radiator blasts.",
+      "A parlour palm pot often contains several seedlings. Trace a fading frond to its own stem before assuming the whole clump is failing. If one side sits above a radiator, compare the mix there with the opposite edge. Keep the root ball lightly moist in active growth and allow the surface to dry a little between waterings. Protect each stem’s central spear when trimming dry leaflets.",
       "In primavera ed estate (18–26°C) bagna a fondo ogni 7–10 giorni quando la superficie asciuga, svuota il sottovaso e concima leggermente ogni 6–8 settimane. In autunno e inverno dirada a 10–14 giorni, sospendi il concime e allontana dai termosifoni."
     ],
     "propagation": [
@@ -1042,12 +1060,13 @@
           "Poiché i vasi commerciali contengono molte piantine ravvicinate, i fusti più deboli e ombreggiati seccano naturalmente nel tempo. Tagliali alla base; se invece ingialliscono molti fusti principali, controlla marciume o ragnetto rosso."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Separate the needs of the stems"
   },
   "plant-hoya": {
     "season": [
       "春夏生长期（18–28°C）摆在明亮散射光处（可接柔和晨光），等大半盆土干透、老叶微失紧绷时再浇透（约 7–14 天一次），每月施一次稀薄开花或均衡液肥；秋冬日照短、室温 14–18°C 时拉长至 2–3 周浇水并停肥，略偏干凉反而有助来年分化花芽。",
-      "In spring and summer (18–28°C), provide bright indirect light (plus gentle morning sun), water deeply every 7–14 days once the mix dries mostly through, and feed lightly each month. In autumn and winter, stretch watering to every 2–3 weeks and stop fertilising—a slightly cooler, drier rest often encourages blooms.",
+      "Guide a new runner around a broad support while it is flexible. Avoid forcing sharp bends or removing a leafless tip that is still lengthening. Give the crown bright filtered light and let the airy mix partly dry before watering. When the vine slows in winter, check the mix inside the pot rather than judging by a dry bark chip on top. Retain the short stalks that previously carried flowers.",
       "In primavera ed estate (18–28°C) offri luce diffusa intensa o sole del mattino, bagna a fondo ogni 7–14 giorni quando il substrato asciuga quasi del tutto e concima leggermente ogni mese. In inverno dirada a 2–3 settimane e sospendi il concime: un riposo fresco e asciutto favorisce la fioritura."
     ],
     "propagation": [
@@ -1097,12 +1116,13 @@
           "Abbina il controllo del substrato al tatto sulle foglie mature: quando è idratata la foglia è rigida e soda; quando il terriccio è asciutto e le foglie basse diventano leggermente flessibili, è il momento di bagnare a fondo."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "A runner in search of a support"
   },
   "plant-pachyphytum": {
     "season": [
       "春秋温和温差季（10–25°C）是桃蛋生长与出粉紫状态的黄金期，给足 4–6 小时直射光，颗粒土干透且底层叶微软起皱时浇透；盛夏超过 30°C 进入半休眠，严格避雨遮阴控水并加强通风，冬季保持 5°C 以上少水越冬。",
-      "Spring and autumn (10–25°C) with wide day-night swings bring peak growth and powdery pink-lavender colour; give 4–6 hours of direct sun and water deeply once the gritty mix dries and lower leaves soften slightly. Above 30°C in summer, shade from fierce heat, shield from rain, boost airflow, and water very sparingly.",
+      "Photograph the rosette before moving it into brighter light. Finger marks appear where the powdery coating rubs away and can remain for the life of that leaf. Handle the pot instead. New bleached patches only on the exposed side call for gentler acclimation. If heat stalls growth, check that the pot has dried through before watering and keep air moving around the base.",
       "Primavera e autunno (10–25°C) con escursione termica sono il momento migliore per crescita e colori rosati: offri 4–6 ore di sole diretto e bagna a fondo quando il substrato è asciutto e le foglie basse cedono leggermente. Sopra i 30°C estivi ombreggia, ripara dalla pioggia e bagna pochissimo."
     ],
     "propagation": [
@@ -1152,12 +1172,13 @@
           "Usa 70–80% di inerti minerali (pomice, lapillo, perlite grossa) e 20–30% di terriccio in un vaso piccolo di terracotta con buon foro di drenaggio, così il substrato asciuga in pochi giorni."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Protect the powdery coating during a move"
   },
   "plant-bear-paw": {
     "season": [
       "熊童子属于典型秋冬春生长、夏季休眠的冬型种多肉：春秋（12–24°C）光足通风，干透且叶片微微变薄时浇透；盛夏高于 30°C 进入深休眠，必须撤离暴晒、加强风扇通风并几乎断水（仅极干时傍晚沿盆边微湿），冬季保持 5°C 以上明亮养护。",
-      "Bear’s paw is a cool-season grower that rests in summer heat: water thoroughly when dry and leaves slightly soften through spring, autumn, and bright mild winters (12–24°C). Above 30°C in midsummer, shade from scorching sun, maximise airflow, and withhold water almost completely.",
+      "The furry lower leaves can touch wet soil even when the top of the plant looks dry. Check where each pair meets the stem. Clear fallen debris and keep wet mix off the leaves. Water the soil once dry, then let the pot drain in moving air. During a spell of intense heat, a pause in new growth is a reason to reassess light and temperature before adding feed.",
       "La zampa d’orso cresce nei mesi freschi e riposa con il caldo estivo: bagna a fondo a terriccio asciutto in primavera, autunno e inverno luminoso (12–24°C). Sopra i 30°C estivi ombreggia, arieggia molto e sospendi quasi del tutto l’acqua."
     ],
     "propagation": [
@@ -1207,12 +1228,13 @@
           "Le punte rosse compaiono con 4+ ore di sole diretto in primavera e autunno, notti fresche e intervalli asciutti tra le annaffiature. Conta soprattutto che le foglie restino sode e compatte, senza esporle al sole estivo estremo."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Look under the lowest pair of paws"
   },
   "plant-haworthia": {
     "season": [
       "春秋凉爽期（12–25°C）是玉露生长旺季，放东向或北向明亮散射光窗台，每 10–14 天颗粒土干透后浇透，可隔月施极淡多肉肥；盛夏高于 30°C 休眠需遮阴控水防闷烂，冬季 8–18°C 视盆土干透 2–3 周少量给水。",
-      "Spring and autumn (12–25°C) are peak growing seasons: keep on a bright east or filtered sill, water thoroughly every 10–14 days once dry, and feed very lightly every couple of months. Above 30°C in summer, shade from direct sun and cut back water; in cool winter rooms, water sparingly every 2–3 weeks.",
+      "The clear leaf tips look different under backlighting and overhead room light. Compare photos taken in the same position. If the whole rosette stays loose and wrinkled after a watering, check whether roots are still attached before repeating the soak. In strong summer sun, move it out of the hottest beam. Resume more frequent moisture checks when the centre begins making new leaves.",
       "Primavera e autunno (12–25°C) sono la fase attiva: tieni la pianta in luce diffusa intensa, bagna a fondo ogni 10–14 giorni a substrato asciutto e concima pochissimo. Sopra i 30°C estivi ombreggia e riduci l’acqua; in inverno bagna di rado ogni 2–3 settimane."
     ],
     "propagation": [
@@ -1262,12 +1284,13 @@
           "Le foglie già allungate restano tali, ma aumentando la luce filtrata il centro riprenderà a crescere compatto. Una volta formata una nuova rosetta fitta, in primavera o autunno puoi tagliare e far radicare di nuovo la base."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Check the windows in the same light"
   },
   "plant-golden-barrel": {
     "season": [
       "春夏温暖强光季（20–35°C）摆在全日照南窗或阳台，等矿物沙质土完全干透再浇透（约 2–4 周一次），生长期每月可施一次极淡仙人掌低氮肥；秋末降温至 15°C 以下逐步减水，冬季保持 5–12°C 干燥休眠（基本断水）最防烂球。",
-      "In warm, sunny spring and summer weather (20–35°C), give full sun and soak-and-dry watering every 2–4 weeks with occasional weak low-nitrogen cactus feed. As temperatures drop below 15°C in autumn, taper off watering and keep the root ball completely dry through a bright cool winter rest (5–12°C).",
+      "View the cactus from the side. A narrowing crown with wider gaps between spine clusters can record a low-light growing period. Increase sun exposure in stages and use the next row of spines to judge the change. Older stretched growth will retain its shape. Let the whole pot dry between waterings and keep it particularly dry when the room is cool and growth has stopped.",
       "In primavera ed estate (20–35°C) coltivalo in pieno sole, bagnando a fondo ogni 2–4 settimane a substrato completamente asciutto con poco concime povero di azoto. Sotto i 15°C autunnali riduci l’acqua fino a tenerlo asciutto per tutto il riposo invernale luminoso (5–12°C)."
     ],
     "propagation": [
@@ -1317,12 +1340,13 @@
           "Molto raramente in appartamento. Di solito servono 15–20 anni, un diametro di 25–30 cm, pieno sole intenso e un riposo invernale freddo e asciutto per vedere la corona di fiorellini gialli estivi."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Compare the newest rows of spines"
   },
   "plant-dragon-bone": {
     "season": [
       "春夏活跃期（20–35°C）生长极快，给足明亮光照，待上层大半干透再浇透（约 7–14 天一次），每月施一次稀薄均衡肥；秋冬降温至 15°C 以下减水至 3–4 周一次并停肥，严防低于 8°C 低温冻伤软腐。",
-      "In warm spring and summer (20–35°C), dragon fruit cactus grows briskly—provide bright light, water thoroughly every 7–14 days once the upper mix dries well, and feed monthly at half strength. In autumn and winter below 15°C, cut back to every 3–4 weeks, pause fertiliser, and protect from temperatures under 8°C.",
+      "Follow the newest three-sided dragon fruit shoot to where it bends over the rim. Tie the older firm section loosely to a sturdy support and let the tip extend. The weight shifts as side shoots grow, so check the base after each growth flush. In warm bright conditions, water when the upper mix dries. During a cool pause, avoid leaving the root ball damp for days.",
       "In primavera ed estate (20–35°C) cresce velocemente: offri molta luce, bagna a fondo ogni 7–14 giorni quando la parte alta del substrato asciuga e concima a mezza dose ogni mese. Sotto i 15°C invernali dirada a 3–4 settimane, sospendi il concime e resta sopra gli 8°C."
     ],
     "propagation": [
@@ -1372,12 +1396,13 @@
           "Punte sottili e pallide indicano carenza di luce. Sposta gradualmente il vaso alla finestra più soleggiata e accorcia le punte troppo filate fino a un tratto robusto per stimolare nuovi rami forti."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Support the newest climb"
   },
   "plant-turtle-back": {
     "season": [
       "龟甲龙（南非种 Dioscorea elephantipes）是典型冬型块根：秋凉（15–22°C）开始抽藤长心形叶，秋冬春三季给明亮散射光，待纯颗粒为主的基质干透后沿盆边浇透，忌把水泼进块茎裂缝；春夏升温藤叶自然枯黄进入休眠后彻底断水，放阴凉通风处静待秋季再发新芽。",
-      "Elephant’s foot (Dioscorea elephantipes) is typically winter-growing: vines sprout in cool autumn (15–22°C) and grow through spring in bright filtered light with soak-and-dry rim watering (keep water out of caudex cracks). When leaves yellow naturally in late spring or summer heat, withhold water completely in cool airy shade until a fresh shoot signals wake-up.",
+      "Elephant’s foot may start growing as other houseplants slow down. Mark the tip position on its support and look for a new leaf before increasing water. While the vine is active, water the mix around the caudex and allow it to dry between drinks. If the vine yellows and retreats while the caudex remains firm, reduce watering for the rest period. A soft patch needs a separate inspection.",
       "La Dioscorea elephantipes cresce tipicamente tra autunno e primavera (15–22°C) con luce filtrata e bagnature lungo il bordo a substrato asciutto (senza bagnare le fessure del caudice). Quando il tralcio ingiallisce col caldo estivo entra in riposo: sospendi del tutto l’acqua in ombra ariosa finché spunta un nuovo germoglio."
     ],
     "propagation": [
@@ -1427,12 +1452,13 @@
           "Le piantine giovani sotto i 3–4 cm hanno naturalmente un tubero liscio e tondo. Le profonde fessure geometriche compaiono gradualmente dopo 3–5 anni man mano che il caudice si ingrossa."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Use the vine as a seasonal signal"
   },
   "plant-aloe": {
     "season": [
       "春夏生长期（18–32°C）摆在明亮南窗或西窗，等沙质颗粒土彻底干透再浇透（约 2–3 周一次），整个春夏仅需施 1–2 次极淡多肉肥；秋冬室温降到 10–18°C 后延长至 4–6 周浇水一次并停肥，切忌低于 5°C 受冻水化。",
-      "In spring and summer (18–32°C), give bright sunlight, water deeply every 2–3 weeks once the sandy mix dries completely, and feed lightly just once or twice a season. In autumn and winter, cut back to every 4–6 weeks, pause fertiliser, and keep well above 5°C to prevent freeze damage.",
+      "Mark the side of the pot that faced the window indoors. When moving aloe outdoors, start in a sheltered bright spot and check the formerly shaded leaves before extending sun exposure. Bleached patches may persist. Judge the adjustment by the firmness of the centre leaves and the colour of the next one. Let the mix dry fully, especially after cool nights.",
       "In primavera ed estate (18–32°C) offri molta luce, bagna a fondo ogni 2–3 settimane a substrato completamente asciutto e concima appena 1–2 volte a stagione. In inverno dirada a 4–6 settimane, sospendi il concime e proteggi sotto i 5°C."
     ],
     "propagation": [
@@ -1482,12 +1508,13 @@
           "Foglie sottili e piegate a doccia verso l’interno indicano che la pianta sta consumando le riserve d’acqua. Verifica che la terra sia asciutta e bagna a fondo lasciando scolare bene: torneranno turgide in pochi giorni."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Reintroduce sun one side at a time"
   },
   "plant-lithops": {
     "season": [
       "生石花遵循严格的四季周期：秋季（9–11 月）凉爽开花期需足量直射光与每隔 2–3 周干透给水；冬春蜕皮期（老叶吸收供新叶）完全断水直至旧皮干成薄纸；春末恢复少量补水；盛夏高温休眠期避开闷热暴晒并几乎断水。",
-      "Lithops follow a strict annual cycle: water sparingly when dry through cool autumn flowering, withhold ALL water through winter and spring while the new leaf pair absorbs the old pair until old skins turn papery, give light drinks in late spring, and rest nearly dry through hot summer dormancy.",
+      "Look straight down into each fissure before watering a shared pot. One head may be absorbing its old leaves while another has finished. A firm inner pair surrounded by a shrinking outer pair is using stored moisture. Avoid soaking the whole pot to smooth the wrinkles. Once the old skins are papery, consider the season, temperature and firmness of the new pair before resuming water.",
       "I Lithops seguono un ciclo annuale rigoroso: bagnature rade in autunno durante la fioritura, ZERO acqua tra inverno e primavera durante la muta finché le vecchie foglie diventano cartacee, poche bagnature a tarda primavera e riposo quasi asciutto nel caldo estivo."
     ],
     "propagation": [
@@ -1537,12 +1564,13 @@
           "Usa 80–90% di inerti minerali (pomice, lapillo, sabbia grossa) con solo 10–20% di terriccio in un vaso stretto ma profondo almeno 8–10 cm per accogliere il lungo fittone e asciugare rapidamente."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Two heads can be on different schedules"
   },
   "plant-phalaenopsis": {
     "season": [
       "春夏抽叶长根期（20–28°C）摆在明亮散射光处，待透明盆中心水苔/树皮接近干爽、根系转银白时在上午浸盆或慢淋沥干（约 6–10 天一次），每两周施 1/4 浓度兰花肥；秋季给 3–4 周夜间 15–17°C 的凉爽温差（比白天低 5–6°C），就能顺利催出冬季新花箭。",
-      "In spring and summer (20–28°C), grow in bright indirect light, watering every 6–10 days once the inner moss or bark approaches dryness and roots turn silvery, feeding every two weeks at quarter strength. In autumn, 3–4 weeks of cooler nights around 15–17°C (5–6°C below daytime warmth) reliably triggers a winter flower spike.",
+      "On a clear pot, trace a silver root just inside the rim down into the bark. If it is green lower down and the centre still feels damp, wait. Aerial roots exposed to heated air can look dry long before the rest. During active root growth, watch for glossy extending tips. Water the bark thoroughly when it approaches dryness and let the pot drain clear of the saucer.",
       "In primavera ed estate (20–28°C) coltivala in luce diffusa intensa, bagnando ogni 6–10 giorni quando il centro è quasi asciutto e le radici diventano argentate, con concime per orchidee a un quarto di dose ogni due settimane. In autunno 3–4 settimane di notti a 15–17°C stimolano il nuovo stelo floreale."
     ],
     "propagation": [
@@ -1592,12 +1620,13 @@
           "Sì: l’acqua intrappolata nel colletto centrale provoca facilmente marciume letale del cuore. Bagna sempre solo il substrato e asciuga subito eventuali gocce con l’angolo di un fazzolettino asciutto."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Follow a root from the rim into the pot"
   },
   "plant-dendrobium": {
     "season": [
       "春夏活跃期（20–28°C）需要明亮散射光、高通风与充足水分（树皮将干即浇透）及每两周稀薄兰花肥；秋冬季则需按品种区分——春石斛（如诺比尔 Nobile 系）在 11–1 月需 10–15°C 凉爽干燥强光休眠、大幅停肥控水以催满茎花芽，而常绿秋石斛则保持 16°C 以上适度减水不断水。",
-      "In spring and summer (20–28°C), provide bright filtered light, strong airflow, regular thorough watering as bark nears dryness, and fortnightly weak orchid feed. In winter, follow your hybrid group: deciduous Nobile types need bright, cool (10–15°C), dry rest with no feed to set buds, while evergreen Phalaenopsis-type dendrobiums stay warmer (16°C+) with lighter watering.",
+      "Read the hybrid name before planning winter care. A nobile-type cane that has finished growing may benefit from cooler conditions and reduced water. A warm-growing phalaenopsis-type Dendrobium needs a different routine. Keep firm old canes while identifying the plant. When new shoots put out roots, check the bark more often and increase moisture gradually as those roots extend.",
       "In primavera ed estate (20–28°C) offri luce diffusa intensa, aria in movimento, bagnature regolari quando la corteccia quasi asciuga e concime diluito ogni due settimane. In inverno segui il gruppo dell’ibrido: i Dendrobium tipo Nobile richiedono riposo luminoso, fresco (10–15°C) e asciutto per fiorire, mentre i tipi sempreverdi preferiscono stare sopra i 16°C con acqua moderata."
     ],
     "propagation": [
@@ -1647,12 +1676,13 @@
           "Preferiscono vasi molto stretti e ariosi: le radici marciscono in fretta se circondate da troppa corteccia bagnata. Usa un vaso piccolo con corteccia e carbonella e inseriscilo in un portavaso pesante se le canne tendono a sbilanciarsi."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Keep the tag when the flowers fade"
   },
   "plant-hyacinth": {
     "season": [
       "秋冬季先完成 8–12 周低温春化生根（2–9°C 阴凉处，购买标注“五度球/预冷球”可大幅缩短冷处理）；抽芽达 4–5 cm 后先置 12–16°C 柔和散射光处促花箭拔高，再移到 15–20°C 明亮凉爽窗边赏花（避开暖气可让花期从几天延长到 2–3 周）。",
-      "Indoor forcing starts with 8–12 weeks of cool dark rooting at 2–9°C (or buy pre-chilled “prepared” bulbs). Once shoots reach 4–5 cm, move into cool filtered light (12–16°C) so the flower stalk stretches clear of the leaves, then display in bright cool rooms (15–20°C) away from radiators for longer blooms.",
+      "A forcing glass lets you check the gap between the bulb base and the water. As roots lengthen, keep the bulb itself out of the water. In a soil pot, check drainage under any foil cover. Once flowers start opening, move the plant away from radiators. After bloom, remove the spent flower stalk and keep the green leaves in light until they fade naturally.",
       "La forzatura inizia con 8–12 settimane al fresco e al buio a 2–9°C (oppure usa bulbi già “preparati”). Quando il germoglio raggiunge 4–5 cm sposta il vaso in luce filtrata fresca (12–16°C) per far allungare lo stelo, poi goditi la fioritura lontano dai termosifoni (15–20°C)."
     ],
     "propagation": [
@@ -1702,12 +1732,13 @@
           "Tieni il bulbo sempre all’asciutto: il livello dell’acqua deve restare 1–2 mm sotto la base, così che solo le radici tocchino l’acqua, sostituendola con acqua fresca ogni 7–10 giorni."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "The bulb and the waterline"
   },
   "plant-jasmine": {
     "season": [
       "春夏盛花期（22–32°C）需要每天 4–6 小时直射阳光、表土刚干就浇透，以及每 1–2 周一次稀薄磷钾为主微酸性花肥；秋末降温至 15°C 以下开花停歇、减少浇水并停肥，冬季保持 8–12°C 以上明亮窗边略偏干安全越冬，早春回暖前重剪促新枝。",
-      "In warm spring and summer (22–32°C), give Arabian jasmine 4–6+ hours of direct sun, water thoroughly as the surface dries, and feed every 1–2 weeks with dilute bloom fertiliser for acid-loving plants. In autumn and winter, reduce watering, stop feeding, and overwinter in bright cool light above 8–10°C before a spring prune.",
+      "Choose one shoot you trim after flowering and leave a second of similar size untrimmed. Note which carries the next buds. Repeatedly shortening every tip can remove developing flowers. In warm bright weather, check pot moisture after a sunny afternoon. When growth slows indoors, reduce feeding and wait for the upper mix to begin drying before watering again.",
       "In primavera ed estate (22–32°C) offri al gelsomino d’Arabia 4–6 ore di sole diretto, bagna bene appena la superficie asciuga e concima ogni 1–2 settimane con fertilizzante per acidofile. In inverno riduci l’acqua, sospendi il concime e proteggi sopra gli 8–10°C in posizione luminosa."
     ],
     "propagation": [
@@ -1757,12 +1788,13 @@
           "La sola luce diffusa mantiene le foglie ma porta pochissimi fiori. Per fioriture ripetute servono un davanzale a sud senza ostacoli, un balcone soleggiato in estate o una lampada per piante potente."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Follow the newest side shoots"
   },
   "plant-gardenia": {
     "season": [
       "春夏生长期（18–25°C）保持酸性疏松土均匀微润（忌积水也忌干透）、明亮散射光带柔和晨光与 55% 以上空气湿度，每两周施一次酸性花肥；秋末至冬季喜偏凉明亮（12–18°C）以利花芽稳固，减少浇水并停肥，严防暖气直吹掉苞。",
-      "In spring and summer (18–25°C), keep acidic, airy mix evenly damp without waterlogging, offer bright filtered light with gentle morning sun, maintain 55%+ humidity, and feed fortnightly with acid-plant fertiliser. In autumn and winter, cooler bright conditions (12–18°C) with lighter water and no feed help set stable buds away from radiators.",
+      "Compare a bud beside the glass with one tucked inside the shrub. Overnight chilling or a hot vent can affect one side first. If buds fall throughout the plant, check the root ball for dry pockets and standing water. Keep moisture reasonably even as buds develop. In darker months, a still-heavy pot may need more time before the next drink even when the surface looks pale.",
       "In primavera ed estate (18–25°C) mantieni il terriccio acido uniformemente umido senza ristagni, con luce filtrata, sole dolce del mattino, umidità sopra il 55% e concime per acidofile ogni due settimane. In inverno preferisce luce fresca (12–18°C), acqua moderata e niente concime."
     ],
     "propagation": [
@@ -1808,16 +1840,17 @@
         ],
         "a": [
           "不建议直接朝花苞和白色花瓣喷水，积水滞留容易让花苞发褐腐烂或诱发灰霉病。建议把加湿器放在附近，或把花盆垫在鹅卵石浅水盘上方（盆底不沾水）温和增湿。",
-          "Avoid misting buds or white petals directly, as lingering droplets stain petals brown and encourage botrytis mould. Raise ambient humidity with a nearby humidifier or a pebble tray under the pot without letting the base sit in water.",
+          "Keep droplets off open flowers and buds. If a heating vent blows on the plant, move it out of the airflow. Measure humidity beside the leaves before deciding whether a humidifier is useful. A tray of pebbles will not reliably correct dry room air. Keep the pot out of standing water.",
           "Meglio non bagnare boccioli e petali bianchi: le gocce macchiano i fiori e favoriscono la muffa grigia. Alza l’umidità con un umidificatore vicino o un sottovaso con argilla espansa senza che il fondo tocchi l’acqua."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Buds fall first on the window side"
   },
   "plant-areca-palm": {
     "season": [
       "春夏生长期（20–28°C）摆在明亮散射光客厅，每 5–8 天表土干 2–3 cm 后用过滤水或晾置清水浇透，每月施一次半浓度观叶肥；秋冬暖气房干燥，远离风口、拉长浇水至 10–14 天一次并停肥，保持 12°C 以上防止叶片发黄焦枯。",
-      "In spring and summer (20–28°C), grow in bright indirect light, water every 5–8 days as the top 2–3 cm dries using filtered or rested water, and feed monthly at half strength. In autumn and winter, move clear of radiators, stretch watering to every 10–14 days, stop fertilising, and keep above 12°C.",
+      "Look at the youngest upright spear and a fully open frond beside it. Old dry tips record past conditions. If the opening leaf is clean, leave the roots alone and watch the next tip. During heating season, move leaflets away from hot air. When the palm grows quickly, check across the whole pot and water evenly as the surface begins to dry.",
       "In primavera ed estate (20–28°C) coltivala in luce diffusa intensa, bagna ogni 5–8 giorni quando asciugano i primi 2–3 cm con acqua filtrata o decantata e concima a mezza dose ogni mese. In inverno allontana dai termosifoni, dirada a 10–14 giorni, sospendi il concime e resta sopra i 12°C."
     ],
     "propagation": [
@@ -1839,7 +1872,7 @@
         ],
         "a": [
           "多半完全正常！散尾葵叶柄和茎鞘天生带有平贴的灰黑色斑点（常称棕榈雀斑），抹不掉也不凹陷，属于正常品种特征；只有立体凸起、可刮落且发黏的小壳才是介壳虫。",
-          "Usually completely normal! Areca palm canes naturally develop flat dark freckles (tomentum) that do not wipe or scrape off. Only raised, detachable shells or sticky honeydew indicate scale insects.",
+          "Flat flecks that repeat on firm canes may be natural pigmentation. Compare another stalk and inspect the leaf undersides with a lens. Raised shell-like bumps may indicate scale even without sticky residue. A dark patch that sinks or spreads into soft tissue needs a separate assessment. Avoid scraping healthy cane tissue to test it.",
           "Di solito sono del tutto normali! I piccioli della palma areca presentano spesso puntini piatti scuri naturali che non si staccano. Solo scudetti in rilievo che si rimuovono con l’unghia o melata appiccicosa indicano cocciniglia."
         ]
       },
@@ -1867,12 +1900,13 @@
           "Attendi che la fronda sia quasi tutta gialla o secca, poi tagliala con forbici pulite vicino alla base senza strappare il fusto e senza mai toccare le lance centrali nuove. Se seccano solo le punte, rifila solo la parte bruna."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Use the central spear as a reference"
   },
   "plant-yucca": {
     "season": [
       "春夏生长期（18–30°C）摆在阳光充足的南窗或西窗，等沙质盆土大半甚至彻底干透后再浇透（约 2–3 周一次），整个春夏施 2–3 次稀薄观叶肥即可；秋冬低温弱光期延长至 3–5 周浇水一次并停肥，保持 5°C 以上干爽越冬。",
-      "In spring and summer (18–30°C), give bright sunlight, water deeply every 2–3 weeks once the gritty mix dries deeply, and feed lightly just 2–3 times all season. In autumn and winter, stretch intervals to 3–5 weeks, pause fertiliser, and keep dry above 5°C.",
+      "At the end of a bright day, compare the light at the top rosette with the shaded soil under the leaves. A warm crown gives little information about moisture deep in the pot. Let much of the mix dry before watering again. In winter, empty the outer container after each soak and check the cane base if the lowest leaves start to soften together.",
       "In primavera ed estate (18–30°C) coltivala in posizione molto luminosa, bagna a fondo ogni 2–3 settimane a terriccio ben asciutto e concima leggermente solo 2–3 volte a stagione. In inverno dirada a 3–5 settimane, sospendi il concime e resta sopra i 5°C."
     ],
     "propagation": [
@@ -1922,12 +1956,13 @@
           "Tollera la mezz’ombra solo per brevi periodi: con poca luce le foglie diventano molli e il terriccio asciuga troppo lentamente favorendo il marciume. Offri luce intensa e 2–4 ore di sole diretto."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "A tall cane can shade its own pot"
   },
   "plant-water-lily": {
     "season": [
       "春夏强光季（20–32°C）是睡莲抽叶开花高峰，需每天至少 5–6 小时直射阳光、稳定水位，每 3–4 周往塘泥深处埋入 1–2 粒水生专用缓释肥；秋末降温浮叶自然枯黄进入休眠，耐寒睡莲保留不结冰深水越冬，热带睡莲则需在 12°C 以上室内保水或湿沙存块茎。",
-      "Spring and summer (20–32°C) bring peak pads and blooms with 5–6+ hours of direct sun, stable depth, and aquatic fertiliser tabs pressed deep into the clay every 3–4 weeks. In autumn foliage dies back for winter rest: hardy cultivars overwinter below frost depth, while tropical types need frost-free indoor storage above 12°C.",
+      "Place a marker at the edge of the basin and note when a wall or tree first shades the pads. The sunniest spot in spring can fall into deep shade once trees leaf out. Check the cultivar’s light and depth requirements before moving the basket. At season’s end, identify whether your lily is hardy or tropical before deciding where to overwinter it.",
       "Primavera ed estate (20–32°C) sono il picco di foglie e fiori con almeno 5–6 ore di sole diretto, livello d’acqua stabile e pastiglie di concime acquatico inserite nel substrato ogni 3–4 settimane. In autunno entra in riposo: le rustiche svernano sotto il ghiaccio, le tropicali al riparo sopra i 12°C."
     ],
     "propagation": [
@@ -1977,12 +2012,13 @@
           "Mai: il terriccio universale con torba e perlite galleggia subito e intorbidisce l’acqua. Usa terra pesante argillosa o substrato specifico per piante acquatiche ricoperto da 2 cm di ghiaia fine."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Count the hours of sun on the pads"
   },
   "plant-pennywort": {
     "season": [
       "春夏强光季（18–28°C）长势迅猛，半水半土最易爆盆，保证每天 4 小时以上直射光、浅盘永不断水，每 2–3 周补几滴极稀观叶液肥；秋冬低于 10°C 地上叶片会发黄枯萎，把浅盆移到 5°C 以上明亮室内保持泥面微湿即可，来年春季地下匍匐茎会迅速萌出新叶。",
-      "In warm spring and summer (18–28°C), marsh pennywort surges in sunny shallow half-soil, half-water bowls with 4+ hours of sun, constant moisture, and tiny drops of dilute feed every 2–3 weeks. Below 10°C in winter, foliage dies back naturally—keep rhizomes barely damp indoors above 5°C until spring regrowth.",
+      "Check the water at breakfast and late afternoon. If the bowl is nearly empty by evening, restore the usual level gently and watch the leaves as the air cools. If the roots remain wet while the leaves droop only at midday, shelter the container from the hottest sun before raising the water further. In cool weather, clear decaying leaves from around the creeping stems.",
       "In primavera ed estate (18–28°C) cresce rapidamente in vaschette soleggiate con terra e acqua costanti, almeno 4 ore di sole e pochissimo concime ogni 2–3 settimane. Sotto i 10°C invernali le foglie seccano naturalmente: mantieni i rizomi appena umidi sopra i 5°C fino a primavera."
     ],
     "propagation": [
@@ -2032,12 +2068,13 @@
           "Usa una ciotola opaca anziché vetro trasparente per frenare le alghe, copri la terra con sabbia fine o ghiaietto, togli subito le foglie morte e rinnova delicatamente l’acqua ogni settimana."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Mark two levels on a shallow bowl"
   },
   "plant-tillandsia": {
     "season": [
       "春夏温暖期（18–28°C）每 5–7 天将整株浸泡室温软水 15–30 分钟（毛绒银叶型如霸王空凤减少浸泡或改为轻冲喷湿），随后必须倒置甩干并放通风处 4 小时内彻底晾干；秋冬凉爽期延长至 10–14 天补水一次、停肥，切忌低于 8°C 湿冷过夜。",
-      "In spring and summer (18–28°C), soak green smooth-leaved air plants for 15–30 minutes every 5–7 days (use brief rinses or heavy misting for thick silvery-fuzzy xeric species), then shake gently and dry upside down in moving air within 4 hours. In cool autumn and winter, stretch to every 10–14 days and avoid damp nights below 8°C.",
+      "Water a removable air plant away from its holder. Shake out trapped drops gently, then leave it tilted in moving air until the leaf bases are dry. A deep shell can stay wet after the plant itself dries. During cool humid spells, allow more drying time. In a heated room, check for inward rolling between waterings and adapt to the species and its leaf texture.",
       "In primavera ed estate (18–28°C) immergi le specie a foglie verdi per 15–30 minuti ogni 5–7 giorni (per quelle grigio-argentate e pelose bastano risciacqui rapidi), poi scuoti bene e asciuga capovolte all’aria entro 4 ore. In inverno dirada a 10–14 giorni evitando notti fredde e bagnate sotto gli 8°C."
     ],
     "propagation": [
@@ -2087,12 +2124,13 @@
           "L’ideale è acqua piovana o acqua di rubinetto filtrata e decantata. Evita l’acqua da addolcitore domestico (ricca di sodio dannoso) e non usare a lungo solo acqua distillata senza un minimo apporto nutritivo."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Check the mount as well as the plant"
   },
   "plant-sundew": {
     "season": [
       "春夏活跃捕虫季（20–32°C）需要每天 5–6 小时以上直射强光、浅托盘常备 1–2 cm 低矿物质纯水/雨水（绝对禁用自来水与任何花肥）；深秋日照缩短降温至 5–10°C 进入必须的 3–4 个月冬季休眠，地上夹子大幅缩枯，改由上方偶尔浇少量纯水保持微潮不断水即可，春季回暖会重新爆夹。",
-      "In spring and summer (20–32°C), give Venus flytrap 5–6+ hours of direct sun and keep the pot sitting in 1–2 cm of distilled or rainwater—never tap water or fertiliser. In late autumn, shorter days and cool temperatures (2–10°C) trigger an essential 3–4 month winter dormancy where growth shrinks back; keep the mix merely damp until spring rebound.",
+      "A trap spent after several closures can blacken while fresh traps open in the centre. During the growing season, provide strong light after acclimation and keep the medium moist with suitable low-mineral water. As day length shortens, a low winter rosette and slower growth may accompany dormancy. Keep the resting plant cool and the medium slightly damp. A soft, collapsing centre needs investigation in any season.",
       "In primavera ed estate (20–32°C) offri alla dionea 5–6 ore di sole diretto e 1–2 cm di acqua distillata o piovana nel sottovaso, mai acqua di rubinetto né concime. In autunno-inverno serve un riposo freddo indispensabile di 3–4 mesi (2–10°C) con substrato appena umido fino alla ripresa primaverile."
     ],
     "propagation": [
@@ -2142,12 +2180,13 @@
           "Saltare un inverno non la uccide subito, ma senza 3–4 mesi di fresco e giornate corte (2–10°C) la pianta si indebolisce progressivamente fino a esaurirsi. Un vano luminoso non riscaldato o una veranda fredda senza gelo sono ideali."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Read the centre of a Venus flytrap"
   },
   "plant-moss": {
     "season": [
       "春秋凉爽期（12–22°C）是白发藓长势最翠绿松软的季节，给柔和散射光或弱光，每周按容器结雾状态用纯净水或雨水轻喷保湿；盛夏高于 26°C 极易发黄发霉，必须放阴凉通风处并短时开盖散热，绝不可晒到直射阳光或施任何常规花肥。",
-      "Cool spring and autumn (12–22°C) keep pincushion moss lush and velvety in soft indirect or low light, lightly misted with distilled or rainwater as needed. Above 26°C in summer, shift into the coolest bright shade, vent closed jars briefly to prevent mould, and never apply ordinary fertiliser or direct sun.",
+      "Notice where the first droplets appear in the morning and whether the glass clears by afternoon. A cool window can cause condensation even when the top of a cushion looks dry. Check beneath a loose edge before misting. If water collects below the cushion and the glass stays opaque, vent briefly. Keep the container out of direct sun as the angle of daylight changes.",
       "Primavera e autunno freschi (12–22°C) mantengono il muschio a cuscino verde e soffice in luce diffusa o poca luce, nebulizzato con acqua distillata o piovana. Sopra i 26°C estivi spostalo nel punto più fresco e ombreggiato, arieggia brevemente i contenitori chiusi ed evita sole diretto e concimi."
     ],
     "propagation": [
@@ -2197,12 +2236,13 @@
           "No: il muschio assorbe acqua direttamente attraverso foglioline delicatissime e calcare, cloro o concimi lo bruciano rapidamente. Usa esclusivamente acqua piovana, distillata o osmotizzata."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Watch the glass over a whole day"
   },
   "plant-peace-lily": {
     "season": [
       "春夏生长期（18–28°C）保持盆土均匀微润（表土干 1–2 cm 再浇透），每 3–4 周施一次半浓度均衡或促花液肥；秋冬日照缩短、室温降到 15–18°C 时拉长浇水间隔、停肥，并远离暖气热风与冰冷玻璃防止焦边。",
-      "During warm spring and summer growth (18–28°C), water thoroughly once the top 1–2 cm dries and feed every 3–4 weeks at half strength to support repeat white spathes. In cool autumn and winter, stretch watering intervals, pause fertiliser, and keep leaves away from cold windows and radiator blasts.",
+      "A peace lily can wilt in a hot beam even when its roots are moist. Move it out of the beam and check the pot’s weight and the mix below the surface. If dry and light, water slowly and drain. If heavy, check the sleeve for standing water. In winter, look for a cold sill beneath the pot. Avoid waiting for a full collapse as your regular watering cue.",
       "In primavera ed estate (18–28°C) bagna a fondo quando i primi 1–2 cm asciugano e concima ogni 3–4 settimane a mezza dose per favorire le spate bianche. In autunno e inverno dirada l’acqua, sospendi il concime e proteggi le foglie da termosifoni e vetri freddi."
     ],
     "propagation": [
@@ -2248,16 +2288,17 @@
         ],
         "a": [
           "不建议次次等到整盆彻底趴倒。偶尔轻微低头无妨，但反复重度萎蔫会损伤细嫩毛细根并加速叶尖焦枯。摸清它每次在微微发软前一天盆土的干度和重量，提前半天浇透最养根。",
-          "Better not to push it to full collapse every week. Occasional wilting is forgiving, yet repeated severe wilt damages fine roots and browns tips. Learn how light the pot feels one day before drooping starts and water just ahead of collapse.",
+          "Repeated collapse is a poor watering signal. Check pot weight and root moisture while the leaves are still upright. If the mix is drying and the pot is lighter than its drained weight, water thoroughly. If it is still damp and heavy, inspect drainage and midday heat before watering.",
           "Meglio non farlo afflosciare fino al collasso ogni volta: appassimenti ripetuti danneggiano le radici fini e seccano le punte. Impara a riconoscere il peso leggero del vaso il giorno prima che ceda e bagna con un po’ di anticipo."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Read a droop before you pour"
   },
   "plant-christmas-cactus": {
     "season": [
       "春夏活跃期（18–26°C）放明亮散射光处，土表干下 2 cm 即浇透，每月施一次稀释均衡肥促长新节；9–10 月想促冬花，连续 6–8 周保证夜间 12–14 小时无灯光完全黑暗和 13–16°C 凉爽夜温并略控水，现蕾后固定位置直到花谢。",
-      "In spring and summer (18–26°C), grow in bright indirect light, water when the top 2 cm dries, and feed monthly at half strength. For winter blooms, give 6–8 weeks in autumn of cool nights (13–16°C) and 12–14 hours of uninterrupted darkness, then keep the budding pot stationary until flowers finish.",
+      "As autumn arrives, check whether a lamp or television lights the plant late into the evening. A run of long uninterrupted nights and cooler conditions helps holiday cacti set buds. Once buds show, keep the plant clear of hot vents and avoid abrupt drying. After flowering, watch for fresh flat segments before increasing feed. Keep the airy mix from staying saturated.",
       "In primavera ed estate (18–26°C) coltivalo in luce diffusa bagnando quando asciugano i primi 2 cm e concimando ogni mese a mezza dose. In autunno offri 6–8 settimane di notti fresche (13–16°C) e 12–14 ore di buio continuo per preparare i boccioli, poi non spostare il vaso."
     ],
     "propagation": [
@@ -2307,12 +2348,13 @@
           "Osserva il bordo dei segmenti: dentelli appuntiti identificano Schlumbergera truncata, mentre bordi arrotondati e morbidi appartengono a S. × buckleyi. Cure, stimolo alla fioritura e sicurezza per animali sono identici."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Bud set starts before the first colour shows"
   },
   "plant-pilea": {
     "season": [
       "春夏生长期（16–26°C）放明亮散射光处，表土干 2–3 cm 且提盆变轻再浇透，每月施一次半浓度通用液肥，每周顺时针转盆 90 度防向窗歪斜；秋冬光照变弱后延长浇水间隔并停肥，避免贴近冷玻璃和暖气风口。",
-      "In spring and summer (16–26°C), place in bright indirect light, water when the top 2–3 cm dries, feed monthly at half strength, and rotate 90 degrees weekly for symmetry. In autumn and winter, stretch watering intervals, pause fertiliser, and keep away from icy glass or heater drafts.",
+      "Photograph the newest coin-shaped leaf from above and use the label as a marker for the window side. A leaning stem with flat leaves can be responding to one-sided light. Turn the pot gradually. If only blades facing the glass cup at midday, try gentler light. In winter, allow the upper mix to dry and the pot to lighten before watering.",
       "In primavera ed estate (16–26°C) tienila in luce diffusa bagnando quando i primi 2–3 cm sono asciutti, concimando a mezza dose una volta al mese e ruotandola di 90 gradi ogni settimana. In inverno dirada l’acqua, sospendi il concime ed evita vetri freddi."
     ],
     "propagation": [
@@ -2362,17 +2404,18 @@
           "No: lasciare i polloni crea un cespuglio fitto e pieno che nasconde naturalmente il fusto basso man mano che la pianta madre cresce. Separali solo se vuoi regalarli o quando il vaso è troppo affollato."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Compare leaves before rotating the pot"
   },
   "plant-jade": {
     "season": [
       "春夏生长期（18–30°C）放向阳窗台每天享 4 小时以上直射光，待高颗粒土彻底干透、下层叶轻捏微软再浇透，每 1–2 个月施极淡多肉肥；冬季气温降到 10–15°C 生长放缓，大幅拉长浇水至 3–5 周一次并停肥，保持 5°C 以上安全越冬。",
-      "In warm spring and summer growth (18–30°C), give 4+ hours of direct sun, soak thoroughly only when gritty mix is bone dry and lower leaves have slight give, and feed lightly every 1–2 months. In cool winter (10–15°C), cut watering back to every 3–5 weeks, pause fertiliser, and protect from frost.",
+      "Choose a firm lower leaf above the oldest pair. Feel it when the pot has drained, then again after the mix dries through. A slight loss of firmness can help you time the next watering. Translucent leaves in a heavy pot call for a drainage check. In winter, a cool jade may go much longer between drinks than one in bright warmth.",
       "In primavera ed estate (18–30°C) offri almeno 4 ore di sole diretto, bagna a fondo solo a substrato drenante asciutto con foglie basse leggermente cedevoli e concima poco ogni 1–2 mesi. In inverno dirada a 3–5 settimane, sospendi il concime e proteggi dal gelo."
     ],
     "propagation": [
       "玉树枝插与叶插成功率都极高：春夏剪取 6–10 cm 健壮枝条（或掰下完整饱满老叶），放在通风散射光处晾干切口 3–5 天直至形成干爽愈伤组织，再插入干燥透气颗粒土中；枝插约 2–3 周后首次沿边少量给水，1 个月即可扎稳根系。",
-      "Jade plants root effortlessly from stem or leaf cuttings in spring and summer. Take a firm 6–10 cm branch tip (or intact plump leaf), air-dry in shade for 3–5 days until a dry callous seals the wound, set into dry gritty succulent mix, and wait 1–2 weeks before offering light rim water.",
+      "Take a healthy stem tip with several leaf pairs or detach one intact leaf including its base. Let the cut surface dry and seal. Stand a stem upright with the lowest leaves above the gritty mix. Rest a leaf on the surface with its base touching the mix. Keep both in bright indirect light and avoid a constantly wet rooting medium. Look for a tiny new rosette at the leaf base before moving it.",
       "L’albero di giada radica facilmente in primavera ed estate da talea di ramo (6–10 cm) o di foglia intera. Lascia asciugare il taglio all’ombra per 3–5 giorni finché si cicatrizza, poi inserisci in substrato drenante asciutto attendendo 1–2 settimane prima di inumidire appena il bordo."
     ],
     "pet": [
@@ -2417,12 +2460,13 @@
           "Sì: gli esemplari maturi (almeno 3–5 anni) possono produrre mazzetti di fiorellini bianchi o rosati a fine autunno-inverno se ricevono molto sole estivo seguito da notti fresche autunnali (10–13°C) e poca acqua."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Test the same mature leaf each time"
   },
   "plant-string-of-pearls": {
     "season": [
       "春秋凉暖生长期（15–26°C）状态最旺，给盆顶充足明亮强光或柔和晨晒，待浅盆高颗粒土干透、珠子小窗收窄再彻底浇透；夏季闷热超过 30°C 偏半休眠，移避午后烈日并拉长浇水防闷烂；冬季 10–15°C 保持明亮少水过冬。",
-      "String of pearls grows most actively in mild spring and autumn (15–26°C): keep the soil crown brightly lit and soak deeply only when gritty mix is bone dry and clear bead slits close. In hot humid summers (30°C+) or cool winters, shade from harsh midday heat and water much more sparingly.",
+      "Stand at pot height. If the shelf above casts a shadow across the soil, the newest beads at the rim may get light while the crown thins. Lower the basket or move it forward. In hot weather, check the roots before watering wrinkled beads. A wet, softened strand near the base can interrupt water supply to a dry-looking tip.",
       "Cresce con vigore in primavera e autunno miti (15–26°C): illumina bene la sommità del vaso e bagna a fondo solo a substrato asciutto quando le finestrelle delle perle si chiudono. In estati afose oltre 30°C e in inverno riduci molto le annaffiature."
     ],
     "propagation": [
@@ -2472,12 +2516,13 @@
           "Perle minuscole e molto distanziate indicano poca luce, spesso perché il vaso è appeso sopra il livello della finestra. Abbassa il vaso o aggiungi una lampada LED affinché la luce raggiunga sommità e tralci."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Light at the crown matters most"
   },
   "plant-heartleaf-philodendron": {
     "season": [
       "春夏季（18–28°C）生长迅速，放明亮散射光处，表土干下 3 cm 即浇透，每 3–4 周施一次半浓度观叶液肥；秋冬日照缩短后显著减少浇水频次、停肥，并远离冷风窗缝（保持 13°C 以上）。",
-      "During warm spring and summer (18–28°C), vines elongate fast in bright indirect light—water when the top 3 cm dry and feed monthly at half strength. In cool dark winter, stretch watering intervals noticeably, pause fertiliser, and keep away from chilly drafts below 13°C.",
+      "Compare the spacing of the last three leaves with the stretch nearest the pot. A vine growing into a dark corner can make smaller leaves while the crown remains healthy. Guide that tip toward a brighter patch or a support. During shorter days, feel the mix beneath the dense crown before watering. A papery sleeve at a node is often a spent protective sheath.",
       "In primavera-estate (18–28°C) cresce rapidamente in luce diffusa: bagna quando asciugano i primi 3 cm e concima una volta al mese a metà dose. In inverno dirada le annaffiature, sospendi il concime e proteggi da correnti sotto i 13°C."
     ],
     "propagation": [
@@ -2527,12 +2572,13 @@
           "Del tutto normale: le foglie giovani nascono spesso con sfumature bronzo-ramate in buona luce diffusa per poi virare al verde smeraldo intenso nel giro di 1–2 settimane."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Trace the vine back from its smallest leaf"
   },
   "plant-prayer-plant": {
     "season": [
       "春夏季（18–27°C）保持柔和散射光、盆土均匀微润与 50%–65% 相对湿度，每 3–4 周施一次低浓度均衡肥；秋冬季减少施肥、注意远离暖气出风口并防止夜间室温跌破 15°C，以免叶片卷缩或停止昼夜开合。",
-      "In spring and summer (18–27°C), provide soft indirect light, evenly moist (never soggy) soil, 50–65% humidity, and monthly diluted fertiliser. In winter, pause feeding, keep well clear of dry heating vents, and maintain night temperatures above 15°C.",
+      "Compare a leaf this morning with its position tomorrow morning. An evening photo can be misleading because the blade naturally changes angle. Check persistent curling against the moisture inside the pot and the direction of warm airflow. Keep the root ball lightly moist in active growth. When heating starts, monitor fresh tips and use low-mineral water if salt deposits are building up.",
       "In primavera-estate (18–27°C) garantisci luce diffusa morbida, terriccio sempre leggermente umido, 50–65% di umidità e concime diluito una volta al mese. In inverno sospendi il concime, allontana dai termosifoni e mantieni oltre 15°C."
     ],
     "propagation": [
@@ -2566,7 +2612,7 @@
         ],
         "a": [
           "先查四个常见环境原因：① 盆土太干导致叶片失去膨压；② 房间光照太强（正午直晒）或太暗；③ 夜间温度低于 16°C；④ 刚经历换盆缓苗或长了红蜘蛛。逐一改善水分、温度和柔和光照后，通常几天内就会恢复昼夜律动。",
-          "Check four common triggers: dry soil reducing leaf turgor, overly harsh direct sun or very dim light, chilly night air below 16°C, or spider mites under the leaves. Correct moisture and soft daylight and nightly movement normally returns within days.",
+          "Watch the angle of the blade morning and evening, and separately note whether its edges stay rolled. Check for direct glare, cold drafts and moving specks underneath. Adjust one condition at a time and compare the next unfurling leaf. The amount of evening movement can vary with light and time of year.",
           "Verifica quattro cause frequenti: terriccio troppo asciutto, sole diretto eccessivo o buio profondo, notti fredde sotto 16°C oppure ragnetto rosso sotto le foglie. Correggendo acqua e luce il movimento riprende in pochi giorni."
         ]
       },
@@ -2582,12 +2628,13 @@
           "Acqua piovana, distillata o filtrata è la scelta migliore. Lasciare decantare l’acqua del rubinetto non elimina calcare e fluoruri che causano le punte marroni sulla maranta."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Make two observations at the same hour"
   },
   "plant-string-of-hearts": {
     "season": [
       "春夏季（18–28°C）摆在明亮散射光或柔和晨光窗边，保持盆顶直接见光，等颗粒土彻底干透且成熟心叶能轻轻弯折（折叶测试）再浇透，每月施一次 1/4 浓度多肉肥；秋冬季减少浇水至 2–4 周一次并停肥，避开 10°C 以下寒风。",
-      "In spring and summer (18–28°C), place in bright light with direct top-of-pot daylight, water deeply only when gritty mix is bone dry and upper mature hearts fold gently (taco test), and feed monthly at quarter strength. In winter, stretch watering to every 2–4 weeks and pause feeding above 10°C.",
+      "Lift the strands and look at the small tubers where they touch the mix. A firm tuber beside healthy leaves can start a new rooting point. If the rim shades the top, reposition the basket so light reaches the surface. Check pot weight before watering. During slow winter growth, give the mix longer to dry and avoid keeping a newly pinned strand constantly wet.",
       "In primavera ed estate (18–28°C) garantisci luce intensa anche sulla sommità del vaso, bagna solo a substrato asciutto quando le foglie mature si piegano facilmente e concima una volta al mese a un quarto di dose. In inverno dirada a 2–4 settimane sopra i 10°C."
     ],
     "propagation": [
@@ -2637,12 +2684,13 @@
           "Sì: nella maggior parte delle case la collana di cuori è più tollerante della pianta del rosario grazie ai tuberi di riserva, sopporta meglio qualche giorno di ritardo e la prova della piega è molto intuitiva."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Keep the top of a hanging pot in view"
   },
   "plant-anthurium": {
     "season": [
       "春夏季（20–28°C）摆在距明亮窗户 1–2 米的柔和散射光处，维持 55%+ 空气湿度，等松树皮基质表层 2–3 cm 干爽再浇透沥干，每 3–4 周施一次稀释高磷钾观花薄肥；秋冬季减慢浇水、停肥并确保夜温不低于 15°C，防冷风直吹。",
-      "In spring and summer (20–28°C), place 1–2 m from a bright filtered window with 55%+ humidity, water deeply when the top 2–3 cm of bark mix dries, and feed diluted bloom fertiliser every 3–4 weeks. In winter, water less, pause feeding, and keep nights above 15°C.",
+      "Tag the leaf that opened beside the last coloured spathe. If several new leaves follow with no fresh flowers, review light at canopy height before adding fertiliser. Older spathes can turn green as they age. During active growth, moisten the bark-rich mix evenly and drain it. In winter, check inside the pot before watering because exposed aerial roots dry first.",
       "In primavera ed estate (20–28°C) posizionalo a 1–2 m da una finestra luminosa filtrata con oltre il 55% di umidità, bagna quando i primi 2–3 cm asciugano e concima ogni 3–4 settimane a dose diluita. In inverno riduci acqua, sospendi il concime e resta sopra i 15°C."
     ],
     "propagation": [
@@ -2692,12 +2740,13 @@
           "Non tagliare le radici aeree sode e sane: servono ad assorbire umidità e sostenere la pianta. Se il fusto si è alzato molto, avvolgi delicatamente la base con un po’ di sfagno o corteccia leggermente umida."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Count new blades as well as flowers"
   },
   "plant-cast-iron-plant": {
     "season": [
       "春夏季（15–28°C）摆在北窗、客厅中后段或走廊弱至中散射光处，等盆土大半干透再浇透沥干，整个生长期只需施 2–3 次半浓度均衡观叶肥；秋冬季生长更缓，拉长浇水至 2–3 周一次并彻底停肥，能耐低至 7–10°C 凉爽室内温度。",
-      "In spring and summer (15–28°C), place in low to medium indirect light, water deeply only once the mix dries halfway to two-thirds down, and feed lightly just 2–3 times all season. In winter, stretch watering to every 2–3 weeks, pause feeding, and enjoy its tolerance for cool rooms down to 7–10°C.",
+      "A rolled spear may sit close to the rim before the blade unfolds. Keep it clear of furniture and clean dust from mature leaves with a damp cloth. If an old blade bleaches where a seasonal sunbeam reaches it, shift the pot out of that beam. In dim conditions, wait until the upper mix dries before watering and avoid feeding simply to speed up slow winter growth.",
       "In primavera ed estate (15–28°C) posizionala in luce bassa o media, bagna a fondo solo quando il terriccio asciuga per metà o due terzi e concima appena 2–3 volte in tutta la stagione. In inverno dirada a 2–3 settimane senza concime, tollerando anche stanze fresche fino a 7–10°C."
     ],
     "propagation": [
@@ -2747,6 +2796,7 @@
           "Molto raramente: cresce lentamente e ama un vaso raccolto. Basta rinvasare ogni 3–5 anni in primavera aumentando di soli 2–3 cm quando i rizomi premono sulle pareti."
         ]
       }
-    ]
+    ],
+    "seasonTitleEn": "Check the emerging shoot at soil level"
   }
 }

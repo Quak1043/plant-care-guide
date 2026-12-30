@@ -19,7 +19,8 @@
     "setting": [
       "Give trailing vines bright filtered light all the way to the pot rim. A shelf can shade the base of a vine while the tips hang in sunshine.",
       "Lascia arrivare luce filtrata fino al bordo del vaso. Una mensola può ombreggiare la base anche con le punte illuminate."
-    ]
+    ],
+    "summaryEn": "Follow a bare vine to the right pruning node. Compare new yellow pinpricks with natural cream streaks before treating golden pothos for pests."
   },
   "plant-snake": {
     "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/",
@@ -64,7 +65,8 @@
     "setting": [
       "Point the leaf faces towards a bright window with filtered light. Leave space behind the stem for a climbing support.",
       "Orienta le foglie verso una finestra luminosa con luce filtrata. Lascia spazio dietro il fusto per il tutore."
-    ]
+    ],
+    "summaryEn": "Place a support beside aerial roots and leave the leaf stalks free. Compare a natural split with a crease surrounded by yellowing tissue."
   },
   "plant-spider": {
     "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/",
@@ -86,7 +88,8 @@
     "setting": [
       "Place the crown in indirect light above an open edge so the runners can hang without rubbing the wall.",
       "Metti la rosetta in luce indiretta sopra un bordo libero per far scendere gli stoloni senza sfregare sul muro."
-    ]
+    ],
+    "summaryEn": "Root a spider plant baby while it is still attached. Tell a pale stripe from yellow flecks on the green edge and check brown tips separately."
   },
   "plant-fiddle": {
     "url": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/",
@@ -108,7 +111,8 @@
     "setting": [
       "Check for hot or cold airflow at the height of the highest leaf. A bright corner near a vent can expose the crown to sudden changes.",
       "Controlla le correnti all’altezza della foglia più alta. In un angolo luminoso vicino a una bocchetta la chioma può subire sbalzi improvvisi."
-    ]
+    ],
+    "summaryEn": "Follow red freckles as a fiddle-leaf fig leaf opens. Compare them with spreading brown patches, mite damage and signs of uneven watering."
   },
   "plant-succulent": {
     "url": "https://plants.ces.ncsu.edu/plants/echeveria/",
@@ -196,7 +200,8 @@
     "setting": [
       "Choose a cool bright position away from rising radiator heat. Leave room to turn over the leaves nearest the wall.",
       "Scegli una posizione fresca e luminosa lontana dal calore del termosifone. Lascia spazio per girare le foglie verso il muro."
-    ]
+    ],
+    "summaryEn": "Compare speckled ivy leaves near the pot and at the tip. Use white paper to check for mites and see why a basket loses leaves against the wall."
   },
   "plant-bird-of-paradise": {
     "url": "https://plants.ces.ncsu.edu/plants/strelitzia-reginae/",
@@ -354,7 +359,8 @@
     "setting": [
       "Choose warm, humid conditions with filtered light. Avoid placing the thin blades against cold glass overnight.",
       "Scegli un ambiente caldo e umido con luce filtrata. Evita il contatto tra le foglie sottili e il vetro freddo di notte."
-    ]
+    ],
+    "summaryEn": "Read the pattern on two peacock plant leaves. Check for new pale flecks, midday curl and rolled edges that stay tight overnight."
   },
   "plant-watermelon-peperomia": {
     "url": "https://plants.ces.ncsu.edu/plants/peperomia-argyraea/",
@@ -399,7 +405,8 @@
     "setting": [
       "Give the upper shoot room to extend towards filtered light. Keep the emerging red sheath clear of curtains.",
       "Lascia spazio all’apice per crescere verso la luce filtrata. Evita che le tende tocchino la guaina rossa."
-    ]
+    ],
+    "summaryEn": "Test half a pale ring on a rubber plant leaf. Compare dried water marks with yellow spots in the tissue and inspect leaf veins for scale."
   },
   "plant-parlor-palm": {
     "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/",
@@ -643,7 +650,8 @@
     "setting": [
       "Use filtered light and keep the leaves clear of cold glass. A removable clear inner pot makes the root zone easier to inspect.",
       "Usa luce filtrata e tieni le foglie lontane dal vetro freddo. Un vaso interno trasparente ed estraibile facilita il controllo delle radici."
-    ]
+    ],
+    "summaryEn": "Use a clear orchid pot to compare silver surface roots with damp bark below. Check pale patches on a moth orchid leaf facing the window."
   },
   "plant-dendrobium": {
     "url": "https://plants.ces.ncsu.edu/plants/dendrobium/",
@@ -730,7 +738,8 @@
     "setting": [
       "Provide bright filtered light and an acidic, draining substrate. Leave the saucer accessible for checking after irrigation.",
       "Offri luce filtrata intensa e un substrato acido e drenante. Lascia accessibile il sottovaso per controllarlo dopo aver bagnato."
-    ]
+    ],
+    "summaryEn": "Check which gardenia leaves turn yellow between green veins. Compare drainage, root moisture and acidity before adding iron or changing fertiliser."
   },
   "plant-areca-palm": {
     "url": "https://plants.ces.ncsu.edu/plants/dypsis-lutescens/",
@@ -753,7 +762,8 @@
     "setting": [
       "Give the entire clump bright indirect light. Keep arching leaflets outside the path of hot or cold air from vents.",
       "Offri a tutto il cespo luce indiretta intensa. Tieni le foglioline arcuate fuori dai getti caldi o freddi delle bocchette."
-    ]
+    ],
+    "summaryEn": "Separate dark freckles on areca palm canes from raised scale insects. Check yellow dots on the leaflets and dry tips near a heater."
   },
   "plant-yucca": {
     "url": "https://plants.ces.ncsu.edu/plants/yucca-gigantea/",
@@ -906,7 +916,8 @@
     "setting": [
       "Place peace lilies in bright indirect light for regular white blooms, or soft north light for foliage, well clear of curious cats and dogs.",
       "Posiziona lo spatifillo in luce diffusa intensa per fioriture regolari o in luce morbida a nord per il fogliame, sempre lontano da cani e gatti."
-    ]
+    ],
+    "summaryEn": "Check the pot before watering a drooping peace lily. Trace a yellow outer leaf to its fan and compare it with new spots on other leaves."
   },
   "plant-christmas-cactus": {
     "url": "https://plants.ces.ncsu.edu/plants/schlumbergera-truncata/",
@@ -1027,18 +1038,19 @@
         "Punte secche e foglie che non si sollevano più la sera"
       ],
       [
-        "Healthy Maranta leaves fold upward every evening and flatten out in soft morning light, so a plant that stays limp or curled around the clock is giving an early warning. Check whether the soil has dried completely through, whether direct midday sun is bleaching the vivid red veins, or whether a nearby heating vent is pulling humidity below forty-five percent.",
+        "Check whether the entire blade changes angle or just the margins roll inward. A flat leaf held lower than its neighbours may simply face a different light source. A tightly curled edge that persists all morning deserves a closer look. Compare a leaf above the radiator with one sheltered by the pot.",
         "Una Maranta sana solleva le foglie ogni sera e le distende al mattino: se resta ferma o arrotolata segnala subito uno stress. Verifica se il terriccio si è asciugato del tutto, se il sole diretto sbiadisce le venature rosse oppure se un termosifone vicino abbassa l’umidità sotto il quarantacinque per cento."
       ],
       [
-        "Move the pot out of direct glare and away from warm radiator streams into bright filtered light, then water thoroughly with filtered or rainwater whenever the very top feels just barely dry. Once warmth and steady humidity return above fifty percent, nightly leaf movement usually resumes within a few days and fresh unblemished leaves unfurl cleanly.",
+        "If the exposed side is crisp, move the pot clear of the hot draft. If both sides curl, check moisture beneath the top layer before watering. Inspect the underside of an unfolding leaf with a lens if you see pale speckling. Compare the next new blade rather than waiting for old brown tips to turn green.",
         "Sposta il vaso lontano dal sole diretto e dai getti di calore in luce morbida filtrata, poi bagna in modo uniforme con acqua filtrata o piovana appena la superficie inizia ad asciugare. Con temperature stabili e umidità sopra il cinquanta per cento il movimento serale riprende spesso in pochi giorni."
       ]
     ],
     "setting": [
       "Give prayer plant soft indirect light, steady warmth, and higher humidity—an ideal colourful non-toxic pick for pet households.",
       "Offri alla maranta luce filtrata morbida, calore costante e buona umidità: una scelta colorata e sicura per case con cani e gatti."
-    ]
+    ],
+    "summaryEn": "Compare morning and evening leaf angles, check curled margins for dry air and inspect tiny yellow dots along the veins of a prayer plant."
   },
   "plant-string-of-hearts": {
     "url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/",

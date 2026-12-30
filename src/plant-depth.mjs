@@ -75,7 +75,7 @@ export function plantDepth(html, { plant, plants, i, t, name, url }) {
 <div class="plant-tool-strip" aria-label="${esc(t('针对本品种的专属互动工具', 'Pre-filled interactive tools for this plant', 'Strumenti interattivi per questa pianta'))}">${toolBtns}</div>
 <div class="depth-grid">
   <article class="depth-card">
-    <h3>${esc(t('春夏与秋冬养护节奏', 'Seasonal care rhythm', 'Ritmo stagionale'))}</h3>
+    <h3>${esc(t('春夏与秋冬养护节奏', entry.seasonTitleEn, 'Ritmo stagionale'))}</h3>
     <p>${esc(entry.season[i])}</p>
   </article>
   <article class="depth-card">
