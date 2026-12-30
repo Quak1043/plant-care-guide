@@ -174,6 +174,89 @@
     });
   }
 
+  const icsBtn = document.getElementById('cal-ics-year');
+  const foldIcs = (line) => {
+    const enc = typeof TextEncoder === 'function' ? new TextEncoder() : null;
+    const bytes = (s) => (enc ? enc.encode(s).length : unescape(encodeURIComponent(s)).length);
+    const out = [];
+    let cur = '';
+    for (const ch of Array.from(line)) {
+      const limit = out.length ? 74 : 75;
+      if (bytes(cur + ch) > limit) {
+        out.push(cur);
+        cur = ch;
+      } else cur += ch;
+    }
+    out.push(cur);
+    return out.map((s, idx) => (idx ? ' ' + s : s)).join('\r\n');
+  };
+  const icsText = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+
+  function buildYearIcs(st) {
+    const now = new Date();
+    const y0 = now.getFullYear();
+    const m0 = now.getMonth();
+    const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Plant Care Guide//Seasonal Calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    for (let k = 0; k < 12; k += 1) {
+      const absM = m0 + k;
+      const year = y0 + Math.floor(absM / 12);
+      const monthIdx = absM % 12;
+      const effIdx = st.hem === 'south' ? (monthIdx + 6) % 12 : monthIdx;
+      const data = seasons[effIdx];
+      const mm = String(monthIdx + 1).padStart(2, '0');
+      const start = `${year}${mm}01`;
+      const endDate = new Date(Date.UTC(year, monthIdx, 2));
+      const end = endDate.toISOString().slice(0, 10).replace(/-/g, '');
+      const focusText = st.focus === 'all'
+        ? ['foliage', 'succulent', 'orchid', 'pet'].map((f) => `${(labels.focusLabels && labels.focusLabels[f]) || f}: ${data.focus[f] || ''}`).join('\n')
+        : (data.focus[st.focus] || '');
+      const desc = [
+        `${labels.waterTitle}: ${data.water}`,
+        `${labels.lightTitle}: ${data.light}`,
+        `${labels.feedTitle}: ${data.feedRepot}`,
+        `${labels.watchTitle}: ${data.watch}`,
+        focusText,
+        location.href.split('#')[0],
+      ].filter(Boolean).join('\n');
+      lines.push(
+        'BEGIN:VEVENT',
+        `UID:plant-care-${st.hem}-${st.focus}-${mm}@plant-care-guide.xyz`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${start}`,
+        `DTEND;VALUE=DATE:${end}`,
+        'RRULE:FREQ=YEARLY',
+        foldIcs(`SUMMARY:${icsText(`${labels.icsPrefix || 'Plant care'} · ${months[monthIdx]} · ${data.headline}`)}`),
+        foldIcs(`DESCRIPTION:${icsText(desc)}`),
+        'TRANSP:TRANSPARENT',
+        'END:VEVENT'
+      );
+    }
+    lines.push('END:VCALENDAR');
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  if (icsBtn) {
+    icsBtn.addEventListener('click', () => {
+      const st = readState();
+      const text = buildYearIcs(st);
+      window.lastCalendarIcs = text;
+      try {
+        const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${labels.icsFile || 'plant-care-12-months'}-${st.hem}-${st.focus}.ics`;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      } catch {
+        // non-browser sandbox: text remains on window.lastCalendarIcs
+      }
+      if (copyStatus) copyStatus.textContent = labels.icsSaved || '';
+    });
+  }
+
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       applyState(defaults);

@@ -569,9 +569,16 @@
   {
     "kind": "tool",
     "title": "Strumenti e calcolatori gratuiti",
-    "sub": "Raccolta strumenti · 14 calcolatori, 13 guide e 26 verifiche (53)",
+    "sub": "Raccolta strumenti · 14 calcolatori, 14 guide e 26 verifiche (54)",
     "url": "it-tools.html",
-    "keywords": "strumenti gratuiti calcolatori 53 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze parassiti stanze ambientamento"
+    "keywords": "strumenti gratuiti calcolatori 54 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze parassiti stanze ambientamento"
+  },
+  {
+    "kind": "tool",
+    "title": "Simulatore 3D di cura e crescita delle piante",
+    "sub": "Strumento · 6 sfide + simulatore 3D DLI/VPD/umidità per 50 piante",
+    "url": "it-garden.html#sim",
+    "keywords": "giardino 3d simulatore sfide previsione crescita dli vpd umidita marciume terracotta vaso substrato scheda"
   },
   {
     "kind": "tool",

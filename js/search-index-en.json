@@ -569,9 +569,16 @@
   {
     "kind": "tool",
     "title": "Free houseplant tools & calculators hub",
-    "sub": "Tool hub · 14 calculators, 13 wizards & 26 checks (53 tools)",
+    "sub": "Tool hub · 14 calculators, 14 wizards & 26 checks (54 tools)",
     "url": "en-tools.html",
-    "keywords": "free tools calculators hub 53 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id rooms acclimate embed"
+    "keywords": "free tools calculators hub 54 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id rooms acclimate embed"
+  },
+  {
+    "kind": "tool",
+    "title": "3D plant care simulator & growth forecast missions",
+    "sub": "Tool · 6 care missions + 50-plant DLI/VPD/moisture 3D room simulator",
+    "url": "en-garden.html#sim",
+    "keywords": "3d garden room simulator missions predict growth dli vpd moisture root rot terracotta pot potting mix time lapse scorecard"
   },
   {
     "kind": "tool",

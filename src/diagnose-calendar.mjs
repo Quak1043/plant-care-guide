@@ -1072,6 +1072,9 @@ export function renderCalendarHub(i, url, t) {
       },
       toolsTitle: t('本月最常用工具与指南：', 'Best tools & guides for this month:', 'Strumenti e guide migliori per questo mese:'),
       copied: t('已复制当前月度日历链接', 'Calendar link copied', 'Link calendario copiato'),
+      icsSaved: t('已导出全年 12 个月养护提醒（每月 1 日，每年重复），可导入手机或电脑日历。', 'Saved 12 monthly reminders (1st of each month, repeating yearly)—import into any calendar app.', 'Salvati 12 promemoria mensili (il 1° di ogni mese, ogni anno): importali nel tuo calendario.'),
+      icsPrefix: t('植物养护', 'Plant care', 'Cura piante'),
+      icsFile: t('plant-care-12-months', 'plant-care-12-months', 'cura-piante-12-mesi'),
       statusFmt: t(
         '当前查看：{hem} · {m}（{s}）',
         'Viewing: {hem} · {m} ({s})',
@@ -1142,6 +1145,7 @@ export function renderCalendarHub(i, url, t) {
     )}</output>
     <div class="wl-action-btns">
       <button type="button" id="cal-print" class="pet-swap-btn">${esc(t('打印本月养护单', 'Print monthly sheet', 'Stampa scheda del mese'))}</button>
+      <button type="button" id="cal-ics-year" class="pet-swap-btn">${esc(t('导出全年 12 个月提醒 (.ics)', 'Download 12-month reminders (.ics)', 'Scarica promemoria 12 mesi (.ics)'))}</button>
       <button type="button" id="cal-copy" class="pet-swap-btn">${esc(t('复制链接', 'Copy link', 'Copia link'))}</button>
       <button type="button" id="cal-reset" class="clear-query" hidden>${esc(t('回到本月', 'Back to current month', 'Torna al mese corrente'))}</button>
     </div>

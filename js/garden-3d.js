@@ -41,6 +41,10 @@
    previewNote:'示例花盆（点击下方「一键摆入」或「放入 3D 房间」即可正式保存到本机）',
    tabRoom:'🏡 我的 3D 房间',
    tabSim:'🧪 3D 模拟养花任务',
+   moveSpot:'↔ 换个摆放位',
+   simThis:'🧪 模拟 30 天预测',
+   spotNames:{sill:'窗台',shelf:'墙面隔板',desk:'实木边桌',rug:'编织地毯区',floor:'采光地面位'},
+   spotMovedMsg:(n,z)=>`已将「${n}」挪到${z}`,
  }:lang==='it'?{
    title:'Giardino 3D in stanza',
    sub:'Trascina per ruotare la stanza e clicca qualsiasi vaso per spostarlo, aggiornare lo stato o segnare il controllo.',
@@ -80,6 +84,10 @@
    previewNote:'Vaso di anteprima: clicca il pulsante sotto per salvare nel tuo giardino.',
    tabRoom:'🏡 Stanza 3D',
    tabSim:'🧪 Sfide & Simulatore 3D',
+   moveSpot:'↔ Sposta vaso',
+   simThis:'🧪 Simula 30g',
+   spotNames:{sill:'davanzale',shelf:'mensola',desk:'scrivania',rug:'tappeto',floor:'pavimento luminoso'},
+   spotMovedMsg:(n,z)=>`${n} spostata su ${z}`,
  }:{
    title:'3D Room Garden Studio',
    sub:'Drag to orbit the sunlit room, then click any potted plant to move spots, log health, or check off care.',
@@ -119,6 +127,10 @@
    previewNote:'Preview placeholder — click below to save into your personal garden.',
    tabRoom:'🏡 My 3D Room',
    tabSim:'🧪 3D Care Lab & Missions',
+   moveSpot:'↔ Move spot',
+   simThis:'🧪 Simulate 30d',
+   spotNames:{sill:'windowsill',shelf:'wall shelf',desk:'oak desk',rug:'woven rug',floor:'sunlit floor'},
+   spotMovedMsg:(n,z)=>`Moved ${n} to the ${z}`,
  };
 
  const el=(tag,text,props={})=>Object.assign(document.createElement(tag),text?{textContent:text}:{},props);
@@ -127,6 +139,23 @@
  const roomName=rk=>(L.rooms.find(r=>r[0]===rk)||L.rooms[0])[1];
 
  // 3D placement coordinates inside the 260x260 architectural diorama
+ const SPOTS_KEY='plant-care.3d.spots.v1';
+ const ALL_SPOTS=[
+   [18,108,48,'sill'],[18,162,48,'sill'],[18,64,48,'sill'],
+   [92,16,82,'shelf'],[52,16,82,'shelf'],[128,16,82,'shelf'],
+   [198,48,31,'desk'],[170,48,31,'desk'],[224,48,31,'desk'],
+   [104,182,2,'rug'],[168,176,2,'rug'],[132,130,2,'rug'],
+   [74,218,2,'floor'],[204,208,2,'floor'],[54,202,2,'floor'],[218,126,2,'floor'],
+ ];
+ function loadCustomSpots(){
+   try{
+     const raw=JSON.parse(localStorage.getItem(SPOTS_KEY)||'{}');
+     return raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+   }catch{return {};}
+ }
+ function saveCustomSpots(map){
+   try{localStorage.setItem(SPOTS_KEY,JSON.stringify(map));}catch{}
+ }
  const SPOTS={
    balcony:[[18,108,48],[18,162,48],[18,64,48],[54,202,2],[54,116,2]],
    bedroom:[[92,16,82],[52,16,82],[128,16,82],[118,186,2],[184,186,2]],
@@ -197,8 +226,19 @@
    return 54;
  }
 
- function assignCoords(items,activeRoom){
+ function assignCoords(items,activeRoom,customSpots={}){
    const used=new Set();
+   const out=new Array(items.length);
+   // First honor explicitly placed custom spots so manual moves persist
+   items.forEach((item,idx)=>{
+     if(item.ghost)return;
+     const ci=customSpots[item.id];
+     if(Number.isInteger(ci)&&ci>=0&&ci<ALL_SPOTS.length){
+       const pt=ALL_SPOTS[ci].slice(0,3);
+       const k=pt.join(',');
+       if(!used.has(k)){used.add(k);out[idx]=pt;}
+     }
+   });
    const pick=(pools)=>{
      for(const pool of pools){
        for(const pt of pool){
@@ -209,7 +249,8 @@
      const n=used.size;
      return [46+((n*47)%176),92+((n*39)%134),2];
    };
-   return items.map(({plant,meta})=>{
+   return items.map(({plant,meta},idx)=>{
+     if(out[idx])return out[idx];
      const r=activeRoom||meta.room||'';
      if(r&&SPOTS[r]){
        const primary=plant.size==='floor'?[SPOTS.floor,SPOTS[r],SPOTS.extra]:[SPOTS[r],SPOTS.shelf,SPOTS.floor,SPOTS.extra];
@@ -418,8 +459,9 @@
 
      // Render 3D potted plants on room spots
      plantsLayer.replaceChildren();
+     const customSpots=loadCustomSpots();
      const enriched=visibleItems.map(item=>({...item,plant:catalog.get(item.id)}));
-     const coords=assignCoords(enriched,activeRoom);
+     const coords=assignCoords(enriched,activeRoom,customSpots);
 
      if(!isDemo&&(!selectedId||!saved.hasOwnProperty(selectedId))){
        selectedId=enriched[0]?.id||allIds[0]||'';
@@ -512,6 +554,8 @@
      roomSel.value=curMeta.room||'';
      roomSel.onchange=()=>{
        store.setMeta(currentId,{...curMeta,room:roomSel.value});
+       const spots=loadCustomSpots();
+       if(Object.hasOwn(spots,currentId)){delete spots[currentId];saveCustomSpots(spots);}
        statusText=L.movedMsg(p.name,roomName(roomSel.value));
        store.notifyExternal?.();
        render();
@@ -553,16 +597,48 @@
        store.notifyExternal?.();
        render();
      };
+     const moveBtn=el('button',L.moveSpot,{type:'button',id:'g3d-move-spot',className:'g3d-btn'});
+     moveBtn.onclick=()=>{
+       const spots=loadCustomSpots();
+       const taken=new Set(
+         enriched
+           .map((it,i)=>it.id===currentId?null:coords[i].join(','))
+           .filter(Boolean)
+       );
+       const curIdx=enriched.findIndex(it=>it.id===currentId);
+       const curKey=curIdx>=0?coords[curIdx].join(','):'';
+       const baseIdx=Number.isInteger(spots[currentId])?spots[currentId]:Math.max(0,ALL_SPOTS.findIndex(s=>s.slice(0,3).join(',')===curKey));
+       let chosen=(baseIdx+1)%ALL_SPOTS.length;
+       for(let step=1;step<=ALL_SPOTS.length;step++){
+         const cand=(baseIdx+step)%ALL_SPOTS.length;
+         const k=ALL_SPOTS[cand].slice(0,3).join(',');
+         if(!taken.has(k)&&k!==curKey){chosen=cand;break;}
+       }
+       spots[currentId]=chosen;
+       saveCustomSpots(spots);
+       const zone=ALL_SPOTS[chosen][3];
+       statusText=L.spotMovedMsg(p.name,L.spotNames[zone]||zone);
+       render();
+     };
+     const simBtn=el('button',L.simThis,{type:'button',id:'g3d-to-sim',className:'g3d-btn'});
+     simBtn.onclick=()=>{
+       setMode('sim');
+       if(typeof CustomEvent==='function'){
+         window.dispatchEvent(new CustomEvent('garden3d:simulate',{detail:{plantId:currentId,room:curMeta.room||'living',note:curMeta.note||''}}));
+       }
+     };
      const profileLink=el('a',L.viewGuide,{href:p.url,className:'g3d-btn'});
      const rmBtn=el('button',L.removeBtn,{type:'button',id:'g3d-remove',className:'g3d-btn'});
      rmBtn.onclick=()=>{
        store.set(currentId,undefined);
+       const spots=loadCustomSpots();
+       if(Object.hasOwn(spots,currentId)){delete spots[currentId];saveCustomSpots(spots);}
        statusText=L.removedMsg(p.name);
        selectedId='';
        store.notifyExternal?.();
        render();
      };
-     actions.append(btn7,btn14,profileLink,rmBtn);
+     actions.append(btn7,btn14,moveBtn,simBtn,profileLink,rmBtn);
 
      const st=el('p',statusText,{className:'g3d-status',id:'g3d-status'});
      st.setAttribute('role','status');
@@ -644,6 +720,7 @@
    window.garden3dStage={
      root,panel:panelEl,simSide,simMount,catalog,lang,
      setMode,renderSimStage,getMode:()=>activeMode,
+     selectPlant:id=>{selectedId=id;if(activeMode==='room')render();},
    };
    window.dispatchEvent(new CustomEvent('garden3d:ready'));
    if(location.hash==='#sim'||new URLSearchParams(location.search).get('mode')==='sim')setMode('sim');

@@ -273,6 +273,16 @@ export function renderToolsHub(i, url, t) {
 
   const planners = [
     {
+      href: `${url('garden')}#sim`,
+      badge: t('3D · 6 篇文献模型', '3D · 6 peer-reviewed models', '3D · 6 modelli scientifici'),
+      title: t('3D 植物养护模拟器与闯关任务', '3D plant care simulator & growth forecast missions', 'Simulatore 3D di cura e crescita delle piante'),
+      desc: t(
+        '任选 50 种植物，调节花盆材质、配土、浇水间隔、温度、光照 PPFD 与湿度，按 DLI、VPD、基质含水量与根区通气模型预测 7–90 天长势，并可一键存入你的 3D 房间。',
+        'Pick any of 50 plants, tune pot, potting mix, watering interval, temperature, PPFD light and humidity, and forecast 7–90 days of growth from DLI, VPD, substrate moisture and root-aeration models—then save the winning setup to your 3D room.',
+        'Scegli tra 50 piante, regola vaso, substrato, frequenza, temperatura, luce PPFD e umidità e prevedi 7–90 giorni di crescita con modelli DLI, VPD, umidità del substrato e ossigeno radicale, poi salva tutto nella tua stanza 3D.'
+      ),
+    },
+    {
       href: url('quiz'),
       badge: t('5 步选植', '5-step quiz', 'Test 5 passi'),
       title: t('5 步选植小测试：哪盆室内植物最适合你？', '5-step houseplant finder quiz', 'Test: quale pianta da interno fa per te?'),
@@ -374,12 +384,12 @@ export function renderToolsHub(i, url, t) {
     },
     {
       href: url('garden'),
-      badge: t('本地私有', 'Private & local', 'Solo sul dispositivo'),
-      title: t('我的花园：对比、批量日历与托养手册', 'My garden: compare, batch .ics & sitter sheet', 'Il mio giardino: confronto, .ics e scheda'),
+      badge: t('3D 房间 + 本地私有', '3D Room + Private', 'Stanza 3D + Locale'),
+      title: t('我的 3D 花园：房间摆位、复查记录与托养手册', 'My 3D Garden: room studio, recovery log & sitter sheet', 'Il mio giardino 3D: stanza, diario recupero e scheda'),
       desc: t(
-        '收藏家里每一盆植物，导出多盆合并 .ics 日历提醒、JSON 备份，并一键打印出差代养检查手册。',
-        'Save your plants, compare two species side by side, export batch .ics calendar reminders, back up JSON, or print a plant-sitter sheet.',
-        'Salva le tue piante, confronta due specie, esporta promemoria .ics in blocco, salva JSON o stampa la scheda per chi le cura.'
+        '把家里每盆植物摆进可旋转 3D 房间，记录恢复追踪日志，导出多盆合并 .ics 日历提醒、JSON 备份与出差托养手册。',
+        'Arrange your plants in a rotatable 3D room, track recovery logs, export batch .ics reminders, back up JSON, or print a plant-sitter sheet.',
+        'Disponi le tue piante in una stanza 3D ruotabile, tieni il diario di recupero, esporta .ics in blocco, salva JSON o stampa la scheda.'
       ),
     },
     {
@@ -423,13 +433,23 @@ export function renderToolsHub(i, url, t) {
     items: [
       {
         id: 'tools',
-        title: t('绿植养护指南 · 53 款免费室内植物工具箱', 'Plant Care Guide · 53 Free Houseplant Tools', 'Guida alle Piante · 53 Strumenti Gratuiti'),
+        title: t('绿植养护指南 · 54 款免费室内植物工具箱', 'Plant Care Guide · 54 Free Houseplant Tools', 'Guida alle Piante · 54 Strumenti Gratuiti'),
         desc: t(
-          '免费无注册的 53 款室内植物工具（多盆配土采购、浇水、补光、VPD、繁殖、换盆、施肥、出行、7 大虫害、按房选植、新株缓苗）与 ASPCA 宠物安全。',
-          '53 free, no-login houseplant tools (multi-pot potting mix, watering, LED, VPD, propagation, repotting, NPK, travel, 7-pest ID, room planner, 30-day acclimation) & ASPCA pet safety.',
-          '53 strumenti gratuiti senza registrazione (substrato multi-vaso, annaffiature, LED, VPD, talee, rinvaso, concime, vacanze, parassiti, stanze, primi 30 giorni) e sicurezza ASPCA.'
+          '免费无注册的 54 款室内植物工具（多盆配土采购、浇水、补光、VPD、繁殖、换盆、施肥、出行、7 大虫害、按房选植、新株缓苗）与 ASPCA 宠物安全。',
+          '54 free, no-login houseplant tools (multi-pot potting mix, watering, LED, VPD, propagation, repotting, NPK, travel, 7-pest ID, room planner, 30-day acclimation) & ASPCA pet safety.',
+          '54 strumenti gratuiti senza registrazione (substrato multi-vaso, annaffiature, LED, VPD, talee, rinvaso, concime, vacanze, parassiti, stanze, primi 30 giorni) e sicurezza ASPCA.'
         ),
         url: absUrl('tools'),
+      },
+      {
+        id: 'garden-sim',
+        title: t('3D 植物养护模拟器（基于 6 篇同行评审文献）', '3D Plant Care Simulator (6 Peer-Reviewed Models)', 'Simulatore 3D di Cura delle Piante (6 Modelli Scientifici)'),
+        desc: t(
+          '调浇水间隔、温度、光照与湿度，立即预测 50 种室内植物未来 7–90 天的健康度、烂根与徒长风险。',
+          'Tune watering, temperature, light and humidity to forecast 7–90 days of health, root-rot and etiolation risk for 50 houseplants.',
+          'Regola acqua, temperatura, luce e umidità per prevedere 7–90 giorni di salute, marciume ed eziolatura per 50 piante.'
+        ),
+        url: `${absUrl('garden')}#sim`,
       },
       {
         id: 'rooms',

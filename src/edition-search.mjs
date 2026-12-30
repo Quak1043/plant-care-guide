@@ -98,9 +98,15 @@ export async function writeEditionSearchIndexes(root, plants, articles) {
     const coreTools = [
       {
         title: t('Free houseplant tools & calculators hub', 'Strumenti e calcolatori gratuiti'),
-        sub: t('Tool hub · 14 calculators, 13 wizards & 26 checks (53 tools)', 'Raccolta strumenti · 14 calcolatori, 13 guide e 26 verifiche (53)'),
+        sub: t('Tool hub · 14 calculators, 14 wizards & 26 checks (54 tools)', 'Raccolta strumenti · 14 calcolatori, 14 guide e 26 verifiche (54)'),
         url: url('tools'),
-        keywords: t('free tools calculators hub 53 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id rooms acclimate embed', 'strumenti gratuiti calcolatori 53 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze parassiti stanze ambientamento'),
+        keywords: t('free tools calculators hub 54 checklist printables diagnostic soil dose bulb space grow light humidity vpd propagate repot feed npk vacation pest id rooms acclimate embed', 'strumenti gratuiti calcolatori 54 verifiche diagnosi terriccio concime bulbi spazio lampada led umidita vpd propagazione rinvaso vacanze parassiti stanze ambientamento'),
+      },
+      {
+        title: t('3D plant care simulator & growth forecast missions', 'Simulatore 3D di cura e crescita delle piante'),
+        sub: t('Tool · 6 care missions + 50-plant DLI/VPD/moisture 3D room simulator', 'Strumento · 6 sfide + simulatore 3D DLI/VPD/umidità per 50 piante'),
+        url: `${url('garden')}#sim`,
+        keywords: t('3d garden room simulator missions predict growth dli vpd moisture root rot terracotta pot potting mix time lapse scorecard', 'giardino 3d simulatore sfide previsione crescita dli vpd umidita marciume terracotta vaso substrato scheda'),
       },
       {
         title: t('Room-by-room houseplant finder & microclimate planner', 'Guida piante per stanza e microclima'),

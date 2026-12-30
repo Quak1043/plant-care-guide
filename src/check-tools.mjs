@@ -1123,10 +1123,11 @@ for (const lang of ['zh-CN', 'en', 'it']) {
   const cFocus = new MockElement('select', { id: 'cal-focus', value: 'all' });
   const cStatus = new MockElement('output', { id: 'cal-status' });
   const cPrint = new MockElement('button', { id: 'cal-print' });
+  const cIcs = new MockElement('button', { id: 'cal-ics-year' });
   const cCopy = new MockElement('button', { id: 'cal-copy' });
   const cReset = new MockElement('button', { id: 'cal-reset', hidden: true });
   const cCopyStatus = new MockElement('span', { id: 'cal-copy-status' });
-  cForm.append(cHem, cMonth, cFocus, cStatus, cPrint, cCopy, cReset, cCopyStatus);
+  cForm.append(cHem, cMonth, cFocus, cStatus, cPrint, cIcs, cCopy, cReset, cCopyStatus);
   const cSpot = new MockElement('section', { id: 'cal-spotlight' });
   const seasonKeys = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'];
   const cData = new MockElement('script', {
@@ -1189,6 +1190,12 @@ for (const lang of ['zh-CN', 'en', 'it']) {
 
   cPrint.click();
   assert.equal(calPrintCalls, 1, `Calendar print button must invoke window.print() (${lang})`);
+
+  cIcs.click();
+  const yearIcs = cWin.lastCalendarIcs || '';
+  assert.equal((yearIcs.match(/BEGIN:VEVENT/g) || []).length, 12, `Full-year .ics must contain 12 events (${lang})`);
+  assert.ok(yearIcs.includes('RRULE:FREQ=YEARLY') && yearIcs.includes('PetNote-'), `Full-year .ics must repeat yearly and include focus notes (${lang})`);
+  assert.ok(yearIcs.split('\r\n').every((ln) => Buffer.byteLength(ln, 'utf8') <= 75), `Full-year .ics lines must fold at 75 octets (${lang})`);
 
   cReset.click();
   assert.equal(cHem.value, 'north');

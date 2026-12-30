@@ -64,6 +64,27 @@ const assert = require('node:assert/strict');
       assert.equal(await page.locator('#g3d-plants .g3d-plant').count(), 3);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow on ZH 3D active at ${width}`);
 
+      // Manual spot move persists in plant-care.3d.spots.v1 and re-renders
+      const selId = await page.locator('#g3d-plants .g3d-plant[aria-pressed="true"]').getAttribute('data-plant-id');
+      await page.locator('#g3d-move-spot').click();
+      assert.ok((await page.locator('#g3d-status').textContent()).includes('挪到'), 'Move spot status (ZH)');
+      const spots = await page.evaluate(() => JSON.parse(localStorage.getItem('plant-care.3d.spots.v1') || '{}'));
+      assert.ok(Number.isInteger(spots[selId]), `Custom spot saved for ${selId}`);
+      assert.equal(await page.locator('#g3d-plants .g3d-plant').count(), 3);
+
+      // One-click jump from 3D room plant into simulator sandbox, then save setup back to garden
+      await page.locator('#g3d-to-sim').click();
+      await page.locator('#gsim-report').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#gsim-mission').inputValue(), 'free');
+      assert.equal(await page.locator('#gsim-plant').inputValue(), selId, 'Simulator must preload selected room plant');
+      await page.locator('#gsim-save-garden').click();
+      assert.ok((await page.locator('#gsim-copy-status').textContent()).includes('3D 花园'), 'Save-to-garden status (ZH)');
+      const metaNote = await page.evaluate((id) => JSON.parse(localStorage.getItem('garden:meta:v1') || '{}')[id]?.note || '', selId);
+      assert.ok(metaNote.length > 0, 'Simulator setup must be written to plant note');
+      await page.locator('#g3d-tab-room').click();
+      assert.equal(await page.locator('#g3d-plants .g3d-plant:not(.g3d-plant--ghost)').count(), 3);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow after sim round-trip at ${width}`);
+
       // 2. EN & IT Gardens inherit the exact same 3 plants in 3D room + add 4th plant + remove
       await page.goto('http://localhost/en-garden.html');
       await page.locator('#garden-3d').waitFor({ state: 'visible' });

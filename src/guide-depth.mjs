@@ -76,7 +76,7 @@ export function guideDepth(html, { id, isArticle, i, t, url }) {
     'aquatic-plant-guide': [[url('watering-calc') + '?plant=plant-water-lily', t('水生植物补水与换水节奏', 'Aquatic Care Interval Tool', 'Ritmo cure piante acquatiche')]],
     'bulb-flower-guide': [[url('calendar'), t('12 个月季节球根与室内养护日历', '12-Month Seasonal Care Calendar', 'Calendario cure mensili')]],
   };
-  const routeList = toolRoutes[id] || [[url('tools'), t('打开全部 53 款免费养护工具', 'Open all 53 free plant tools', 'Apri tutti i 53 strumenti gratuiti')]];
+  const routeList = toolRoutes[id] || [[url('tools'), t('打开全部 54 款免费养护工具', 'Open all 54 free plant tools', 'Apri tutti i 54 strumenti gratuiti')]];
   const toolCta = `<p class="depth-swaps">${routeList.map(([href, label]) => `<a href="${href}">${esc(label)} →</a>`).join(' · ')}</p>`;
   const tldrBlock = `<aside class="guide-tldr" aria-label="${esc(t('10 秒核心结论与配套工具', '10-second summary & companion tool', 'Sintesi rapida in 10 secondi'))}">
   <p class="guide-tldr__head"><strong>${esc(t('10 秒速查结论', '10-second takeaway', 'In sintesi (10 sec)'))}</strong></p>

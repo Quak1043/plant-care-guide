@@ -376,8 +376,11 @@
      resetBtn:'恢复任务初始环境',
      pngBtn:'🖼️ 导出 4:5 成绩卡 (.png)',
      shareBtn:'🔗 复制实验链接',
+     saveGardenBtn:'🏡 保存方案到我的花园',
      copiedMsg:'已复制实验链接，打开可复现完全一致的 3D 模拟参数！',
      pngMsg:'已生成并下载 4:5 成绩分享卡 (.png)',
+     savedGardenMsg:(n,d)=>`已将「${n}」与本套养护参数存入我的 3D 花园（下次检查 ${d}）`,
+     loadedFromRoom:n=>`已从你的 3D 房间载入「${n}」，拖动滑块即可模拟未来 30 天长势！`,
      lightBands:v=>v<50?'暗弱北窗':v<130?'柔和散射光':v<260?'明亮散射光':v<450?'半日直射窗':'强晒南窗',
      mBands:v=>v<20?'极干':v<40?'偏干微潮':v<68?'润而不涝':v<82?'偏湿':'积水缺氧',
      passBadge:'🏆 任务通关！',
@@ -454,8 +457,11 @@
      resetBtn:'Ripristina sfida',
      pngBtn:'🖼️ Scheda risultato 4:5 (.png)',
      shareBtn:'🔗 Copia link esperimento',
+     saveGardenBtn:'🏡 Salva nel giardino 3D',
      copiedMsg:'Link copiato: apre esattamente questa simulazione 3D!',
      pngMsg:'Scheda risultato 4:5 salvata (.png)',
+     savedGardenMsg:(n,d)=>`${n} salvata nel tuo giardino 3D con questa routine (prossimo controllo ${d})`,
+     loadedFromRoom:n=>`${n} caricata dalla tua stanza 3D: regola i cursori per simulare 30 giorni!`,
      lightBands:v=>v<50?'Angolo buio':v<130?'Luce diffusa morbida':v<260?'Luce diffusa viva':v<450?'Sole parziale':'Sole diretto forte',
      mBands:v=>v<20?'Molto secco':v<40?'Leggermente asciutto':v<68?'Umido equilibrato':v<82?'Molto umido':'Saturo / ipossia',
      passBadge:'🏆 Sfida superata!',
@@ -532,8 +538,11 @@
      resetBtn:'Reset mission setup',
      pngBtn:'🖼️ Save 4:5 Scorecard (.png)',
      shareBtn:'🔗 Copy experiment link',
+     saveGardenBtn:'🏡 Save setup to My 3D Room',
      copiedMsg:'Experiment link copied—anyone can replay this exact 3D setup!',
      pngMsg:'Saved 4:5 simulator scorecard (.png)',
+     savedGardenMsg:(n,d)=>`Saved ${n} & this care setup to My 3D Room (next check ${d})`,
+     loadedFromRoom:n=>`Loaded ${n} from your 3D Room—adjust any slider to forecast 30 days ahead!`,
      lightBands:v=>v<50?'Dim north corner':v<130?'Soft indirect':v<260?'Bright indirect':v<450?'Part direct sun':'Harsh south sun',
      mBands:v=>v<20?'Bone dry':v<40?'Lightly dry':v<68?'Evenly moist':v<82?'Very wet':'Waterlogged / hypoxic',
      passBadge:'🏆 Mission Cleared!',
@@ -819,6 +828,7 @@
            <div class="gsim-share-row">
              <button type="button" id="gsim-png" class="g3d-btn g3d-btn--primary">${T.pngBtn}</button>
              <button type="button" id="gsim-share" class="g3d-btn">${T.shareBtn}</button>
+             <button type="button" id="gsim-save-garden" class="g3d-btn">${T.saveGardenBtn}</button>
              <span class="gsim-copy-status" id="gsim-copy-status" role="status">${copyStatus}</span>
            </div>
          </div>
@@ -881,6 +891,23 @@
        const st=simMount.querySelector('#gsim-copy-status');if(st)st.textContent=copyStatus;
        try{await navigator.clipboard?.writeText(shareUrl);}catch{}
      };
+     simMount.querySelector('#gsim-save-garden').onclick=()=>{
+       const store=window.gardenStore;
+       if(!store)return;
+       const now=new Date();
+       const todayIso=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+       const [y,m,d]=todayIso.split('-').map(Number);
+       const nextDate=new Date(Date.UTC(y,m-1,d+state.interval)).toISOString().slice(0,10);
+       store.set(plant.id,nextDate);
+       const prevMeta=store.loadMeta(id=>catalog.has(id))[plant.id]||{room:'',health:'',note:''};
+       const noteSummary=`${T.potShort[res.pot]} · ${T.mixShort[res.mix]} · ${T.everyFmt(res.interval)}`.slice(0,80);
+       const healthTag=res.score>=80?'thriving':res.score<62?'watch':prevMeta.health||'';
+       store.setMeta(plant.id,{...prevMeta,room:state.room||prevMeta.room||'living',health:healthTag,note:noteSummary});
+       stage.selectPlant?.(plant.id);
+       store.notifyExternal?.();
+       copyStatus=T.savedGardenMsg(plant.name,nextDate);
+       const st=simMount.querySelector('#gsim-copy-status');if(st)st.textContent=copyStatus;
+     };
    }
 
    missionSel.onchange=()=>{
@@ -914,6 +941,31 @@
    window.addEventListener('garden3d:mode',e=>{
      if(e.detail?.mode==='sim')run();
      else stopPlay();
+   });
+   window.addEventListener('garden3d:simulate',e=>{
+     const det=e.detail||{};
+     if(!det.plantId||!catalog.has(det.plantId))return;
+     stopPlay();
+     const target=catalog.get(det.plantId);
+     const prof=profileFor(target);
+     curMission=T.missions[0];
+     const optDli=(prof.dliOptMin+prof.dliOptMax)/2;
+     state={
+       moisture:Math.round((prof.mOptMin+prof.mOptMax)/2),
+       temp:Math.round((prof.tOptMin+prof.tOptMax)/2),
+       ppfd:clamp(Math.round((optDli/(10*0.0036))/5)*5,40,420),
+       hours:10,
+       rh:prof.vpdOptMax<1.1?62:52,
+       days:30,
+       pot:target.drought==='high'?'terracotta':'plastic',
+       mix:target.drought==='high'?'gritty':'chunky',
+       interval:target.drought==='high'?12:7,
+       startHealth:78,
+       plantId:target.id,
+       room:det.room||'living',
+     };
+     copyStatus=T.loadedFromRoom(target.name);
+     run();
    });
    if(stage.getMode()==='sim')run();
    window.plantCareSim={simulatePlant,calcDli,calcVpd,buildShareUrl};
