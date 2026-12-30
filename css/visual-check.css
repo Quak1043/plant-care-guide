@@ -21,7 +21,7 @@
 #visual-check details details{border-radius:12px;margin-top:8px}
 #visual-check details details summary{font-size:.95rem}
 #visual-check details p{padding:0 12px;margin:12px 0}
-#visual-check a{display:flex;align-items:center;padding:10px 12px;min-height:48px;background:#19563e;color:white;border-radius:0 0 10px 10px;font:600 .94rem/1.4 system-ui;text-decoration:none}
+#visual-check .vc-case a{display:flex;align-items:center;padding:10px 12px;min-height:48px;background:#19563e;color:white;border-radius:0 0 10px 10px;font:600 .94rem/1.4 system-ui;text-decoration:none}
 #visual-check a:hover{text-decoration:underline}
 #visual-check :focus-visible{outline:3px solid #b87c22;outline-offset:2px}
 @container(min-width:650px){

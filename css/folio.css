@@ -610,3 +610,37 @@ html:is([lang=en],[lang=it]) main .guide-tldr{width:100%}
   .cal-table{min-width:0!important;font-size:9.5pt!important}
   .cal-table th,.cal-table td{border-color:#888!important;padding:5pt 6pt!important}
 }
+
+/* Worked examples in the English guides and plant profiles. */
+main .care-check.spot-intro p a{display:inline;padding:0;text-decoration:underline}
+main .example-jump{
+ display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px;
+ margin:0 auto .65rem 0;color:var(--ink);text-underline-offset:.2em;
+ font-weight:650;line-height:1.4;text-align:start;overflow-wrap:anywhere
+}
+main > a.example-jump{width:min(100%,740px);margin-inline:auto}
+#leaf-check,#compare.pot-example{scroll-margin-top:2rem}
+#compare.pot-example{
+ width:min(100%,740px);box-sizing:border-box;margin:1.25rem auto;
+ padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-radius:20px;
+ color:var(--ink);background:var(--wash);text-align:start;overflow-wrap:anywhere
+}
+#compare.pot-example h2{margin:0;font:700 clamp(1.35rem,4vw,1.8rem)/1.2 var(--display)}
+#compare.pot-example p{margin:.75rem 0;line-height:1.6}
+#compare.pot-example ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;list-style:none;padding:0;margin:1rem 0}
+#compare.pot-example li{background:var(--paper);padding:.8rem .35rem;border:1px solid var(--line);border-radius:14px;text-align:center;line-height:1.45}
+#compare.pot-example svg{display:block;width:min(100%,112px);height:auto;margin:.25rem auto}
+#compare.pot-example b{display:block;font:700 1.45em/1.2 var(--display)}
+#compare.pot-example a{color:inherit;text-underline-offset:.2em}
+#compare.pot-example div a{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--line);padding:.4rem 0;line-height:1.45;font-weight:650}
+@media print{
+ main #compare.pot-example{display:block!important;break-inside:avoid}
+ #compare.pot-example div,main .example-jump{display:none!important}
+}
+
+html[lang=en] main nav.plant-trail{display:block;line-height:1.55}
+html[lang=en] main nav.plant-trail a{display:inline;margin:0;text-decoration:underline;font-weight:500}
+@media(max-width:480px){
+ html[lang=en] .mast nav.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;font-size:13px}
+ html[lang=en] .mast nav.routes a{justify-content:center;min-height:44px;white-space:normal;text-align:center;padding:0}
+}

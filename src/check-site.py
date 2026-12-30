@@ -198,6 +198,8 @@ for key,entry in depth.items():
 for slug,notes in spot_notes.items():
     path='en-plant-'+slug+'.html'
     assert all(v in pages['/'+path] for v in notes),slug
+    profile=pages['/'+path]
+    assert profile.index('href="#leaf-check"') < profile.index('class="vc-list"') < profile.index('id="leaf-check"'),slug
     assert any('href="'+path+'#leaf-check"' in pages['/'+start+'.html'] for start in ('en-articles','care-en','en-leaf-specks')),slug
 print(len(depth),'English seasonal notes and',len(spot_notes),'linked leaf comparisons checked')
 original=set()
@@ -341,7 +343,15 @@ for link in re.findall(r'\]\((https://plant-care-guide\.xyz/[^)]*)\)',(root/'REA
 for prefix in ('','en-','it-'):
     for slug in ('pest-article','repotting-guide'):
         assert 'id="compare"' in pages['/'+prefix+slug+'.html']
-print('README destinations and six comparison sections verified')
+leaf=pages['/en-leaf-specks.html']
+pots=pages['/en-repotting-guide.html']
+assert leaf.index('id="yellow-spots"') < leaf.index('<article class="guide">') < leaf.index('id="track-spots"')
+assert pots.index('href="#compare"') < pots.index('id="visual-check"') < pots.index('id="compare"') < pots.index('<article class="guide">')
+for page,targets in [(leaf,['track-spots','specks-check']),(pots,['pot-fit','soil-volume','aftercare'])]:
+    assert 'class="guide-tldr"' not in page
+    for target in targets:
+        assert page.count('id="'+target+'"')==1 and 'href="#'+target+'"' in page,target
+print('README destinations, six comparisons and English reading shortcuts verified')
 previews=0
 for path,source in pages.items():
     for tag in re.findall(r'<img\b[^>]+>',source):

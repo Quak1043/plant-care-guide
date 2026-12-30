@@ -58,9 +58,9 @@ const comparisons={
       "用自己的尺寸计算"
     ],
     [
-      "A 12 cm root ball: should I use a 14 or 18 cm pot?",
-      "Measure inside the pot at the height where the root ball is widest. Centred in a 14 cm pot, it has 1 cm on each side. In an 18 cm pot it has 3 cm. An outside rim measurement can overstate the space.",
-      "If one root pokes through and loose mix still surrounds the sides, keep the current pot for now. If a dense mat circles the ball and the mix dries quickly after a thorough watering, try the smaller option first. Check that the roots fit without bending.",
+      "A 12 cm root ball in two pots",
+      "One root through a hole? If there is still loose mix around the sides, keep the same pot. If roots circle densely and the pot dries quickly after watering, try the 14 cm pot first.",
+      "Measure inside the pot at the widest part of the root ball. Centre the ball, then divide the spare width by two.",
       "Calculate the gap for your pot"
     ],
     [
@@ -71,6 +71,27 @@ const comparisons={
     ]
   ]
 };
+// These two guides already repeat the companion links in the checklist.
+function leadWithExample(html,example){
+ return html.replace(/<aside class="guide-tldr"[^>]*>[\s\S]*?<\/aside>/,()=>example);
+}
+
+function potExample(heading,decision,measure,action,soil){
+ // One drawing unit per millimetre. Keep both root balls at the same scale.
+ const pot=width=>`<li><strong>${width} cm pot</strong>
+ <svg aria-hidden="true" viewBox="-96 -96 192 192" width="104" height="104">
+ <circle r="${width*5}" fill="#f3d9b8" stroke="#975934" stroke-width="4"/>
+ <circle r="60" fill="#255642"/><text x="0" y="7" text-anchor="middle" fill="#fff" font-size="24">12 cm</text>
+ </svg><b>${(width-12)/2} cm</b> each side</li>`;
+ return `<section class="pot-example" id="compare">
+<h2>${heading}</h2><p>${decision}</p>
+<ul>${pot(14)}${pot(18)}</ul>
+<p>${measure} For the smaller pot, (14 − 12) ÷ 2 gives 1 cm on each side.</p>
+<p><strong>When the pot tapers.</strong> A pot sold as 14 cm across the rim might narrow to 12 cm halfway down. If the widest roots sit there, the gap disappears. Try a straighter pot with drainage holes before bending roots to fit.</p>
+<p>Extra mix can stay wet around the roots. See <a href="https://hort.extension.wisc.edu/articles/houseplant-care/">Wisconsin Extension’s advice on pot size</a>.</p>
+<div><a href="#pot-fit">${action} →</a><a href="#soil-volume">${soil} →</a></div>
+</section>`;
+}
 export function compareGuide(html,id,i){
  html=visualCheck(html,id,i);
  if(i===1 && id==='leaf-specks'){
@@ -78,21 +99,31 @@ export function compareGuide(html,id,i){
    const leaf=marks=>`<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path fill="#26664b" d="M12 52Q1 8 57 6Q57 61 12 52"/><path d="M6 59L51 13M21 44L19 27M32 33L48 32M35 29L34 16" stroke="#abd49a" stroke-width="2" fill="none"/><g fill="#fadb66">${marks}</g></svg>`;
    const dots=[[20,24],[25,28],[24,19],[32,22],[38,17],[42,23],[29,36],[40,39],[35,43],[46,30],[19,36],[27,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('');
    const key=`<section id="yellow-spots" class="leaf-key">
-<h2>Which pattern matches your leaf?</h2>
-<p>Check both sides in daylight. Take a photo beside a ruler.</p>
-<p class="leaf-hint">Tap a pattern to compare signs.</p>
+<h2>Which marks do you see?</h2>
+<p class="leaf-hint">Compare both sides in daylight. Choose a pattern to see what to check next.</p>
 <details><summary>${leaf(dots)}<span>Tiny yellow dots</span></summary>
 <p>Look underneath the dotted area with a magnifier, especially along veins. Fine strands and moving specks make mites more likely. Set the plant apart and <a href="#specks-check">try the white paper test</a>. A single empty sheet cannot rule out mites.</p>
 </details><details><summary>${leaf('<path fill="#f4df9f" d="M26 17Q35 10 54 9L50 24Q39 23 37 31L29 26Z"/>')}<span>Pale patch near glass</span></summary>
 <p>Did you move the pot into direct sun or take down a curtain? Compare an exposed leaf with one shaded by another leaf. If only exposed tissue has turned pale and papery, filter the strongest sun and <a href="en-lighting-guide.html">check the light at leaf height</a>.</p>
 </details><details><summary>${leaf('<circle cx="27" cy="27" r="10"/><circle fill="#783f26" cx="27" cy="27" r="6"/><circle cx="41" cy="39" r="6"/><circle fill="#783f26" cx="41" cy="39" r="3"/>')}<span>Yellow rim, brown centre</span></summary>
 <p>Keep the foliage dry and separate the plant if spots are spreading. Compare the photo with the same leaf in two days. A widening edge or fresh spots on nearby leaves warrant a closer look. A yellow rim alone cannot distinguish a bacterial infection from a fungal one. Ask a plant clinic before choosing a treatment.</p>
-</details><p><strong>Whole leaf turning yellow?</strong> <a href="en-watering-guide.html">Check pot weight and soil moisture</a>.</p><p><strong>Example.</strong> If a pothos has one bleached patch facing the glass and fresh pinpricks on a shaded vine, inspect the vine separately. Moving the pot may reduce sun exposure but will not control mites.</p>
+</details><p><a href="en-pothos-yellow.html#wet-or-dry">Whole leaf turning yellow? Check moisture first →</a></p></section>`;
+   const example=`<section class="leaf-example" id="track-spots">
+<h2>Did the spots spread or did the light change?</h2>
+<p>On a smooth pothos leaf, wipe one small patch with a damp cloth and let it dry. If the ring lifts but yellow dots remain, keep those two observations separate. Skip the cloth on fuzzy leaves or leaves with a powdery coating.</p>
+<ol>
+<li><strong>First photo.</strong> Pick a fork in a vein. Frame the triangle between two side veins and the leaf edge. Take a picture in diffuse light, then photograph the underside.</li>
+<li><strong>Two days later.</strong> Use the same angle and light. In this example you count seven dots today and four in the first photo. Check where each extra dot falls. Three dots beyond the edge of the first frame tell you nothing about spread.</li>
+<li><strong>What changes your next step?</strong> If all three new dots sit inside that same triangle, inspect the underside with a lens and <a href="#specks-check">tap the leaf over white paper</a>. Look for movement. A rising count alone cannot identify a pest.</li>
+</ol>
+<p>A bleached patch on the window side and fresh pinpricks on a shaded vine can have different causes. Compare <a href="en-plant-pothos.html#leaf-check">natural markings on golden pothos</a> before treating either leaf.</p>
 <h3>Which part of the leaf changed?</h3>
 <p>On a patterned leaf, compare the marks with a second blade. See how the markings follow the veins on a <a href="en-plant-peacock-calathea.html#leaf-check">peacock plant</a>, interrupt a stripe on a <a href="en-plant-spider.html#leaf-check">spider plant</a> or appear beside a vein on a <a href="en-plant-prayer-plant.html#leaf-check">prayer plant</a>.</p>
 <p>For a single patch, check the edge first. A <a href="en-plant-monstera.html#leaf-check">crease along a monstera split</a>, a <a href="en-plant-rubber-plant.html#leaf-check">ring on a rubber plant</a> and a <a href="en-plant-phalaenopsis.html#leaf-check">pale oval on a moth orchid</a> each call for a different check.</p>
 <p>Further reading: <a href="https://extension.umd.edu/resource/diagnose-indoor-plant-problems">University of Maryland Extension’s indoor plant diagnostic guide</a>.</p></section>`;
-   html=html.replace('<section class="care-check" id="next-check">',key+'$&');
+   html=leadWithExample(html,key)
+     .replace('<section class="care-check" id="next-check">',example+'$&')
+     .replace('<summary>In this guide</summary><ol>','$&<li><a href="#track-spots">Compare two photos of the same leaf</a></li><li><a href="#specks-check">White paper test</a></li>');
  }
  if(i===1 && id==='pest-article'){
    html=html.replace('<section class="care-check" id="next-check">','<p>Seeing yellow marks instead? <a href="en-leaf-specks.html#yellow-spots">Compare mite stippling, sun damage and spreading leaf spots</a>.</p>$&');
@@ -108,6 +139,12 @@ export function compareGuide(html,id,i){
    const [heading,first,second,action]=comparisons[id][i];
    const target=id==='pest-article'?'pest-atlas':'pot-fit';
    const soil=['估算换盆用土量','Estimate potting mix volume','Stima i litri di terriccio'][i];
+   if(i===1 && id==='repotting-guide'){
+     return leadWithExample(html,potExample(heading,first,second,action,soil))
+       .replace('<section id="visual-check"', '<a class="example-jump" href="#compare">Compare 14 cm and 18 cm pots ↓</a>$&')
+       .replace('<summary>In this guide</summary><ol>','$&<li><a href="#pot-fit">Calculate the gap around the roots</a></li><li><a href="#soil-volume">Estimate potting mix volume</a></li>')
+       .replace(/<div><ul><li><a href="#aftercare">[^<]+<\/a><\/li>(?:<li><a href="#[a-z-]+">[^<]+<\/a><\/li>){2}<\/ul><\/div>/,'');
+   }
    const extra=id==='repotting-guide'?'<p><a href="#soil-volume">'+soil+' →</a></p>':'';
    const block='<section class="care-check" id="compare"><h2>'+heading+'</h2><p>'+first+'</p><p>'+second+'</p><a href="#'+target+'">'+action+' →</a>'+extra+'</section>';
    html=html.replace(/<section class="care-check" id="next-check"[\s\S]*?<\/section>/,match=>match+block);
@@ -117,7 +154,7 @@ export function compareGuide(html,id,i){
 export function readingPaths(html,id,i,url,name,t){
  const label=t('按症状和场景查找','Find a guide by situation','Trova la guida per situazione');
  if(i===1 && id==='articles'){
-   const lead='<section class="care-check"><h2>Yellow spots on houseplant leaves</h2><p>Start with a patch of green tissue. If new dots cross it, <a href="en-leaf-specks.html#yellow-spots">compare three spot patterns</a>. If the entire blade is fading, check <a href="en-pothos-yellow.html#wet-or-dry">moisture inside the pot</a>.</p><p>See the difference on <a href="en-plant-pothos.html#leaf-check">variegated pothos</a>, <a href="en-plant-areca-palm.html#leaf-check">areca palm leaflets</a> and <a href="en-plant-english-ivy.html#leaf-check">trailing ivy</a>.</p></section>';
+   const lead='<section class="care-check spot-intro"><h2>Yellow spots on houseplant leaves</h2><p>Tiny pinpricks? Inspect the underside along the veins. One pale patch facing the window? Check recent sun exposure. A brown centre with a yellow rim? <a href="en-leaf-specks.html#track-spots">Compare the same spot in two photos</a> before treating.</p><p><a href="en-leaf-specks.html#yellow-spots">Compare all three patterns</a> or <a href="en-pothos-yellow.html#wet-or-dry">check a whole yellow leaf</a>.</p><p>See examples on <a href="en-plant-pothos.html#leaf-check">variegated pothos</a>, <a href="en-plant-areca-palm.html#leaf-check">areca palm leaflets</a> and <a href="en-plant-english-ivy.html#leaf-check">trailing ivy</a>.</p></section>';
    return html.replace('<div class="topics">',lead+'$&');
  }
  if(i===1 && id==='encyclopedia'){

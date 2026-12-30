@@ -117,7 +117,9 @@ export function visualCheck(html,id,i){
   const plant=id.startsWith('plant-');
   const marker=plant?'<a class="plant-jump"':'<aside class="guide-tldr"';
   if(!html.includes(marker))throw Error('Missing check location '+id);
-  const panel=`<section id="visual-check" aria-labelledby="vc-heading"><small>${plant?'Plant check':'Choose a picture'}</small><h2 id="vc-heading">${title}</h2><p>${hint}</p><div class="vc-list">${cards}</div></section>`;
+  const observation=plant && html.match(/<h3 id="leaf-check">([^<]+)<\/h3>/);
+  const jump=observation?`<a class="example-jump" href="#leaf-check">${observation[1]} ↓</a>`:'';
+  const panel=`<section id="visual-check" aria-labelledby="vc-heading"><small>${plant?'Plant check':'Choose a picture'}</small><h2 id="vc-heading">${title}</h2><p>${hint}</p>${jump}<div class="vc-list">${cards}</div></section>`;
   return html.replace('</head>','<link rel="stylesheet" href="css/visual-check.css"></head>')
     .replace(marker,panel+marker);
 }
