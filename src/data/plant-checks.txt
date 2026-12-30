@@ -172,8 +172,8 @@ Cupped leaves|Do the cups appear mainly against hot glass?|Move back from midday
 Small pups|Does the pup have fine roots and several leaves?|Separate with a clean blade, keeping the roots attached, and pot snugly.|Keep it connected to the mother plant until roots develop.
 jade
 Falling leaves|Are fallen leaves soft and translucent?|Pause watering and inspect the stem base and roots for soft tissue.|Check for a recent cold draft or abrupt move into strong sun.
-Soft lower leaf|Is the mix dry throughout and the leaf slightly flexible?|Water thoroughly and let the pot drain completely.|If soil is damp, let it dry before testing again. Firm leaves can wait.
-White dots|Do the dots wipe away like fine crystals?|Try lower-mineral water and check whether new leaves stay clean.|Look for cottony clusters at joints and isolate if insects are present.
+Wrinkled leaf|Is the mix dry throughout with a firm stem base?|Water thoroughly and let the pot drain completely.|If the stem is soft or the mix stays damp, check drainage and roots before watering again.
+White dots|Do the dots wipe away like fine crystals?|Note where deposits recur. Check the joints with a lens before treating for pests.|Look for cottony clusters at joints and isolate if insects are present.
 string-of-pearls
 Bare top|Do the trailing strands shade the crown?|Arrange the pot so bright filtered light reaches the surface from above.|Inspect the strand bases for dark, soft sections before layering healthy tips.
 Shrinking beads|Are the clear windows narrow and the soil dry throughout?|Water evenly and drain. Check whether the beads regain firmness.|If beads are collapsing in wet soil, check for damaged roots before watering.
@@ -184,7 +184,7 @@ Brown tissue|Is it a dry papery sleeve beside a healthy leaf?|Leave the spent sh
 Rooting a tip|Is there a node with a small brown nub on the cutting?|Place the node in water with the leaf above the surface.|Take a new cutting just below a node. A leaf alone cannot make a new vine.
 prayer-plant
 Folded leaves|Do the leaves reopen by morning?|Evening folding is normal. Compare leaf position at the same time each day.|Check midday heat and soil moisture if the blades stay tightly curled.
-Crisp tips|Is the mix evenly moist despite dry edges?|Move away from heater airflow and try low-mineral water. Judge new tips.|If the root ball is dry, rewet evenly and drain before adjusting humidity.
+Crispy edges|Is the root ball still moist under the surface?|Check drainage. If only leaves facing a heater are crisp, move clear of its airflow and watch the next leaf.|If the root ball is dry, rewet evenly and drain before adjusting humidity.
 Crowded base|Can you see a separate shoot with its own roots?|Ease the rooted clump apart gently when growth is active.|Keep the crown together until a shoot has an independent root system.
 string-of-hearts
 Faded pattern|Are new hearts pale and spaced farther apart?|Increase light gradually and compare the next stretch of vine.|Compare with mature leaves and check the sun-facing side for bleached patches.

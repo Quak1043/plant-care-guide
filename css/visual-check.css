@@ -35,3 +35,17 @@
   #visual-check .vc-case>summary:has(img) span{max-width:100%;min-height:2.6em}
 }
 @media print{#visual-check{display:none!important}}
+
+/* Species-specific pairs are readable without opening a diagnostic. */
+main .leaf-pair{box-sizing:border-box;scroll-margin-top:1.5rem;margin:1.25rem auto 1.5rem;width:min(100%,740px);padding:clamp(12px,3vw,24px);background:var(--wash);border:1px solid var(--line);border-radius:20px;text-align:start;overflow-wrap:anywhere}
+main .leaf-pair h2{margin:0 0 .85rem;font:700 clamp(1.35rem,4vw,1.8rem)/1.2 var(--display)}
+main .leaf-pair ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+main .leaf-pair li{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:clamp(10px,2vw,18px);font-size:1rem;line-height:1.5}
+main .leaf-pair svg{display:block;width:min(100%,136px);height:auto;margin:0 auto .75rem;background:#f6f1df;border-radius:12px}
+main .leaf-pair strong{display:block;line-height:1.25;margin-bottom:.5rem}
+main .leaf-pair a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+main .leaf-pair small{display:block;padding:.75rem 0 0;color:var(--quiet);border-top:1px solid var(--line);line-height:1.5}
+@media(max-width:490px){main #pilea-light ul{grid-template-columns:1fr}main #pilea-light svg{float:left;width:76px;margin:0 10px 6px 0}main #pilea-light strong{font:italic 600 1rem/1.35 var(--display)}}
+@media(max-width:370px){main .leaf-pair ul{grid-template-columns:1fr}main .leaf-pair svg{float:left;width:76px;margin:0 10px 6px 0}}
+@media(max-width:510px){body.large-text main .leaf-pair ul{grid-template-columns:1fr}}
+@media print{main .leaf-pair{break-inside:avoid}main .leaf-pair svg{width:78px}}

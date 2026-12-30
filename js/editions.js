@@ -282,7 +282,24 @@ if(get('plan')){
     try{store.set(id,saved[id]);load();render();}
     catch{load();render();writable=false;fail();}
   }
+  // Older search results and bookmarks can open a preselected plant far below the fold.
+  // Keep the planner in place and surface the corresponding species guide up front.
+  const heading=document.querySelector('main h1');
+  let profileLink=null;
+  function showProfileLink(id){
+    if(it||!heading||!known(id)||profileLink)return;
+    profileLink=document.createElement('a');
+    profileLink.className='example-jump';
+    heading.after(profileLink);
+  }
+  showProfileLink(params.get('plant'));
   first.onchange=()=>{
+    if(profileLink){
+      const selected=data[first.value];
+      const pilea=first.value==='plant-pilea';
+      profileLink.href=selected.url+(pilea?'#pilea-light':'');
+      profileLink.textContent=pilea?'Pilea light needs and friendship plant identification →':selected.name+' care guide →';
+    }
     get('firstInfo').innerHTML=data[first.value].html;
     syncDay();
     for(const link of document.querySelectorAll('.editions a')){
@@ -293,6 +310,22 @@ if(get('plan')){
   };
   second.onchange=()=>get('secondInfo').innerHTML=data[second.value].html;
   first.onchange();second.onchange();render();
+  if(params.get('section')==='plan')get('plan').scrollIntoView();
+  window.addEventListener('hashchange',()=>{
+    if(!location.hash.startsWith('#prefill?'))return;
+    const next=new URLSearchParams(location.hash.slice('#prefill?'.length));
+    const id=next.get('plant');
+    if(known(id)){
+      showProfileLink(id);
+      first.value=id;
+      first.onchange();
+    }
+    if(known(next.get('other'))){
+      second.value=next.get('other');
+      second.onchange();
+    }
+    if(next.get('section')==='plan')get('plan').scrollIntoView();
+  });
   get('plan').onsubmit=e=>{e.preventDefault();saved[first.value]=day.value;if(store.setMeta)try{store.setMeta(first.value,{room:get('room')?.value||'',health:get('health')?.value||'',note:get('note')?.value||''});}catch{}save(first.value);if(writable)get('status').textContent=(it?'Salvata · ':'Saved · ')+data[first.value].name;};
   get('calendar').onclick=()=>{
     if(!day.checkValidity()){day.reportValidity();return;}

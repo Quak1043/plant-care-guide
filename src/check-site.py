@@ -201,6 +201,13 @@ for slug,notes in spot_notes.items():
     profile=pages['/'+path]
     assert profile.index('href="#leaf-check"') < profile.index('class="vc-list"') < profile.index('id="leaf-check"'),slug
     assert any('href="'+path+'#leaf-check"' in pages['/'+start+'.html'] for start in ('en-articles','care-en','en-leaf-specks')),slug
+for slug,key in [('jade','jade-leaf'),('prayer-plant','crispy-leaves'),('pilea','pilea-light')]:
+    profile=pages['/en-plant-'+slug+'.html']
+    assert profile.index('href="#'+key+'"') < profile.index('class="vc-list"') < profile.index('id="'+key+'"') < profile.index('id="care-case"'),slug
+    pair=profile.split('id="'+key+'"')[1].split('</section>')[0]
+    assert pair.count('<svg ')==2 and '<a href="https://' in pair,slug
+    if slug=='prayer-plant':
+        assert pair.index('Flexible edge') < pair.index('#a76535') < pair.index('Brittle margin')
 print(len(depth),'English seasonal notes and',len(spot_notes),'linked leaf comparisons checked')
 original=set()
 for plant,record in practice.items():

@@ -92,6 +92,18 @@ const fs=require('fs'),{chromium}=require('playwright-core'),assert=require('nod
   await en.evaluate(()=>localStorage.removeItem('garden:v1'));
   await it.waitForFunction(()=>!document.querySelectorAll('#saved li').length);
   assert.equal(await it.locator('#garden-export').isDisabled(),true);
+  // The old URL still appears in search. Both link formats must surface the profile before the log.
+  for(const param of ['?plant=plant-pilea','#prefill?plant=plant-pilea']){
+   await en.goto('http://localhost/en-garden.html'+param);
+   const care=en.locator('main h1 + a.example-jump');
+   assert.equal(await care.getAttribute('href'),'en-plant-pilea.html#pilea-light');
+   assert.ok((await care.boundingBox()).y<480);
+   await en.locator('#first').selectOption('plant-jade');
+   assert.equal(await care.getAttribute('href'),'en-plant-jade.html');
+  }
+  await en.goto('http://localhost/en-garden.html#prefill?plant=plant-prayer-plant&section=plan');
+  await en.waitForFunction(()=>document.querySelector('#first').value==='plant-prayer-plant');
+  await en.waitForFunction(()=>document.querySelector('#plan').getBoundingClientRect().top<innerHeight);
   assert.deepEqual(errors,[]);
   console.log('Three-tab save, sync, backup export/import, reschedule, completion, focus, remove and clear passed');
  }finally{await b.close()}

@@ -49,7 +49,7 @@
     status.replaceChildren();
     status.append(labels.addedMsg);
     const link = document.createElement('a');
-    link.href = `${gardenUrl}?plant=${encodeURIComponent(plantId)}#plan`;
+    link.href = `${gardenUrl}#prefill?plant=${encodeURIComponent(plantId)}&section=plan`;
     link.textContent = labels.planLink;
     status.append(link);
   };

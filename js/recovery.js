@@ -206,7 +206,7 @@
  if(enHost)enHost.after(journal);
  else if(inlineHost)inlineHost.after(journal);
  else{
-   const anchor=document.querySelector('.garden .kit-links')||document.querySelector('main h1');
+   const anchor=document.querySelector('main h1 + a.example-jump')||document.querySelector('.garden .kit-links')||document.querySelector('main h1');
    anchor.after(journal);
  }
 
