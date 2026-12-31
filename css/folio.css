@@ -644,3 +644,43 @@ html[lang=en] main nav.plant-trail a{display:inline;margin:0;text-decoration:und
  html[lang=en] .mast nav.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;font-size:13px}
  html[lang=en] .mast nav.routes a{justify-content:center;min-height:44px;white-space:normal;text-align:center;padding:0}
 }
+
+/* Shortlist, interpretation and illustrated examples */
+main .guide-example,.qz-method{box-sizing:border-box;margin:1.5rem auto;padding:clamp(14px,3vw,24px);width:min(100%,740px);background:var(--wash);border-inline-start:4px solid var(--ink);border-radius:0 16px 16px 0;color:var(--ink);line-height:1.6}
+main .guide-example p,.qz-method p:last-child{margin:.5rem 0 0}
+main .guide-example a,.qz-method a,.spot-intro li a{color:inherit;text-underline-offset:.2em;text-decoration:underline}
+main .guide-example a,.spot-intro li a{font-weight:650}
+main .qz-method h2{margin-top:0}
+main:has(#qz-form) .hub-lead{font-size:1.05rem;line-height:1.55;margin:.6rem 0 1rem}
+#qz-form .wl-grid-inputs label{margin:0;font:600 .94rem/1.45 system-ui}
+#qz-form .wl-grid-inputs select{font-size:1rem;margin:0}
+#qz-form .wl-actions{gap:.65rem}
+#qz-form .qz-jump{display:inline-flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;padding:.45rem 1rem;border-radius:12px;background:var(--ink);color:var(--paper);font:650 1rem/1.4 system-ui;text-decoration:none}
+#qz-form .qz-jump:hover{text-decoration:underline}
+#qz-result{scroll-margin:1.5rem;padding:0;border:none;background:transparent}
+#qz-result h2{margin-top:0}
+#qz-result .qz-card{min-width:0;gap:.65rem;padding:clamp(12px,2vw,18px)}
+#qz-result .qz-card h3{display:flex;align-items:center;gap:.75rem;line-height:1.25}
+#qz-result .qz-card h3 img{width:clamp(60px,19vw,84px);height:auto;aspect-ratio:1.26;object-fit:cover;border-radius:12px;flex-shrink:0;margin:0}
+#qz-result .qz-caution{font-weight:650;border-top:1px solid var(--line);padding-top:.5rem}
+#qz-result .qz-card a{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box;overflow-wrap:anywhere}
+#qz-result .diag-links{margin-top:auto}
+#qz-result .cal-focus-list{padding-inline-start:1.1rem}
+@media(max-width:600px){
+ #qz-form{padding:14px;gap:14px;margin-top:1rem}
+ #qz-form .qz-jump{width:100%}
+ #qz-form .wl-action-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:100%}
+ #qz-form .wl-action-btns button{box-sizing:border-box;min-height:44px;margin:0;padding:6px;max-width:100%;font-size:.875rem;white-space:normal}
+ #qz-form .wl-actions output{font-size:.95rem;line-height:1.45}
+}
+@media(scripting:none){#qz-form{display:none}}
+.pet-callout {padding:.6rem .85rem;border-inline-start:3px solid currentColor;background:color-mix(in srgb,currentColor 5%,transparent);line-height:1.55}
+.pet-callout a {display:inline-block;font-weight:650}
+.pet-example {margin-block:1rem}
+#pet-emergency {scroll-margin-top:5rem}
+/* Safety filters repeat these counts. Keep the search field in view on small screens. */
+@media screen and (max-width:620px) and (scripting:enabled) {
+ .hub-stats--pet {display:none}
+ .pet-controls {padding:12px;gap:12px}
+ .pet-callout a {min-height:44px;line-height:44px}
+}

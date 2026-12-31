@@ -278,8 +278,14 @@ const { chromium } = require('playwright-core');
       await page.reload();
       assert.equal(await page.locator('#qz-pet').inputValue(), 'safe');
       assert.equal(await page.locator('#qz-light').inputValue(), 'low');
+      assert.equal(await page.locator('#qz-result .qz-card img').count(), 3);
+      assert.doesNotMatch(await page.locator('#qz-result').innerText(), /\d+%/);
+      if (prefix === 'en-') {
+        const tips = await page.locator('.qz-placement').allTextContents();
+        assert.equal(new Set(tips).size, 3);
+      }
       const cmpHref = await page.locator('.qz-compare-cta a').getAttribute('href');
-      assert.ok(cmpHref && cmpHref.startsWith(`${prefix}compare.html?a=plant-parlor-palm&b=`), `${prefix || 'zh'} unexpected compare CTA: ${cmpHref}`);
+      assert.ok(cmpHref && cmpHref.startsWith(`${prefix}compare.html#prefill?a=plant-parlor-palm&b=`), `${prefix || 'zh'} unexpected compare CTA: ${cmpHref}`);
       await page.locator('#qz-png').click();
       const qzPng = await page.evaluate(() => window.lastShareCardDataUrl || '');
       assert.ok(qzPng.startsWith('data:image/png;base64,') && qzPng.length > 5000, `${prefix || 'zh'} quiz PNG export failed`);
@@ -287,6 +293,13 @@ const { chromium } = require('playwright-core');
       assert.equal(new URL(page.url()).search, '');
       await page.locator('#qz-faq details.faq summary').first().click();
       assert.equal(await page.locator('#qz-faq details.faq').first().evaluate((el) => el.open), true);
+
+      await page.goto('http://localhost/' + cmpHref);
+      const pair = new URLSearchParams(cmpHref.split('?')[1]);
+      for (const key of ['a','b']) {
+        assert.equal(await page.locator('#cmp-' + key).inputValue(), pair.get(key));
+        assert.equal(await page.locator('#cmp-result').getAttribute('data-' + key), pair.get(key));
+      }
 
       // 11b. LED Grow-Light Distance & Daily Hours Calculator at 320px
       await page.goto(`http://localhost/${prefix}grow-light.html`);

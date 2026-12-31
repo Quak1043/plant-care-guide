@@ -14,6 +14,9 @@ const publishers={
  'extension.missouri.edu':'University of Missouri Extension',
  'www.aos.org':'American Orchid Society'
 };
+export function profilePlacement(id){
+ return profiles[id]?.setting?.[0];
+}
 export function profileSummary(id){
  return profiles[id]?.summaryEn;
 }

@@ -1518,7 +1518,7 @@ for (const lang of ['zh-CN', 'en', 'it']) {
     runScript('js/quiz.js', qzCtx);
     assert.equal(qzPet.value, 'any', `Invalid quiz params must fall back safely (${lang})`);
     assert.equal(qzResult.querySelector('.qz-cards').querySelectorAll('article').length, 3);
-    assert.match(qzResult.querySelector('.qz-compare-cta').querySelector('a').href, /^en-compare\.html\?a=plant-.*&b=plant-/);
+    assert.match(qzResult.querySelector('.qz-compare-cta').querySelector('a').href, /^en-compare\.html#prefill\?a=plant-.*&b=plant-/);
 
     // Strict ASPCA pet-safe filter + low light must NEVER include toxic snake plant and must rank parlor palm #1
     qzPet.value = 'safe';

@@ -121,8 +121,8 @@ export function visualCheck(html,id,i){
   const observation=plant && html.match(/<h3 id="leaf-check">([^<]+)<\/h3>/);
   const jump=observation?`<a class="example-jump" href="#leaf-check">${observation[1]} ↓</a>`:'';
   const guide=leafGuides[id];
-  const lead=guide?`<a class="example-jump" href="#${guide.anchor}">${guide.jump} ↓</a>${jump}`:`<p>${hint}</p>${jump}`;
-  const panel=`<section id="visual-check" aria-labelledby="vc-heading"><small>${plant?'Plant check':'Choose a picture'}</small><h2 id="vc-heading">${title}</h2>${lead}<div class="vc-list">${cards}</div></section>${leafGuide(id)}`;
+  const lead=guide?`<p class="vc-answer">${guide.answer}</p><a class="example-jump" href="#${guide.anchor}">${guide.jump} ↓</a>${jump}`:`<p>${hint}</p>${jump}`;
+  const panel=`<section id="visual-check" aria-labelledby="vc-heading"><small>${plant?'Plant check':'Choose a picture'}</small><h2 id="vc-heading">${guide?.question||title}</h2>${lead}<div class="vc-list">${cards}</div></section>${leafGuide(id)}`;
   return html.replace('</head>','<link rel="stylesheet" href="css/visual-check.css"></head>')
     .replace(marker,panel+marker);
 }

@@ -153,13 +153,13 @@ export async function editions(root,site,plants,pages,categories,built){
   <script type="application/json" id="data">${JSON.stringify(Object.fromEntries(plants.map(p=>[p.id,{slug:p.slug,nameLa:p.nameLa,light:light(p),easy:p.difficulty==='新手',pet:p.traits?.pet||'caution',petLabel:petTag(p),drought:p.traits?.drought||'medium',size:p.traits?.size||'medium',water:p.categories.includes('hydroponic'),waterNote:notes.get(p.slug)[3+i],name:name(p.id),html:fields(p)+a(p.id),url:file(p.id,l)}])))}</script>`;
   const info={
    about:t(
-    'Plant Care Guide is an independent, zero-paywall trilingual reference (Chinese, English, and Italian) built to help indoor growers make practical decisions from real room light, pot weight, soil moisture, and new leaf growth rather than rigid calendar rules.</p>'+
-    '<h2>Editorial Standards &amp; Sources</h2>'+
-    '<p>Our 50 species profiles, 31 troubleshooting guides, and 54 interactive tools are cross-checked against public horticultural extension publications—including University of Minnesota Extension, Penn State Extension, University of Florida IFAS, and the American Orchid Society—as well as the ASPCA Toxic and Non-Toxic Plants database for cat and dog safety ratings. Every plant profile separates observable physical clues from suggested follow-up checks so you can diagnose problems safely before watering, repotting, or pruning.</p>'+
-    '<h2>How Our Interactive Tools Work</h2>'+
-    '<p>All calculators and matchers run locally in your browser with transparent, inspectable formulas: tapered-pot soil volume uses truncated-cone geometry minus root-ball displacement; the Window-Light Matcher applies hemisphere sun orientation, distance-from-glass decay, and shade factors; the 50-Plant Watering Calculator adjusts species baselines by pot size, terracotta versus plastic drying rates, light, and season; and the Pet-Safety Checker filters ASPCA records to suggest same-light non-toxic swaps.</p>'+
-    '<h2>Transparency &amp; Corrections</h2>'+
-    '<p>Every guide, plant profile, and interactive tool undergoes manual editorial review, factual cross-checking against public university extension documents and ASPCA toxicology lists, and a 14-stage automated verification suite covering links, accessibility, and multi-language accuracy. If you spot a botanical inaccuracy, toxicity update, or calculation edge case, please email <a href="mailto:'+site.email+'">'+site.email+'</a> or send the page address, plant label, and growing setup via our contact page so we can review and update the guide promptly.</p>'+
+    'Plant Care Guide helps indoor gardeners decide what to check before watering, moving or repotting a plant. Read the guides in English, Chinese or Italian without an account.</p>'+
+    '<h2>How to read a plant check</h2>'+
+    '<p>Start with something you can see, then check a second clue before acting. A soft jade leaf can occur in a dry pot or a waterlogged one. Our '+a('plant-jade','illustrated jade comparison','#jade-leaf')+' explains how the stem and the weight of the pot change the next step. A drawing shows a pattern to look for. It cannot confirm a diagnosis.</p>'+
+    '<h2>What the tools can tell you</h2>'+
+    '<p>The '+a('quiz','houseplant quiz')+' ranks plant profiles using your answers. Its recommendations are a shortlist, and the light categories are estimates. The '+a('repotting-guide','pot comparison','#compare')+' uses measurements you take inside the pot. Check the fit before buying a new container. A reminder tells you when to check the soil, not when to add water.</p>'+
+    '<h2>Sources and corrections</h2>'+
+    '<p>Look for the references in a guide or follow the '+a('credits','source notes')+' to the original publications. If you spot a misidentified plant, an unclear instruction or an unexpected result, email <a href="mailto:'+site.email+'">'+site.email+'</a> with the page address, botanical name if known, and the observation or tool settings that led to the problem.</p>'+
     '<h2>Explore Key Resources</h2>'+
     '<ul><li>'+a('tools')+' — browse all 54 free calculators, wizards, and symptom checks.</li><li>'+a('pet-safety')+' — audit 50 houseplants for cats and dogs with safe swaps.</li><li>'+a('quiz')+' — match your top 3 indoor plants in 5 quick questions.</li><li>'+a('privacy')+' &amp; '+a('credits')+' — read our local-data policy and source attributions.</li></ul><p>',
     'Guida alle Piante è un riferimento indipendente, gratuito e trilingue (cinese, inglese e italiano) progettato per aiutare chi coltiva piante da interno a decidere in base a luce reale della finestra, peso del vaso, umidità del substrato e nuova crescita invece di calendari rigidi.</p>'+
@@ -168,7 +168,7 @@ export async function editions(root,site,plants,pages,categories,built){
     '<h2>Come funzionano gli strumenti interattivi</h2>'+
     '<p>Tutti i calcolatori lavorano localmente nel browser con formule trasparenti: il volume del terriccio calcola il tronco di cono del vaso sottraendo la zolla; lo strumento Luce finestra considera emisfero, esposizione, distanza dal vetro e ostacoli; il Calcolatore annaffiature adatta il ritmo per specie, misura e materiale del vaso (terracotta o plastica), luce e stagione; la Verifica sicurezza animali propone alternative non tossiche ASPCA adatte alla stessa luce.</p>'+
     '<h2>Trasparenza e correzioni</h2>'+
-    '<p>Ogni guida, scheda botanica e strumento interattivo segue un controllo editoriale dedicato, la verifica incrociata su fonti orticole universitarie e banca dati ASPCA e una suite automatica di 14 controlli su link, accessibilità e qualità multilingue. Se noti un errore botanico o un caso particolare, scrivici a <a href="mailto:'+site.email+'">'+site.email+'</a> o segnalaci pagina, specie e condizioni tramite la pagina dei contatti.</p>'+
+    '<p>La verifica automatica copre collegamenti e struttura delle pagine. Per segnalare un problema indica il nome botanico, la pagina e le condizioni di coltivazione. Scrivi a <a href="mailto:'+site.email+'">'+site.email+'</a>.</p>'+
     '<h2>Risorse principali</h2>'+
     '<ul><li>'+a('tools')+' — esplora tutti i 54 calcolatori, guide interattive e verifiche sintomi.</li><li>'+a('pet-safety')+' — controlla 50 piante per cani e gatti con alternative sicure.</li><li>'+a('quiz')+' — trova le 3 piante ideali per casa tua in 5 domande.</li><li>'+a('privacy')+' e '+a('credits')+' — consulta politica sui dati locali e fonti.</li></ul><p>'
    ),
@@ -199,15 +199,15 @@ export async function editions(root,site,plants,pages,categories,built){
     '<p>Prima di scrivere, puoi provare la nostra '+a('diagnose')+' per una verifica rapida in 60 secondi, controllare '+a('pet-safety')+' in caso di cani o gatti (per ingestioni urgenti contatta subito il veterinario) oppure esplorare '+a('tools')+'.</p><p>'
    ),
    credits:t(
-    'Plant Care Guide combines original structured care tables, interactive browser tools, institutional horticultural references, and custom botanical illustrations created specifically for this handbook.</p>'+
-    '<h2>Horticultural &amp; Toxicology References</h2>'+
-    '<p>Care recommendations, pest diagnostics, bulb forcing timelines, and pet toxicity ratings are cross-checked against public guidance from recognised institutions:</p>'+
-    '<ul><li><strong>ASPCA Animal Poison Control</strong> — Toxic and Non-Toxic Plants database used to classify all 50 species for cats and dogs on '+a('pet-safety')+'.</li>'+
-    '<li><strong>University of Minnesota Extension</strong> — indoor watering, lighting, cacti and succulents, and houseplant troubleshooting references.</li>'+
-    '<li><strong>Penn State Extension &amp; University of Florida IFAS</strong> — indoor pest identification (spider mites, scale, mealybugs, thrips), root diseases, and tropical foliage management.</li>'+
-    '<li><strong>American Orchid Society (AOS)</strong> — Phalaenopsis and Dendrobium root health, bud blast causes, and post-bloom care.</li></ul>'+
-    '<h2>Open Web Architecture &amp; Accessibility</h2>'+
-    '<p>Every page and interactive calculator is authored in lightweight, dependency-free HTML, CSS, and vanilla JavaScript so pages load cleanly on slow connections and continue working offline via Service Worker caching. Before every release, our 14-stage automated verification suite checks semantic landmarks, keyboard navigation, large-text reading mode, 320px mobile responsiveness, structured JSON-LD data, and strict trilingual isolation across all 402 pages.</p>'+
+    'Follow the sources behind our leaf comparisons, growing advice and pet filter. These examples show where the published guidance ends and where your own observations matter.</p>'+
+    '<h2>Check the source for each decision</h2>'+
+    '<p>Our drawings and worked examples illustrate how to apply the guidance. They are not photographs of a documented trial. These sources do not endorse our site or its rankings.</p>'+
+    '<ul><li><a href="https://extension.umd.edu/resource/diagnose-indoor-plant-problems">University of Maryland Extension · Indoor plant problems</a> covers stippling, bleached areas and leaf spots. Use the '+a('leaf-specks','leaf pattern guide','#yellow-spots')+' to decide which part of the leaf to examine.</li>'+
+    '<li>NC State Extension describes <a href="https://plants.ces.ncsu.edu/plants/pilea-peperomioides/">Pilea peperomioides</a> and <a href="https://plants.ces.ncsu.edu/plants/pilea-involucrata/">Pilea involucrata</a>. Our '+a('plant-pilea','friendship plant drawings','#pilea-light')+' focus on the leaf surface and stalk attachment.</li>'+
+    '<li><a href="https://hort.extension.wisc.edu/articles/jade-plant-crassula-ovata/">Wisconsin Extension · Jade plant</a> explains drying between waterings. Compare the pot and stem in the '+a('plant-jade','soft leaf example','#jade-leaf')+'.</li><li><a href="https://yardandgarden.extension.iastate.edu/faq/why-does-my-houseplant-have-brown-leaf-tips-and-edges">Iowa State Extension · Brown tips and edges</a> explains why several different conditions can produce similar damage. Our '+a('plant-prayer-plant','prayer plant example','#crispy-leaves')+' compares leaves on opposite sides of one pot.</li>'+
+    '<li>The <a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants">ASPCA plant database</a> lets you check names for cats and dogs. The '+a('pet-safety','pet checklist')+' uses local plant records. An unfamiliar nursery label warrants a separate check, even if a common name matches.</li></ul>'+
+    '<h2>Using the guide offline</h2>'+
+    '<p>Some pages and illustrations may remain available after you visit them. Open the pages you need before going offline. External references need a connection. Saved garden records stay in this browser unless you export them.</p>'+
     '<h2>Illustrations, Icons &amp; Reuse Policy</h2>'+
     '<p>Plant visuals, step-by-step care diagrams, and category headers on this site are custom digital botanical illustrations produced specifically for this handbook rather than third-party stock photos. Interface icons are inline vector SVGs. Non-profit garden clubs, Master Gardener resource lists, and educators are welcome to link directly to any page or print individual care sheets and seasonal calendars for personal or classroom use. For commercial reuse or copyright enquiries, contact us with the exact page address via '+a('contact')+'.</p><p>',
     'Guida alle Piante unisce schede strutturate originali, strumenti interattivi nel browser, riferimenti istituzionali di orticoltura e illustrazioni botaniche realizzate appositamente per questo manuale.</p>'+
@@ -218,7 +218,7 @@ export async function editions(root,site,plants,pages,categories,built){
     '<li><strong>Penn State Extension e University of Florida IFAS</strong> — riconoscimento parassiti da interno (ragnetto rosso, cocciniglia, tripidi), marciumi radicali e cura delle piante tropicali.</li>'+
     '<li><strong>American Orchid Society (AOS)</strong> — cura di Phalaenopsis e Dendrobium, caduta dei boccioli e gestione post-fioritura.</li></ul>'+
     '<h2>Architettura web leggera e accessibilità</h2>'+
-    '<p>Tutte le pagine e i calcolatori interattivi sono realizzati in HTML, CSS e JavaScript standard senza librerie pesanti, così si aprono rapidamente anche su connessioni lente e restano utilizzabili offline tramite Service Worker. Prima di ogni pubblicazione, una suite automatica di 14 controlli verifica accessibilità da tastiera, lettura a caratteri grandi, visualizzazione mobile a 320 px, dati strutturati JSON-LD e separazione linguistica su tutte le 402 pagine.</p>'+
+    '<p>Alcune pagine consultate restano disponibili offline. Le fonti esterne richiedono una connessione. I dati del giardino restano nel browser fino a quando li esporti o li elimini.</p>'+
     '<h2>Illustrazioni, icone e riutilizzo</h2>'+
     '<p>Le immagini botaniche, le illustrazioni passo-passo e le testate di categoria sono illustrazioni digitali originali realizzate appositamente per questo manuale e non provengono da archivi fotografici di terzi; le icone dell’interfaccia sono vettoriali SVG. Club di giardinaggio, scuole e lettori possono linkare liberamente qualsiasi pagina e stampare le schede di cura o il calendario mensile per uso personale o didattico. Per segnalazioni su diritti o riutilizzo commerciale scrivi tramite '+a('contact')+'.</p><p>'
    ),
@@ -277,7 +277,7 @@ export async function editions(root,site,plants,pages,categories,built){
     body=renderToolsHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en);
    }
    else if(id==='pet-safety'){
-    desc=t('Check 50 common houseplants for cat and dog toxicity using ASPCA guidance, filter by window light and get instant non-toxic plant swaps plus emergency steps.','Verifica 50 piante da interno per cani e gatti secondo i dati ASPCA, filtra per luce e scopri subito alternative non tossiche con le istruzioni di emergenza.');
+    desc=t('Is your houseplant toxic to cats or dogs? Search 50 plants by name, compare options for your light and find out who to call after a bite.','Verifica 50 piante da interno per cani e gatti secondo i dati ASPCA, filtra per luce e scopri subito alternative non tossiche con le istruzioni di emergenza.');
     body=renderPetSafetyHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name,light);
    }
    else if(id==='window-light'){
@@ -305,7 +305,7 @@ export async function editions(root,site,plants,pages,categories,built){
     body=renderCompareHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name,light);
    }
    else if(id==='quiz'){
-    desc=t('Take a 5-question houseplant finder quiz covering pets (ASPCA safe filter), window light, watering habit, space and style to match your top 3 indoor plants from 50 species.','Fai il test in 5 domande su sicurezza animali (ASPCA), luce, annaffiature, spazio e stile per scoprire le 3 piante da appartamento migliori tra 50 specie.');
+    desc=t('Take the houseplant quiz to find three indoor plants for your light, space and watering routine. Filter for cats and dogs and see what each choice needs.','Fai il test in 5 domande su sicurezza animali (ASPCA), luce, annaffiature, spazio e stile per scoprire le 3 piante da appartamento migliori tra 50 specie.');
     body=renderQuizHub(i+1,k=>file(k,l),(zh,en,it)=>i?it:en,plants,name,light);
    }
    else if(id==='grow-light'){
@@ -357,7 +357,11 @@ export async function editions(root,site,plants,pages,categories,built){
    }
    else if(info[id]) body='<p>'+info[id]+(id==='contact'?a('about')+' · '+a('tools')+' · '+a('privacy'):id==='credits'?a('about')+' · '+a('privacy')+' · '+a('tools'):a('contact'))+'</p>';
    else throw Error(id);
-   const title=(cat?t('Collection · ','Raccolta · '):'')+name(id)+(id==='index'?'':' · '+brand);
+   const searchTitle = !i && {
+     quiz: 'Houseplant quiz | Which plant suits your room?',
+     'pet-safety': 'Houseplant toxicity checker for cats and dogs | 50 plants'
+   }[id];
+   const title=searchTitle || (cat?t('Collection · ','Raccolta · '):'')+name(id)+(id==='index'?'':' · '+brand);
    const metaDesc=(desc||info[id]?.split('<')[0]||title).split(/(?<=[.!?]) /).reduce((a,b)=>a.length>=100?a:(a+' '+b).trim(),'');
    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
    const ogImagePath=p?p.image+'-640.jpg':article?'assets/'+article.image+(article.image.startsWith('card-')?'-800.jpg':'-640.jpg'):cat?plants.find(q=>q.categories.includes(cat.id)).image+'-640.jpg':'assets/hero-960.jpg';
@@ -393,7 +397,7 @@ ${articleSchema}
 ${adsTags}
 ${id==='index'?'<link rel="stylesheet" href="css/triage.css">':''}<meta name="theme-color" content="#184936"><link rel="icon" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/editions.css"><script defer src="js/editions.js"></script></head>
 <body><a class="skip-link" href="#content">${t('Skip to main content','Vai al contenuto principale')}</a><header>${switcher(id)}<nav>${['index','encyclopedia','articles','garden'].map(x=>a(x)).join(' ')}</nav></header>
-<div id="content" tabindex="-1"></div><main><h1>${name(id)}</h1>${body}</main>
+<div id="content" tabindex="-1"></div><main><h1>${!i&&id==='quiz'?'Houseplant quiz':name(id)}</h1>${body}</main>
 <footer>${['tools','quiz','rooms','acclimate','pests','compare','watering-calc','soil-mix','grow-light','humidity','propagate','repot-check','feed-calc','vacation','diagnose','calendar','window-light','pet-safety','about','privacy','credits','contact'].map(x=>a(x)).join(' · ')} <button type="button" class="footer__privacy" id="privacySettings" hidden>${t('Privacy settings','Impostazioni privacy')}</button></footer></body></html>\n`;
    const pageHtml=html.replace('</footer></body>','</footer>'+siteSchema+'</body>');
    if(/undefined|[一-鿿]/.test(pageHtml.replace('中文','')))throw Error(id+' '+pageHtml.replace('中文','').match(/.{0,30}(?:undefined|[一-鿿]).{0,30}/));

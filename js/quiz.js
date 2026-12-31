@@ -76,7 +76,6 @@
           reasons.push(why.lightExact);
         } else if (uLight > pLight && uLight - pLight === 1) {
           score += 14;
-          reasons.push(why.lightFlex);
         } else if (pLight > uLight) {
           score -= 18 * (pLight - uLight);
         } else {
@@ -132,8 +131,13 @@
         if (p.easy && reasons.length < 3 && !reasons.includes(why.easy)) {
           reasons.push(why.easy);
         }
-        const pct = Math.max(52, Math.min(99, Math.round(score)));
-        return { plant: p, score, pct, reasons: reasons.filter(Boolean).slice(0, 3) };
+        // A rank is comparative. Flag the main conflict even on a high-scoring card.
+        let caution = '';
+        if (pLight > uLight) caution = labels.watchLight;
+        else if (st.light === 'bright' && pLight < uLight) caution = labels.watchSun;
+        else if (st.water === 'high' && p.drought !== 'high') caution = labels.watchWater;
+        else if (st.size !== 'any' && p.size !== st.size) caution = labels.watchSize;
+        return { plant: p, score, caution, reasons: reasons.filter(Boolean).slice(0, p.placement ? 1 : (caution ? 2 : 3)) };
       })
       .sort((a, b) => b.score - a.score)
       .slice(0, 3);
@@ -168,7 +172,7 @@
     const grid = document.createElement('div');
     grid.className = 'diag-cards qz-cards';
 
-    picks.forEach(({ plant, pct, reasons }, idx) => {
+    picks.forEach(({ plant, caution, reasons }, idx) => {
       const card = document.createElement('article');
       card.className = idx === 0 ? 'diag-card diag-card--primary qz-card' : 'diag-card qz-card';
       card.dataset.plant = plant.id;
@@ -179,7 +183,7 @@
 
       const rankBadge = document.createElement('span');
       rankBadge.className = idx === 0 ? 'wl-fit wl-fit--best' : 'wl-fit';
-      rankBadge.textContent = `${rankLabels[idx] || `#${idx + 1}`} · ${(labels.matchFmt || '{pct}%').replace('{pct}', String(pct))}`;
+      rankBadge.textContent = rankLabels[idx] || `#${idx + 1}`;
 
       const petBadge = document.createElement('span');
       petBadge.className = `tile-pet tile-pet--${plant.pet}`;
@@ -191,6 +195,16 @@
       const aTitle = document.createElement('a');
       aTitle.href = plant.url;
       aTitle.textContent = plant.name;
+      if (plant.image) {
+        const image = document.createElement('img');
+        image.src = plant.image;
+        image.alt = '';
+        image.width = 82;
+        image.height = 64;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        h3.append(image);
+      }
       h3.append(aTitle);
 
       const meta = document.createElement('p');
@@ -203,6 +217,19 @@
         const li = document.createElement('li');
         li.textContent = r;
         ul.append(li);
+      }
+
+      if (plant.placement) {
+        const tip = document.createElement('li');
+        tip.className = 'qz-placement';
+        tip.textContent = plant.placement;
+        ul.append(tip);
+      }
+      if (caution) {
+        const note = document.createElement('li');
+        note.className = 'qz-caution';
+        note.textContent = caution;
+        ul.append(note);
       }
 
       const linksWrap = document.createElement('div');
@@ -229,7 +256,7 @@
       cmpWrap.className = 'qz-compare-cta';
       const cmpA = document.createElement('a');
       cmpA.className = 'diag-link';
-      cmpA.href = `${payload.compareBase}?a=${picks[0].plant.id}&b=${picks[1].plant.id}`;
+      cmpA.href = `${payload.compareBase}#prefill?a=${picks[0].plant.id}&b=${picks[1].plant.id}`;
       cmpA.textContent = labels.compareTop || 'Compare top 2 →';
       cmpWrap.append(cmpA);
       nodes.push(cmpWrap);
@@ -277,10 +304,10 @@
         eyebrow: labels.pngEyebrow || 'HOUSEPLANT QUIZ',
         title: (labels.topTitle || 'Top {n}').replace('{n}', String(lastPicks.length)),
         subtitle: statusOut ? statusOut.textContent : '',
-        items: lastPicks.map(({ plant, pct, reasons }, idx) => ({
-          tag: `${rankLabels[idx] || `#${idx + 1}`} · ${(labels.matchFmt || '{pct}%').replace('{pct}', String(pct))} · ${plant.petLabel}`,
+        items: lastPicks.map(({ plant, caution, reasons }, idx) => ({
+          tag: `${rankLabels[idx] || `#${idx + 1}`} · ${plant.petLabel}`,
           label: `${plant.name} (${plant.latin})`,
-          detail: `${plant.lightLabel} · ${plant.droughtLabel} · ${reasons.join(' · ')}`,
+          detail: `${plant.lightLabel} · ${plant.droughtLabel} · ${caution || reasons.join(' · ')}`,
         })),
         footerNote: labels.pngFooter || '',
       });

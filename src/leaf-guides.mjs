@@ -28,6 +28,7 @@ function pilea(coin){
 
 export const leafGuides={
  'plant-jade':{
+  question:'Why is a jade leaf soft?',answer:'Check the stem base and the soil below the surface. A wrinkled leaf in dry mix and a glassy leaf in a heavy pot call for different care.',
   anchor:'jade-leaf',jump:'Wrinkled or translucent leaves?',title:'When do soft jade leaves need water?',
   draw:jade,
   pair:[['Wrinkled surface','Dry mix and a firm stem? Water deeply, then drain.'],['Soft, glassy tissue','Heavy pot or soft stem? Check the roots first.']],
@@ -35,6 +36,7 @@ export const leafGuides={
   link:'en-pest-article.html',action:'Check cottony clusters and scale',source:'https://hort.extension.wisc.edu/articles/jade-plant-crassula-ovata/',credit:'Wisconsin Extension · Jade plant'
  },
  'plant-prayer-plant':{
+  question:'Why is my prayer plant turning brown?',answer:'Check the pattern first. For crispy brown tips on the heater side and moist soil, move the pot out of the draft. If the pot feels light, check for a dry root ball.',
   anchor:'crispy-leaves',jump:'Crispy edges or normal folding?',title:'Crispy prayer plant leaves or normal folding?',
   draw:maranta,
   pair:[['Flexible edge','The blade changes angle by morning. Check it again at the same hour.'],['Brittle margin','The tan strip stays put. Compare the side facing the heater with the sheltered side.']],
@@ -42,10 +44,12 @@ export const leafGuides={
   link:'en-soil-crust.html',action:'Check deposits on the pot rim',source:'https://yardandgarden.extension.iastate.edu/faq/why-does-my-houseplant-have-brown-leaf-tips-and-edges',credit:'Iowa State Extension · Brown tips and edges'
  },
  'plant-pilea':{
-  anchor:'pilea-light',jump:'Which friendship plant do you have?',title:'Which Pilea is by your window?',
+  question:'How much light does Pilea need?',answer:'Give a Chinese money plant bright indirect light. If the leaves by the glass bleach or curl at midday, filter the sun there first.',
+  anchor:'pilea-light',jump:'Pilea ID and curling leaves',title:'Which Pilea do you have?',
   draw:pilea,
   pair:[['Pilea peperomioides','Smooth round leaf. The stalk joins the underside away from the edge.'],['Pilea involucrata','Quilted surface with a toothed edge. Check the label for this name.']],
-  note:'Both can be sold as friendship plants and grow in bright indirect light. For the round Chinese money plant, compare the light falling on the newest leaves with the shaded side. For the textured species, give it warmth and humid air. Grow new plants from stem cuttings instead of waiting for coin-shaped pups.',
+  note:'Both are sold as friendship plants. Start with bright indirect light. For round Pilea peperomioides, look for a hard-edged patch of sun on the leaves at midday. Filter that patch if the exposed side starts to bleach. For textured Pilea involucrata, choose a warm, humid spot out of direct sun. Take stem cuttings when you want to share it.',
+  check:'<h3>Why are my Chinese money plant leaves curling?</h3><p>Compare two fully opened leaves at the same height, one facing the window and one facing the room. If only the window side cups and fades in direct sun, try a sheer curtain. Photograph both leaves from the side so you can compare their curves at the same hour next week.</p><p>If both sides curl, check the top 2 cm of mix. When it starts to dry, water and let the pot drain. If it is still damp, empty the outer pot and wait. Curling alone cannot tell you whether the roots need water. Judge the change by the next leaf that opens.</p><small>Care reference · <a href="https://www.rhs.org.uk/plants/pilea">RHS · Growing Pilea</a></small>',
   link:'en-lighting-guide.html',action:'Assess light at leaf height',source:'https://plants.ces.ncsu.edu/plants/pilea-involucrata/',credit:'NC State Extension · Pilea involucrata'
  }
 };
@@ -54,5 +58,5 @@ export function leafGuide(id){
  const g=leafGuides[id];
  if(!g)return '';
  const cards=g.pair.map(([label,copy],n)=>`<li><svg width="120" height="106" viewBox="0 0 120 106" aria-hidden="true">${g.draw(n===0)}</svg><strong>${label}</strong> ${copy}</li>`).join('');
- return `<section class="leaf-pair" id="${g.anchor}"><h2>${g.title}</h2><ul>${cards}</ul><p>${g.note}</p><p><a href="${g.link}">${g.action} →</a></p><small>Further reading · <a href="${g.source}">${g.credit}</a></small></section>`;
+ return `<section class="leaf-pair" id="${g.anchor}"><h2>${g.title}</h2><ul>${cards}</ul><p>${g.note}</p><p><a href="${g.link}">${g.action} →</a></p><small>Further reading · <a href="${g.source}">${g.credit}</a></small>${g.check||''}</section>`;
 }

@@ -12,14 +12,14 @@ export function petSafetyNote(plant, i) {
   if (status === 'safe') {
     return [
       '对猫狗无毒（参考 ASPCA；仍建议避免大量啃食以免引起轻度肠胃不适）。',
-      'Non-toxic to cats and dogs (ASPCA reference; heavy chewing can still upset stomachs).',
+      'Listed here as non-toxic. Check the exact species. Chewing any plant can upset the stomach.',
       'Non tossica per cani e gatti (riferimento ASPCA; un’ingestione abbondante può comunque irritare lo stomaco).',
     ][i];
   }
   if (status === 'toxic') {
     return [
       '对猫狗有毒（参考 ASPCA），请放在宠物接触不到的高处或隔离养护。',
-      'Toxic to cats and dogs (ASPCA reference); keep out of reach.',
+      'Toxic to cats and dogs. Keep out of reach.',
       'Tossica per cani e gatti (riferimento ASPCA); tenere fuori dalla loro portata.',
     ][i];
   }
@@ -486,7 +486,7 @@ export function renderToolsHub(i, url, t) {
         title: t('猫狗宠物安全植物自查表（ASPCA 参考）', 'Cat & Dog Pet-Safety Plant Checker (ASPCA)', 'Verifica Piante Sicure per Cani e Gatti (ASPCA)'),
         desc: t(
           '一键核查 50 种常见室内植物对猫狗的安全性，并自动匹配同光照无毒替代品种与应急指引。',
-          'Check 50 common houseplants against ASPCA toxicity records and instantly get same-light non-toxic swaps.',
+          'Look up plant names, check cat and dog toxicity and compare alternatives for your light.',
           'Controlla 50 piante da appartamento secondo i dati ASPCA e scopri subito alternative non tossiche adatte alla stessa luce.'
         ),
         url: absUrl('pet-safety'),
@@ -743,7 +743,7 @@ export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
       const swapBtn =
         item.pet !== 'safe'
           ? `<button type="button" class="pet-swap-btn" data-swap-for="${item.id}">${esc(
-              t('查看同光照安全替代 →', 'See same-light safe swaps →', 'Vedi alternative sicure →')
+              t('查看同光照安全替代 →', 'Compare alternatives →', 'Vedi alternative sicure →')
             )}</button>`
           : '';
       const auditBtn = `<button type="button" class="pet-audit-toggle" data-audit-id="${item.id}" aria-pressed="false">${esc(
@@ -774,10 +774,11 @@ export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
   return `<p class="hub-lead">${esc(
     t(
       '基于 ASPCA 猫狗毒理资料核对全站 50 种常见室内植物。输入植物中文名或学名立即核查安全性；查到有毒或带刺品种时，自动为你匹配同光照、好照料的无毒替代植物。',
-      'Check 50 common houseplants against ASPCA cat and dog toxicity guidance. Search by common or botanical name—whenever you look up a toxic or spiny plant, we automatically suggest non-toxic swaps suited to the same window light.',
+      'Search 50 houseplants for cat and dog toxicity. Match the scientific name on the pot, then compare alternatives for your light.',
       'Verifica 50 piante da appartamento secondo i dati ASPCA per cani e gatti. Cerca per nome comune o botanico: per ogni pianta tossica o spinosa trovi subito alternative non tossiche adatte alla stessa luce.'
     )
   )}</p>
+${i===1?'<p class="pet-callout"><strong>Possible poisoning?</strong> Call your vet now. <a href="#pet-emergency">What to have ready ↓</a></p>':''}
 <div class="hub-stats hub-stats--pet" aria-label="${esc(t('宠物安全分类统计', 'Pet-safety breakdown', 'Riepilogo sicurezza animali'))}">
   <div><strong>${counts.safe}</strong><span>${esc(t('对猫狗安全', 'Non-toxic to cats & dogs', 'Non tossiche'))}</span></div>
   <div><strong>${counts.caution}</strong><span>${esc(t('需核对品种或防刺', 'Verify species or spines', 'Verifica specie o spine'))}</span></div>
@@ -785,7 +786,7 @@ export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
 </div>
 <section class="pet-controls" aria-label="${esc(t('搜索与筛选植物宠物安全性', 'Search and filter pet safety', 'Cerca e filtra sicurezza animali'))}">
   <label class="pet-search-label" for="pet-query">${esc(
-    t('输入植物名称或学名（如：虎皮兰、绿萝、龟背竹、Sansevieria）', 'Search by common or Latin name (e.g. snake plant, Monstera, pothos)', 'Cerca per nome comune o botanico (es. sansevieria, Monstera, pothos)')
+    t('输入植物名称或学名（如：虎皮兰、绿萝、龟背竹、Sansevieria）', 'Common or scientific name', 'Cerca per nome comune o botanico (es. sansevieria, Monstera, pothos)')
   )}<input type="search" id="pet-query" autocomplete="off" placeholder="${esc(
     t('试试输入“虎皮兰”或“猫安全”…', 'Try “snake plant” or “monstera”…', 'Prova “sansevieria” o “monstera”…')
   )}"></label>
@@ -806,6 +807,10 @@ export function renderPetSafetyHub(i, url, t, plants, name, lightText) {
 </section>
 <section id="pet-swap-panel" class="pet-swap-panel" aria-live="polite" hidden></section>
 <section id="pet-audit-panel" class="cal-spotlight pet-audit-panel" aria-live="polite" hidden></section>
+${i===1?`<details class="faq pet-example"><summary class="faq__q">Choosing between pothos and a spider plant?</summary>
+  <div class="faq__a"><p>Both hang over a shelf. A golden pothos has separate heart-shaped leaves along a vine. A spider plant has long, narrow leaves growing from a central clump. Use these clues to find the label, then check the scientific name.</p>
+  <p>The ASPCA lists <a href="https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/golden-pothos">golden pothos (<i>Epipremnum aureum</i>)</a> as toxic to cats and dogs and <a href="https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spider-plant">spider plant (<i>Chlorophytum comosum</i>)</a> as non-toxic. Even a non-toxic plant can upset a pet’s stomach.</p>
+  <p>Check where the runners will hang. Keep them away from a cat’s jumping spot and give the spider plant indirect light. <a href="en-plant-spider.html">Spider plant care →</a></p></div></details>`:''}
 <section class="hub-section" id="pet-list">
   <h2>${esc(t('50 种常见室内植物猫狗安全清单', 'All 50 houseplants by cat & dog safety', 'Elenco di 50 piante per sicurezza animali'))}</h2>
   <div id="pet-grid" class="pet-grid">
@@ -984,7 +989,7 @@ export function renderWindowLightHub(i, url, t, plants, name, lightText) {
     <label for="wl-pet">${esc(t('猫狗宠物安全', 'Pet safety (cats & dogs)', 'Sicurezza animali'))}
       <select id="wl-pet">
         <option value="all">${esc(t('不限（全部 50 种）', 'All 50 houseplants', 'Tutte le 50 piante'))}</option>
-        <option value="safe">${esc(t('仅看 ASPCA 猫狗无毒（18 种）', 'ASPCA cat & dog safe only (18)', 'Solo sicure per cani e gatti (18)'))}</option>
+        <option value="safe">${esc(t('仅看标为猫狗无毒的植物', 'Listed as non-toxic to cats and dogs', 'Solo piante indicate come non tossiche'))}</option>
       </select>
     </label>
     <label for="wl-water">${esc(t('浇水习惯偏好', 'Watering routine', 'Ritmo annaffiature'))}

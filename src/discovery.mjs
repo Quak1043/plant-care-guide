@@ -47,7 +47,7 @@ const featured={
 
  articles:[
   ['室内植物养护指南｜黄叶、烂根、虫害与换盆排查','从叶片白点、根系变软或盆土久湿开始，在 31 篇图解指南中查找处理步骤。用白纸检查叶背，或根据根团宽度计算换盆余量。'],
-  ['Houseplant problems | Yellow spots, wilting, pests and root rot','Compare yellow spots on houseplant leaves with natural markings, sun damage and mite stippling. Find watering, root rot and repotting checks in 31 guides.'],
+  ['Houseplant problems | Yellow spots on leaves, pests and wilting','Yellow dots, pale patches or brown spots with yellow edges? Compare leaf patterns, then choose a watering, pest or root check from 31 houseplant guides.'],
   ['Cura delle piante in casa | Foglie gialle, parassiti e rinvaso','Scegli fra 31 guide illustrate. Controlla se i puntini sulle foglie si muovono, esamina le radici molli e misura lo spazio tra la zolla e il vaso.']
  ],
  'pest-article':[

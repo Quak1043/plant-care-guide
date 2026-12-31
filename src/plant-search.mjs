@@ -60,7 +60,12 @@ export function plantSearch(html,{id,plant,plants,i,t,name,url,questions}){
  }else{
    const question=questions.get(id)[i];
    const common=name(id);
-   title=t(common+'养护｜',common+' care | ',common+' | ')+question;
+   const englishTitle={
+     'plant-prayer-plant':'Prayer plant care',
+     'plant-pilea':'Chinese money plant',
+     'plant-jade':'Jade plant leaf care'
+   }[id] || common+' care';
+   title=t(common+'养护｜',englishTitle+' | ',common+' | ')+question;
    const body=html.match(/<h2 id="care-case">.*?<\/h2>\s*<p>(.*?)<\/p>/s)[1].replace(/<[^>]+>/g,'');
    const subject=['Fern','Succulent'].includes(plant.nameLa)?common:plant.nameLa;
    desc=(i===1 && profileSummary(id)) || snippet(subject+' · '+body,i);

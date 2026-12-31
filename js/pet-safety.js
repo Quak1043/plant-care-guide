@@ -89,7 +89,7 @@
       ? t(`发现 ${toxicList.length} 盆有毒植物 · 需移高处或替换`, `${toxicList.length} toxic plant(s) flagged — move high or swap`, `${toxicList.length} pianta/e tossica/he — sposta in alto o sostituisci`)
       : cautionList.length
         ? t(`无明确毒性 · ${cautionList.length} 盆需防刺或核对品种`, `No confirmed toxins · ${cautionList.length} caution/spine check`, `Nessuna tossica nota · ${cautionList.length} da verificare`)
-        : t('全屋盘点通过 · 全部为 ASPCA 猫狗无毒品种', 'All clear · 100% ASPCA non-toxic to cats & dogs', 'Tutto sicuro · 100% non tossiche ASPCA');
+        : t('均标为无毒，请核对具体物种', 'All listed as non-toxic · Check each species', 'Indicate come non tossiche · Verifica ogni specie');
 
     const h2 = document.createElement('h2');
     h2.textContent = t(
@@ -101,7 +101,7 @@
     const stats = document.createElement('div');
     stats.className = 'garden-dash';
     const statRows = [
-      [safeList.length, t('ASPCA 无毒', 'Pet-safe', 'Sicure'), safeList.length ? 'garden-dash-card--today' : ''],
+      [safeList.length, t('标为无毒', 'Pet-safe', 'Sicure'), safeList.length ? 'garden-dash-card--today' : ''],
       [cautionList.length, t('需核对/防刺', 'Caution', 'Cautela'), ''],
       [toxicList.length, t('对猫狗有毒', 'Toxic', 'Tossiche'), toxicList.length ? 'garden-dash-card--warn' : ''],
     ];
@@ -147,7 +147,7 @@
       rp.textContent = toxicList
         .map((p) => {
           const bestSwap = (p.swaps || []).map((id) => byId.get(id)?.name).filter(Boolean).slice(0, 2).join(' / ');
-          return `${p.name} (${p.lightLabel})${bestSwap ? t(` → 可换：${bestSwap}`, ` → safe swap: ${bestSwap}`, ` → alternativa: ${bestSwap}`) : ''}`;
+          return `${p.name} (${p.lightLabel})${bestSwap ? t(` → 可换：${bestSwap}`, ` → consider: ${bestSwap}`, ` → alternativa: ${bestSwap}`) : ''}`;
         })
         .join('；');
       riskBox.append(rh3, rp);
@@ -197,7 +197,7 @@
         title: `${items.length} ${t('盆植物盘点', 'Plants Audited', 'Piante verificate')}`,
         subtitle: badge.textContent,
         items: [
-          { tag: t('ASPCA 无毒', 'Safe', 'Sicure'), label: `${safeList.length}`, detail: safeList.map((p) => p.name).join(' · ') || '—' },
+          { tag: t('标为无毒', 'Safe', 'Sicure'), label: `${safeList.length}`, detail: safeList.map((p) => p.name).join(' · ') || '—' },
           { tag: t('对猫狗有毒', 'Toxic', 'Tossiche'), label: `${toxicList.length}`, detail: toxicList.map((p) => p.name).join(' · ') || t('无有毒品种', 'None', 'Nessuna') },
           { tag: t('需核对/防刺', 'Caution', 'Cautela'), label: `${cautionList.length}`, detail: cautionList.map((p) => p.name).join(' · ') || '—' },
         ],
@@ -263,12 +263,12 @@
       target.pet === 'toxic'
         ? t(
             `${target.name}对猫狗有毒 — 推荐这些同光照无毒替代`,
-            `${target.name} is toxic to pets — try these safe swaps`,
+            `${target.name} is toxic to pets — compare these alternatives`,
             `${target.name} è tossica per gli animali — prova queste alternative sicure`
           )
         : t(
             `${target.name}需核对品种或防刺 — 可选这些明确无毒替代`,
-            `${target.name} needs caution — try these confirmed pet-safe swaps`,
+            `${target.name} needs caution — check these alternatives`,
             `${target.name} richiede cautela — ecco alternative confermate sicure`
           );
 

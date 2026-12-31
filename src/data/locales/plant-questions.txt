@@ -40,11 +40,11 @@ sundew|新夹子越来越小怎么办？|Is a black trap normal?|È normale che 
 moss|生态瓶结雾、苔藓翘边怎么办？|Why is the moss lifting in a foggy jar?|Perché il muschio si solleva nel terrario?
 peace-lily|白掌整盆低头垂叶先浇水吗？|Why is my peace lily drooping dramatically?|Perché lo spatifillo si affloscia tutto?
 christmas-cactus|蟹爪兰茎片发软起皱发红怎么救？|Why are Christmas cactus segments limp and reddish?|Perché i segmenti del cactus di Natale sono molli?
-pilea|镜面草叶子卷成碗状或长歪怎么办？|How much light does a Pilea need?|Perché le foglie di Pilea si incurvano?
-jade|玉树叶子发软起皱或长白点怎么办？|Why are leaves wrinkled, soft or falling?|Perché l’albero di giada ha foglie grinzose o puntini?
+pilea|镜面草叶子卷成碗状或长歪怎么办？|How much light does Pilea need?|Perché le foglie di Pilea si incurvano?
+jade|玉树叶子发软起皱或长白点怎么办？|Why do leaves wrinkle or fall?|Perché l’albero di giada ha foglie grinzose o puntini?
 string-of-pearls|佛珠盆顶秃烂、珠子干瘪怎么分？|Why is string of pearls rotting at the crown?|Perché la pianta del rosario marcisce in cima?
 heartleaf-philodendron|心叶蔓绿绒老叶发黄或藤蔓光秃怎么办？|Why is heartleaf philodendron yellowing or getting leggy?|Perché il filodendro scandente ingiallisce o si spoglia?
-prayer-plant|豹纹竹芋焦边卷叶、晚上不合拢怎么回事？|Why are the leaf edges crispy?|Perché la maranta ha punte secche o non chiude le foglie?
+prayer-plant|豹纹竹芋焦边卷叶、晚上不合拢怎么回事？|What causes crispy leaves?|Perché la maranta ha punte secche o non chiude le foglie?
 string-of-hearts|爱之蔓怎么用折叶测试判断浇水与盆顶秃掉？|How do I know when to water string of hearts or fix a bald crown?|Come capire quando bagnare la collana di cuori o infoltire la cima?
 anthurium|红掌只长绿叶不开花或花苞变绿怎么办？|Why is my anthurium not reblooming or turning green?|Perché il mio anturio non rifiorisce o diventa verde?
 cast-iron-plant|一叶兰叶片发黄焦枯、长得很慢正常吗？|Why is my cast iron plant yellowing or growing slowly?|Perché la mia aspidistra ingiallisce o cresce lenta?

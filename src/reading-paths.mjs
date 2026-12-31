@@ -99,8 +99,8 @@ export function compareGuide(html,id,i){
    const leaf=marks=>`<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><path fill="#26664b" d="M12 52Q1 8 57 6Q57 61 12 52"/><path d="M6 59L51 13M21 44L19 27M32 33L48 32M35 29L34 16" stroke="#abd49a" stroke-width="2" fill="none"/><g fill="#fadb66">${marks}</g></svg>`;
    const dots=[[20,24],[25,28],[24,19],[32,22],[38,17],[42,23],[29,36],[40,39],[35,43],[46,30],[19,36],[27,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8"/>`).join('');
    const key=`<section id="yellow-spots" class="leaf-key">
-<h2>Which marks do you see?</h2>
-<p class="leaf-hint">Compare both sides in daylight. Choose a pattern to see what to check next.</p>
+<h2>Yellow spots on a green leaf?</h2>
+<p class="leaf-hint">Look at the underside for tiny pests. A single bleached patch calls for a light check.</p>
 <details><summary>${leaf(dots)}<span>Tiny yellow dots</span></summary>
 <p>Look underneath the dotted area with a magnifier, especially along veins. Fine strands and moving specks make mites more likely. Set the plant apart and <a href="#specks-check">try the white paper test</a>. A single empty sheet cannot rule out mites.</p>
 </details><details><summary>${leaf('<path fill="#f4df9f" d="M26 17Q35 10 54 9L50 24Q39 23 37 31L29 26Z"/>')}<span>Pale patch near glass</span></summary>
@@ -124,6 +124,18 @@ export function compareGuide(html,id,i){
    html=leadWithExample(html,key)
      .replace('<section class="care-check" id="next-check">',example+'$&')
      .replace('<summary>In this guide</summary><ol>','$&<li><a href="#track-spots">Compare two photos of the same leaf</a></li><li><a href="#specks-check">White paper test</a></li>');
+ }
+ if(i===1){
+   const paths={
+    'lighting-guide':['en-plant-pilea.html#pilea-light','A Pilea leaning toward a window','Compare a stem following the light with a leaf that curls only when the sun reaches the glass.'],
+    'calathea-care':['en-plant-prayer-plant.html#crispy-leaves','Crispy edges on a prayer plant','If the label says Maranta, compare normal evening movement with a margin that stays brittle in the morning.'],
+    'watering-guide':['en-plant-jade.html#jade-leaf','A soft jade leaf in a heavy pot','Check the lower stem and compare a wrinkled leaf with a translucent one before pouring more water.']
+   };
+   const example=paths[id];
+   if(example){
+     const [href,heading,detail]=example;
+     html=html.replace('<section class="care-check" id="next-check">', `<aside class="guide-example"><a href="${href}">${heading} →</a><p>${detail}</p></aside>$&`);
+   }
  }
  if(i===1 && id==='pest-article'){
    html=html.replace('<section class="care-check" id="next-check">','<p>Seeing yellow marks instead? <a href="en-leaf-specks.html#yellow-spots">Compare mite stippling, sun damage and spreading leaf spots</a>.</p>$&');
@@ -154,7 +166,7 @@ export function compareGuide(html,id,i){
 export function readingPaths(html,id,i,url,name,t){
  const label=t('按症状和场景查找','Find a guide by situation','Trova la guida per situazione');
  if(i===1 && id==='articles'){
-   const lead='<section class="care-check spot-intro"><h2>Yellow spots on houseplant leaves</h2><p>Tiny pinpricks? Inspect the underside along the veins. One pale patch facing the window? Check recent sun exposure. A brown centre with a yellow rim? <a href="en-leaf-specks.html#track-spots">Compare the same spot in two photos</a> before treating.</p><p><a href="en-leaf-specks.html#yellow-spots">Compare all three patterns</a> or <a href="en-pothos-yellow.html#wet-or-dry">check a whole yellow leaf</a>.</p><p>See examples on <a href="en-plant-pothos.html#leaf-check">variegated pothos</a>, <a href="en-plant-areca-palm.html#leaf-check">areca palm leaflets</a> and <a href="en-plant-english-ivy.html#leaf-check">trailing ivy</a>.</p></section>';
+   const lead='<section class="care-check spot-intro"><h2>Yellow spots on green leaves</h2><p>First check whether the yellow was there when the leaf opened. Old cream streaks can be part of the pattern. New pinpricks crossing a green patch need a closer look.</p><ul><li><a href="en-leaf-specks.html#yellow-spots">Tiny dots, pale patches or rings? Compare three leaf drawings →</a></li><li><a href="en-leaf-specks.html#track-spots">Spots spreading? Compare the same leaf in two photos →</a></li><li><a href="en-pothos-yellow.html#wet-or-dry">Whole leaf fading? Check the root ball →</a></li></ul><p>See examples on <a href="en-plant-pothos.html#leaf-check">variegated pothos</a>, <a href="en-plant-areca-palm.html#leaf-check">areca palm leaflets</a> and <a href="en-plant-english-ivy.html#leaf-check">trailing ivy</a>.</p></section>';
    return html.replace('<div class="topics">',lead+'$&');
  }
  if(i===1 && id==='encyclopedia'){
